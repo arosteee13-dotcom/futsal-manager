@@ -44,17 +44,17 @@ EQUIPACIONES = {
  'jimbee': (('#e0231c',B,'#e0231c','#e0231c','jimbee1'), ('#0f6b3c','#d8f51f','jimbee2'), ('#ffd400','#5bc2e7')),
  'quesos': (('#005eb8',B,'#005eb8','#005eb8','plain'), (B,'#005eb8'), (N,'#39ff14')),
  'noia': ((B,'#d4a514',B,B,'noia1'), ('#d81e2c','#151515','noia2'), ('#e5007e','#ffd400')),
- 'o-parrulo': ((B,'#00529f','#00529f',B,'plain'), ('#0a1f44',B), (N,'#1f9d55')),
- 'ca-osasuna': (('#00843d','#d22630','#00843d','#00843d','plain'), ('#d22630','#00843d'), ('#5bc2e7','#ffd400')),
+ 'o-parrulo': ((B,'#c9a24a',B,B,'parrulo1'), ('#0b1636','#c9a24a','parrulo2'), (N,'#1f9d55')),
+ 'ca-osasuna': (('#3caa4a','#1d7a30','#3caa4a','#3caa4a','osasuna1'), ('#d91f26','#14204a','osasuna2','#14204a','#151515'), ('#5bc2e7','#ffd400')),
  'illes': (('#8ed13c','#6e3a96','#8ed13c','#8ed13c','palma2'), ('#6e3a96','#6cc04a','palma1'), ('#1d4ed8','#ff7a1a')),
  'servigroup': (('#1552c8','#0d1b52','#0d1b52','#1552c8','pen1'), ('#ffd60a','#b9bcc2','pen2'), ('#e0202a','#f2ff00')),
  'vina': (('#0a66c8',B,'#0a66c8','#0a66c8','vina1'), (B,'#c8231e','vina2'), ('#ffd400','#39ff14')),
- 'wanapix': ((B,'#0033a0',B,B,'plain'), ('#d8232a',N), ('#ff7a1a','#0033a0')),
+ 'wanapix': ((B,'#5b86d6',B,B,'wanapix1'), ('#d8141c','#121214','wanapix2','#121214','#121214'), ('#ff7a1a','#0033a0')),
 }
 def equipaciones(cid):
     k, (a, b, g) = next((k, v) for k, v in EQUIPACIONES.items() if cid.startswith(k))
     e = {'primera': {'s': a[0], 't': a[1], 'sh': a[2], 'so': a[3], 'pat': a[4]},
-         'segunda': {'s': b[0], 't': b[1], 'sh': b[0], 'so': b[0], 'pat': b[2] if len(b) > 2 else 'plain'},
+         'segunda': {'s': b[0], 't': b[1], 'sh': b[3] if len(b) > 3 else b[0], 'so': b[4] if len(b) > 4 else b[0], 'pat': b[2] if len(b) > 2 else 'plain'},
          'portero': list(g)}
     if k == 'illes':
         e['tercera'] = {'s': '#ffd400', 't': '#101820', 'sh': '#ffd400', 'so': '#ffd400', 'pat': 'plain'}

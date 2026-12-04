@@ -7350,7 +7350,26 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       o+='<path d="M54 96l9 34-4 60h-5zM146 96l-9 34 4 60h5z" fill="#f07c1c"/>'
         +'<path d="M18 52L36 102M182 52L164 102" stroke="'+k.t+'" stroke-width="11"/>';
     }
-    var barca=k.pat==='blaugrana'||k.pat==='rayo',col=k.pat==='rayo'?k.t:'#152a63',conEsc=barca||/^(catgas|palma|jaen|jimbee|vina|cordoba|noia|pen)/.test(k.pat);
+    else if(k.pat==='parrulo1'||k.pat==='parrulo2'){
+      o+='<path d="M18 52L36 102M182 52L164 102" stroke="'+k.t+'" stroke-width="'+(k.pat==='parrulo1'?11:5)+'"/>';
+    }
+    else if(k.pat==='osasuna1'){
+      /* mangas raglán y costados en verde oscuro, puños claros */
+      o+='<path d="M72 31L54 96L10 110V40zM128 31L146 96L190 110V40zM54 96l9 30-3 64h-6zM146 96l-9 30 3 64h6z" fill="'+k.t+'"/>'
+        +'<path d="M18 52L36 102M182 52L164 102" stroke="'+k.s+'" stroke-width="11"/>';
+    }
+    else if(k.pat==='wanapix1'){
+      /* manga izquierda naranja, derecha turquesa, puños blancos y trazos en el costado */
+      o+='<path d="M66 32L54 96L10 110V40z" fill="#f09a6c"/><path d="M134 32L146 96L190 110V40z" fill="#3fb5ac"/>'
+        +'<path d="M18 52L36 102M182 52L164 102" stroke="#fff" stroke-width="11"/>'
+        +'<g fill="none" stroke-width="3"><path d="M66 132q-14 28-4 58" stroke="#5a63a8"/><path d="M71 134q-14 28-3 56" stroke="#3fb5ac"/><path d="M76 136q-15 27-2 54" stroke="#e8885a"/></g>';
+    }
+    else if(k.pat==='wanapix2'){
+      /* zarpazos negros en diagonal sobre rojo */
+      o+=['M52 70L96 30h12L52 86z','M54 128L140 40l8 12L84 112l-6 14-24 22z','M56 184l34-48 40-34 22-34 4 22-30 40-34 26-18 32z','M104 190l26-44 22-24v26l-20 20-10 22z','M150 40l32 22-4 14-30-24z','M20 66l22 16-4 12-22-14z'].map(function(p){return '<path d="'+p+'" fill="'+k.t+'" opacity=".8"/>'}).join('')
+        +'<path d="M18 52L36 102M182 52L164 102" stroke="'+k.t+'" stroke-width="11"/>';
+    }
+    var barca=k.pat==='blaugrana'||k.pat==='rayo',col=k.pat==='rayo'?k.t:'#152a63',conEsc=barca||/^(catgas|palma|jaen|jimbee|vina|cordoba|noia|pen|parrulo|osasuna|wanapix)/.test(k.pat);
     var d='M70 30q30 22 60 0l52 22-18 50-18-6v94H54V96l-18 6-18-50z',id='mfk'+(k.id);
     return '<svg viewBox="0 0 200 300" width="210" height="315"><ellipse cx="100" cy="18" rx="22" ry="9" fill="#55565e"/><rect x="82" y="16" width="36" height="28" fill="#44454d"/><clipPath id="'+id+'"><path d="'+d+'"/></clipPath><path d="'+d+'" fill="'+k.s+'"/><g clip-path="url(#'+id+')">'+o+'</g>'+(k.pat==='ribete'
         ?'<path d="M70 30q30 22 60 0" fill="none" stroke="'+k.t+'" stroke-width="9"/><path d="M70 30q30 22 60 0" fill="none" stroke="'+k.s+'" stroke-width="2.5"/>'
@@ -7358,7 +7377,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
           +'<g clip-path="url(#'+id+')" fill="none"><path d="M18 52L36 102M182 52L164 102" stroke="'+k.t+'" stroke-width="20"/><path d="M18 52L36 102M182 52L164 102" stroke="'+k.s+'" stroke-width="11"/><path d="M18 52L36 102M182 52L164 102" stroke="'+k.t+'" stroke-width="5"/></g>'
           +'<path d="M59 104v86M141 104v86" stroke="'+k.t+'" stroke-width="2"/>'
           +(k.crest?'<foreignObject x="112" y="64" width="24" height="24">'+clubCrest(k.crest,24)+'</foreignObject>':'')
-        :(k.pat==='jamon'?mfJamon(k,id):'')+'<path d="M70 30q30 22 60 0" fill="none" stroke="'+(barca?col:k.pat==='jimbee2'?'#d6292b':k.t)+'" stroke-width="6"/>'+(k.pat==='jaen2'?'<path d="M70 30q30 22 60 0" fill="none" stroke="#fff" stroke-width="2"/>':'')
+        :(k.pat==='jamon'?mfJamon(k,id):'')+'<path d="M70 30q30 22 60 0" fill="none" stroke="'+(barca?col:k.pat==='jimbee2'?'#d6292b':k.pat==='osasuna2'?'#b0151c':k.t)+'" stroke-width="6"/>'+(k.pat==='jaen2'?'<path d="M70 30q30 22 60 0" fill="none" stroke="#fff" stroke-width="2"/>':'')
           +(barca?'<g clip-path="url(#'+id+')"><path d="M18 52L36 102M182 52L164 102" stroke="'+col+'" stroke-width="11"/></g>':'')
           +((k.pat==='jamon'||conEsc)&&k.crest?'<foreignObject x="112" y="64" width="24" height="24">'+clubCrest(k.crest,24)+'</foreignObject>':''))
       +'<path d="M56 190h88l6 70h-40l-10-40-10 40H50z" fill="'+k.sh+'"/>'+(k.pat==='noia1'?'<path d="M57 192l-6 68M143 192l6 68" stroke="'+k.t+'" stroke-width="2.5"/>':'')+(k.pat==='palma1'?'<path d="M50.7 252h39l-2.5 8H50zM110.3 252h39l.7 8h-37.2z" fill="'+k.t+'"/>':'')+'<rect x="96" y="262" width="8" height="38" fill="#33343c"/></svg>';

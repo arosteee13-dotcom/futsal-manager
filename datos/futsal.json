@@ -761,17 +761,17 @@
        "equipaciones": {
         "primera": {
          "s": "#ffffff",
-         "t": "#00529f",
-         "sh": "#00529f",
+         "t": "#c9a24a",
+         "sh": "#ffffff",
          "so": "#ffffff",
-         "pat": "plain"
+         "pat": "parrulo1"
         },
         "segunda": {
-         "s": "#0a1f44",
-         "t": "#ffffff",
-         "sh": "#0a1f44",
-         "so": "#0a1f44",
-         "pat": "plain"
+         "s": "#0b1636",
+         "t": "#c9a24a",
+         "sh": "#0b1636",
+         "so": "#0b1636",
+         "pat": "parrulo2"
         },
         "portero": [
          "#111111",
@@ -2887,18 +2887,18 @@
        ],
        "equipaciones": {
         "primera": {
-         "s": "#00843d",
-         "t": "#d22630",
-         "sh": "#00843d",
-         "so": "#00843d",
-         "pat": "plain"
+         "s": "#3caa4a",
+         "t": "#1d7a30",
+         "sh": "#3caa4a",
+         "so": "#3caa4a",
+         "pat": "osasuna1"
         },
         "segunda": {
-         "s": "#d22630",
-         "t": "#00843d",
-         "sh": "#d22630",
-         "so": "#d22630",
-         "pat": "plain"
+         "s": "#d91f26",
+         "t": "#14204a",
+         "sh": "#14204a",
+         "so": "#151515",
+         "pat": "osasuna2"
         },
         "portero": [
          "#5bc2e7",
@@ -3309,17 +3309,17 @@
        "equipaciones": {
         "primera": {
          "s": "#ffffff",
-         "t": "#0033a0",
+         "t": "#5b86d6",
          "sh": "#ffffff",
          "so": "#ffffff",
-         "pat": "plain"
+         "pat": "wanapix1"
         },
         "segunda": {
-         "s": "#d8232a",
-         "t": "#111111",
-         "sh": "#d8232a",
-         "so": "#d8232a",
-         "pat": "plain"
+         "s": "#d8141c",
+         "t": "#121214",
+         "sh": "#121214",
+         "so": "#121214",
+         "pat": "wanapix2"
         },
         "portero": [
          "#ff7a1a",
