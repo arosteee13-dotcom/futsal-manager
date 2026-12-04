@@ -2907,172 +2907,567 @@
        },
        "jugadores": [
         {
-         "nombre": "Gonzalo Navas",
+         "nombre": "Asier Llamas",
          "dorsal": 1,
          "posiciones": [
           "POR"
          ],
          "pos": "GK",
          "nac": "ES",
-         "nacido": 2006,
+         "nacido": 1993,
          "pie": "D",
-         "gr": 65
+         "gr": 81,
+         "potencial": 81,
+         "valor": 0.038,
+         "sueldo": 55.0,
+         "atributos": {
+          "REF": 83,
+          "COL": 82,
+          "MAN": 80,
+          "SAL": 81,
+          "SAQ": 79,
+          "PIE": 77
+         },
+         "avatar": {
+          "piel": "#f3c7b0",
+          "pelo": "arriba",
+          "colorPelo": "#1a120d",
+          "barba": "barba",
+          "colorBarba": null,
+          "colorOjos": "#7a5a2a",
+          "cejasColor": null,
+          "puntas": null,
+          "c1": "#00843d",
+          "c2": null,
+          "boca": 0,
+          "cejas": 0,
+          "mood": "normal"
+         }
         },
         {
-         "nombre": "Bruno Cuesta",
-         "dorsal": 13,
+         "nombre": "Miguel Planillo",
+         "dorsal": 20,
          "posiciones": [
           "POR"
          ],
          "pos": "GK",
          "nac": "ES",
-         "nacido": 1998,
+         "nacido": 2004,
          "pie": "D",
-         "gr": 67
+         "gr": 72,
+         "potencial": 79,
+         "valor": 0.018,
+         "sueldo": 22.0,
+         "atributos": {
+          "REF": 75,
+          "COL": 72,
+          "MAN": 71,
+          "SAL": 73,
+          "SAQ": 70,
+          "PIE": 69
+         },
+         "avatar": {
+          "piel": "#e8b29c",
+          "pelo": "volumen",
+          "colorPelo": "#3b2a1f",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#5a3b24",
+          "cejasColor": null,
+          "puntas": null,
+          "c1": "#00843d",
+          "c2": null,
+          "boca": 0,
+          "cejas": 0,
+          "mood": "normal"
+         }
         },
         {
-         "nombre": "Mario Robledo",
-         "dorsal": 26,
+         "nombre": "Alan Rojas",
+         "dorsal": 2,
          "posiciones": [
           "CIE",
           "ALA"
          ],
          "pos": "DF",
-         "nac": "ES",
-         "nacido": 1995,
+         "nac": "PY",
+         "nacido": 1998,
          "pie": "D",
-         "gr": 65
+         "gr": 79,
+         "potencial": 79,
+         "valor": 0.05,
+         "sueldo": 48.0,
+         "atributos": {
+          "RIT": 77,
+          "TIR": 76,
+          "PAS": 80,
+          "REG": 76,
+          "DEF": 82,
+          "FÍS": 80
+         },
+         "avatar": {
+          "piel": 1,
+          "pelo": "degradado",
+          "colorPelo": "#1a120d",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#182c55",
+          "cejasColor": null,
+          "puntas": null,
+          "c1": "#00843d",
+          "c2": null,
+          "boca": 0,
+          "cejas": 0,
+          "mood": "normal"
+         }
         },
         {
-         "nombre": "Saúl Ibáñez",
+         "nombre": "David Vatamaniuc",
          "dorsal": 3,
          "posiciones": [
           "CIE",
-          "ALA",
-          "PIV"
-         ],
-         "pos": "DF",
-         "nac": "ES",
-         "nacido": 2003,
-         "pie": "D",
-         "gr": 77
-        },
-        {
-         "nombre": "Jorge Garrido",
-         "dorsal": 16,
-         "posiciones": [
-          "CIE",
           "ALA"
          ],
          "pos": "DF",
-         "nac": "ES",
-         "nacido": 2003,
+         "nac": "HU",
+         "nacido": 2002,
          "pie": "D",
-         "gr": 64
+         "gr": 78,
+         "potencial": 83,
+         "valor": 0.052,
+         "sueldo": 44.0,
+         "atributos": {
+          "RIT": 78,
+          "TIR": 75,
+          "PAS": 79,
+          "REG": 75,
+          "DEF": 80,
+          "FÍS": 79
+         },
+         "avatar": {
+          "piel": 0,
+          "pelo": "degradado",
+          "colorPelo": "#3b2a1f",
+          "barba": "perilla",
+          "colorBarba": "#7a4a24",
+          "colorOjos": "#182c55",
+          "cejasColor": null,
+          "puntas": null,
+          "c1": "#00843d",
+          "c2": null,
+          "boca": 0,
+          "cejas": 0,
+          "mood": "normal"
+         }
         },
         {
-         "nombre": "Álvaro Aguado",
+         "nombre": "Julen Fernández",
          "dorsal": 28,
+         "posiciones": [
+          "CIE"
+         ],
+         "pos": "DF",
+         "nac": "ES",
+         "nacido": 2009,
+         "pie": "D",
+         "gr": 67,
+         "potencial": 78,
+         "valor": 0.006,
+         "sueldo": 12.0,
+         "atributos": {
+          "RIT": 68,
+          "TIR": 63,
+          "PAS": 67,
+          "REG": 64,
+          "DEF": 70,
+          "FÍS": 68
+         },
+         "avatar": {
+          "piel": "#d49a72",
+          "pelo": "corto",
+          "colorPelo": "#3b2a1f",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#5a3b24",
+          "cejasColor": null,
+          "puntas": null,
+          "c1": "#00843d",
+          "c2": null,
+          "boca": 0,
+          "cejas": 0,
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Ion Cerviño",
+         "dorsal": 7,
          "posiciones": [
           "ALA",
           "CIE"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2003,
+         "pie": "D",
+         "gr": 79,
+         "potencial": 84,
+         "valor": 0.06,
+         "sueldo": 46.0,
+         "atributos": {
+          "RIT": 82,
+          "TIR": 77,
+          "PAS": 79,
+          "REG": 81,
+          "DEF": 76,
+          "FÍS": 78
+         },
+         "avatar": {
+          "piel": "#d49a72",
+          "pelo": "rizado",
+          "colorPelo": "#3a2418",
+          "barba": "perillabigote",
+          "colorBarba": null,
+          "colorOjos": "#5a3b24",
+          "cejasColor": null,
+          "puntas": null,
+          "c1": "#00843d",
+          "c2": null,
+          "boca": 0,
+          "cejas": 0,
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Franco Grillo",
+         "dorsal": 8,
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "AR",
+         "nacido": 2000,
+         "pie": "I",
+         "gr": 77,
+         "potencial": 79,
+         "valor": 0.04,
+         "sueldo": 40.0,
+         "atributos": {
+          "RIT": 80,
+          "TIR": 76,
+          "PAS": 76,
+          "REG": 79,
+          "DEF": 73,
+          "FÍS": 76
+         },
+         "avatar": {
+          "piel": 1,
+          "pelo": "degradado",
+          "colorPelo": "#1a120d",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#5a3b24",
+          "cejasColor": null,
+          "puntas": null,
+          "c1": "#00843d",
+          "c2": null,
+          "boca": 0,
+          "cejas": 0,
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Josu Mendive",
+         "dorsal": 10,
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2001,
+         "pie": "D",
+         "gr": 77,
+         "potencial": 80,
+         "valor": 0.042,
+         "sueldo": 40.0,
+         "atributos": {
+          "RIT": 79,
+          "TIR": 78,
+          "PAS": 76,
+          "REG": 78,
+          "DEF": 74,
+          "FÍS": 77
+         },
+         "avatar": {
+          "piel": 0,
+          "pelo": "degradado",
+          "colorPelo": "#654531",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#5a3b24",
+          "cejasColor": null,
+          "puntas": null,
+          "c1": "#00843d",
+          "c2": null,
+          "boca": 0,
+          "cejas": 0,
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Shunta Uchida",
+         "dorsal": 14,
+         "posiciones": [
+          "ALA",
+          "CIE"
+         ],
+         "pos": "MF",
+         "nac": "JP",
+         "nacido": 1997,
+         "pie": "I",
+         "gr": 78,
+         "potencial": 78,
+         "valor": 0.045,
+         "sueldo": 44.0,
+         "atributos": {
+          "RIT": 81,
+          "TIR": 76,
+          "PAS": 79,
+          "REG": 80,
+          "DEF": 75,
+          "FÍS": 77
+         },
+         "avatar": {
+          "piel": "#e8b29c",
+          "pelo": "caido",
+          "colorPelo": "#17120f",
+          "barba": "perillabigote",
+          "colorBarba": null,
+          "colorOjos": "#2b2b2b",
+          "cejasColor": null,
+          "puntas": null,
+          "c1": "#00843d",
+          "c2": null,
+          "boca": 0,
+          "cejas": 0,
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Joaquín Expósito",
+         "dorsal": 19,
+         "posiciones": [
+          "ALA"
          ],
          "pos": "MF",
          "nac": "ES",
          "nacido": 2004,
-         "pie": "D",
-         "gr": 73
+         "pie": "I",
+         "gr": 76,
+         "potencial": 82,
+         "valor": 0.04,
+         "sueldo": 35.0,
+         "atributos": {
+          "RIT": 80,
+          "TIR": 75,
+          "PAS": 75,
+          "REG": 79,
+          "DEF": 71,
+          "FÍS": 74
+         },
+         "avatar": {
+          "piel": "#d49a72",
+          "pelo": "atras",
+          "colorPelo": "#1a120d",
+          "barba": "perillabigote",
+          "colorBarba": null,
+          "colorOjos": "#5a3b24",
+          "cejasColor": null,
+          "puntas": null,
+          "c1": "#00843d",
+          "c2": null,
+          "boca": 0,
+          "cejas": 0,
+          "mood": "normal"
+         }
         },
         {
-         "nombre": "Diego Aguado",
-         "dorsal": 10,
+         "nombre": "Marc Campàs",
+         "dorsal": 22,
          "posiciones": [
           "ALA",
-          "CIE",
           "PIV"
          ],
          "pos": "MF",
          "nac": "ES",
-         "nacido": 2007,
-         "pie": "I",
-         "gr": 75
+         "nacido": 2001,
+         "pie": "D",
+         "gr": 77,
+         "potencial": 80,
+         "valor": 0.042,
+         "sueldo": 38.0,
+         "atributos": {
+          "RIT": 79,
+          "TIR": 77,
+          "PAS": 76,
+          "REG": 78,
+          "DEF": 73,
+          "FÍS": 77
+         },
+         "avatar": {
+          "piel": "#f3c7b0",
+          "pelo": "despeinado",
+          "colorPelo": "#3a2418",
+          "barba": "perillabigote",
+          "colorBarba": "#3a2418",
+          "colorOjos": "#5a3b24",
+          "cejasColor": null,
+          "puntas": null,
+          "c1": "#00843d",
+          "c2": null,
+          "boca": 0,
+          "cejas": 0,
+          "mood": "normal"
+         }
         },
         {
-         "nombre": "Bruno Valero",
-         "dorsal": 4,
+         "nombre": "Javi Larrea",
+         "dorsal": 25,
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2007,
+         "pie": "D",
+         "gr": 69,
+         "potencial": 79,
+         "valor": 0.008,
+         "sueldo": 14.0,
+         "atributos": {
+          "RIT": 73,
+          "TIR": 67,
+          "PAS": 68,
+          "REG": 71,
+          "DEF": 66,
+          "FÍS": 68
+         },
+         "avatar": {
+          "piel": 0,
+          "pelo": "despeinado",
+          "colorPelo": "#7a4a24",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#5a3b24",
+          "cejasColor": null,
+          "puntas": null,
+          "c1": "#00843d",
+          "c2": null,
+          "boca": 0,
+          "cejas": 0,
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Oinatz Zabarte",
+         "dorsal": 29,
          "posiciones": [
           "ALA",
           "CIE"
          ],
          "pos": "MF",
          "nac": "ES",
-         "nacido": 1994,
-         "pie": "D",
-         "gr": 69
-        },
-        {
-         "nombre": "Fran Gallego",
-         "dorsal": 8,
-         "posiciones": [
-          "ALA",
-          "PIV"
-         ],
-         "pos": "MF",
-         "nac": "ES",
          "nacido": 2007,
          "pie": "I",
-         "gr": 77
+         "gr": 68,
+         "potencial": 78,
+         "valor": 0.007,
+         "sueldo": 14.0,
+         "atributos": {
+          "RIT": 71,
+          "TIR": 66,
+          "PAS": 68,
+          "REG": 70,
+          "DEF": 66,
+          "FÍS": 67
+         }
         },
         {
-         "nombre": "Pol Segura",
-         "dorsal": 11,
-         "posiciones": [
-          "ALA",
-          "CIE"
-         ],
-         "pos": "MF",
-         "nac": "ES",
-         "nacido": 1990,
-         "pie": "D",
-         "gr": 69
-        },
-        {
-         "nombre": "Jorge Gallego",
-         "dorsal": 7,
-         "posiciones": [
-          "PIV",
-          "ALA"
-         ],
-         "pos": "FW",
-         "nac": "ES",
-         "nacido": 1999,
-         "pie": "D",
-         "gr": 67
-        },
-        {
-         "nombre": "Óscar Domínguez",
-         "dorsal": 20,
-         "posiciones": [
-          "PIV",
-          "ALA"
-         ],
-         "pos": "FW",
-         "nac": "ES",
-         "nacido": 1990,
-         "pie": "D",
-         "gr": 76
-        },
-        {
-         "nombre": "Álvaro Robledo",
-         "dorsal": 9,
+         "nombre": "Bruno Petry",
+         "dorsal": 30,
          "posiciones": [
           "PIV"
          ],
          "pos": "FW",
-         "nac": "ES",
-         "nacido": 1996,
+         "nac": "BR",
+         "nacido": 1989,
          "pie": "D",
-         "gr": 69
+         "gr": 78,
+         "potencial": 78,
+         "valor": 0.02,
+         "sueldo": 48.0,
+         "atributos": {
+          "RIT": 70,
+          "TIR": 82,
+          "PAS": 76,
+          "REG": 77,
+          "DEF": 71,
+          "FÍS": 83
+         },
+         "avatar": {
+          "piel": "#e8b29c",
+          "pelo": "corto",
+          "colorPelo": "#17120f",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#2b2b2b",
+          "cejasColor": null,
+          "puntas": null,
+          "c1": "#00843d",
+          "c2": null,
+          "boca": 0,
+          "cejas": 0,
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Aimar Iraurgui",
+         "dorsal": 47,
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "pos": "FW",
+         "nac": "ES",
+         "nacido": 2001,
+         "pie": "D",
+         "gr": 75,
+         "potencial": 78,
+         "valor": 0.032,
+         "sueldo": 32.0,
+         "atributos": {
+          "RIT": 75,
+          "TIR": 77,
+          "PAS": 73,
+          "REG": 75,
+          "DEF": 70,
+          "FÍS": 78
+         },
+         "avatar": {
+          "piel": "#f3c7b0",
+          "pelo": "despeinado",
+          "colorPelo": "#55341f",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#182c55",
+          "cejasColor": null,
+          "puntas": null,
+          "c1": "#00843d",
+          "c2": null,
+          "boca": 0,
+          "cejas": 0,
+          "mood": "normal"
+         }
         }
        ],
        "palmares": {}
@@ -3634,5 +4029,6 @@
     }
    ]
   }
- ]
+ ],
+ "version": 1796424742
 }

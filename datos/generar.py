@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Genera datos/futsal.json (formato importable por el juego) con plantillas ficticias.
 Escudos: deja imágenes en datos/escudos/<id>.png|jpg|svg|webp y vuelve a ejecutar."""
-import base64, json, mimetypes, pathlib, random
+import base64, json, mimetypes, pathlib, random, time
 
 D = pathlib.Path(__file__).parent
 CLUBES = [  # id, nombre, color1, color2, valoración, puntos
@@ -153,6 +153,38 @@ def escudo(i):
         return f'data:{t};base64,' + base64.b64encode(f.read_bytes()).decode()
     return None
 
+# plantillas reales (clave: comienzo del id)
+# dorsal, nombre, posiciones, pie, edad, media, potencial, valor (€), sueldo anual (€), atributos
+# atributos porteros: REF COL MAN SAL SAQ PIE; pista: RIT TIR PAS REG DEF FÍS
+PLANTILLAS = {'ca-osasuna': """
+1,Asier Llamas,POR,D,33,81,81,38000,55000,83 82 80 81 79 77
+20,Miguel Planillo,POR,D,22,72,79,18000,22000,75 72 71 73 70 69
+2,Alan Rojas,CIE ALA,D,28,79,79,50000,48000,77 76 80 76 82 80
+3,David Vatamaniuc,CIE ALA,D,24,78,83,52000,44000,78 75 79 75 80 79
+28,Julen Fernández,CIE,D,17,67,78,6000,12000,68 63 67 64 70 68
+7,Ion Cerviño,ALA CIE,D,23,79,84,60000,46000,82 77 79 81 76 78
+8,Franco Grillo,ALA,I,26,77,79,40000,40000,80 76 76 79 73 76
+10,Josu Mendive,ALA PIV,D,25,77,80,42000,40000,79 78 76 78 74 77
+14,Shunta Uchida,ALA CIE,I,29,78,78,45000,44000,81 76 79 80 75 77
+19,Joaquín Expósito,ALA,I,22,76,82,40000,35000,80 75 75 79 71 74
+22,Marc Campàs,ALA PIV,D,25,77,80,42000,38000,79 77 76 78 73 77
+25,Javi Larrea,ALA,D,19,69,79,8000,14000,73 67 68 71 66 68
+29,Oinatz Zabarte,ALA CIE,I,19,68,78,7000,14000,71 66 68 70 66 67
+30,Bruno Petry,PIV,D,37,78,78,20000,48000,70 82 76 77 71 83
+47,Aimar Iraurgui,PIV ALA,D,25,75,78,32000,32000,75 77 73 75 70 78
+"""}
+NACS = {'Alan Rojas':'PY', 'David Vatamaniuc':'HU', 'Franco Grillo':'AR', 'Shunta Uchida':'JP', 'Bruno Petry':'BR'}
+def reales(texto):
+    out = []
+    for fila in texto.strip().splitlines():
+        d, n, pos, pie, edad, gr, pot, val, sue, atr = fila.split(',')
+        pos = pos.split(); por = pos[0] == 'POR'
+        keys = ('REF','COL','MAN','SAL','SAQ','PIE') if por else ('RIT','TIR','PAS','REG','DEF','FÍS')
+        out.append({'nombre': n, 'dorsal': int(d), 'posiciones': pos, 'pos': 'GK' if por else {'CIE':'DF','ALA':'MF','PIV':'FW'}[pos[0]],
+                    'nac': NACS.get(n, 'ES'), 'nacido': 2026 - int(edad), 'pie': pie, 'gr': int(gr), 'potencial': int(pot),
+                    'valor': int(val) / 1e6, 'sueldo': int(sue) / 1000, 'atributos': dict(zip(keys, map(int, atr.split())))})
+    return out
+
 usados, clubes = set(), []
 for cid, nombre, c1, c2, val, puntos in CLUBES:
     r = random.Random(cid)
@@ -172,6 +204,7 @@ for cid, nombre, c1, c2, val, puntos in CLUBES:
     for i, j in enumerate(alas): j['pie'] = 'DI'[i % 2]
     for j, otra in zip(r.sample(alas, 2), ['CIE', 'PIV']):
         j['posiciones'] = ['ALA', otra]
+    jug = next((reales(t) for k, t in PLANTILLAS.items() if cid.startswith(k)), jug)
     clubes.append({'id': cid, 'nombre': nombre, 'nombre_corto': CORTOS[cid][0], 'corto': CORTOS[cid][1], 'c1': c1, 'c2': c2, 'valoracion': val,
                    'puntos': puntos, 'logo': escudo(cid) or LOGOS.get(cid), 'estadio': PISTAS[cid][0], 'ciudad': PISTAS[cid][1], 'aforo': PISTAS[cid][2], **presupuesto(cid), **equipaciones(cid), 'jugadores': jug})
 
@@ -193,5 +226,19 @@ db = {'tipo': 'golazo-db', 'paises': [{'nombre': 'España', 'codigo': 'ES', 'his
       'competiciones': [{'clave': k, 'nombre': n} for k, n in COMPS],
       'divisiones': [{'nombre': 'Primera División', 'clubes': clubes, 'reglas': REGLAS,
       'logo': 'https://cdn.resfu.com/media/img/league_logos/primera-division-futbolsala.png?size=120x&lossy=1'}]}]}
+# conserva los avatares hechos en el editor (futsal.json exportado desde el juego)
+def jugadores_de(base):
+    for p in base['paises']:
+        for dv in p['divisiones']:
+            for c in dv['clubes']:
+                for j in c.get('jugadores', []):
+                    yield (c['id'], j['nombre']), j
+if (D/'futsal.json').exists():
+    previa = json.loads((D/'futsal.json').read_text(encoding='utf-8'))
+    avatares = {k: j['avatar'] for k, j in jugadores_de(previa) if j.get('avatar')}
+    for k, j in jugadores_de(db):
+        if k in avatares: j['avatar'] = avatares[k]
+    print(len(avatares), 'avatares conservados')
+db['version'] = int(time.time())  # el juego carga sola la de GitHub si es más nueva
 (D/'futsal.json').write_text(json.dumps(db, ensure_ascii=False, indent=1), encoding='utf-8')
 print(len(clubes), 'clubes,', sum(1 for c in clubes if c['logo']), 'con escudo')
