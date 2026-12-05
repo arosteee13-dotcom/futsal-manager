@@ -5516,6 +5516,7 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
     if(s==='taca da liga de futsal')return 'ptlc';
     if(s==='taca de portugal de futsal')return 'pttaca';
     if(s==='liga placard')return 'ptliga';
+    if(s==='supertaca de futsal')return 'ptsup';
     if(/liga prime|^primera division|^liga$|^playoffs?/.test(s))return 'liga';
     return null;
   }
@@ -5641,6 +5642,18 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
         +E(82,150,4.5,13,G)+E(120,188,4.5,15,G)
         +L('M96 128 C100 160 96 190 86 218','#fff',4,.75);
       [['FPF',201,5],['LIGA',210,10],['FUTSAL',218,7]].forEach(function(q){h+='<text x="100" y="'+q[1]+'" font-family="Arial,sans-serif" font-size="'+q[2]+'" font-weight="800" text-anchor="middle" fill="#1b1b1f">'+q[0]+'</text>';});
+    }else if(k==='ptsup'){
+      /* Supertaça de Portugal: dos alas curvas de acero oscuro, veta dorada y base de plata */
+      d=d.replace('</defs>',lg('h',['#2b211d','#8d7f78','#e9e2dd','#5a4a43','#a8978d','#241b18'])+'</defs>');
+      var H=U('h'),K=' stroke="#3a2c26" stroke-width="1.2"';
+      h+=P('M54 18 C74 22 96 52 100 80 C106 50 128 20 148 16 C154 42 142 70 128 92 C118 120 120 170 132 208 H68 C80 170 82 120 72 92 C58 70 50 44 54 18Z',H,K)
+        /* interior de las alas */
+        +P('M54 18 C74 22 96 52 100 80 C84 70 62 46 54 18Z',S1,K)+P('M148 16 C144 44 122 72 100 80 C106 50 128 20 148 16Z',S1,K)
+        /* veta y cruz doradas */
+        +L('M100 80 C96 100 106 112 100 130 V202',G,4)+L('M84 178 H116','#e2b63a',4)+L('M100 106 L108 98 M101 140 L93 150',G,1.8,.85)
+        +L('M72 52 C88 90 86 140 78 196','#fff',3.5,.65)+L('M136 48 C120 90 114 140 122 190','#fff',2,.4)
+        /* base cilíndrica */
+        +P('M52 208 V222 Q100 236 148 222 V208Z',S1,' stroke="#646b77" stroke-width="1"')+E(100,208,48,8,S1)+E(100,207,42,5,'#eef1f6');
     }else if(k==='liga'){
       /* balón plateado sostenido por figuras doradas, peana cilíndrica granate */
       h+='<circle cx="100" cy="56" r="40" fill="'+S1+'" stroke="#646b77" stroke-width="1.2"/>'
