@@ -7801,6 +7801,11 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
         +'<path d="M18 52L36 102M182 52L164 102" stroke="'+k.t+'" stroke-width="13"/>'
         +'<path d="M59 100l10 6v18l-10-6zM141 100l-10 6v18l10-6z" fill="'+k.t+'"/>';
     }
+    else if(k.pat==='mangas'){
+      /* mangas de otro color con puño del color de la camiseta */
+      o+='<path d="M72 31L54 96L10 110V40zM128 31L146 96L190 110V40z" fill="'+k.t+'"/>'
+        +'<path d="M18 52L36 102M182 52L164 102" stroke="'+k.s+'" stroke-width="13"/>';
+    }
     else if(k.pat==='sqf2'){
       /* blanca con hombros y puños rojos y costados negros */
       o+='<path d="M72 31L54 96L10 110V40zM128 31L146 96L190 110V40z" fill="'+k.t+'"/>'
@@ -12868,7 +12873,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     else if(pat==='sqf1')o+='<rect x="15" y="30" width="3" height="16" fill="'+tr+'"/><path d="M9.8 33v13M24.2 33v13" stroke="'+tr+'" stroke-width=".8"/>';
     else if(pat==='sqf2')o+='<path d="M9 30 3 40l4 2 2-4zM25 30l6 10-4 2-2-4z" fill="'+tr+'"/><path d="M9.8 33v13M24.2 33v13" stroke="'+tr+'" stroke-width=".8"/>';
     else if(pat==='ribete')o+='<path d="M13 30q4 4 8 0" fill="none" stroke="'+tr+'" stroke-width="1.4"/><path d="M9.8 33v13M24.2 33v13" stroke="'+tr+'" stroke-width=".8"/><circle cx="20.5" cy="35.5" r="1.5" fill="#fff" stroke="#2e7d46" stroke-width=".4"/>';
-    o+='<path d="M9 30 3 40l4 2 2-4zM25 30l6 10-4 2-2-4z" fill="'+(pat==='halves'?tr:sh)+'"/><circle cx="4.5" cy="43" r="2" fill="#e6b183"/><circle cx="29.5" cy="43" r="2" fill="#e6b183"/>'
+    o+='<path d="M9 30 3 40l4 2 2-4zM25 30l6 10-4 2-2-4z" fill="'+(pat==='halves'||pat==='mangas'?tr:sh)+'"/><circle cx="4.5" cy="43" r="2" fill="#e6b183"/><circle cx="29.5" cy="43" r="2" fill="#e6b183"/>'
       +'<rect x="9" y="46" width="16" height="6" fill="'+sho+'"/><path d="M16.500 46h1v6h-1z" fill="rgba(0,0,0,.25)"/>'
       +'<rect x="10" y="52" width="5.500" height="4.500" fill="'+so+'"/><rect x="18.500" y="52" width="5.500" height="4.500" fill="'+so+'"/><rect x="9.500" y="56.500" width="6.500" height="1.500" fill="#111"/><rect x="18" y="56.500" width="6.500" height="1.500" fill="#111"/>';
     if(!gk&&kit.d)o+='<g fill="none" stroke="'+kit.d+'" stroke-width="1.2"><path d="M13 30q4 4 8 0"/><path d="M3.6 39l4 2M30.400 39l-4 2"/><path d="M9.600 46v6M24.400 46v6"/></g>';
@@ -13773,7 +13778,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     impBuild(sq,pl);
     sq.pl.forEach(function(p){if(sq.xi.length<11&&sq.xi.indexOf(p.n)<0)sq.xi.push(p.n);});
   }
-  var CC_PAT=[['plain','Lisa'],['stripes','Rayas'],['hoops','Aros'],['halves','Mitades'],['fundido','Degradado'],['blaugrana','Franjas'],['rayo','Rayo'],['jamon','Jamón'],['ribete','Ribete'],['sqf1','Banda central'],['sqf2','Mangas'],['palma1','Rayas finas'],['palma2','Rayas finas II'],['catgas1','Puños'],['catgas2','Raglán'],['jaen1','Especial 1'],['jaen2','Especial 2'],['jimbee1','Especial 3'],['jimbee2','Especial 4'],['vina1','Especial 5'],['vina2','Especial 6'],['cordoba1','Especial 7'],['cordoba2','Especial 8'],['noia1','Especial 9'],['noia2','Especial 10'],['pen1','Especial 11'],['pen2','Especial 12'],['parrulo1','Especial 13'],['parrulo2','Especial 14'],['osasuna1','Especial 15'],['osasuna2','Especial 16'],['wanapix1','Especial 17'],['wanapix2','Zarpazos']];
+  var CC_PAT=[['plain','Lisa'],['stripes','Rayas'],['hoops','Aros'],['halves','Mitades'],['fundido','Degradado'],['mangas','Mangas de color'],['blaugrana','Franjas'],['rayo','Rayo'],['jamon','Jamón'],['ribete','Ribete'],['sqf1','Banda central'],['sqf2','Mangas'],['palma1','Rayas finas'],['palma2','Rayas finas II'],['catgas1','Puños'],['catgas2','Raglán'],['jaen1','Especial 1'],['jaen2','Especial 2'],['jimbee1','Especial 3'],['jimbee2','Especial 4'],['vina1','Especial 5'],['vina2','Especial 6'],['cordoba1','Especial 7'],['cordoba2','Especial 8'],['noia1','Especial 9'],['noia2','Especial 10'],['pen1','Especial 11'],['pen2','Especial 12'],['parrulo1','Especial 13'],['parrulo2','Especial 14'],['osasuna1','Especial 15'],['osasuna2','Especial 16'],['wanapix1','Especial 17'],['wanapix2','Zarpazos']];
   function ccKitDef(){var a=CC.c1,b=CC.c2,d=CC.c3;return {a:{s:a,t:b,d:d,sh:b,so:a,pat:'plain'},b:{s:b,t:a,d:d,sh:a,so:b,pat:'plain'},gk:['#f4e22a','#222222']};}
   function ccShirt(k,id,w){return mfShirt({s:k.s,t:k.t,d:k.d,sh:k.sh,so:k.so,pat:k.pat,id:id}).replace('width="210" height="315"','width="'+w+'" height="'+Math.round(w*1.5)+'"');}
   function ccGkKit(){var g=CC.kit.gk;return {s:g[0],t:g[1],sh:g[1],so:g[0],pat:'plain'};}

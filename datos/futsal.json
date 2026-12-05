@@ -21378,7 +21378,25 @@
          },
          "pie": "I"
         }
-       ]
+       ],
+       "equipaciones": {
+        "primera": {
+         "s": "#d71f26",
+         "t": "#ffffff",
+         "sh": "#ffffff",
+         "so": "#ffffff",
+         "pat": "mangas",
+         "d": "#d71f26"
+        },
+        "segunda": {
+         "s": "#7c1528",
+         "t": "#b89a63",
+         "sh": "#7c1528",
+         "so": "#7c1528",
+         "pat": "plain",
+         "d": "#b89a63"
+        }
+       }
       },
       {
        "id": "pt-leoes",
@@ -22151,7 +22169,24 @@
           "mood": "contento"
          }
         }
-       ]
+       ],
+       "equipaciones": {
+        "primera": {
+         "s": "#8e1f27",
+         "t": "#8e1f27",
+         "sh": "#141416",
+         "so": "#ffffff",
+         "pat": "plain"
+        },
+        "segunda": {
+         "s": "#ffffff",
+         "t": "#141416",
+         "sh": "#141416",
+         "so": "#ffffff",
+         "pat": "plain",
+         "d": "#141416"
+        }
+       }
       },
       {
        "id": "pt-electrico",
@@ -29071,5 +29106,5 @@
    "coef": 40
   }
  ],
- "version": 1796509208
+ "version": 1796509440
 }
