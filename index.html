@@ -103,7 +103,7 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 #coefTabs button{flex:0 0 auto;min-width:150px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:14px;font-weight:700;height:34px;border-radius:4px;cursor:pointer;white-space:nowrap;padding:0 12px}
 #coefTabs button.on{background:#2b3fa8;border-color:#fff}
 #coefBody{top:186px;height:399px}
-#coefInfo{display:flex;position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:20;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s}
+#coefInfo{display:flex;position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:20;align-items:center;justify-content:center;padding-top:96px;box-sizing:border-box;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s}
 #coefInfo.on{opacity:1;visibility:visible;transition:opacity .25s ease}
 #coefInfo .ci2{transform:translateY(14px) scale(.92);transition:transform .25s ease}
 #coefInfo.on .ci2{transform:none}
@@ -10910,7 +10910,11 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     ["Futsal Klub Lučenec",78,"SK","Lučenec","#005bac","#ffffff"],
     ["Tigers Roermond",78,"NL","Roermond","#f26522","#111111"],
     ["TFK Beitar",77,"IL","Jerusalén","#ffd100","#111111"],
-    ["Differdange",76,"LU","Differdange","#c8102e","#ffffff"]];
+    ["Differdange",76,"LU","Differdange","#c8102e","#ffffff"],
+    ["Futsal Dinamo",81,"HR","Zagreb","#0057b8","#ffffff"],
+    ["Riga FC Futsal",81,"LV","Riga","#111111","#c8102e"],
+    ["FK Dobovec",80,"SI","Dobova","#c8102e","#ffffff"],
+    ["Haladás VSE",79,"HU","Szombathely","#00843d","#ffffff"]];
   /* palmarés de los clubes de la ronda principal: [competición, títulos] */
   var UCL_PAL={
     "Sporting CP":[["UEFA Futsal Champions League",2],["Liga Placard",19],["Taça de Portugal",10],["Taça da Liga",6],["Supertaça Cândido de Oliveira",12]],
@@ -11066,7 +11070,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       G=[[],[],[],[],[],[],[],[]],P=null,porGrl=function(a,b){return X[b].avg-X[a].avg;};
     if(se!=='2026/27'){
       /* ronda preliminar: entran directos el campeón vigente, los españoles y los mejores extranjeros hasta 8 */
-      var dir=[],principal=UCL_CLUBES.map(function(c){return c[0];}).filter(function(n){return !UCL_PRE.some(function(c){return c[0]===n;});}).sort(porGrl);
+      var dir=[],principal=UCL_CLUBES.map(function(c){return c[0];}).filter(function(n){return !UCL_PRE.some(function(c){return c[0]===n;});}).concat(['Chrudim']).sort(porGrl); /* Chrudim: la plaza de Chequia */
       var uso={},cap=24-es.length;
       if(vig&&X[vig]){dir.push(vig);uso[X[vig].flag]=1;}
       /* cada liga mete solo las plazas que le toca; las ligas fuera del ranking (o sin plaza) van a la preliminar */
