@@ -21848,7 +21848,23 @@
           "mood": "normal"
          }
         }
-       ]
+       ],
+       "equipaciones": {
+        "primera": {
+         "s": "#0a5c41",
+         "t": "#0a5c41",
+         "sh": "#0a5c41",
+         "so": "#0a5c41",
+         "pat": "plain"
+        },
+        "segunda": {
+         "s": "#1c1c1e",
+         "t": "#1c1c1e",
+         "sh": "#1c1c1e",
+         "so": "#1c1c1e",
+         "pat": "plain"
+        }
+       }
       },
       {
        "id": "pt-fundao",
@@ -22506,7 +22522,23 @@
           "mood": "normal"
          }
         }
-       ]
+       ],
+       "equipaciones": {
+        "primera": {
+         "s": "#ffffff",
+         "t": "#0e8a45",
+         "sh": "#141416",
+         "so": "#0e8a45",
+         "pat": "rayasm"
+        },
+        "segunda": {
+         "s": "#ffffff",
+         "t": "#ffffff",
+         "sh": "#ffffff",
+         "so": "#0e8a45",
+         "pat": "plain"
+        }
+       }
       },
       {
        "id": "pt-zezere",
@@ -22997,7 +23029,25 @@
           "mood": "normal"
          }
         }
-       ]
+       ],
+       "equipaciones": {
+        "primera": {
+         "s": "#ffffff",
+         "t": "#1f2433",
+         "sh": "#ffffff",
+         "so": "#ffffff",
+         "pat": "plain",
+         "d": "#1f2433"
+        },
+        "segunda": {
+         "s": "#f2d21b",
+         "t": "#141416",
+         "sh": "#141416",
+         "so": "#f2d21b",
+         "pat": "plain",
+         "d": "#141416"
+        }
+       }
       },
       {
        "id": "pt-portimonense",
@@ -23449,7 +23499,25 @@
           "mood": "contento"
          }
         }
-       ]
+       ],
+       "equipaciones": {
+        "primera": {
+         "s": "#ffffff",
+         "t": "#141416",
+         "sh": "#141416",
+         "so": "#ffffff",
+         "pat": "stripes",
+         "d": "#e8b51e"
+        },
+        "segunda": {
+         "s": "#f7dc1e",
+         "t": "#141416",
+         "sh": "#f7dc1e",
+         "so": "#f7dc1e",
+         "pat": "plain",
+         "d": "#141416"
+        }
+       }
       },
       {
        "id": "pt-rioave",
@@ -29106,5 +29174,5 @@
    "coef": 40
   }
  ],
- "version": 1796509440
+ "version": 1796509776
 }
