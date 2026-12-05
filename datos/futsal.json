@@ -11283,6 +11283,7 @@
        "c2": "#ffffff",
        "valoracion": 69,
        "puntos": 0,
+       "logo": "https://cdn.resfu.com/img_data/equipos/108903.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {}
       },
@@ -11295,6 +11296,7 @@
        "c2": "#111111",
        "valoracion": 72,
        "puntos": 0,
+       "logo": "https://cdn.resfu.com/img_data/equipos/5172.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {}
       },
@@ -11307,6 +11309,7 @@
        "c2": "#1a1a1a",
        "valoracion": 66,
        "puntos": 0,
+       "logo": "https://cdn.resfu.com/img_data/equipos/3094.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {}
       },
@@ -11319,6 +11322,7 @@
        "c2": "#ffffff",
        "valoracion": 70,
        "puntos": 0,
+       "logo": "https://cdn.resfu.com/img_data/equipos/153125.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {}
       },
@@ -11331,6 +11335,7 @@
        "c2": "#ffffff",
        "valoracion": 64,
        "puntos": 0,
+       "logo": "https://cdn.resfu.com/img_data/equipos/5196.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {}
       },
@@ -11343,6 +11348,7 @@
        "c2": "#f2c200",
        "valoracion": 72,
        "puntos": 0,
+       "logo": "https://cdn.resfu.com/img_data/equipos/8038.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {}
       },
@@ -11355,6 +11361,7 @@
        "c2": "#1a1a1a",
        "valoracion": 66,
        "puntos": 0,
+       "logo": "https://cdn.resfu.com/img_data/equipos/3105.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {}
       },
@@ -11367,6 +11374,7 @@
        "c2": "#f2c200",
        "valoracion": 69,
        "puntos": 0,
+       "logo": "https://cdn.resfu.com/img_data/equipos/8008.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {}
       },
@@ -11379,6 +11387,7 @@
        "c2": "#111111",
        "valoracion": 67,
        "puntos": 0,
+       "logo": "https://cdn.resfu.com/img_data/equipos/4160.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {}
       },
@@ -11391,6 +11400,7 @@
        "c2": "#ffffff",
        "valoracion": 64,
        "puntos": 0,
+       "logo": "https://cdn.resfu.com/img_data/equipos/69596.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {}
       },
@@ -11403,6 +11413,7 @@
        "c2": "#ffffff",
        "valoracion": 72,
        "puntos": 0,
+       "logo": "https://cdn.resfu.com/img_data/equipos/8369.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {}
       },
@@ -11415,6 +11426,7 @@
        "c2": "#ffffff",
        "valoracion": 72,
        "puntos": 0,
+       "logo": "https://cdn.resfu.com/img_data/equipos/107592.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {}
       },
@@ -11427,6 +11439,7 @@
        "c2": "#ffffff",
        "valoracion": 69,
        "puntos": 0,
+       "logo": "https://cdn.resfu.com/img_data/equipos/11126.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {}
       },
@@ -11439,6 +11452,7 @@
        "c2": "#ffffff",
        "valoracion": 68,
        "puntos": 0,
+       "logo": "https://cdn.resfu.com/img_data/equipos/41261.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {}
       },
@@ -11451,6 +11465,7 @@
        "c2": "#ffffff",
        "valoracion": 65,
        "puntos": 0,
+       "logo": "https://cdn.resfu.com/img_data/equipos/8222.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {}
       },
@@ -11463,6 +11478,7 @@
        "c2": "#f2c200",
        "valoracion": 66,
        "puntos": 0,
+       "logo": "https://cdn-clientes.besoccerapps.com/lnfs/shields_futsal/png/17.png?size=120",
        "jugadores": [],
        "palmares": {}
       }
@@ -11482,6 +11498,7 @@
        "c2": "#111111",
        "valoracion": 64,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11494,6 +11511,7 @@
        "c2": "#ffffff",
        "valoracion": 59,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11506,6 +11524,7 @@
        "c2": "#ffffff",
        "valoracion": 64,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11518,6 +11537,7 @@
        "c2": "#1a1a1a",
        "valoracion": 60,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11530,6 +11550,7 @@
        "c2": "#f2c200",
        "valoracion": 64,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11542,6 +11563,7 @@
        "c2": "#ffffff",
        "valoracion": 58,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11554,6 +11576,7 @@
        "c2": "#ffffff",
        "valoracion": 60,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11566,6 +11589,7 @@
        "c2": "#ffffff",
        "valoracion": 64,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11578,6 +11602,7 @@
        "c2": "#ffffff",
        "valoracion": 58,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11590,6 +11615,7 @@
        "c2": "#111111",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11602,6 +11628,7 @@
        "c2": "#ffffff",
        "valoracion": 58,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11614,6 +11641,7 @@
        "c2": "#111111",
        "valoracion": 60,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11626,6 +11654,7 @@
        "c2": "#ffffff",
        "valoracion": 59,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11638,6 +11667,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11650,6 +11680,7 @@
        "c2": "#ffffff",
        "valoracion": 63,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11662,6 +11693,7 @@
        "c2": "#ffffff",
        "valoracion": 60,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -11681,6 +11713,7 @@
        "c2": "#111111",
        "valoracion": 58,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11693,6 +11726,7 @@
        "c2": "#111111",
        "valoracion": 59,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11705,6 +11739,7 @@
        "c2": "#0a4595",
        "valoracion": 61,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11717,6 +11752,7 @@
        "c2": "#ffffff",
        "valoracion": 60,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11729,6 +11765,7 @@
        "c2": "#1a1a1a",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11741,6 +11778,7 @@
        "c2": "#0a4595",
        "valoracion": 63,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11753,6 +11791,7 @@
        "c2": "#111111",
        "valoracion": 61,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11765,6 +11804,7 @@
        "c2": "#ffffff",
        "valoracion": 59,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11777,6 +11817,7 @@
        "c2": "#f2c200",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11789,6 +11830,7 @@
        "c2": "#ffffff",
        "valoracion": 61,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11801,6 +11843,7 @@
        "c2": "#111111",
        "valoracion": 64,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11813,6 +11856,7 @@
        "c2": "#ffffff",
        "valoracion": 61,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11825,6 +11869,7 @@
        "c2": "#ffffff",
        "valoracion": 61,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11837,6 +11882,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11849,6 +11895,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11861,6 +11908,7 @@
        "c2": "#0a4595",
        "valoracion": 61,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -11880,6 +11928,7 @@
        "c2": "#0a4595",
        "valoracion": 62,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11892,6 +11941,7 @@
        "c2": "#111111",
        "valoracion": 60,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11904,6 +11954,7 @@
        "c2": "#ffffff",
        "valoracion": 59,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11916,6 +11967,7 @@
        "c2": "#111111",
        "valoracion": 63,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11928,6 +11980,7 @@
        "c2": "#ffffff",
        "valoracion": 64,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11940,6 +11993,7 @@
        "c2": "#ffffff",
        "valoracion": 58,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11952,6 +12006,7 @@
        "c2": "#111111",
        "valoracion": 60,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11964,6 +12019,7 @@
        "c2": "#111111",
        "valoracion": 58,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11976,6 +12032,7 @@
        "c2": "#ffffff",
        "valoracion": 58,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -11988,6 +12045,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12000,6 +12058,7 @@
        "c2": "#111111",
        "valoracion": 58,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12012,6 +12071,7 @@
        "c2": "#0a4595",
        "valoracion": 63,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12024,6 +12084,7 @@
        "c2": "#ffffff",
        "valoracion": 60,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12036,6 +12097,7 @@
        "c2": "#ffffff",
        "valoracion": 61,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12048,6 +12110,7 @@
        "c2": "#ffffff",
        "valoracion": 61,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12060,6 +12123,7 @@
        "c2": "#ffffff",
        "valoracion": 64,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -12079,6 +12143,7 @@
        "c2": "#ffffff",
        "valoracion": 59,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12091,6 +12156,7 @@
        "c2": "#ffffff",
        "valoracion": 58,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12103,6 +12169,7 @@
        "c2": "#ffffff",
        "valoracion": 59,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12115,6 +12182,7 @@
        "c2": "#111111",
        "valoracion": 63,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12127,6 +12195,7 @@
        "c2": "#ffffff",
        "valoracion": 60,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12139,6 +12208,7 @@
        "c2": "#ffffff",
        "valoracion": 60,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12151,6 +12221,7 @@
        "c2": "#0a4595",
        "valoracion": 64,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12163,6 +12234,7 @@
        "c2": "#ffffff",
        "valoracion": 62,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12175,6 +12247,7 @@
        "c2": "#f2c200",
        "valoracion": 60,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12187,6 +12260,7 @@
        "c2": "#ffffff",
        "valoracion": 60,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12199,6 +12273,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12211,6 +12286,7 @@
        "c2": "#ffffff",
        "valoracion": 58,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12223,6 +12299,7 @@
        "c2": "#ffffff",
        "valoracion": 59,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12235,6 +12312,7 @@
        "c2": "#ffffff",
        "valoracion": 61,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12247,6 +12325,7 @@
        "c2": "#ffffff",
        "valoracion": 60,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12259,6 +12338,7 @@
        "c2": "#ffffff",
        "valoracion": 59,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -12278,6 +12358,7 @@
        "c2": "#ffffff",
        "valoracion": 61,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12290,6 +12371,7 @@
        "c2": "#ffffff",
        "valoracion": 60,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12302,6 +12384,7 @@
        "c2": "#ffffff",
        "valoracion": 64,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12314,6 +12397,7 @@
        "c2": "#ffffff",
        "valoracion": 63,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12326,6 +12410,7 @@
        "c2": "#ffffff",
        "valoracion": 64,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12338,6 +12423,7 @@
        "c2": "#ffffff",
        "valoracion": 61,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12350,6 +12436,7 @@
        "c2": "#111111",
        "valoracion": 64,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12362,6 +12449,7 @@
        "c2": "#ffffff",
        "valoracion": 59,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12374,6 +12462,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12386,6 +12475,7 @@
        "c2": "#111111",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12398,6 +12488,7 @@
        "c2": "#f2c200",
        "valoracion": 64,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12410,6 +12501,7 @@
        "c2": "#111111",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12422,6 +12514,7 @@
        "c2": "#0a4595",
        "valoracion": 64,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12434,6 +12527,7 @@
        "c2": "#ffffff",
        "valoracion": 63,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12446,6 +12540,7 @@
        "c2": "#ffffff",
        "valoracion": 64,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12458,6 +12553,7 @@
        "c2": "#ffffff",
        "valoracion": 61,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -12477,6 +12573,7 @@
        "c2": "#ffffff",
        "valoracion": 62,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12489,6 +12586,7 @@
        "c2": "#f2c200",
        "valoracion": 58,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12501,6 +12599,7 @@
        "c2": "#ffffff",
        "valoracion": 64,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12513,6 +12612,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12525,6 +12625,7 @@
        "c2": "#111111",
        "valoracion": 59,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12537,6 +12638,7 @@
        "c2": "#111111",
        "valoracion": 61,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12549,6 +12651,7 @@
        "c2": "#111111",
        "valoracion": 64,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12561,6 +12664,7 @@
        "c2": "#ffffff",
        "valoracion": 59,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12573,6 +12677,7 @@
        "c2": "#f2c200",
        "valoracion": 59,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12585,6 +12690,7 @@
        "c2": "#ffffff",
        "valoracion": 58,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12597,6 +12703,7 @@
        "c2": "#111111",
        "valoracion": 64,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12609,6 +12716,7 @@
        "c2": "#ffffff",
        "valoracion": 64,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12621,6 +12729,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12633,6 +12742,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12645,6 +12755,7 @@
        "c2": "#1a1a1a",
        "valoracion": 64,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -12664,6 +12775,7 @@
        "c2": "#1a1a1a",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12676,6 +12788,7 @@
        "c2": "#ffffff",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12688,6 +12801,7 @@
        "c2": "#1a1a1a",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12700,6 +12814,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12712,6 +12827,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12724,6 +12840,7 @@
        "c2": "#ffffff",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12736,6 +12853,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12748,6 +12866,7 @@
        "c2": "#111111",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12760,6 +12879,7 @@
        "c2": "#111111",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12772,6 +12892,7 @@
        "c2": "#0a4595",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12784,6 +12905,7 @@
        "c2": "#111111",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12796,6 +12918,7 @@
        "c2": "#ffffff",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12808,6 +12931,7 @@
        "c2": "#ffffff",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12820,6 +12944,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12832,6 +12957,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12844,6 +12970,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -12863,6 +12990,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12875,6 +13003,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12887,6 +13016,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12899,6 +13029,7 @@
        "c2": "#ffffff",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12911,6 +13042,7 @@
        "c2": "#ffffff",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12923,6 +13055,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12935,6 +13068,7 @@
        "c2": "#ffffff",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12947,6 +13081,7 @@
        "c2": "#0a4595",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12959,6 +13094,7 @@
        "c2": "#0a4595",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12971,6 +13107,7 @@
        "c2": "#ffffff",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12983,6 +13120,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -12995,6 +13133,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13007,6 +13146,7 @@
        "c2": "#1a1a1a",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13019,6 +13159,7 @@
        "c2": "#111111",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13031,6 +13172,7 @@
        "c2": "#1a1a1a",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13043,6 +13185,7 @@
        "c2": "#0a4595",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -13062,6 +13205,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13074,6 +13218,7 @@
        "c2": "#ffffff",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13086,6 +13231,7 @@
        "c2": "#1a1a1a",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13098,6 +13244,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13110,6 +13257,7 @@
        "c2": "#f2c200",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13122,6 +13270,7 @@
        "c2": "#0a4595",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13134,6 +13283,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13146,6 +13296,7 @@
        "c2": "#0a4595",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13158,6 +13309,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13170,6 +13322,7 @@
        "c2": "#0a4595",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13182,6 +13335,7 @@
        "c2": "#ffffff",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13194,6 +13348,7 @@
        "c2": "#f2c200",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13206,6 +13361,7 @@
        "c2": "#f2c200",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13218,6 +13374,7 @@
        "c2": "#111111",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13230,6 +13387,7 @@
        "c2": "#0a4595",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13242,6 +13400,7 @@
        "c2": "#ffffff",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -13261,6 +13420,7 @@
        "c2": "#111111",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13273,6 +13433,7 @@
        "c2": "#111111",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13285,6 +13446,7 @@
        "c2": "#f2c200",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13297,6 +13459,7 @@
        "c2": "#111111",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13309,6 +13472,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13321,6 +13485,7 @@
        "c2": "#ffffff",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13333,6 +13498,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13345,6 +13511,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13357,6 +13524,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13369,6 +13537,7 @@
        "c2": "#1a1a1a",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13381,6 +13550,7 @@
        "c2": "#111111",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13393,6 +13563,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13405,6 +13576,7 @@
        "c2": "#111111",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13417,6 +13589,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13429,6 +13602,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13441,6 +13615,7 @@
        "c2": "#111111",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -13460,6 +13635,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13472,6 +13648,7 @@
        "c2": "#f2c200",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13484,6 +13661,7 @@
        "c2": "#111111",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13496,6 +13674,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13508,6 +13687,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13520,6 +13700,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13532,6 +13713,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13544,6 +13726,7 @@
        "c2": "#ffffff",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13556,6 +13739,7 @@
        "c2": "#ffffff",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13568,6 +13752,7 @@
        "c2": "#111111",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13580,6 +13765,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13592,6 +13778,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13604,6 +13791,7 @@
        "c2": "#ffffff",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13616,6 +13804,7 @@
        "c2": "#0a4595",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13628,6 +13817,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13640,6 +13830,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -13659,6 +13850,7 @@
        "c2": "#ffffff",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13671,6 +13863,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13683,6 +13876,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13695,6 +13889,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13707,6 +13902,7 @@
        "c2": "#111111",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13719,6 +13915,7 @@
        "c2": "#ffffff",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13731,6 +13928,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13743,6 +13941,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13755,6 +13954,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13767,6 +13967,7 @@
        "c2": "#f2c200",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13779,6 +13980,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13791,6 +13993,7 @@
        "c2": "#ffffff",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13803,6 +14006,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13815,6 +14019,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13827,6 +14032,7 @@
        "c2": "#ffffff",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13839,6 +14045,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -13858,6 +14065,7 @@
        "c2": "#111111",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13870,6 +14078,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13882,6 +14091,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13894,6 +14104,7 @@
        "c2": "#111111",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13906,6 +14117,7 @@
        "c2": "#ffffff",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13918,6 +14130,7 @@
        "c2": "#1a1a1a",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13930,6 +14143,7 @@
        "c2": "#0a4595",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13942,6 +14156,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13954,6 +14169,7 @@
        "c2": "#1a1a1a",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13966,6 +14182,7 @@
        "c2": "#ffffff",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13978,6 +14195,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -13990,6 +14208,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -14009,6 +14228,7 @@
        "c2": "#111111",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14021,6 +14241,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14033,6 +14254,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14045,6 +14267,7 @@
        "c2": "#0a4595",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14057,6 +14280,7 @@
        "c2": "#111111",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14069,6 +14293,7 @@
        "c2": "#ffffff",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14081,6 +14306,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14093,6 +14319,7 @@
        "c2": "#111111",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14105,6 +14332,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14117,6 +14345,7 @@
        "c2": "#111111",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14129,6 +14358,7 @@
        "c2": "#0a4595",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14141,6 +14371,7 @@
        "c2": "#ffffff",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14153,6 +14384,7 @@
        "c2": "#ffffff",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14165,6 +14397,7 @@
        "c2": "#0a4595",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14177,6 +14410,7 @@
        "c2": "#ffffff",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14189,6 +14423,7 @@
        "c2": "#f2c200",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -14208,6 +14443,7 @@
        "c2": "#0a4595",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14220,6 +14456,7 @@
        "c2": "#f2c200",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14232,6 +14469,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14244,6 +14482,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14256,6 +14495,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14268,6 +14508,7 @@
        "c2": "#1a1a1a",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14280,6 +14521,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14292,6 +14534,7 @@
        "c2": "#ffffff",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14304,6 +14547,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14316,6 +14560,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14328,6 +14573,7 @@
        "c2": "#ffffff",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14340,6 +14586,7 @@
        "c2": "#0a4595",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14352,6 +14599,7 @@
        "c2": "#ffffff",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14364,6 +14612,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14376,6 +14625,7 @@
        "c2": "#111111",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14388,6 +14638,7 @@
        "c2": "#ffffff",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -14407,6 +14658,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14419,6 +14671,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14431,6 +14684,7 @@
        "c2": "#ffffff",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14443,6 +14697,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14455,6 +14710,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14467,6 +14723,7 @@
        "c2": "#111111",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14479,6 +14736,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14491,6 +14749,7 @@
        "c2": "#1a1a1a",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14503,6 +14762,7 @@
        "c2": "#111111",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14515,6 +14775,7 @@
        "c2": "#0a4595",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14527,6 +14788,7 @@
        "c2": "#1a1a1a",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14539,6 +14801,7 @@
        "c2": "#111111",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14551,6 +14814,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14563,6 +14827,7 @@
        "c2": "#1a1a1a",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14575,6 +14840,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14587,6 +14853,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -14606,6 +14873,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14618,6 +14886,7 @@
        "c2": "#111111",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14630,6 +14899,7 @@
        "c2": "#1a1a1a",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14642,6 +14912,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14654,6 +14925,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14666,6 +14938,7 @@
        "c2": "#1a1a1a",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14678,6 +14951,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14690,6 +14964,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14702,6 +14977,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14714,6 +14990,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14726,6 +15003,7 @@
        "c2": "#f2c200",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -14745,6 +15023,7 @@
        "c2": "#f2c200",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14757,6 +15036,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14769,6 +15049,7 @@
        "c2": "#ffffff",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14781,6 +15062,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14793,6 +15075,7 @@
        "c2": "#1a1a1a",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14805,6 +15088,7 @@
        "c2": "#f2c200",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14817,6 +15101,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14829,6 +15114,7 @@
        "c2": "#111111",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14841,6 +15127,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14853,6 +15140,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14865,6 +15153,7 @@
        "c2": "#0a4595",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14877,6 +15166,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14889,6 +15179,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14901,6 +15192,7 @@
        "c2": "#111111",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14913,6 +15205,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -14932,6 +15225,7 @@
        "c2": "#ffffff",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14944,6 +15238,7 @@
        "c2": "#f2c200",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14956,6 +15251,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14968,6 +15264,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14980,6 +15277,7 @@
        "c2": "#ffffff",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -14992,6 +15290,7 @@
        "c2": "#111111",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15004,6 +15303,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15016,6 +15316,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15028,6 +15329,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15040,6 +15342,7 @@
        "c2": "#0a4595",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15052,6 +15355,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15064,6 +15368,7 @@
        "c2": "#0a4595",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15076,6 +15381,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15088,6 +15394,7 @@
        "c2": "#111111",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15100,6 +15407,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15112,6 +15420,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -15131,6 +15440,7 @@
        "c2": "#111111",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15143,6 +15453,7 @@
        "c2": "#0a4595",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15155,6 +15466,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15167,6 +15479,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15179,6 +15492,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15191,6 +15505,7 @@
        "c2": "#1a1a1a",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15203,6 +15518,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15215,6 +15531,7 @@
        "c2": "#1a1a1a",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15227,6 +15544,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15239,6 +15557,7 @@
        "c2": "#ffffff",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15251,6 +15570,7 @@
        "c2": "#111111",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15263,6 +15583,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15275,6 +15596,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15287,6 +15609,7 @@
        "c2": "#ffffff",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15299,6 +15622,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15311,6 +15635,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15323,6 +15648,7 @@
        "c2": "#0a4595",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -15342,6 +15668,7 @@
        "c2": "#111111",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15354,6 +15681,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15366,6 +15694,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15378,6 +15707,7 @@
        "c2": "#ffffff",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15390,6 +15720,7 @@
        "c2": "#f2c200",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15402,6 +15733,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15414,6 +15746,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15426,6 +15759,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15438,6 +15772,7 @@
        "c2": "#ffffff",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15450,6 +15785,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15462,6 +15798,7 @@
        "c2": "#1a1a1a",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15474,6 +15811,7 @@
        "c2": "#111111",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15486,6 +15824,7 @@
        "c2": "#ffffff",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15498,6 +15837,7 @@
        "c2": "#111111",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15510,6 +15850,7 @@
        "c2": "#f2c200",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -15529,6 +15870,7 @@
        "c2": "#ffffff",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15541,6 +15883,7 @@
        "c2": "#111111",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15553,6 +15896,7 @@
        "c2": "#ffffff",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15565,6 +15909,7 @@
        "c2": "#f2c200",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15577,6 +15922,7 @@
        "c2": "#111111",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15589,6 +15935,7 @@
        "c2": "#111111",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15601,6 +15948,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15613,6 +15961,7 @@
        "c2": "#111111",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15625,6 +15974,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15637,6 +15987,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15649,6 +16000,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15661,6 +16013,7 @@
        "c2": "#ffffff",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15673,6 +16026,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15685,6 +16039,7 @@
        "c2": "#111111",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15697,6 +16052,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15709,6 +16065,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -15728,6 +16085,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15740,6 +16098,7 @@
        "c2": "#f2c200",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15752,6 +16111,7 @@
        "c2": "#ffffff",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15764,6 +16124,7 @@
        "c2": "#0a4595",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15776,6 +16137,7 @@
        "c2": "#ffffff",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15788,6 +16150,7 @@
        "c2": "#111111",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15800,6 +16163,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15812,6 +16176,7 @@
        "c2": "#111111",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15824,6 +16189,7 @@
        "c2": "#ffffff",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15836,6 +16202,7 @@
        "c2": "#ffffff",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15848,6 +16215,7 @@
        "c2": "#ffffff",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15860,6 +16228,7 @@
        "c2": "#f2c200",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15872,6 +16241,7 @@
        "c2": "#0a4595",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15884,6 +16254,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15896,6 +16267,7 @@
        "c2": "#ffffff",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15908,6 +16280,7 @@
        "c2": "#1a1a1a",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -15927,6 +16300,7 @@
        "c2": "#f2c200",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15939,6 +16313,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15951,6 +16326,7 @@
        "c2": "#ffffff",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15963,6 +16339,7 @@
        "c2": "#1a1a1a",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15975,6 +16352,7 @@
        "c2": "#0a4595",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15987,6 +16365,7 @@
        "c2": "#1a1a1a",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -15999,6 +16378,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16011,6 +16391,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16023,6 +16404,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16035,6 +16417,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16047,6 +16430,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16059,6 +16443,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16071,6 +16456,7 @@
        "c2": "#ffffff",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16083,6 +16469,7 @@
        "c2": "#0a4595",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16095,6 +16482,7 @@
        "c2": "#ffffff",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16107,6 +16495,7 @@
        "c2": "#ffffff",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -16126,6 +16515,7 @@
        "c2": "#111111",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16138,6 +16528,7 @@
        "c2": "#f2c200",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16150,6 +16541,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16162,6 +16554,7 @@
        "c2": "#111111",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16174,6 +16567,7 @@
        "c2": "#ffffff",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16186,6 +16580,7 @@
        "c2": "#ffffff",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16198,6 +16593,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16210,6 +16606,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16222,6 +16619,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16234,6 +16632,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16246,6 +16645,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16258,6 +16658,7 @@
        "c2": "#f2c200",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16270,6 +16671,7 @@
        "c2": "#ffffff",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16282,6 +16684,7 @@
        "c2": "#f2c200",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16294,6 +16697,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -16313,6 +16717,7 @@
        "c2": "#111111",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16325,6 +16730,7 @@
        "c2": "#ffffff",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16337,6 +16743,7 @@
        "c2": "#ffffff",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16349,6 +16756,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16361,6 +16769,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16373,6 +16782,7 @@
        "c2": "#ffffff",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16385,6 +16795,7 @@
        "c2": "#f2c200",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16397,6 +16808,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16409,6 +16821,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16421,6 +16834,7 @@
        "c2": "#f2c200",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16433,6 +16847,7 @@
        "c2": "#1a1a1a",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16445,6 +16860,7 @@
        "c2": "#111111",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16457,6 +16873,7 @@
        "c2": "#1a1a1a",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16469,6 +16886,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16481,6 +16899,7 @@
        "c2": "#111111",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -16500,6 +16919,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16512,6 +16932,7 @@
        "c2": "#ffffff",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16524,6 +16945,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16536,6 +16958,7 @@
        "c2": "#f2c200",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16548,6 +16971,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16560,6 +16984,7 @@
        "c2": "#111111",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16572,6 +16997,7 @@
        "c2": "#111111",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16584,6 +17010,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16596,6 +17023,7 @@
        "c2": "#111111",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -16615,6 +17043,7 @@
        "c2": "#ffffff",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16627,6 +17056,7 @@
        "c2": "#111111",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16639,6 +17069,7 @@
        "c2": "#111111",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16651,6 +17082,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16663,6 +17095,7 @@
        "c2": "#1a1a1a",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16675,6 +17108,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16687,6 +17121,7 @@
        "c2": "#111111",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16699,6 +17134,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16711,6 +17147,7 @@
        "c2": "#ffffff",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16723,6 +17160,7 @@
        "c2": "#ffffff",
        "valoracion": 51,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16735,6 +17173,7 @@
        "c2": "#ffffff",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16747,6 +17186,7 @@
        "c2": "#111111",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16759,6 +17199,7 @@
        "c2": "#ffffff",
        "valoracion": 56,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16771,6 +17212,7 @@
        "c2": "#f2c200",
        "valoracion": 57,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16783,6 +17225,7 @@
        "c2": "#f2c200",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16795,6 +17238,7 @@
        "c2": "#f2c200",
        "valoracion": 53,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -16814,6 +17258,7 @@
        "c2": "#f2c200",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16826,6 +17271,7 @@
        "c2": "#111111",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16838,6 +17284,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16850,6 +17297,7 @@
        "c2": "#ffffff",
        "valoracion": 50,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16862,6 +17310,7 @@
        "c2": "#ffffff",
        "valoracion": 52,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16874,6 +17323,7 @@
        "c2": "#ffffff",
        "valoracion": 54,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       },
@@ -16886,6 +17336,7 @@
        "c2": "#ffffff",
        "valoracion": 55,
        "puntos": 0,
+       "logo": null,
        "jugadores": [],
        "palmares": {}
       }
@@ -16896,5 +17347,5 @@
    ]
   }
  ],
- "version": 1796433585
+ "version": 1796434321
 }

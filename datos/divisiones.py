@@ -485,6 +485,26 @@ Melistar Futsal B
 Nueva Era Melilla FS B
 """
 
+# logos reales de los clubes (nombre exacto del club -> URL)
+LOGOS = {
+ 'Alzira FS': 'https://cdn.resfu.com/img_data/equipos/108903.png?size=120x&lossy=1',
+ 'Barça Atlétic': 'https://cdn.resfu.com/img_data/equipos/5172.png?size=120x&lossy=1',
+ 'Burela FS': 'https://cdn.resfu.com/img_data/equipos/3094.png?size=120x&lossy=1',
+ 'CD Avanza Jaén': 'https://cdn.resfu.com/img_data/equipos/153125.png?size=120x&lossy=1',
+ 'CD Leganés FS': 'https://cdn.resfu.com/img_data/equipos/5196.png?size=120x&lossy=1',
+ 'Ciudad de Móstoles FS': 'https://cdn.resfu.com/img_data/equipos/8038.png?size=120x&lossy=1',
+ 'ElPozo Ciudad de Murcia': 'https://cdn.resfu.com/img_data/equipos/3105.png?size=120x&lossy=1',
+ 'Entrerríos Zaragoza': 'https://cdn.resfu.com/img_data/equipos/8008.png?size=120x&lossy=1',
+ 'Gasifred Atlético': 'https://cdn.resfu.com/img_data/equipos/4160.png?size=120x&lossy=1',
+ 'Mataró Futsal': 'https://cdn.resfu.com/img_data/equipos/69596.png?size=120x&lossy=1',
+ 'Melistar Futsal': 'https://cdn.resfu.com/img_data/equipos/8369.png?size=120x&lossy=1',
+ 'Sala 5 Martorell': 'https://cdn.resfu.com/img_data/equipos/107592.png?size=120x&lossy=1',
+ 'Union África Ceutí': 'https://cdn.resfu.com/img_data/equipos/11126.png?size=120x&lossy=1',
+ 'Xerez Toyota Nimauto': 'https://cdn.resfu.com/img_data/equipos/41261.png?size=120x&lossy=1',
+ 'Zambu Pinatar': 'https://cdn.resfu.com/img_data/equipos/8222.png?size=120x&lossy=1',
+ 'C.F.S Ribera Navarra': 'https://cdn-clientes.besoccerapps.com/lnfs/shields_futsal/png/17.png?size=120',
+}
+
 def divisiones():
     out, actual = [], None
     for linea in TEXTO.strip().splitlines():

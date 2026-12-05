@@ -530,9 +530,10 @@ for nombre_div, lista in _DIV.divisiones():
         filas.append({'id': _slug(nombre), 'nombre': nombre, 'nombre_corto': nombre,
                       'corto': ''.join(w[0] for w in nombre.replace('-', ' ').split()[:3]).upper(),
                       'c1': c1, 'c2': c2, 'valoracion': val, 'puntos': 0,
+                      'logo': _DIV.LOGOS.get(nombre),
                       'jugadores': [], 'palmares': {}})
     bajas.append({'nombre': nombre_div, 'clubes': filas, 'reglas': None, 'logo': None})
-print(sum(len(d['clubes']) for d in bajas), 'clubes en divisiones inferiores')
+print(sum(len(d['clubes']) for d in bajas), 'clubes en divisiones inferiores,', sum(1 for d in bajas for c in d['clubes'] if c.get('logo')), 'con logo')
 
 db = {'tipo': 'golazo-db', 'paises': [{'nombre': 'España', 'codigo': 'ES', 'historicos': HIST,
       'competiciones': [dict({'clave': k, 'nombre': n}, **({'logo': COMP_LOGOS[k]} if k in COMP_LOGOS else {})) for k, n in COMPS],
