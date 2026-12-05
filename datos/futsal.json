@@ -78,24 +78,10 @@
      }
     },
     {
-     "nombre": "Sporting CP",
-     "logo": "https://img.uefa.com/imgml/TP/teams/logos/240x240/78223.png",
-     "palmares": {
-      "ucl": 2
-     }
-    },
-    {
      "nombre": "Kairat Almaty",
      "logo": "https://img.uefa.com/imgml/TP/teams/logos/240x240/87652.png",
      "palmares": {
       "ucl": 2
-     }
-    },
-    {
-     "nombre": "SL Benfica",
-     "logo": "https://img.uefa.com/imgml/TP/teams/logos/240x240/83886.png",
-     "palmares": {
-      "ucl": 1
      }
     },
     {
@@ -20155,7 +20141,225 @@
      "logo": "https://admin.asturfutsal.es/clubes/log-competicion/tercera-8.jpg"
     }
    ]
+  },
+  {
+   "nombre": "Portugal",
+   "codigo": "PT",
+   "historicos": [],
+   "competiciones": [
+    {
+     "clave": "league",
+     "nombre": "Liga Placard"
+    },
+    {
+     "clave": "cup",
+     "nombre": "Taça de Portugal"
+    },
+    {
+     "clave": "sc",
+     "nombre": "Supertaça Cândido de Oliveira"
+    }
+   ],
+   "divisiones": [
+    {
+     "nombre": "Liga Placard",
+     "logo": null,
+     "reglas": {
+      "playoffs": {
+       "equipos": 8,
+       "al_mejor_de": 3,
+       "final_al_mejor_de": 5
+      },
+      "descensos": 2
+     },
+     "clubes": [
+      {
+       "id": "pt-sporting",
+       "nombre": "Sporting CP",
+       "estadio": "Pavilhão João Rocha",
+       "ciudad": "Lisboa",
+       "aforo": 3000,
+       "c1": "#00843D",
+       "c2": "#FFFFFF",
+       "presupuesto": 3.2,
+       "valoracion": 89,
+       "logo": "https://img.sofascore.com/api/v1/team/26270/image",
+       "palmares": {
+        "league": 19,
+        "cup": 10,
+        "sc": 12,
+        "ucl": 2
+       },
+       "jugadores": []
+      },
+      {
+       "id": "pt-benfica",
+       "nombre": "SL Benfica",
+       "estadio": "Pavilhão Fidelidade",
+       "ciudad": "Lisboa",
+       "aforo": 2400,
+       "c1": "#D50032",
+       "c2": "#FFFFFF",
+       "presupuesto": 3.0,
+       "valoracion": 88,
+       "logo": "https://img.sofascore.com/api/v1/team/26259/image",
+       "palmares": {
+        "league": 8,
+        "cup": 8,
+        "sc": 9,
+        "ucl": 1
+       },
+       "jugadores": []
+      },
+      {
+       "id": "pt-braga",
+       "nombre": "SC Braga",
+       "estadio": "Arena Braga",
+       "ciudad": "Braga",
+       "aforo": 1500,
+       "c1": "#D50032",
+       "c2": "#FFFFFF",
+       "presupuesto": 1.5,
+       "valoracion": 84,
+       "logo": "https://img.sofascore.com/api/v1/team/54239/image",
+       "palmares": {
+        "cup": 1,
+        "sc": 1
+       },
+       "jugadores": []
+      },
+      {
+       "id": "pt-leoes",
+       "nombre": "Leões Porto Salvo",
+       "estadio": "Pavilhão dos Leões de Porto Salvo",
+       "ciudad": "Oeiras",
+       "aforo": 700,
+       "c1": "#004C97",
+       "c2": "#FFCD00",
+       "presupuesto": 0.9,
+       "valoracion": 81,
+       "logo": "https://img.sofascore.com/api/v1/team/54247/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt-fundao",
+       "nombre": "AD Fundão",
+       "estadio": "Pavilhão Municipal do Fundão",
+       "ciudad": "Fundão",
+       "aforo": 1050,
+       "c1": "#004C97",
+       "c2": "#FFFFFF",
+       "presupuesto": 0.65,
+       "valoracion": 79,
+       "logo": "https://img.sofascore.com/api/v1/team/26256/image",
+       "palmares": {
+        "cup": 1
+       },
+       "jugadores": []
+      },
+      {
+       "id": "pt-electrico",
+       "nombre": "Eléctrico FC",
+       "estadio": "Pavilhão Gimnodesportivo de Ponte de Sor",
+       "ciudad": "Ponte de Sor",
+       "aforo": 700,
+       "c1": "#FFCD00",
+       "c2": "#101820",
+       "presupuesto": 0.6,
+       "valoracion": 79,
+       "logo": "https://img.sofascore.com/api/v1/team/298130/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt-zezere",
+       "nombre": "SC Ferreira do Zêzere",
+       "estadio": "Pavilhão Municipal de Ferreira do Zêzere",
+       "ciudad": "Ferreira do Zêzere",
+       "aforo": 600,
+       "c1": "#00843D",
+       "c2": "#FFFFFF",
+       "presupuesto": 0.5,
+       "valoracion": 77,
+       "logo": "https://img.sofascore.com/api/v1/team/398982/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt-portimonense",
+       "nombre": "Portimonense SC",
+       "estadio": "Pavilhão Gimnodesportivo de Portimão",
+       "ciudad": "Portimão",
+       "aforo": 1000,
+       "c1": "#FFFFFF",
+       "c2": "#101820",
+       "presupuesto": 0.45,
+       "valoracion": 76,
+       "logo": "https://img.sofascore.com/api/v1/team/327839/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt-rioave",
+       "nombre": "Rio Ave FC",
+       "estadio": "Pavilhão de Desportos de Vila do Conde",
+       "ciudad": "Vila do Conde",
+       "aforo": 800,
+       "c1": "#00843D",
+       "c2": "#FFFFFF",
+       "presupuesto": 0.45,
+       "valoracion": 76,
+       "logo": "https://img.sofascore.com/api/v1/team/44125/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt-vendanova",
+       "nombre": "UP Venda Nova",
+       "estadio": "Pavilhão Municipal da Venda Nova",
+       "ciudad": "Amadora",
+       "aforo": 500,
+       "c1": "#004C97",
+       "c2": "#FFFFFF",
+       "presupuesto": 0.35,
+       "valoracion": 74,
+       "logo": "https://img.sofascore.com/api/v1/team/394867/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt-famalicao",
+       "nombre": "FC Famalicão",
+       "estadio": "Pavilhão Municipal de Vila Nova de Famalicão",
+       "ciudad": "Famalicão",
+       "aforo": 1000,
+       "c1": "#004C97",
+       "c2": "#FFFFFF",
+       "presupuesto": 0.35,
+       "valoracion": 74,
+       "logo": "https://img.sofascore.com/api/v1/team/1115731/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt-torreense",
+       "nombre": "SCU Torreense",
+       "estadio": "Pavilhão Física Torres Vedras",
+       "ciudad": "Torres Vedras",
+       "aforo": 800,
+       "c1": "#004C97",
+       "c2": "#D50032",
+       "presupuesto": 0.35,
+       "valoracion": 74,
+       "logo": "https://img.sofascore.com/api/v1/team/394054/image",
+       "palmares": {},
+       "jugadores": []
+      }
+     ]
+    }
+   ]
   }
  ],
- "version": 1796467131
+ "version": 1796468802
 }

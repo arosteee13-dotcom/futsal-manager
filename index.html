@@ -7278,7 +7278,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     else{var cf=CONF.filter(function(q){return q.k===K;})[0],n=cf.t.length;R=cf.t.map(function(x,i){return {i:'x'+i,c:{n:x[0],f:PCODE[x[0]]||''},v:90-i*(70/Math.max(1,n-1))};});}
     $('coefTabs').innerHTML=[['eu','EUROPA'],['sa','AMÉRICA DEL SUR'],['na','AMÉRICA DEL NORTE'],['as','ASIA'],['af','ÁFRICA'],['oc','OCEANÍA']].map(function(t){return '<button data-ck="'+t[0]+'" class="'+(K===t[0]?'on':'')+'">'+t[1]+'</button>';}).join('');
     var up='<svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 2 3 11h5v9h6v-9h5z" fill="#0c7a1c"/></svg>',dn='<svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 20 3 11h5V2h6v9h5z" fill="#a01818"/></svg>';
-    var UL=K==='eu'&&CTRY.length<2;
+    var UL=K==='eu'&&uclOn();
     var h='<div class="eh"><span>#</span><span></span><span style="text-align:left;padding-left:6px">País</span><span>Coeficiente</span><span data-cinfo="1" style="cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px">'+(UL?'Equipos':'')+'<svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="#fff"/><rect x="11.5" y="11" width="3" height="9" fill="#2b3fa8"/><circle cx="13" cy="7.5" r="1.8" fill="#2b3fa8"/></svg></span></div>';
     if(UL){var es=coefNow(0);UEFA_LIGAS.forEach(function(x,r){var v=r===0?es+2.5:r===1?es:es-2.5-(r-2)*3;h+='<div class="er"><span>'+(r+1)+'</span><span class="fa">'+flagSVG(x[1],28)+'</span><span class="nm">'+x[0]+'</span><span>'+v.toFixed(3)+'</span><span>'+(r<4?'2 equipos':r<23?'1 equipo':'Preliminar')+'</span></div>';});R=[];}
     R.forEach(function(x,r){
@@ -8047,7 +8047,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     h+=hcard('Pista','<div style="margin-top:10px"><span class="nm2">'+esc((sq&&sq.es)||'Pista')+'</span><br><span class="dim">'+(sq&&sq.af?sq.af.toLocaleString('es-ES')+' de aforo':'')+'</span></div>',{st:'grid-column:8;grid-row:2'});
     var lw;
     if(!CTRY.length)lw=[];
-    else if(CTRY.length<2){var e0=coefNow(0);lw=UEFA_LIGAS.slice(0,4).map(function(x,r){return {n:x[0],f:x[1],coef:(r===0?e0+2.5:r===1?e0:e0-2.5-(r-2)*3)};});}
+    else if(uclOn()){var e0=coefNow(0);lw=UEFA_LIGAS.slice(0,4).map(function(x,r){return {n:x[0],f:x[1],coef:(r===0?e0+2.5:r===1?e0:e0-2.5-(r-2)*3)};});}
     else lw=CTRY.map(function(c,i){return {n:c.n,f:c.f,coef:coefNow(i)};}).sort(function(a,b){return b.coef-a.coef;}).slice(0,4);
     var lg=['ENG','IT','ES','DE','FR'].filter(function(k){return CTRY.some(function(c){return c.f===k;});}).map(function(k){var wi=CTRY.findIndex(function(c){return c.f===k;});return '<div class="ln" data-wl="'+wi+'" style="cursor:pointer"><span class="fl2">'+flag(k,k,true)+'</span><span class="nm2">'+esc(CTRY[wi].n)+'</span></div>';}).join('');
     h+=hcard('Ligas del mundo','<div class="tight" style="margin-top:0">'+lg+'</div>',{st:'grid-column:9;grid-row:1',sm:1});
@@ -8151,7 +8151,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(!u)return null;
     return '<img src="'+esc(u)+'" onerror="this.remove()" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:5px;box-sizing:border-box">';
   }
-  function euroNames(){return {cl:CTRY.length<2?'UEFA Futsal Champions League':euroName('ucl','Champions League'),cc:euroName('uel','Europa League'),ec:euroName('uecl',euroName('ecl','Conference League')),sc:euroName('sce','Supercopa de Europa')};}
+  function euroNames(){return {cl:uclOn()?'UEFA Futsal Champions League':euroName('ucl','Champions League'),cc:euroName('uel','Europa League'),ec:euroName('uecl',euroName('ecl','Conference League')),sc:euroName('sce','Supercopa de Europa')};}
   var TRALIAS=null;
   function tdef(nm){
     if(TROFEO_DEF[nm])return TROFEO_DEF[nm];
@@ -8639,7 +8639,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       }
     }
     /* playoffs por el título: rondas que te quedan, sin rival hasta que se sepa */
-    if(!t.nat&&S.career&&S.career.name===t.name&&esApCl(t)){
+    if(!t.nat&&S.career&&S.career.name===t.name&&esPO(t)){
       var poP=ligaAcabada(t)?playoffRun(t):null,poQ=[],poLost=false,poK;
       if(!poP||poP.seeds.some(function(x){return x.name===t.name;})){
         if(poP)poP.rondas.forEach(function(rd){rd.series.forEach(function(x){if((x.a.name===t.name||x.b.name===t.name)&&x.win&&x.win.name!==t.name)poLost=true;});});
@@ -8650,7 +8650,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       }
       rows=rows.concat(poQ);
     }
-    if(!t.nat&&S.career&&S.career.name===t.name&&esApCl(t)&&ligaAcabada(t))rows=rows.concat(poFilas(t));
+    if(!t.nat&&S.career&&S.career.name===t.name&&esPO(t)&&ligaAcabada(t))rows=rows.concat(poFilas(t));
     rows.sort(function(a,b){return a.w-b.w||(a.c==='copa'?1:0)-(b.c==='copa'?1:0);});
     S._calK=key;S._cal=rows;return rows;
   }
@@ -8876,7 +8876,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   }
   $('cdUp').onclick=function(){stepCd(-1);};
   $('cdDn').onclick=function(){stepCd(1);};
-  function findClubByName(name){var f=ACAD[name]||(CTRY.length<2&&uclClubes()[name])||null;CTRY.forEach(function(c,ci){if(f)return;clubsOf(ci).forEach(function(arr){arr.forEach(function(x){if(!f&&x.name===name)f=x;});});});return f;}
+  function findClubByName(name){var f=ACAD[name]||(uclOn()&&uclClubes()[name])||null;CTRY.forEach(function(c,ci){if(f)return;clubsOf(ci).forEach(function(arr){arr.forEach(function(x){if(!f&&x.name===name)f=x;});});});return f;}
   /* liga de otro país (tarjeta Ligas del mundo): clasificación, divisiones y Liga de Campeones */
   var CUPS={"ES":["Copa de España","Supercopa de España"],"ENG":["Copa de Inglaterra","Copa de la Liga Inglesa","Supercopa de Inglaterra"],"IT":["Copa de Italia","Supercopa de Italia"],"DE":["Copa de Alemania","Supercopa de Alemania"],"FR":["Copa de Francia","Supercopa de Francia"],"PT":["Copa de Portugal","Supercopa de Portugal"],"NL":["Copa de los Países Bajos","Supercopa de los Países Bajos"],"BE":["Copa de Bélgica","Supercopa de Bélgica"],"TR":["Copa de Turquía","Supercopa de Turquía"],"SCO":["Copa de Escocia","Supercopa de Escocia"],"AT":["Copa de Austria","Supercopa de Austria"],"GR":["Copa de Grecia","Supercopa de Grecia"],"CH":["Copa de Suiza","Supercopa de Suiza"],"DK":["Copa de Dinamarca","Supercopa de Dinamarca"],"CZ":["Copa de Chequia","Supercopa de Chequia"],"NO":["Copa de Noruega","Supercopa de Noruega"],"PL":["Copa de Polonia","Supercopa de Polonia"],"UA":["Copa de Ucrania","Supercopa de Ucrania"],"HR":["Copa de Croacia","Supercopa de Croacia"],"RS":["Copa de Serbia","Supercopa de Serbia"],"CY":["Copa de Chipre","Supercopa de Chipre"],"IL":["Copa de Israel","Supercopa de Israel"],"SE":["Copa de Suecia","Supercopa de Suecia"],"HU":["Copa de Hungría","Supercopa de Hungría"],"RO":["Copa de Rumanía","Supercopa de Rumanía"],"BG":["Copa de Bulgaria","Supercopa de Bulgaria"],"SK":["Copa de Eslovaquia","Supercopa de Eslovaquia"],"AZ":["Copa de Azerbaiyán","Supercopa de Azerbaiyán"],"IE":["Copa de Irlanda","Supercopa de Irlanda"],"RU":["Copa de Rusia","Supercopa de Rusia"]};
   function wcups(ci){var cy=CTRY[ci];if(!cy)return [];var out=[],F=CUPS[cy.f]||[],cm={};(cy.comps||[]).forEach(function(c){if(c&&c.clave&&c.nombre)cm[c.clave]=c.nombre;});var cup=cm.cup||F[0],lc=cm.lc||F.filter(function(n){return /copa de la liga|league cup|efl cup/i.test(n);})[0],sc=cm.sc||F.filter(function(n){return isSupName(n);})[0];[cup,lc,sc].forEach(function(n){if(n&&out.indexOf(n)<0)out.push(n);});if(!out.length)out=F.slice();((cy.rules&&cy.rules[0]&&cy.rules[0].copas2)||[]).forEach(function(c){if(c&&c.nombre&&out.indexOf(c.nombre)<0)out.push(c.nombre);});return out;}
@@ -9005,7 +9005,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   function esUefa(ci){return !!(CTRY[ci]&&UEFA.indexOf(' '+String(CTRY[ci].f).toUpperCase()+' ')>=0);}
   function euro(){
     /* con un solo país no hay competiciones europeas (llegan en la fase 6) */
-    if(CTRY.length<2){var vac=function(){return {G:[],KO:[],win:null};};return {cl:vac(),cc:vac(),ec:vac(),sc:[{n:'Final',w:-1,m:[]}]};}
+    if(uclOn()){var vac=function(){return {G:[],KO:[],win:null};};return {cl:vac(),cc:vac(),ec:vac(),sc:[{n:'Final',w:-1,m:[]}]};}
     if(S._eu)return S._eu;
     var pool=[];
     CTRY.forEach(function(cy,ci){
@@ -9104,12 +9104,12 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       $('clasBody').innerHTML=h;$('clasBody').scrollTop=top;return;
     }
     if(W.view==='ucl'){
-      var EU=euro(),wk2=S.week||1,ek=CTRY.length>1&&/^(cc|ec|sc)$/.test(W.tab||'')?W.tab:'cl',en=euroNames(),
+      var EU=euro(),wk2=S.week||1,ek=!uclOn()&&/^(cc|ec|sc)$/.test(W.tab||'')?W.tab:'cl',en=euroNames(),
         sub=ek==='sc'?'eli':(W.sub||(wk2>18?'eli':'cla'));
       function bt(attr,v,txt,on){return '<button '+attr+'="'+v+'" style="border:0;border-radius:4px;padding:8px 16px;font-size:16px;font-weight:700;color:#fff;cursor:pointer;background:'+(on?'#2b3fa8':'rgba(255,255,255,.16)')+'">'+esc(txt)+'</button>';}
       $('cdv').style.display='none';
       $('tmHead').innerHTML='<div class="cr"><div style="position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff">'+(compImg(en[ek])||trofeo(en[ek]))+'</div></div><div class="nm">'+en[ek]+'</div>';
-      h='<div style="display:flex;gap:8px;margin-bottom:10px;overflow-x:auto;white-space:nowrap">'+(CTRY.length<2?['cl']:['cl','cc','ec','sc']).map(function(k){return bt('data-wlt',k,en[k],k===ek);}).join('')+'</div>';
+      h='<div style="display:flex;gap:8px;margin-bottom:10px;overflow-x:auto;white-space:nowrap">'+(uclOn()?['cl']:['cl','cc','ec','sc']).map(function(k){return bt('data-wlt',k,en[k],k===ek);}).join('')+'</div>';
       if(ek!=='sc'){
         var isC=sub==='cla',ar2=function(to,ch,ok){return '<button data-wls="'+to+'" style="border:0;background:rgba(255,255,255,.16);color:#fff;width:46px;height:40px;border-radius:4px;font-size:24px;font-weight:700;cursor:pointer;opacity:'+(ok?1:.3)+'">'+ch+'</button>';};
         h+='<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">'+ar2('cla','&#8249;',!isC)
@@ -9826,7 +9826,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     h+=hcard('Pista','<div style="margin-top:10px"><span class="nm2">'+esc((sq&&sq.es)||'Pista')+'</span><br><span class="dim">'+(sq&&sq.af?sq.af.toLocaleString('es-ES')+' de aforo':'')+'</span></div>',{st:'grid-column:8;grid-row:2'});
     var lw;
     if(!CTRY.length)lw=[];
-    else if(CTRY.length<2){var e0=coefNow(0);lw=UEFA_LIGAS.slice(0,4).map(function(x,r){return {n:x[0],f:x[1],coef:(r===0?e0+2.5:r===1?e0:e0-2.5-(r-2)*3)};});}
+    else if(uclOn()){var e0=coefNow(0);lw=UEFA_LIGAS.slice(0,4).map(function(x,r){return {n:x[0],f:x[1],coef:(r===0?e0+2.5:r===1?e0:e0-2.5-(r-2)*3)};});}
     else lw=CTRY.map(function(c,i){return {n:c.n,f:c.f,coef:coefNow(i)};}).sort(function(a,b){return b.coef-a.coef;}).slice(0,4);
     var lg=['ENG','IT','ES','DE','FR'].filter(function(k){return CTRY.some(function(c){return c.f===k;});}).map(function(k){var wi=CTRY.findIndex(function(c){return c.f===k;});return '<div class="ln" data-wl="'+wi+'" style="cursor:pointer"><span class="fl2">'+flag(k,k,true)+'</span><span class="nm2">'+esc(CTRY[wi].n)+'</span></div>';}).join('');
     h+=hcard('Ligas del mundo','<div class="tight" style="margin-top:0">'+lg+'</div>',{st:'grid-column:9;grid-row:1',sm:1});
@@ -10212,7 +10212,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       }
     }
     /* playoffs por el título: rondas que te quedan, sin rival hasta que se sepa */
-    if(!t.nat&&S.career&&S.career.name===t.name&&esApCl(t)){
+    if(!t.nat&&S.career&&S.career.name===t.name&&esPO(t)){
       var poP=ligaAcabada(t)?playoffRun(t):null,poQ=[],poLost=false,poK;
       if(!poP||poP.seeds.some(function(x){return x.name===t.name;})){
         if(poP)poP.rondas.forEach(function(rd){rd.series.forEach(function(x){if((x.a.name===t.name||x.b.name===t.name)&&x.win&&x.win.name!==t.name)poLost=true;});});
@@ -10223,7 +10223,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       }
       rows=rows.concat(poQ);
     }
-    if(!t.nat&&S.career&&S.career.name===t.name&&esApCl(t)&&ligaAcabada(t))rows=rows.concat(poFilas(t));
+    if(!t.nat&&S.career&&S.career.name===t.name&&esPO(t)&&ligaAcabada(t))rows=rows.concat(poFilas(t));
     rows.sort(function(a,b){return a.w-b.w||(a.c==='copa'?1:0)-(b.c==='copa'?1:0);});
     S._calK=key;S._cal=rows;return rows;
   }
@@ -10565,7 +10565,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       h+='</div>';
       gtab(o.gr,lim).forEach(function(r,i){
         var v=[r.j,r.g,r.e,r.p,r.gf,r.gc,r.gf-r.gc,r.pts];
-        h+='<div class="zr'+(r.t.name===me?' me':'')+'"><i class="zn" style="background:'+(i<(CTRY.length<2?1:2)?'#3fa45b':'#8a8a99')+'"></i><div class="zb"></div><span style="left:40px;width:40px;margin-left:-20px">'+(i+1)+'</span><span class="zk">'+crestOf(r.t,32)+'</span><span class="zt" style="max-width:228px;overflow:hidden;text-overflow:ellipsis">'+esc(abr(r.t.name))+'</span>';
+        h+='<div class="zr'+(r.t.name===me?' me':'')+'"><i class="zn" style="background:'+(i<(uclOn()?1:2)?'#3fa45b':'#8a8a99')+'"></i><div class="zb"></div><span style="left:40px;width:40px;margin-left:-20px">'+(i+1)+'</span><span class="zk">'+crestOf(r.t,32)+'</span><span class="zt" style="max-width:228px;overflow:hidden;text-overflow:ellipsis">'+esc(abr(r.t.name))+'</span>';
         v.forEach(function(x,j){h+='<span class="zv" style="left:'+cols[j]+'px;'+(j===7?'font-weight:700':'')+'">'+x+'</span>';});
         h+='</div>';
       });
@@ -10729,7 +10729,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   $('cgDn').onclick=function(){stepCg(1);};
   $('cdUp').onclick=function(){stepCd(-1);};
   $('cdDn').onclick=function(){stepCd(1);};
-  function findClubByName(name){var f=ACAD[name]||(CTRY.length<2&&uclClubes()[name])||null;CTRY.forEach(function(c,ci){if(f)return;clubsOf(ci).forEach(function(arr){arr.forEach(function(x){if(!f&&x.name===name)f=x;});});});return f;}
+  function findClubByName(name){var f=ACAD[name]||(uclOn()&&uclClubes()[name])||null;CTRY.forEach(function(c,ci){if(f)return;clubsOf(ci).forEach(function(arr){arr.forEach(function(x){if(!f&&x.name===name)f=x;});});});return f;}
   /* liga de otro país (tarjeta Ligas del mundo): clasificación, divisiones y Liga de Campeones */
   var CUPS={"ES":["Copa de España","Supercopa de España"],"ENG":["Copa de Inglaterra","Copa de la Liga Inglesa","Supercopa de Inglaterra"],"IT":["Copa de Italia","Supercopa de Italia"],"DE":["Copa de Alemania","Supercopa de Alemania"],"FR":["Copa de Francia","Supercopa de Francia"],"PT":["Copa de Portugal","Supercopa de Portugal"],"NL":["Copa de los Países Bajos","Supercopa de los Países Bajos"],"BE":["Copa de Bélgica","Supercopa de Bélgica"],"TR":["Copa de Turquía","Supercopa de Turquía"],"SCO":["Copa de Escocia","Supercopa de Escocia"],"AT":["Copa de Austria","Supercopa de Austria"],"GR":["Copa de Grecia","Supercopa de Grecia"],"CH":["Copa de Suiza","Supercopa de Suiza"],"DK":["Copa de Dinamarca","Supercopa de Dinamarca"],"CZ":["Copa de Chequia","Supercopa de Chequia"],"NO":["Copa de Noruega","Supercopa de Noruega"],"PL":["Copa de Polonia","Supercopa de Polonia"],"UA":["Copa de Ucrania","Supercopa de Ucrania"],"HR":["Copa de Croacia","Supercopa de Croacia"],"RS":["Copa de Serbia","Supercopa de Serbia"],"CY":["Copa de Chipre","Supercopa de Chipre"],"IL":["Copa de Israel","Supercopa de Israel"],"SE":["Copa de Suecia","Supercopa de Suecia"],"HU":["Copa de Hungría","Supercopa de Hungría"],"RO":["Copa de Rumanía","Supercopa de Rumanía"],"BG":["Copa de Bulgaria","Supercopa de Bulgaria"],"SK":["Copa de Eslovaquia","Supercopa de Eslovaquia"],"AZ":["Copa de Azerbaiyán","Supercopa de Azerbaiyán"],"IE":["Copa de Irlanda","Supercopa de Irlanda"],"RU":["Copa de Rusia","Supercopa de Rusia"]};
   function wcups(ci){var cy=CTRY[ci];if(!cy)return [];var out=[],F=CUPS[cy.f]||[],cm={};(cy.comps||[]).forEach(function(c){if(c&&c.clave&&c.nombre)cm[c.clave]=c.nombre;});var cup=cm.cup||F[0],lc=cm.lc||F.filter(function(n){return /copa de la liga|league cup|efl cup/i.test(n);})[0],sc=cm.sc||F.filter(function(n){return isSupName(n);})[0];[cup,lc,sc].forEach(function(n){if(n&&out.indexOf(n)<0)out.push(n);});if(!out.length)out=F.slice();((cy.rules&&cy.rules[0]&&cy.rules[0].copas2)||[]).forEach(function(c){if(c&&c.nombre&&out.indexOf(c.nombre)<0)out.push(c.nombre);});return out;}
@@ -11038,7 +11038,9 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       DIF=[1,0,0,-1,0,-4,-3,-5,-3,-4,-6,-7,-4,-8];
     UCL_EQ={};
     var PRE={};UCL_PRE.forEach(function(c){PRE[c[0]]=c;});
+    ptClubes().forEach(function(t){t.flag='PT';UCL_EQ[t.name]=t;});
     UCL_CLUBES.concat(UCL_PRE.filter(function(c){return !UCL_CLUBES.some(function(x){return x[0]===c[0];});})).forEach(function(c){
+      if(UCL_EQ[c[0]])return;
       var rg=rngOf(hash('ucl|'+c[0])+7),nm=UCL_NOM[c[2]][0].split(' '),ap=UCL_NOM[c[2]][1].split(' '),usados={};
       var pl=POS.map(function(pos,i){
         var nom;do{nom=nm[Math.floor(rg()*nm.length)%nm.length]+' '+ap[Math.floor(rg()*ap.length)%ap.length];}while(usados[nom]);usados[nom]=1;
@@ -11052,6 +11054,9 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     });
     return UCL_EQ;
   }
+  /* la Champions real de 32 se mantiene mientras solo haya España y Portugal */
+  function uclOn(){return CTRY.length<2||CTRY.every(function(c){return c.f==='ES'||c.f==='PT';});}
+  function ptClubes(){var out=[];CTRY.forEach(function(c,ci){if(c.f==='PT')out=clubsOf(ci)[0]||[];});return out;}
   function uclPais(){for(var i=0;i<CTRY.length;i++)if(CTRY[i].f==='ES')return i;return 0;}
   /* grupos reales de la primera temporada */
   var UCL_G1=[["Barça A","FC Semey","Futsal Minerva","Futsal Klub Lučenec"],["RSC Anderlecht","Kairat Almaty","TFK Beitar","United Galati"],["Sporting CP","Stalitsa Minsk","MNK Olmissum","Étoile Lavalloise"],["SL Benfica","FC HIT Kyiv","ElPozo Murcia Costa Cálida","Tigers Roermond"],["Piast Gliwice","Buba Mara","Araz-Naxçivan","Ujpest"],["Kauno Žalgiris","Unisport","Differdange","Doukas"],["L84 Torino","Luxol St. Andrews","Mad Max","Hjørring"],["SC Athletic Futsal","Chrudim","KMF Loznica-Grad 2018","Athletic Club Graz"]];
@@ -11072,6 +11077,13 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       /* ronda preliminar: entran directos el campeón vigente, los españoles y los mejores extranjeros hasta 8 */
       var dir=[],principal=UCL_CLUBES.map(function(c){return c[0];}).filter(function(n){return !UCL_PRE.some(function(c){return c[0]===n;});}).concat(['Chrudim']).sort(porGrl); /* Chrudim: la plaza de Chequia */
       var uso={},cap=24-es.length;
+      /* Portugal: campeón de los playoffs y subcampeón o líder, según su liga */
+      var pt=ptClubes(),pi=-1;CTRY.forEach(function(c,ci){if(c.f==='PT')pi=ci;});
+      if(pt.length){
+        var ptq=[];[sv&&sv.champ&&sv.champ[pi]&&sv.champ[pi].liga].concat((sv&&sv.euPos&&sv.euPos[pi])||[],pt.slice().sort(function(a,b){return b.avg-a.avg;}).map(function(c){return c.name;}))
+          .forEach(function(n){if(ptq.length<2&&n&&X[n]&&X[n].flag==='PT'&&ptq.indexOf(n)<0)ptq.push(n);});
+        principal=ptq.concat(principal.filter(function(n){return X[n].flag!=='PT';}));
+      }
       if(vig&&X[vig]){dir.push(vig);uso[X[vig].flag]=1;}
       /* cada liga mete solo las plazas que le toca; las ligas fuera del ranking (o sin plaza) van a la preliminar */
       UCL_CUOTA.forEach(function(q){principal.forEach(function(n){if(dir.length<cap&&X[n].flag===q[0]&&dir.indexOf(n)<0&&(uso[q[0]]||0)<q[1]){dir.push(n);uso[q[0]]=(uso[q[0]]||0)+1;}});});
@@ -11174,7 +11186,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   }
   function euro(){
     /* con un solo país no hay competiciones europeas (llegan en la fase 6) */
-    if(CTRY.length<2)return uclEuro();
+    if(uclOn())return uclEuro();
     var sv=(S.slot>=0&&saves[S.slot])||null,se=(sv&&sv.season)||'2026/27',me=(S.career&&!S.career.nat)?S.career.name:'',
         res=me?curRes():[],key=S.slot+'|'+se+'|'+me+'|'+res.length;
     if(S._eu&&S._euK===key&&S._euSv===sv)return S._eu;
@@ -11348,14 +11360,14 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       $('clasBody').innerHTML=h;$('clasBody').scrollTop=top;return;
     }
     if(W.view==='ucl'){
-      var EU=euro(),wk2=S.week||1,ek=CTRY.length>1&&/^(cc|ec|sc)$/.test(W.tab||'')?W.tab:'cl',en=euroNames(),
+      var EU=euro(),wk2=S.week||1,ek=!uclOn()&&/^(cc|ec|sc)$/.test(W.tab||'')?W.tab:'cl',en=euroNames(),
         PG=ek==='cl'&&EU.cl.PG,
         sub=ek==='sc'?'eli':(W.sub||(wk2>18?'eli':PG&&wk2<=7?'pre':'cla'));
       if(sub==='pre'&&!PG)sub='cla';
       function bt(attr,v,txt,on){return '<button '+attr+'="'+v+'" style="border:0;border-radius:4px;padding:8px 16px;font-size:16px;font-weight:700;color:#fff;cursor:pointer;background:'+(on?'#2b3fa8':'rgba(255,255,255,.16)')+'">'+esc(txt)+'</button>';}
       $('cdv').style.display='none';
       $('tmHead').innerHTML='<div class="cr"><div style="position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff">'+(compImg(en[ek])||trofeo(en[ek]))+'</div></div><div class="nm">'+en[ek]+'</div>';
-      h='<div style="display:flex;gap:8px;margin-bottom:10px;overflow-x:auto;white-space:nowrap">'+(CTRY.length<2?['cl']:['cl','cc','ec','sc']).map(function(k){return bt('data-wlt',k,en[k],k===ek);}).join('')+'</div>';
+      h='<div style="display:flex;gap:8px;margin-bottom:10px;overflow-x:auto;white-space:nowrap">'+(uclOn()?['cl']:['cl','cc','ec','sc']).map(function(k){return bt('data-wlt',k,en[k],k===ek);}).join('')+'</div>';
       if(ek!=='sc'){
         var VS=(PG?['pre']:[]).concat(['cla','eli']),vi=VS.indexOf(sub),
           ar2=function(to,ch,ok){return '<button data-wls="'+to+'" style="border:0;background:rgba(255,255,255,.16);color:#fff;width:46px;height:40px;border-radius:4px;font-size:24px;font-weight:700;cursor:pointer;opacity:'+(ok?1:.3)+'">'+ch+'</button>';};
@@ -11373,7 +11385,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
           ['J','G','E','P','GF','GC','+/-','PTS'].forEach(function(c,i){h+='<span class="zv" style="left:'+cols[i]+'px">'+c+'</span>';});
           h+='</div>';
           gtab(gr,wk2).forEach(function(r,i){
-            var v=[r.j,r.g,r.e,r.p,r.gf,r.gc,r.gf-r.gc,r.pts],col=i<(pre||CTRY.length<2?1:2)?'#8686d0':'#8a8a99';
+            var v=[r.j,r.g,r.e,r.p,r.gf,r.gc,r.gf-r.gc,r.pts],col=i<(pre||uclOn()?1:2)?'#8686d0':'#8a8a99';
             h+='<div class="zr'+((S.career&&r.t.name===S.career.name)?' me':'')+'" data-tm="'+esc(r.t.name)+'" style="cursor:pointer"><i class="zn" style="background:'+col+'"></i><div class="zb"></div><span style="left:40px;width:40px;margin-left:-20px">'+(i+1)+'</span><span class="zk">'+crestOf(r.t,32)+'</span><span class="zt">'+esc(abr(r.t.name))+'</span>';
             v.forEach(function(x,k){h+='<span class="zv" style="left:'+cols[k]+'px;'+(k===7?'font-weight:700':'')+'">'+x+'</span>';});
             h+='</div>';
@@ -11421,6 +11433,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var cl=findClubByName(r.getAttribute('data-tm'));
     if(cl&&cl.sq){S.rival=1;S.viewClub=1;openTeam(cl);}else toast('Este equipo no tiene ficha');
   });
+  function reglasDe(t){var cy=CTRY[t.ci!=null?t.ci:S.country];return (cy&&cy.rules&&cy.rules[t.d])||{};}
+  function esPO(t){return esApCl(t)||!!reglasDe(t).playoffs;}
   /* ===== Apertura y Clausura (reglas.torneos = 'apertura-clausura') ===== */
   function esApCl(t){var cy=CTRY[t.ci!=null?t.ci:S.country],r=cy&&cy.rules&&cy.rules[t.d];return !!(r&&r.torneos==='apertura-clausura');}
   /* ph: 'A' primera vuelta, 'C' segunda, 'T' acumulada */
@@ -11449,7 +11463,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   /* Orden: campeones de Apertura y Clausura, subcampeones y, hasta 8, la acumulada. Entre iguales decide la acumulada. */
   function poSembrados(t){
     var w0=S.week,A,T;S.week=999;
-    try{A=tableFase(t,'A');T=tableFase(t,'T');}finally{S.week=w0;}
+    try{A=esApCl(t)?tableFase(t,'A'):[];T=tableFase(t,'T');}finally{S.week=w0;}
     var dentro={},n=0;
     A.slice(0,2).concat(T).forEach(function(r){if(n<8&&!dentro[r.t.name]){dentro[r.t.name]=1;n++;}});
     /* el cuadro se siembra por la tabla acumulada */
@@ -11461,10 +11475,11 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(seeds.length<8)return {seeds:seeds,rondas:rondas,champ:null};
     var cur=[[0,7],[3,4],[1,6],[2,5]].map(function(p){return [seeds[p[0]],seeds[p[1]]];});
     ['Cuartos de final','Semifinales','Final'].every(function(nom,k){
+      var need=(k===2&&reglasDe(t).playoffs&&reglasDe(t).playoffs.final_al_mejor_de===5)?3:2;
       var series=cur.map(function(p){
         var a=p[0],b=p[1],mine=a.name===t.name||b.name===t.name,s={a:a,b:b,ga:0,gb:0,g:[],win:null},i;
-        for(i=0;i<3&&s.ga<2&&s.gb<2;i++){
-          var hm=i===1?b:a,aw=i===1?a:b,w=PW+k*2+(i>1?1:0),n='Playoff por el título - '+nom+' (partido '+(i+1)+')',m={h:hm,a:aw,w:w,n:n,gh:null,ga:null,win:null};
+        for(i=0;i<need*2-1&&s.ga<need&&s.gb<need;i++){
+          var hm=i%2?b:a,aw=i%2?a:b,w=PW+k*2+(need===3?Math.floor(i/2):(i>1?1:0)),n='Playoff por el título - '+nom+' (partido '+(i+1)+')',m={h:hm,a:aw,w:w,n:n,gh:null,ga:null,win:null};
           s.g.push(m);
           if(mine){
             var q=res.filter(function(r){return r.n===n&&((r.h===hm.name&&r.a===aw.name)||(r.h===aw.name&&r.a===hm.name));})[0];
@@ -11476,7 +11491,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
           }
           if(m.win===a||m.win.name===a.name)s.ga++;else s.gb++;
         }
-        if(s.ga===2)s.win=a;else if(s.gb===2)s.win=b;
+        if(s.ga===need)s.win=a;else if(s.gb===need)s.win=b;
         return s;
       });
       rondas.push({n:nom,series:series});
@@ -13272,7 +13287,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       lg[ci]=mem;if(T[0]&&T[0].length)ep[ci]=T[0].slice();
       if(T[0]&&T[0][0]&&wcups(ci).some(function(n){return /^supercopa/i.test(n);})){
         var cf=cupFin(ci);champ[ci]={liga:T[0][0],copa:cf.win,copaSub:cf.lose};
-        if(S.career&&S.career.ci===ci&&S.career.d===0&&esApCl(S.career)){var pf=playoffRun(S.career).champ;if(pf)champ[ci].liga=pf.name;}
+        if(S.career&&S.career.ci===ci&&S.career.d===0&&esPO(S.career)){var pf=playoffRun(S.career).champ;if(pf)champ[ci].liga=pf.name;}
         if(copaSala(ci)){
           /* Supercopa: playoffs, Apertura, Clausura y Copa; los huecos, por la acumulada */
           var d0=clubsOf(ci)[0],yoC=S.career&&d0.filter(function(x){return x.name===S.career.name;})[0],cl=null,wS=S.week,cuatro=[];
@@ -13424,7 +13439,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   }
   function resPais(ci,se){
     var cy=CTRY[ci],D=clubsOf(ci),mio=S.career.ci===ci,out=[],d;
-    for(d=0;d<cy.d;d++){if(!D[d]||D[d].length<4)continue;var T=lgTable(ci,d),w1=T[0];if(mio&&d===0&&esApCl(S.career)){var pc=playoffRun(S.career).champ;if(pc)w1=pc.name;}if(w1)out.push([D[d][0].div||(d+1)+'ª División',w1]);}
+    for(d=0;d<cy.d;d++){if(!D[d]||D[d].length<4)continue;var T=lgTable(ci,d),w1=T[0];if(mio&&d===0&&esPO(S.career)){var pc=playoffRun(S.career).champ;if(pc)w1=pc.name;}if(w1)out.push([D[d][0].div||(d+1)+'ª División',w1]);}
     function add(nm,fn){
       if(out.some(function(x){return x[0]===nm;}))return;
       var w=null;try{w=(mio&&resGanaTu(nm,se))||fn();}catch(e){console.error(e);}
@@ -13893,7 +13908,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(sv.euRec===season)return;
     sv.euRec=season;
     var E=euro(),c=S.career,add=[];
-    if(CTRY.length>1)cierreCoef(sv,E);
+    if(!uclOn())cierreCoef(sv,E);
     [['cl',euroNames().cl],['cc',euroNames().cc],['ec',euroNames().ec]].forEach(function(x){
       var ult=E[x[0]].KO[E[x[0]].KO.length-1],fin=ult&&ult.m[0];
       if(fin&&fin.w.name===c.name&&!(S.carTit||[]).some(function(q){return q.c===x[1]&&q.a===season&&q.d===c.name;}))add.push({c:x[1],a:season,n:'Campeón',d:c.name});
@@ -13940,11 +13955,11 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       if(/ - Final$/.test(f.n)&&gf>ga){won=true;name=euroNames()[f.eu];}
     }else if(/^Playoff por el título - Final/.test(f.n||'')){
       var pc=playoffRun(c).champ;if(pc&&pc.name===c.name){won=true;name=c.div||'Primera División';}
-    }else if(f.c==='liga'&&f.r!=null&&esApCl(c)){
+    }else if(f.c==='liga'&&f.r!=null&&esPO(c)){
       /* Apertura: última jornada de la 1.ª vuelta; Clausura: última de la 2.ª. Campeón = 1.º de esa fase */
       var sc2=schedOf(c),ph2=f.r===sc2.length/2-1?'A':f.r===sc2.length-1?'C':null;
       if(ph2){S._tbK=null;tableOf(c);var TT2=tableFase(c,ph2);if(TT2.length&&TT2[0].t.name===c.name){won=true;name=ph2==='A'?'Torneo Apertura':'Torneo Clausura';}}
-    }else if(f.c==='liga'&&f.r!=null&&!esApCl(c)){
+    }else if(f.c==='liga'&&f.r!=null&&!esPO(c)){
       var n=schedOf(c).length;
       if(f.r===n-1){var T=tableOf(c);if(T.length&&T[0].t.name===c.name){won=true;name=c.div||'Primera División';}}
     }else if(/ - Final$/.test(f.n||'')&&/^c[1-9]/.test(cupKey(f.n,S.country)||'')){
@@ -13974,7 +13989,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   var EUPREM={cl:[2.8,.9,11,12.5,15,18.5],cc:[.6,.2,2,2.5,4,7],ec:[.45,.15,1,1.5,2.5,4]};
   function euroPremio(f,M){
     var sv=S.slot>=0&&saves[S.slot],c=S.career;if(!sv||!c||!f||!f.eu)return;
-    if(CTRY.length<2){uclPremio(f,M);return;}
+    if(uclOn()){uclPremio(f,M);return;}
     /* escalado: un club modesto cobra menos (presupuesto base 40M o mas = 100%, minimo 15%) */
     var k=Math.max(.15,Math.min(1,budgetOf(c)/(40*ESC_SALA)))/50,P=EUPREM[f.eu].map(function(v){return Math.round(v*k*1000)/1000;}),mine=M.h.name===c.name,d=(M.gh-M.ga)*(mine?1:-1),gan=d>0?P[0]:d===0?P[1]:0,pase=0,ron='',KO=euro()[f.eu].KO;
     function esta(i){return !!KO[i]&&KO[i].m.some(function(m){return m.a.name===c.name||m.b.name===c.name;});}
@@ -14462,7 +14477,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   });
   function seasonLen(){var r=calOf(S.career||S.team)||[],m=0;r.forEach(function(x){if(x.w>m)m=x.w;});return m>4?m+1:38;}
   function loanEndW(n){var L=seasonLen(),base=Math.ceil((S.week||1)/L)*L;return base+(n-1)*L;}
-  function findClubByName(nm){var out=ACAD[nm]||(CTRY.length<2&&uclClubes()[nm])||null;for(var ci=0;ci<CTRY.length&&!out;ci++)clubsOf(ci).forEach(function(div){div.forEach(function(t){if(!out&&t.name===nm)out=t;});});return out;}
+  function findClubByName(nm){var out=ACAD[nm]||(uclOn()&&uclClubes()[nm])||null;for(var ci=0;ci<CTRY.length&&!out;ci++)clubsOf(ci).forEach(function(div){div.forEach(function(t){if(!out&&t.name===nm)out=t;});});return out;}
   function checkLoans(){
     if(S.slot<0||!saves[S.slot])return;
     var sv=saves[S.slot],list=sv.bought||[],keep=[],own=S.career||S.team,back=[];

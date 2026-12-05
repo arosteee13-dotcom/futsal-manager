@@ -572,7 +572,7 @@ HIST += [{'nombre': n, 'logo': i, 'palmares': {'seg': k}} for n, i, k in (
 # campeones de Europa de fuera de España (solo Champions)
 UEFA = 'https://img.uefa.com/imgml/TP/teams/logos/240x240/%d.png'
 HIST += [{'nombre': n, 'logo': i if isinstance(i, str) else UEFA % i, 'palmares': {'ucl': k}} for n, i, k in (
-    ('Sporting CP',78223,2), ('Kairat Almaty',87652,2), ('SL Benfica',83886,1), ('Action 21 Charleroi','https://upload.wikimedia.org/wikipedia/en/5/54/Action_21_Charleroi.png',1),
+    ('Kairat Almaty',87652,2), ('Action 21 Charleroi','https://upload.wikimedia.org/wikipedia/en/5/54/Action_21_Charleroi.png',1),
     ('Dinamo Moscú','https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/MFK_Dynamo_Moskva_logo.svg/250px-MFK_Dynamo_Moskva_logo.svg.png',1), ('Sinara Ekaterimburgo','https://static.flashscore.com/res/image/data/2PeJHzjl-2PmY7PLN.png',1), ('Montesilvano','https://static.flashscore.com/res/image/data/AutJQPGG-OlwHzOy7.png',1), ('Gazprom-Ugra Yugorsk','https://img.sofascore.com/api/v1/team/37764/image',1))]
 
 
@@ -1763,10 +1763,35 @@ for nombre_div, lista in leer_divisiones():
 assert not TERCERA, list(TERCERA)[:5]
 print(sum(len(d['clubes']) for d in bajas), 'clubes en divisiones inferiores,', sum(1 for d in bajas for c in d['clubes'] if c.get('logo')), 'con logo')
 
+# Portugal: Liga Placard (plantillas autogeneradas por el juego)
+SOFA = 'https://img.sofascore.com/api/v1/team/%d/image'
+PT_CLUBES = [  # id, nombre, estadio, ciudad, aforo, color1, color2, presupuesto (M), GRL, sofascore
+ ('sporting','Sporting CP','Pavilhão João Rocha','Lisboa',3000,'#00843D','#FFFFFF',3.2,89,26270),
+ ('benfica','SL Benfica','Pavilhão Fidelidade','Lisboa',2400,'#D50032','#FFFFFF',3.0,88,26259),
+ ('braga','SC Braga','Arena Braga','Braga',1500,'#D50032','#FFFFFF',1.5,84,54239),
+ ('leoes','Leões Porto Salvo','Pavilhão dos Leões de Porto Salvo','Oeiras',700,'#004C97','#FFCD00',.9,81,54247),
+ ('fundao','AD Fundão','Pavilhão Municipal do Fundão','Fundão',1050,'#004C97','#FFFFFF',.65,79,26256),
+ ('electrico','Eléctrico FC','Pavilhão Gimnodesportivo de Ponte de Sor','Ponte de Sor',700,'#FFCD00','#101820',.6,79,298130),
+ ('zezere','SC Ferreira do Zêzere','Pavilhão Municipal de Ferreira do Zêzere','Ferreira do Zêzere',600,'#00843D','#FFFFFF',.5,77,398982),
+ ('portimonense','Portimonense SC','Pavilhão Gimnodesportivo de Portimão','Portimão',1000,'#FFFFFF','#101820',.45,76,327839),
+ ('rioave','Rio Ave FC','Pavilhão de Desportos de Vila do Conde','Vila do Conde',800,'#00843D','#FFFFFF',.45,76,44125),
+ ('vendanova','UP Venda Nova','Pavilhão Municipal da Venda Nova','Amadora',500,'#004C97','#FFFFFF',.35,74,394867),
+ ('famalicao','FC Famalicão','Pavilhão Municipal de Vila Nova de Famalicão','Famalicão',1000,'#004C97','#FFFFFF',.35,74,1115731),
+ ('torreense','SCU Torreense','Pavilhão Física Torres Vedras','Torres Vedras',800,'#004C97','#D50032',.35,74,394054)]
+PT_PAL = {'sporting': {'league':19,'cup':10,'sc':12,'ucl':2}, 'benfica': {'league':8,'cup':8,'sc':9,'ucl':1},
+          'fundao': {'cup':1}, 'braga': {'cup':1,'sc':1}}
+PORTUGAL = {'nombre': 'Portugal', 'codigo': 'PT', 'historicos': [],
+  'competiciones': [{'clave':'league','nombre':'Liga Placard'},{'clave':'cup','nombre':'Taça de Portugal'},{'clave':'sc','nombre':'Supertaça Cândido de Oliveira'}],
+  'divisiones': [{'nombre': 'Liga Placard', 'logo': None,
+    'reglas': {'playoffs': {'equipos': 8, 'al_mejor_de': 3, 'final_al_mejor_de': 5}, 'descensos': 2},
+    'clubes': [{'id': 'pt-'+i, 'nombre': n, 'estadio': e, 'ciudad': c, 'aforo': a, 'c1': c1, 'c2': c2, 'presupuesto': p,
+                'valoracion': v, 'logo': SOFA % sf, 'palmares': PT_PAL.get(i, {}), 'jugadores': []}
+               for i, n, e, c, a, c1, c2, p, v, sf in PT_CLUBES]}]}
+
 db = {'tipo': 'golazo-db', 'paises': [{'nombre': 'España', 'codigo': 'ES', 'historicos': HIST,
       'competiciones': [dict({'clave': k, 'nombre': n}, **({'logo': COMP_LOGOS[k]} if k in COMP_LOGOS else {})) for k, n in COMPS],
       'divisiones': [{'nombre': 'Primera División', 'clubes': clubes, 'reglas': REGLAS,
-      'logo': 'https://cdn.resfu.com/media/img/league_logos/primera-division-futbolsala.png?size=120x&lossy=1'}] + bajas}]}
+      'logo': 'https://cdn.resfu.com/media/img/league_logos/primera-division-futbolsala.png?size=120x&lossy=1'}] + bajas}, PORTUGAL]}
 for dv in db['paises'][0]['divisiones']:
     for c in dv['clubes']:
         if c['id'] in TITULOS_SEG: c['palmares'] = dict(c.get('palmares') or {}, seg=TITULOS_SEG[c['id']])
