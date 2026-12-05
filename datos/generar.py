@@ -551,15 +551,20 @@ COMP_LOGOS = {
  'sc': 'https://cdn.resfu.com/media/img/league_logos/rfef-super-copa-espa%C3%B1a-futbol-.png?size=120x&lossy=1',
 }
 def pal(*n): return {k: v for (k, _), v in zip(COMPS, n) if v}
-PALMARES = {'inter': pal(14,11,14,3,5), 'barca': pal(8,7,4,8,4), 'elpozo': pal(5,4,6,2,0,1), 'jimbee': pal(2,0,3),
+PALMARES = {'inter': pal(14,11,14,3,5), 'barca': pal(8,7,4,8,4), 'elpozo': pal(5,4,6,2,0,1), 'jimbee': pal(2,0,3,0,1),
             'jaen': pal(0,4), 'servigroup': pal(0,1), 'illes': pal(0,0,0,0,3,0,2)}
 for c in clubes:
     c['palmares'] = next((v for k, v in PALMARES.items() if c['id'].startswith(k)), {})
 # campeones desaparecidos
 HIST = [{'nombre': n, 'logo': escudo(i), 'palmares': p} for n, i, p in (
-    ('Playas de Castellón FS','hist-playas',pal(2,3,0,0,3)), ('CLM Talavera','hist-talavera',pal(2,1)),
+    ('Playas de Castellón FS','hist-playas',pal(2,3,0,0,2)), ('CLM Talavera','hist-talavera',pal(2,1)),
     ('Caja Segovia FS','hist-segovia',pal(1,3,3)), ('Marsanz Torrejón','hist-marsanz',pal(1,2)),
     ('Pinturas Lepanto Zaragoza','hist-lepanto',pal(1,1)), ('Maspalomas Sol de Europa','hist-maspalomas',pal(1,1)))]
+# campeones de Europa de fuera de España (solo Champions)
+UEFA = 'https://img.uefa.com/imgml/TP/teams/logos/240x240/%d.png'
+HIST += [{'nombre': n, 'logo': UEFA % i if i else None, 'palmares': {'ucl': k}} for n, i, k in (
+    ('Sporting CP',78223,2), ('Kairat Almaty',87652,2), ('SL Benfica',83886,1), ('Action 21 Charleroi',0,1),
+    ('Dinamo Moscú',0,1), ('Sinara Ekaterimburgo',0,1), ('Montesilvano',0,1), ('Gazprom-Ugra Yugorsk',0,1))]
 
 
 # ---- divisiones inferiores (Segunda, Segunda B y Tercera) ----

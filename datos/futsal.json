@@ -11,7 +11,7 @@
      "palmares": {
       "league": 2,
       "cup": 3,
-      "ucl": 3
+      "ucl": 2
      }
     },
     {
@@ -53,6 +53,62 @@
      "palmares": {
       "league": 1,
       "cup": 1
+     }
+    },
+    {
+     "nombre": "Sporting CP",
+     "logo": "https://img.uefa.com/imgml/TP/teams/logos/240x240/78223.png",
+     "palmares": {
+      "ucl": 2
+     }
+    },
+    {
+     "nombre": "Kairat Almaty",
+     "logo": "https://img.uefa.com/imgml/TP/teams/logos/240x240/87652.png",
+     "palmares": {
+      "ucl": 2
+     }
+    },
+    {
+     "nombre": "SL Benfica",
+     "logo": "https://img.uefa.com/imgml/TP/teams/logos/240x240/83886.png",
+     "palmares": {
+      "ucl": 1
+     }
+    },
+    {
+     "nombre": "Action 21 Charleroi",
+     "logo": null,
+     "palmares": {
+      "ucl": 1
+     }
+    },
+    {
+     "nombre": "Dinamo Moscú",
+     "logo": null,
+     "palmares": {
+      "ucl": 1
+     }
+    },
+    {
+     "nombre": "Sinara Ekaterimburgo",
+     "logo": null,
+     "palmares": {
+      "ucl": 1
+     }
+    },
+    {
+     "nombre": "Montesilvano",
+     "logo": null,
+     "palmares": {
+      "ucl": 1
+     }
+    },
+    {
+     "nombre": "Gazprom-Ugra Yugorsk",
+     "logo": null,
+     "palmares": {
+      "ucl": 1
      }
     }
    ],
@@ -7521,7 +7577,8 @@
        ],
        "palmares": {
         "league": 2,
-        "sc": 3
+        "sc": 3,
+        "ucl": 1
        }
       },
       {
@@ -20055,5 +20112,5 @@
    ]
   }
  ],
- "version": 1796463198
+ "version": 1796465193
 }
