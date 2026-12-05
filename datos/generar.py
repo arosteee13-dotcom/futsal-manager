@@ -464,6 +464,22 @@ def reales(texto):
                     'valor': int(val) / 1e6, 'sueldo': int(sue) / 1000, 'atributos': dict(zip(keys, map(int, atr.split())))})
     return out
 
+# zonas geográficas: 1 Norte/Galicia, 2 Noreste (Cataluña-Aragón-Navarra-País Vasco),
+# 3 Centro (Madrid-Castilla y León-Castilla-La Mancha-Extremadura), 4 Levante (Valencia-Murcia),
+# 5 Sur (Andalucía-Ceuta-Melilla), 6 Islas (Canarias-Baleares)
+ZONA_P = {
+ 'Illes Balears Palma Futsal':6,'Barça A':2,'Jaén Paraíso Interior FS':5,'O Parrulo Ferrol FS':1,
+ 'Inter JP Financial':3,'Sur Seeds El Ejido FS':5,'Quesos El Hidalgo Manzanares FS':3,
+ 'ElPozo Murcia Costa Cálida':4,'Servigroup Peñíscola':4,'Viña Albali Valdepeñas':3,
+ 'Jimbee Cartagena Costa Cálida':4,'Córdoba Patrimonio de la Humanidad':5,'Noia Portus Apostoli':1,
+ 'CA Osasuna Magna':2,'Catgas Energía A':2,'Wanapix':2,
+ 'Alzira FS':4,'Barça Atlétic':2,'Burela FS':1,'CD Avanza Jaén':5,'CD Leganés FS':3,
+ 'Ciudad de Móstoles FS':3,'ElPozo Ciudad de Murcia':4,'Entrerríos Zaragoza':2,'Gasifred Atlético':6,
+ 'Mataró Futsal':2,'Melistar Futsal':5,'Sala 5 Martorell':2,'Union África Ceutí':5,
+ 'Xerez Toyota Nimauto':5,'Zambu Pinatar':4,'C.F.S Ribera Navarra':2,
+}
+ZONA_2B = [1,2,2,3,5,6]                                   # grupos 1..6 de Segunda B
+ZONA_3A = [2,2,3,3,1,2,2,1,3,2,6,6,4,4,4,3,5,5,6,2,1,3,5]  # 23 grupos de Tercera
 usados, clubes = set(), []
 for cid, nombre, c1, c2, val, puntos in CLUBES:
     r = random.Random(cid)
@@ -485,7 +501,7 @@ for cid, nombre, c1, c2, val, puntos in CLUBES:
         j['posiciones'] = ['ALA', otra]
     jug = next((reales(t) for k, t in PLANTILLAS.items() if cid.startswith(k)), jug)
     clubes.append({'id': cid, 'nombre': nombre, 'nombre_corto': CORTOS[cid][0], 'corto': CORTOS[cid][1], 'c1': c1, 'c2': c2, 'valoracion': val,
-                   'puntos': puntos, 'logo': escudo(cid) or LOGOS.get(cid), 'estadio': PISTAS[cid][0], 'ciudad': PISTAS[cid][1], 'aforo': PISTAS[cid][2], **presupuesto(cid), **equipaciones(cid), 'jugadores': jug})
+                   'puntos': puntos, 'zona': ZONA_P.get(nombre, 1), 'logo': escudo(cid) or LOGOS.get(cid), 'estadio': PISTAS[cid][0], 'ciudad': PISTAS[cid][1], 'aforo': PISTAS[cid][2], **presupuesto(cid), **equipaciones(cid), 'jugadores': jug})
 
 # palmarés real (clave: títulos)
 COMPS = [('league','Primera División'),('cup','Copa de España'),('sc','Supercopa de España'),('kingcup','Copa del Rey'),
@@ -572,6 +588,14 @@ for nombre_div, lista in _DIV.divisiones():
             padre = next((c['id'] for c in clubes if c['nombre'] == FILIALES[nombre] or c['nombre_corto'] == FILIALES[nombre]), _slug(FILIALES[nombre]))
             fila['esFilialDe'] = padre
         filas.append(fila)
+    idx = len(bajas)
+    for f in filas:
+        if idx == 0:
+            f['zona'] = ZONA_P.get(f['nombre'], 3)
+        elif idx <= 6:
+            f['zona'] = ZONA_2B[idx-1]
+        else:
+            f['zona'] = ZONA_3A[min(len(ZONA_3A)-1, idx-7)]
     bajas.append({'nombre': nombre_div, 'clubes': filas, 'reglas': None, 'logo': LOGO_DIV.get(base)})
 print(sum(len(d['clubes']) for d in bajas), 'clubes en divisiones inferiores,', sum(1 for d in bajas for c in d['clubes'] if c.get('logo')), 'con logo')
 

@@ -102,6 +102,7 @@
        "c2": "#101820",
        "valoracion": 82,
        "puntos": 30,
+       "zona": 6,
        "logo": "https://cdn.resfu.com/img_data/equipos/3092.png?size=120x&lossy=1",
        "estadio": "Palau Municipal d'Esports Son Moix",
        "ciudad": "Palma de Mallorca",
@@ -769,6 +770,7 @@
        "c2": "#a50044",
        "valoracion": 82,
        "puntos": 23,
+       "zona": 2,
        "logo": "https://cdn.resfu.com/img_data/equipos/1041.png?size=120x&lossy=1",
        "estadio": "Palau Blaugrana",
        "ciudad": "Barcelona",
@@ -1357,6 +1359,7 @@
        "c2": "#0033a0",
        "valoracion": 78,
        "puntos": 22,
+       "zona": 5,
        "logo": "https://cdn.resfu.com/img_data/equipos/3219.png?size=120x&lossy=1",
        "estadio": "Palacio de Deportes Olivo Arena",
        "ciudad": "Jaén",
@@ -1968,6 +1971,7 @@
        "c2": "#00529f",
        "valoracion": 71,
        "puntos": 20,
+       "zona": 1,
        "logo": "https://cdn.resfu.com/img_data/equipos/3193.png?size=120x&lossy=1",
        "estadio": "Polideportivo Municipal de A Malata",
        "ciudad": "Ferrol",
@@ -2702,6 +2706,7 @@
        "c2": "#ffffff",
        "valoracion": 78,
        "puntos": 19,
+       "zona": 3,
        "logo": "https://cdn.resfu.com/img_data/equipos/3093.png?size=120x&lossy=1",
        "estadio": "Pabellón Municipal Jorge Garbajosa",
        "ciudad": "Torrejón de Ardoz",
@@ -3460,6 +3465,7 @@
        "c2": "#00205b",
        "valoracion": 70,
        "puntos": 16,
+       "zona": 5,
        "logo": "https://cdn.resfu.com/img_data/equipos/69694.png?size=120x&lossy=1",
        "estadio": "Pabellón Municipal de Deportes de El Ejido",
        "ciudad": "El Ejido",
@@ -4118,6 +4124,7 @@
        "c2": "#ffffff",
        "valoracion": 71,
        "puntos": 15,
+       "zona": 3,
        "logo": "https://cdn.resfu.com/img_data/equipos/5203.png?size=120x&lossy=1",
        "estadio": "Manzanares Arena",
        "ciudad": "Manzanares",
@@ -4891,6 +4898,7 @@
        "c2": "#ffffff",
        "valoracion": 79,
        "puntos": 14,
+       "zona": 4,
        "logo": "https://cdn.resfu.com/img_data/equipos/4146.png?size=120x&lossy=1",
        "estadio": "Palacio de los Deportes de Murcia",
        "ciudad": "Murcia",
@@ -5612,6 +5620,7 @@
        "c2": "#ffffff",
        "valoracion": 71,
        "puntos": 13,
+       "zona": 4,
        "logo": "https://cdn.resfu.com/img_data/equipos/5208.png?size=120x&lossy=1",
        "estadio": "Pabellón Municipal Juan Vizcarro",
        "ciudad": "Peñíscola",
@@ -6195,6 +6204,7 @@
        "c2": "#ffffff",
        "valoracion": 74,
        "puntos": 13,
+       "zona": 3,
        "logo": "https://cdn.resfu.com/img_data/equipos/22225.png?size=120x&lossy=1",
        "estadio": "Pabellón Municipal Virgen de la Cabeza",
        "ciudad": "Valdepeñas",
@@ -6839,6 +6849,7 @@
        "c2": "#ffffff",
        "valoracion": 80,
        "puntos": 13,
+       "zona": 4,
        "logo": "https://cdn.resfu.com/img_data/equipos/14228.png?size=120x&lossy=1",
        "estadio": "Palacio de los Deportes de Cartagena",
        "ciudad": "Cartagena",
@@ -7522,6 +7533,7 @@
        "c2": "#008b45",
        "valoracion": 70,
        "puntos": 8,
+       "zona": 5,
        "logo": "https://cdn.resfu.com/img_data/equipos/83478.png?size=120x&lossy=1",
        "estadio": "Palacio Municipal de Deportes Vista Alegre",
        "ciudad": "Córdoba",
@@ -8255,6 +8267,7 @@
        "c2": "#003da5",
        "valoracion": 68,
        "puntos": 7,
+       "zona": 1,
        "logo": "https://cdn.resfu.com/img_data/equipos/7970.png?size=120x&lossy=1",
        "estadio": "Pabellón Municipal Agustín Mourís",
        "ciudad": "Noia",
@@ -9065,6 +9078,7 @@
        "c2": "#d22630",
        "valoracion": 72,
        "puntos": 6,
+       "zona": 2,
        "logo": "https://cdn.resfu.com/img_data/equipos/2603.png?size=120x&lossy=1",
        "estadio": "Pabellón Anaitasuna",
        "ciudad": "Pamplona",
@@ -9685,6 +9699,7 @@
        "c2": "#0055a5",
        "valoracion": 67,
        "puntos": 5,
+       "zona": 2,
        "logo": "https://cdn.resfu.com/img_data/equipos/3082.png?size=120x&lossy=1",
        "estadio": "Pavelló Nou",
        "ciudad": "Santa Coloma de Gramenet",
@@ -10265,6 +10280,7 @@
        "c2": "#0033a0",
        "valoracion": 66,
        "puntos": 1,
+       "zona": 2,
        "logo": "https://cdn.resfu.com/img_data/equipos/3096.png?size=120x&lossy=1",
        "estadio": "Pabellón Siglo XXI",
        "ciudad": "Zaragoza",
@@ -11285,7 +11301,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/108903.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "barca-atletic",
@@ -11299,7 +11316,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/5172.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "barca-a"
+       "esFilialDe": "barca-a",
+       "zona": 2
       },
       {
        "id": "burela-fs",
@@ -11312,7 +11330,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/3094.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "cd-avanza-jaen",
@@ -11325,7 +11344,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/153125.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "cd-leganes-fs",
@@ -11338,7 +11358,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/5196.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "ciudad-de-mostoles-fs",
@@ -11351,7 +11372,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8038.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "elpozo-ciudad-de-murcia",
@@ -11365,7 +11387,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/3105.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "elpozo-murcia-costa-calida"
+       "esFilialDe": "elpozo-murcia-costa-calida",
+       "zona": 4
       },
       {
        "id": "entrerrios-zaragoza",
@@ -11378,7 +11401,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8008.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "gasifred-atletico",
@@ -11391,7 +11415,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/4160.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "mataro-futsal",
@@ -11404,7 +11429,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69596.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "melistar-futsal",
@@ -11417,7 +11443,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8369.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "sala-5-martorell",
@@ -11430,7 +11457,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/107592.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "union-africa-ceuti",
@@ -11443,7 +11471,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/11126.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "xerez-toyota-nimauto",
@@ -11456,7 +11485,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/41261.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "zambu-pinatar",
@@ -11469,7 +11499,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8222.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "c-f-s-ribera-navarra",
@@ -11482,7 +11513,8 @@
        "puntos": 0,
        "logo": "https://cdn-clientes.besoccerapps.com/lnfs/shields_futsal/png/17.png?size=120",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       }
      ],
      "reglas": null,
@@ -11502,7 +11534,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/142488.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "albense",
@@ -11515,7 +11548,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/4187.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "atletico-benavente-fs",
@@ -11528,7 +11562,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8172.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "cd-composala",
@@ -11541,7 +11576,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173095.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "cd-lugo-sala",
@@ -11554,7 +11590,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/142489.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "cd-tierno-galvan",
@@ -11567,7 +11604,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/54732.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "fs-salamanca",
@@ -11580,7 +11618,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/54731.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "guardo",
@@ -11593,7 +11632,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/22237.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "leis-pontevedra",
@@ -11606,7 +11646,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8443.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "noia-portus-b",
@@ -11620,7 +11661,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/142504.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "noia-portus-apostoli"
+       "esFilialDe": "noia-portus-apostoli",
+       "zona": 1
       },
       {
        "id": "o-esteo",
@@ -11633,7 +11675,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8337.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "racing-de-mieres",
@@ -11646,7 +11689,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/58222.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "ribeira-de-piquin",
@@ -11659,7 +11703,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8342.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "river-zamora-fs",
@@ -11672,7 +11717,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/142450.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "sd-xove",
@@ -11685,7 +11731,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8344.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "vilalba-fs",
@@ -11698,7 +11745,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69625.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       }
      ],
      "reglas": null,
@@ -11718,7 +11766,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/112526.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "antiguoko-ke",
@@ -11731,7 +11780,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/7662.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "cd-pinseque",
@@ -11744,7 +11794,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8014.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "cd-tafa-fs",
@@ -11757,7 +11808,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8158.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "coras-fs",
@@ -11770,7 +11822,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173096.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "emd-cadrete-forjas-casado",
@@ -11783,7 +11836,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/108714.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "entrerrios-automatizacion",
@@ -11797,7 +11851,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/30767.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "entrerrios-zaragoza"
+       "esFilialDe": "entrerrios-zaragoza",
+       "zona": 2
       },
       {
        "id": "ibararte-fs",
@@ -11810,7 +11865,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/22239.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "juv-del-circulo-catolico",
@@ -11823,7 +11879,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/103873.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "lauburu-ke-ibarra",
@@ -11836,7 +11893,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/3185.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "mondrate-cd",
@@ -11849,7 +11907,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/143428.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "otxartabe-cd",
@@ -11862,7 +11921,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/112053.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "rioja-sala",
@@ -11875,7 +11935,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/41239.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "sala-quinto-cd-futsal",
@@ -11888,7 +11949,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8184.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "tauste-fs",
@@ -11901,7 +11963,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8192.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "zierbena-cdf",
@@ -11914,7 +11977,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8016.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       }
      ],
      "reglas": null,
@@ -11934,7 +11998,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69615.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "ccr-castelldefels",
@@ -11947,7 +12012,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/30819.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "cfs-ibi",
@@ -11960,7 +12026,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/108209.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "canet-fs",
@@ -11973,7 +12040,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/3132.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "club-manresa-fs",
@@ -11986,7 +12054,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8031.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "colegio-el-pilar-valencia",
@@ -11999,7 +12068,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/144063.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "hospitalet-bellsport",
@@ -12012,7 +12082,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/3142.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "industrias-santa-coloma-b",
@@ -12026,7 +12097,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/112057.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "catgas-energia-a"
+       "esFilialDe": "catgas-energia-a",
+       "zona": 2
       },
       {
        "id": "la-nucia",
@@ -12039,7 +12111,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/108866.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "llevant-de-manacor-fs",
@@ -12052,7 +12125,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173100.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "natacio-sabadell",
@@ -12065,7 +12139,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69616.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "palma-futsal-b",
@@ -12079,7 +12154,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/164425.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "illes-balears-palma-futsal"
+       "esFilialDe": "illes-balears-palma-futsal",
+       "zona": 2
       },
       {
        "id": "picassent",
@@ -12092,7 +12168,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/52795.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "ripollet",
@@ -12105,7 +12182,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/3128.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "sant-joan-despi-cfs",
@@ -12118,7 +12196,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173101.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "ye-faky",
@@ -12131,7 +12210,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8259.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       }
      ],
      "reglas": null,
@@ -12151,7 +12231,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8095.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "athletic-mostoles",
@@ -12164,7 +12245,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/142430.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "bambatan-rena-fs",
@@ -12177,7 +12259,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/144628.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "bargas-cd",
@@ -12190,7 +12273,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/30742.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "cd-albacete-fs",
@@ -12203,7 +12287,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/108202.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "cd-el-valle",
@@ -12216,7 +12301,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/112058.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "cd-san-cristobal-nunez",
@@ -12229,7 +12315,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/151878.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "cdu-loeches-fs",
@@ -12242,7 +12329,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/1577.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "ciudad-de-torrejon",
@@ -12255,7 +12343,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/142440.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "cobisa-fs",
@@ -12268,7 +12357,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/30617.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "fs-el-alamo",
@@ -12281,7 +12371,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8108.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "fs-talavera",
@@ -12294,7 +12385,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/11122.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "grupo-lopez-bolanos",
@@ -12307,7 +12399,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/30828.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "inter-jp-financial-fs-b",
@@ -12321,7 +12414,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/103891.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "inter-jp-financial"
+       "esFilialDe": "inter-jp-financial",
+       "zona": 3
       },
       {
        "id": "sierra-san-vicente-fs",
@@ -12334,7 +12428,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/97505.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "union-tres-cantos",
@@ -12347,7 +12442,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/3174.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       }
      ],
      "reglas": null,
@@ -12367,7 +12463,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/22230.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "blanca-fs",
@@ -12380,7 +12477,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8231.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "bujalance-fs",
@@ -12393,7 +12491,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/4159.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "cdb-salvatierra",
@@ -12406,7 +12505,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173104.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "cfs-pinatar-b",
@@ -12420,7 +12520,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/112063.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "zambu-pinatar"
+       "esFilialDe": "zambu-pinatar",
+       "zona": 5
       },
       {
        "id": "crevillent-fs",
@@ -12433,7 +12534,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173105.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "dos-hermanas-fs",
@@ -12446,7 +12548,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/41346.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "granada-fs",
@@ -12459,7 +12562,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/139554.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "imperio-los-rosales-fs",
@@ -12472,7 +12576,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/168150.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "jimbee-cartagena-b",
@@ -12486,7 +12591,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/173103.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "jimbee-cartagena-costa-calida"
+       "esFilialDe": "jimbee-cartagena-costa-calida",
+       "zona": 5
       },
       {
        "id": "jumilla-fs",
@@ -12499,7 +12605,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/3112.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "malacitano-futsal",
@@ -12512,7 +12619,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/153127.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "moral-fs",
@@ -12526,7 +12634,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/139135.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "vina-albali-valdepenas"
+       "esFilialDe": "vina-albali-valdepenas",
+       "zona": 5
       },
       {
        "id": "nueva-era-melilla-fs",
@@ -12539,7 +12648,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/145099.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "sporting-fs-almeria",
@@ -12552,7 +12662,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/108909.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "virgili-de-cadiz",
@@ -12565,7 +12676,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69690.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       }
      ],
      "reglas": null,
@@ -12585,7 +12697,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8058.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "aguas-de-teror",
@@ -12598,7 +12711,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/5421.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "aguimes",
@@ -12611,7 +12725,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/3206.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "basilea-fs",
@@ -12624,7 +12739,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/153431.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "cd-salesianos-tenerife",
@@ -12637,7 +12753,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/111245.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "cfs-chinguaro",
@@ -12650,7 +12767,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/30966.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "cisneros",
@@ -12663,7 +12781,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/145286.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "fs-bugedo",
@@ -12676,7 +12795,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/121825.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "gran-canaria-fs",
@@ -12689,7 +12809,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/22224.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "juv-los-pinos",
@@ -12702,7 +12823,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/142525.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "la-salle-san-ildefonso",
@@ -12715,7 +12837,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/164449.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "las-cuevecitas",
@@ -12728,7 +12851,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8055.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "malta-97",
@@ -12741,7 +12865,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/4251.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "matanza-tenerife-fs",
@@ -12754,7 +12879,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8212.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "tenerife-iberia-toscal",
@@ -12767,7 +12893,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/89603.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       }
      ],
      "reglas": null,
@@ -12787,7 +12914,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69606.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "cefs-manlleu",
@@ -12800,7 +12928,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/92052.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "cefs-prosperitat",
@@ -12813,7 +12942,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/106329.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "cfs-arenys-de-munt",
@@ -12826,7 +12956,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8063.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "cfs-la-union-futsal",
@@ -12839,7 +12970,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8246.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "cn-caldes-fs",
@@ -12852,7 +12984,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69788.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "castellar-fs",
@@ -12865,7 +12998,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/152574.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "efs-palafolls",
@@ -12878,7 +13012,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/107222.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "escola-pia-sabadell",
@@ -12891,7 +13026,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/103881.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "mataro-b",
@@ -12905,7 +13041,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/41146.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "mataro-futsal"
+       "esFilialDe": "mataro-futsal",
+       "zona": 2
       },
       {
        "id": "montsant-fs",
@@ -12918,7 +13055,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69597.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "olimpic-floresta-fs",
@@ -12931,7 +13069,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173221.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "racing-pineda",
@@ -12944,7 +13083,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/30784.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "rubi-fs",
@@ -12957,7 +13097,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8376.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "sant-joan-de-vilassar",
@@ -12970,7 +13111,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/107584.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "sant-quirze-valles-fs",
@@ -12983,7 +13125,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/152573.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       }
      ],
      "reglas": null,
@@ -13003,7 +13146,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/41096.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "atletic-la-seu-d-urgell-fs",
@@ -13016,7 +13160,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173227.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "balaguer-comtat-d-urgell",
@@ -13029,7 +13174,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/41107.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "ce-barri-riera",
@@ -13042,7 +13188,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173224.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "enfaf",
@@ -13055,7 +13202,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/99535.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "eixample-diferoptics",
@@ -13068,7 +13216,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/41029.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "esparreguera-cfs",
@@ -13081,7 +13230,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8082.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "fs-castelldefels",
@@ -13094,7 +13244,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173226.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "fs-montbui",
@@ -13107,7 +13258,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173225.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "frederic-mistral",
@@ -13120,7 +13272,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/21999.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "futsal-lleida",
@@ -13133,7 +13286,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/107589.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "guixes-fibra-fs-solsona",
@@ -13146,7 +13300,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/139147.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "salou-fs",
@@ -13159,7 +13314,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8028.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "sant-sadurni",
@@ -13172,7 +13328,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/74935.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "tecnovit-alforja",
@@ -13185,7 +13342,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/22013.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "vilomara-fs",
@@ -13198,7 +13356,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/41205.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       }
      ],
      "reglas": null,
@@ -13218,7 +13377,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/139226.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "aranjuez-fs",
@@ -13231,7 +13391,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172704.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "arganda-futsal",
@@ -13244,7 +13405,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172699.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "atl-trabenco-zarzaquemada",
@@ -13257,7 +13419,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172700.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "cde-andres-segovia",
@@ -13270,7 +13433,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172698.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "cde-casco-antiguo",
@@ -13283,7 +13447,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8113.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "ciudad-villa-de-vallecas",
@@ -13296,7 +13461,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/142443.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "eurosisis",
@@ -13309,7 +13475,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172709.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "fs-diagonal",
@@ -13322,7 +13489,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/143458.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "futsala-villaverde",
@@ -13335,7 +13503,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/142431.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "la-villa-mostoles",
@@ -13348,7 +13517,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172705.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "pinar-alcorcon",
@@ -13361,7 +13531,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172701.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "rivas-futsal",
@@ -13374,7 +13545,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8099.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "simancas-fs",
@@ -13387,7 +13559,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/3173.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "sporting-las-aguilas",
@@ -13400,7 +13573,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172707.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "sporting-morata",
@@ -13413,7 +13587,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172702.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       }
      ],
      "reglas": null,
@@ -13433,7 +13608,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8045.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "ad-collado-villalba",
@@ -13446,7 +13622,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173002.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "ad-escurialense",
@@ -13459,7 +13636,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8110.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "agustiniano",
@@ -13472,7 +13650,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/152500.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "cd-el-valle-b",
@@ -13486,7 +13665,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/173001.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "cd-el-valle"
+       "esFilialDe": "cd-el-valle",
+       "zona": 3
       },
       {
        "id": "ciudad-de-torrejon-b",
@@ -13500,7 +13680,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/173005.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "ciudad-de-torrejon"
+       "esFilialDe": "ciudad-de-torrejon",
+       "zona": 3
       },
       {
        "id": "dehesa-villalba",
@@ -13513,7 +13694,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/142432.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "educa-play",
@@ -13526,7 +13708,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173003.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "fs-chamberi",
@@ -13539,7 +13722,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173000.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "fs-san-fernando",
@@ -13552,7 +13736,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173004.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "futsal-sanse",
@@ -13565,7 +13750,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/164924.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "lope-de-vega",
@@ -13578,7 +13764,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/142445.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "parque-norte-fs",
@@ -13591,7 +13778,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172999.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "san-lorenzo-abantos",
@@ -13604,7 +13792,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/152501.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "spinola-chamartin",
@@ -13617,7 +13806,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/142441.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "torrejon-sala-five-play",
@@ -13630,7 +13820,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/22227.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       }
      ],
      "reglas": null,
@@ -13650,7 +13841,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173206.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "amigos-soto-barco",
@@ -13663,7 +13855,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/58190.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "arenas-de-manzaneda",
@@ -13676,7 +13869,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69925.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "aviles-sport",
@@ -13689,7 +13883,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/58194.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "concejo-valdes-fs",
@@ -13702,7 +13897,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/58234.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "deportivo-laviana",
@@ -13715,7 +13911,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/58214.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "gijon-playas",
@@ -13728,7 +13925,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/58198.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "infiesto-fs-futsal",
@@ -13741,7 +13939,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8136.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "la-isla-de-siero-fs",
@@ -13754,7 +13953,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/58237.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "lugones-rangers",
@@ -13767,7 +13967,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/58266.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "rodiles-fs",
@@ -13780,7 +13981,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/153255.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "rompiente-fs",
@@ -13793,7 +13995,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/58204.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "salinas",
@@ -13806,7 +14009,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/58294.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "san-cucao-fs",
@@ -13819,7 +14023,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/138575.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "santa-cruz",
@@ -13832,7 +14037,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173213.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "txamon-oviedo",
@@ -13845,7 +14051,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/58210.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       }
      ],
      "reglas": null,
@@ -13865,7 +14072,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/140993.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "aguraingo-oriamendi",
@@ -13878,7 +14086,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172597.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "albardero-rivabellosa",
@@ -13891,7 +14100,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172602.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "aurrera-de-vitoria-fs",
@@ -13904,7 +14114,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/22240.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "beti-araba-d13-futsal",
@@ -13917,7 +14128,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172596.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "donipari-ke",
@@ -13930,7 +14142,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172599.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "eskoriatza",
@@ -13943,7 +14156,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/139150.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "gernikako-lagunak",
@@ -13956,7 +14170,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/143430.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "jarrilleros",
@@ -13969,7 +14184,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/143429.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "kukuyaga",
@@ -13982,7 +14198,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/121539.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "lauburu-ke-ibarra-b",
@@ -13996,7 +14213,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/3185.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "lauburu-ke-ibarra"
+       "esFilialDe": "lauburu-ke-ibarra",
+       "zona": 2
       },
       {
        "id": "mamarigako-fs",
@@ -14009,7 +14227,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172600.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "oiartzun-ke",
@@ -14022,7 +14241,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172601.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "santurtzi-fs",
@@ -14035,7 +14255,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8145.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "tolosala-afke",
@@ -14048,7 +14269,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/140995.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "ufs-usansolo",
@@ -14061,7 +14283,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172598.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       }
      ],
      "reglas": null,
@@ -14081,7 +14304,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/112526.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "aralar-mendi",
@@ -14094,7 +14318,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/142428.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "ardoi-fs",
@@ -14107,7 +14332,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173646.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "bf-taldea",
@@ -14120,7 +14346,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173643.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "cd-anaitasuna",
@@ -14133,7 +14360,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/142426.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "cd-xota-fs",
@@ -14146,7 +14374,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/escudos/medium/8159.jpg?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "cintruenigo-fs",
@@ -14159,7 +14388,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/142424.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "gazte-berriak-ansoain",
@@ -14172,7 +14402,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8161.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "ibararte-b-fs",
@@ -14186,7 +14417,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/142427.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "ibararte-fs"
+       "esFilialDe": "ibararte-fs",
+       "zona": 2
       },
       {
        "id": "mendialdea-ke",
@@ -14199,7 +14431,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173644.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "sd-alsasua",
@@ -14212,7 +14445,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173645.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "universidad-de-navarra-fs",
@@ -14225,7 +14459,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8160.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       }
      ],
      "reglas": null,
@@ -14245,7 +14480,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8397.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "alto-do-vento-fs",
@@ -14258,7 +14494,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173212.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "cidade-de-naron",
@@ -14271,7 +14508,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/7981.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "concello-de-begonte-fs",
@@ -14284,7 +14522,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/142490.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "gri-carballino-fs",
@@ -14297,7 +14536,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/108235.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "ies-coruxo",
@@ -14310,7 +14550,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/142500.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "lugo-sala-b",
@@ -14324,7 +14565,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/173210.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "cd-lugo-sala"
+       "esFilialDe": "cd-lugo-sala",
+       "zona": 1
       },
       {
        "id": "marin-futsal",
@@ -14337,7 +14579,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173207.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "os-meigallos-fs",
@@ -14350,7 +14593,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173211.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "outeiro-de-rei",
@@ -14363,7 +14607,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/142492.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "pazos-de-borben-fs",
@@ -14376,7 +14621,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8396.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "pecheches-fs",
@@ -14389,7 +14635,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173209.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "poio-fs",
@@ -14402,7 +14649,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173208.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "redondela-fs",
@@ -14415,7 +14663,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/153259.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "sala-ourense-2014",
@@ -14428,7 +14677,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/66496.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "sport-sala-culleredo-fs",
@@ -14441,7 +14691,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/108229.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       }
      ],
      "reglas": null,
@@ -14461,7 +14712,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/168202.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "cd-inter-sala",
@@ -14474,7 +14726,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172603.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "cd-ponfesala",
@@ -14487,7 +14740,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172604.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "cd-tres-columnas",
@@ -14500,7 +14754,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8177.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "fs-cuellar-cojalba-futsal",
@@ -14513,7 +14768,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8179.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "fs-salamanca-b",
@@ -14527,7 +14783,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/151879.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "fs-salamanca"
+       "esFilialDe": "fs-salamanca",
+       "zona": 3
       },
       {
        "id": "fs-valverde",
@@ -14540,7 +14797,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172606.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "la-baneza-fs",
@@ -14553,7 +14811,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/112014.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "racing-cuellar",
@@ -14566,7 +14825,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/55213.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "river-zamora-fs-b",
@@ -14580,7 +14840,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/172605.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "river-zamora-fs"
+       "esFilialDe": "river-zamora-fs",
+       "zona": 3
       },
       {
        "id": "tierra-castellana",
@@ -14593,7 +14854,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/108885.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "trepalio-leon-sala",
@@ -14606,7 +14868,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172607.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "union-arroyo-fs",
@@ -14619,7 +14882,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8178.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "valladolid-sport-sala",
@@ -14632,7 +14896,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172609.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "villaquilambre-fs",
@@ -14645,7 +14910,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172608.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "zarzuela-del-pinar",
@@ -14658,7 +14924,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/55204.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       }
      ],
      "reglas": null,
@@ -14678,7 +14945,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173253.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "ainzon",
@@ -14691,7 +14959,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/29579.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "boca-hijar",
@@ -14704,7 +14973,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/97501.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "borja-fs",
@@ -14717,7 +14987,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/139139.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "cd-muel-fs",
@@ -14730,7 +15001,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173254.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "cd-paniza-fs",
@@ -14743,7 +15015,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/153260.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "daroca",
@@ -14756,7 +15029,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/40926.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "el-burgo",
@@ -14769,7 +15043,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/40944.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "exea",
@@ -14782,7 +15057,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69644.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "fs-caspe",
@@ -14795,7 +15071,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69643.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "la-union-calatayud",
@@ -14808,7 +15085,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/30772.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "mancomunidad-altiplano",
@@ -14821,7 +15099,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/139136.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "pirineos-sagrado-corazon",
@@ -14834,7 +15113,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/97528.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "utebo-fs",
@@ -14847,7 +15127,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/139138.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "wanapix-sala-10-b",
@@ -14861,7 +15142,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/173252.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "wanapix"
+       "esFilialDe": "wanapix",
+       "zona": 2
       },
       {
        "id": "zafan",
@@ -14874,7 +15156,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/40966.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       }
      ],
      "reglas": null,
@@ -14894,7 +15177,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8201.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "cruce-de-arinaga",
@@ -14907,7 +15191,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/22249.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "gran-canaria-b",
@@ -14921,7 +15206,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/144591.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "gran-canaria-fs"
+       "esFilialDe": "gran-canaria-fs",
+       "zona": 6
       },
       {
        "id": "interisleta-gc",
@@ -14934,7 +15220,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173432.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "los-alares-fs",
@@ -14947,7 +15234,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173431.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "maspasala",
@@ -14960,7 +15248,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/142516.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "santidad-banot",
@@ -14973,7 +15262,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/142522.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "tinosa-adcr",
@@ -14986,7 +15276,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/138581.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "trican-lanzarote-fs",
@@ -14999,7 +15290,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/22248.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "ud-san-nicolas-fs",
@@ -15012,7 +15304,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173430.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "valsefutsal",
@@ -15025,7 +15318,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/142517.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       }
      ],
      "reglas": null,
@@ -15045,7 +15339,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173729.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "adeje-78",
@@ -15058,7 +15353,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/26929.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "bohemios-fs",
@@ -15071,7 +15367,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8219.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "cd-tijartava-tazacorte",
@@ -15084,7 +15381,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173732.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "cfs-costa-sur",
@@ -15097,7 +15395,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8215.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "china-igueste-fs",
@@ -15110,7 +15409,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/22245.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "fs-la-victoria",
@@ -15123,7 +15423,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/27469.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "las-cuevecitas-b",
@@ -15137,7 +15438,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/173728.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "las-cuevecitas"
+       "esFilialDe": "las-cuevecitas",
+       "zona": 6
       },
       {
        "id": "matanza-tenerife-b-fs",
@@ -15151,7 +15453,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/173735.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "matanza-tenerife-fs"
+       "esFilialDe": "matanza-tenerife-fs",
+       "zona": 6
       },
       {
        "id": "maxola-laguna",
@@ -15164,7 +15467,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173734.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "mensajero-fs",
@@ -15177,7 +15481,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173733.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "ronda-puerto-cruz",
@@ -15190,7 +15495,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/142526.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "sala-gomera",
@@ -15203,7 +15509,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173730.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "sprinters-fs",
@@ -15216,7 +15523,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173731.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "ud-norte",
@@ -15229,7 +15537,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173727.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       }
      ],
      "reglas": null,
@@ -15249,7 +15558,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8225.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "ad-alhama-fs",
@@ -15262,7 +15572,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/108710.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "aguilas-fc",
@@ -15275,7 +15586,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/144058.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "cd-archivel-fs",
@@ -15288,7 +15600,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172949.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "cd-campos",
@@ -15301,7 +15614,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/144059.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "cd-el-palmar-fs",
@@ -15314,7 +15628,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8232.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "cfs-capuchinos",
@@ -15327,7 +15642,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/5218.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "cieza-fs",
@@ -15340,7 +15656,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/108222.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "el-nino-de-mula",
@@ -15353,7 +15670,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/153263.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "el-puntarron-fs",
@@ -15366,7 +15684,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/112064.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "fs-librilla",
@@ -15379,7 +15698,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8223.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "fs-sangonera-la-verde",
@@ -15392,7 +15712,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/153261.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "futsal-mazarron",
@@ -15405,7 +15726,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172948.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "pr7-murcia-fs",
@@ -15418,7 +15740,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172952.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "patrulla-aguila-san-javier",
@@ -15431,7 +15754,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/144060.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "torre-pacheco-fs",
@@ -15444,7 +15768,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/97514.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       }
      ],
      "reglas": null,
@@ -15464,7 +15789,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173288.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "alboraya-fs",
@@ -15477,7 +15803,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8243.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "bisontes-castellon-fs",
@@ -15490,7 +15817,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/96993.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "cd-corbera-fs",
@@ -15503,7 +15831,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173289.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "cd-santa-ana",
@@ -15516,7 +15845,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/118896.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "cfs-atl-moncadense",
@@ -15529,7 +15859,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173286.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "cfs-navarti",
@@ -15542,7 +15873,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/83500.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "cfs-riba-roja",
@@ -15555,7 +15887,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69949.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "castillo-de-requena",
@@ -15568,7 +15901,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/116276.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "l-olleria-club-d-albaida",
@@ -15581,7 +15915,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69654.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "maristas-cullera",
@@ -15594,7 +15929,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69965.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "maristas-valencia",
@@ -15607,7 +15943,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69653.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "mislata-fs",
@@ -15620,7 +15957,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8242.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "peniscola-fs-b",
@@ -15634,7 +15972,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/173287.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "servigroup-peniscola"
+       "esFilialDe": "servigroup-peniscola",
+       "zona": 4
       },
       {
        "id": "pucol",
@@ -15647,7 +15986,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/52814.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "segorbe",
@@ -15660,7 +16000,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/103876.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "tavernes-blanques",
@@ -15673,7 +16014,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69964.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       }
      ],
      "reglas": null,
@@ -15693,7 +16035,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/52853.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "cfs-horadada",
@@ -15706,7 +16049,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69663.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "calpe-fs",
@@ -15719,7 +16063,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69666.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "castalla",
@@ -15732,7 +16077,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/52821.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "club-cerramientos-abatibles",
@@ -15745,7 +16091,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173290.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "elche-2012",
@@ -15758,7 +16105,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173292.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "fs-callosa",
@@ -15771,7 +16119,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8250.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "l-alfas-del-pi-fs",
@@ -15784,7 +16133,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8253.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "novelda-cf",
@@ -15797,7 +16147,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173293.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "nueva-elda",
@@ -15810,7 +16161,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69665.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "orihuela-fs",
@@ -15823,7 +16175,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173291.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "petrer",
@@ -15836,7 +16189,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/52852.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "rc-dinamita-albatera",
@@ -15849,7 +16203,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69662.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "san-vicente-hercules-fs",
@@ -15862,7 +16217,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/52826.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       },
       {
        "id": "serelles-alcoy",
@@ -15875,7 +16231,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69664.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 4
       }
      ],
      "reglas": null,
@@ -15895,7 +16252,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173215.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "cd-toledo-fs",
@@ -15908,7 +16266,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173219.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "cfs-minaya",
@@ -15921,7 +16280,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/30738.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "ciudad-de-guadalajara",
@@ -15934,7 +16294,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/103874.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "daimiel-fs",
@@ -15947,7 +16308,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173214.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "emd-sacedon",
@@ -15960,7 +16322,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69678.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "euroarmavi-villacanas",
@@ -15973,7 +16336,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/30631.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "fs-menasalbas",
@@ -15986,7 +16350,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/3161.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "fs-olias-del-rey",
@@ -15999,7 +16364,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/108208.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "fs-santa-cruz",
@@ -16012,7 +16378,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173213.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "fs-vivocuenca",
@@ -16025,7 +16392,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/139130.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "futsal-villarrobledo",
@@ -16038,7 +16406,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69872.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "infantes",
@@ -16051,7 +16420,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69672.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "la-celestina",
@@ -16064,7 +16434,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/30618.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "udaf-albacete",
@@ -16077,7 +16448,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/139131.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "vina-albali-valdepenas-b",
@@ -16091,7 +16463,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/139133.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "vina-albali-valdepenas"
+       "esFilialDe": "vina-albali-valdepenas",
+       "zona": 3
       }
      ],
      "reglas": null,
@@ -16111,7 +16484,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/4239.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "apaga-y-vamonos",
@@ -16124,7 +16498,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/41311.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "cd-benalup-fs",
@@ -16137,7 +16512,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/77574.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "cd-deporte-y-ocio",
@@ -16150,7 +16526,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/144584.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "cd-olimpic-de-triana-fs",
@@ -16163,7 +16540,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8286.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "cd-villalba-fs",
@@ -16176,7 +16554,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8281.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "circ-mercantil-e-industria",
@@ -16189,7 +16568,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/41353.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "cadiz-futsal",
@@ -16202,7 +16582,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172956.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "cordoba-patrimonio-b",
@@ -16216,7 +16597,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/144585.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "cordoba-patrimonio-de-la-humanidad"
+       "esFilialDe": "cordoba-patrimonio-de-la-humanidad",
+       "zona": 5
       },
       {
        "id": "decorseneca-cd",
@@ -16229,7 +16611,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/139951.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "hamar-cd",
@@ -16242,7 +16625,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172955.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "isleno",
@@ -16255,7 +16639,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/30848.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "la-palma-fs",
@@ -16268,7 +16653,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69691.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "santaella-2010-fs",
@@ -16281,7 +16667,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/22231.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "ud-alchoyano-fs",
@@ -16294,7 +16681,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8287.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "ud-los-amigos",
@@ -16307,7 +16695,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172954.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       }
      ],
      "reglas": null,
@@ -16327,7 +16716,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/112999.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "albolote",
@@ -16340,7 +16730,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/160205.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "algarinejo-2012-fs",
@@ -16353,7 +16744,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8002.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "at-torre-del-mar-fs",
@@ -16366,7 +16758,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172961.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "avanza-jaen-fs-b",
@@ -16380,7 +16773,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/172962.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "cd-avanza-jaen"
+       "esFilialDe": "cd-avanza-jaen",
+       "zona": 5
       },
       {
        "id": "boca-juniors-fs-priego",
@@ -16393,7 +16787,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/95433.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "cd-vicar",
@@ -16406,7 +16801,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/7998.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "chirivel-fs",
@@ -16419,7 +16815,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172964.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "dama-de-baza-bm",
@@ -16432,7 +16829,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/77559.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "futsal-archidona",
@@ -16445,7 +16843,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172963.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "gamarra-fs",
@@ -16458,7 +16857,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172960.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "granada-fs-b",
@@ -16472,7 +16872,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/172959.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "granada-fs"
+       "esFilialDe": "granada-fs",
+       "zona": 5
       },
       {
        "id": "mancha-real-fs",
@@ -16485,7 +16886,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8294.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "poli-ejido",
@@ -16498,7 +16900,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/144586.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "torremolinos-fs",
@@ -16511,7 +16914,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8306.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "ud-coinena-fs",
@@ -16524,7 +16928,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/5221.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       }
      ],
      "reglas": null,
@@ -16544,7 +16949,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172613.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "alaro-fs",
@@ -16557,7 +16963,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8312.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "alcudia-futsal",
@@ -16570,7 +16977,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172611.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "cfs-joves-d-inca",
@@ -16583,7 +16991,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/105916.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "cfs-montesion",
@@ -16596,7 +17005,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8319.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "cse-juan-de-avila",
@@ -16609,7 +17019,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/153267.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "etb-calvia",
@@ -16622,7 +17033,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/108200.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "ibiza-fs",
@@ -16635,7 +17047,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/139123.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "inter-campos-fs",
@@ -16648,7 +17061,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172612.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "muro-fs",
@@ -16661,7 +17075,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/108197.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "racing-andratx-fs",
@@ -16674,7 +17089,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69911.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "sant-joan-ce",
@@ -16687,7 +17103,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/172614.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "son-ferrer-futsal",
@@ -16700,7 +17117,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/30813.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "son-oliva-fs",
@@ -16713,7 +17131,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/30025.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       },
       {
        "id": "urbanitzacions-grupo-osa",
@@ -16726,7 +17145,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/139124.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 6
       }
      ],
      "reglas": null,
@@ -16746,7 +17166,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8331.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "ad-quel",
@@ -16759,7 +17180,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/41244.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "aldea-fs",
@@ -16772,7 +17194,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/108196.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "camino-cienta",
@@ -16785,7 +17208,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/41245.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "cosmos-fs",
@@ -16798,7 +17222,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/41240.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "fs-albelda",
@@ -16811,7 +17236,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/30797.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "graccurris",
@@ -16824,7 +17250,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8323.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "nalda",
@@ -16837,7 +17264,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8334.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "rapid-de-murillo",
@@ -16850,7 +17278,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173627.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "sorzano",
@@ -16863,7 +17292,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/41241.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "soto-sala",
@@ -16876,7 +17306,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/142452.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "villa-de-entrena",
@@ -16889,7 +17320,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/29618.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "villa-de-ribafrecha",
@@ -16902,7 +17334,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/142451.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "villamediana",
@@ -16915,7 +17348,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173626.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       },
       {
        "id": "yague-fs",
@@ -16928,7 +17362,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173625.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 2
       }
      ],
      "reglas": null,
@@ -16948,7 +17383,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8389.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "ad-san-miguel-cobo-lely",
@@ -16961,7 +17397,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/28951.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "aislamientos-san-felices",
@@ -16974,7 +17411,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/40985.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "castro-urdiales",
@@ -16987,7 +17425,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/4182.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "el-minchon",
@@ -17000,7 +17439,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69724.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "fs-samano",
@@ -17013,7 +17453,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/78542.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "herrera-moderno",
@@ -17026,7 +17467,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/142454.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "la-folia",
@@ -17039,7 +17481,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/40986.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       },
       {
        "id": "montecio-fs",
@@ -17052,7 +17495,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173623.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 1
       }
      ],
      "reglas": null,
@@ -17072,7 +17516,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69583.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "ad-el-cruce-torrecillas-fs",
@@ -17085,7 +17530,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8361.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "ad-granja-fs",
@@ -17098,7 +17544,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/99441.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "ad-madronera",
@@ -17111,7 +17558,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8360.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "albroksa-fs",
@@ -17124,7 +17572,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173007.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "arroyo-fs",
@@ -17137,7 +17586,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/173006.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "burguillos-del-cerro",
@@ -17150,7 +17600,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/99442.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "cd-alfar-salvatierra",
@@ -17163,7 +17614,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/153268.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "caceres-universidad",
@@ -17176,7 +17628,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/103889.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "ciudad-villanueva-fresno",
@@ -17189,7 +17642,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/41234.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "ciudad-de-almendralejo",
@@ -17202,7 +17656,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69579.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "colegio-san-jose",
@@ -17215,7 +17670,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/80399.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "ef-jarandilla",
@@ -17228,7 +17684,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/108689.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "ef-tarayuela",
@@ -17241,7 +17698,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/30829.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "jerez-futsal",
@@ -17254,7 +17712,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/41229.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       },
       {
        "id": "navalmoral-fs",
@@ -17267,7 +17726,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/5204.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 3
       }
      ],
      "reglas": null,
@@ -17287,7 +17747,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/escudos/medium/175770.jpg?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "boomerang",
@@ -17300,7 +17761,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/142633.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "club-atletico-mediterraneo",
@@ -17313,7 +17775,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/escudos/medium/175769.jpg?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "hermandad-melillense",
@@ -17326,7 +17789,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/escudos/medium/175768.jpg?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "imperio-melilla-fs",
@@ -17339,7 +17803,8 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/escudos/medium/175767.jpg?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {}
+       "palmares": {},
+       "zona": 5
       },
       {
        "id": "melistar-futsal-b",
@@ -17353,7 +17818,8 @@
        "logo": "https://cdn.resfu.com/img_data/equipos/142635.png?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "melistar-futsal"
+       "esFilialDe": "melistar-futsal",
+       "zona": 5
       },
       {
        "id": "nueva-era-melilla-fs-b",
@@ -17367,7 +17833,8 @@
        "logo": "https://cdn.resfu.com/img_data/escudos/medium/175766.jpg?size=120x&lossy=1",
        "jugadores": [],
        "palmares": {},
-       "esFilialDe": "nueva-era-melilla-fs"
+       "esFilialDe": "nueva-era-melilla-fs",
+       "zona": 5
       }
      ],
      "reglas": null,
@@ -17376,5 +17843,5 @@
    ]
   }
  ],
- "version": 1796459899
+ "version": 1796460386
 }
