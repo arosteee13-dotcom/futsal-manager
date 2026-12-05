@@ -566,6 +566,15 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 #ctl .cf{position:absolute;top:-24px;opacity:0;animation:cFall linear both}
 @keyframes cFall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:1;transform:translateY(660px) rotate(720deg)}}
 
+/* Contratos (Equipo) */
+#ctr{background:linear-gradient(#0a0a3c 0%,#0c0c52 70%,#16167a 100%)}
+#ctrBody{position:absolute;left:347px;top:128px;width:596px;height:457px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;color:#fff;padding:12px 0 30px}
+#ctrBody::-webkit-scrollbar{width:0}
+#ctrBody .sb{font-size:17px;margin:0 0 12px}
+#ctrBody .stb .rw{cursor:default}
+#ctrBody [data-ren]{left:516px;top:5px;width:72px;line-height:22px;text-align:center;border-radius:4px;font-size:15px;cursor:pointer;background:#2a8f4a;color:#fff}
+#ctrBody [data-ren].no{background:#666}
+
 /* Transferencias salientes */
 #hdr.blue.hbk #hbBack{display:flex!important;background:linear-gradient(90deg,#1a3a8f,#08134e)}
 #hdr.blue.hbk #hbCont{display:none!important}
@@ -1750,6 +1759,7 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 <section id="obj" class="screen sub"><div id="objBody"></div></section>
 <section id="hub" class="screen sub"><div id="hubBody"><div class="hg" id="hg"></div></div><div id="hubTabs"></div></section>
 <section id="sal" class="screen sub"><div id="salBody"></div></section>
+<section id="ctr" class="screen sub"><div id="ctrBody"></div></section>
 <section id="oj" class="screen sub"><div id="ojBody"></div></section>
 <section id="bus" class="screen sub"><div id="busBody"></div></section>
 <section id="busRes" class="screen sub"><div id="brBody"></div></section>
@@ -1803,6 +1813,8 @@ window.__AVS={v:3,c:{ATH:{"Unai Simón": {"piel": 1, "pelo": "corto", "colorPelo
 window.__avApply=function(db){var S=window.__AVS;(function w(o){if(!o||typeof o!=='object')return;var A=S.c[o.id];if(A&&o.jugadores)o.jugadores.forEach(function(p){if(A[p.nombre])p.avatar=JSON.parse(JSON.stringify(A[p.nombre]));});for(var k in o)w(o[k]);})(db);db.avsv=S.v;return db;};
 
 </script>
+<script>/* sueldo en miles: por debajo de 1.000 € se escribe en euros */
+window.salTx=function(v){return v<1?Math.round(v*1000)+' €':v+' mil €';};</script>
 <script>window.cedTag=function(p){return p&&p.ced?' <i title="Cedido por '+String(p.ced).replace(/[&<>"]/g,'')+'" style="display:inline-block;font:700 11px sans-serif;font-style:normal;background:#eab308;color:#1a1200;border-radius:4px;padding:1px 4px;vertical-align:middle">CED</i>':'';};</script>
 <script>
 /* ===== personajes.js ===== */
@@ -5849,6 +5861,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     rs:{gray:1,cont:1},
     ln:{gray:1,cont:1,contT:'JUGAR',skip:1,nobk:1},
     sal:{blue:1,hub:1,bk:1,bux:1,t:'Transferencias Salientes'},
+    ctr:{blue:1,hub:1,bk:1,bux:1,t:'Contratos'},
     oj:{blue:1,hub:1,bk:1,bux:1,t:'Cuerpo técnico'},
     bus:{blue:1,hub:1,bc:1,bux:1,cont:1,t:'Búsqueda de Jugadores'},
     busRes:{blue:1,hub:1,bk:1,bux:1,t:'Búsqueda de Jugadores'},
@@ -5934,6 +5947,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(id==='dirv')dirRender();
     if(id==='hub')setTimeout(dirCheck,450);
     if(id==='sal')renderSal(S.career||S.team);
+    if(id==='ctr')renderCtr();
     if(id==='oj')renderOj();
     if(id==='roles')renderRoles();
     if(id==='dors')renderDors();
@@ -6311,7 +6325,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       +K('nac',flagSVG(o.nac||'ES',34),'e_pf')
       +K('gr','<small>GRL</small><b id="edHG" style="color:'+edAc(+o.gr||0)+'">'+edEsc(o.gr)+'</b>','e_st')
       +K('pot','<small>POT</small><b style="color:'+edAc(r.pot)+'">'+r.pot+'</b>','e_st')+'</div>'
-      +'<div class="e_pr">'+C('edad','EDAD',o.nacido==null?'–':2026-o.nacido)+C('valor','VALOR',val+' M€')+C('sueldo','SUELDO',r.sueldo+' mil €')+C('pie','PIE',pie)+'</div>'
+      +'<div class="e_pr">'+C('edad','EDAD',o.nacido==null?'–':2026-o.nacido)+C('valor','VALOR',(r.valor>0&&r.valor<1?salTx(Math.round(r.valor*10000)/10):val+' M€'))+C('sueldo','SUELDO',salTx(r.sueldo))+C('pie','PIE',pie)+'</div>'
       +'<div class="e_pr">'+C('dorsal','DORSAL',o.dorsal?'#'+edEsc(o.dorsal):'–')+C('altura','ALTURA',o.altura?edEsc(o.altura)+' cm':'–')+C('peso','PESO',o.peso?edEsc(o.peso)+' kg':'–')+C('foto','FOTO',o.foto?'Sí':'–')+'</div>'
       +'<div class="e_pr at">'+['RIT','TIR','PAS','REG','DEF','FÍS'].map(A).join('')+'</div></div>';
   }
@@ -8036,7 +8050,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(c.getAttribute('data-hub')==='Cuerpo técnico'){S.ojHire=0;go('oj');return;}
     if(c.getAttribute('data-hub')==='Fichajes'&&c.textContent.indexOf('Llegadas')>=0){S.asgMode=0;S.repMode=0;go('bus');return;}
     if(c.getAttribute('data-hub')==='Liga'){S.wl=null;go('clas');return;}
-    if(c.getAttribute('data-hub')==='Contratos'){S.fromSal=1;go('sal');return;}
+    if(c.getAttribute('data-hub')==='Contratos'){S.fromSal=1;go('ctr');return;}
     if(c.getAttribute('data-hub')==='Dorsales'){go('dors');return;}
     if(c.getAttribute('data-hub')==='Entrenamiento'){go('ent');return;}
     if(c.getAttribute('data-hub')==='Cantera'){go('can');return;}
@@ -9812,7 +9826,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(c.getAttribute('data-hub')==='Cuerpo técnico'){S.ojHire=0;go('oj');return;}
     if(c.getAttribute('data-hub')==='Fichajes'&&c.textContent.indexOf('Llegadas')>=0){S.asgMode=0;S.repMode=0;go('bus');return;}
     if(c.getAttribute('data-hub')==='Liga'){S.wl=null;go('clas');return;}
-    if(c.getAttribute('data-hub')==='Contratos'){S.fromSal=1;go('sal');return;}
+    if(c.getAttribute('data-hub')==='Contratos'){S.fromSal=1;go('ctr');return;}
     if(c.getAttribute('data-hub')==='Dorsales'){go('dors');return;}
     if(c.getAttribute('data-hub')==='Entrenamiento'){go('ent');return;}
     if(c.getAttribute('data-hub')==='Cantera'){go('can');return;}
@@ -11827,24 +11841,28 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var c=contratoDe(p),f=p.edad<=23?1.3:p.edad<=29?1.15:p.edad<=32?1.05:.9;
     return {sal:Math.round(Math.max(ctrMia(p),c[1])*f*10)/10,anos:p.edad<=23?4:p.edad<=29?3:p.edad<=32?2:1};
   }
-  function ctrHtml(){
-    var sv=ctrSv();if(!sv)return '';
-    var y=ctrAno(sv),L=ctrMios().map(function(p){return {p:p,c:contratoDe(p)};}).sort(function(a,b){return a.c[0]-b.c[0]||b.p.ovr-a.p.ovr;});
-    var h='<h3>Contratos</h3><div class="sb">Quien acaba contrato y no renueva se va gratis al terminar la temporada.</div><div style="width:596px;max-height:300px;overflow-y:auto;margin-bottom:30px">';
-    L.forEach(function(x){
-      var q=x.c[0]-y+1,no=(sv.ctrNo||{})[x.p.nom]===sv.season;
-      h+='<div style="display:flex;align-items:center;gap:10px;padding:5px 8px;border-top:1px solid rgba(255,255,255,.15)"><span style="flex:1;overflow:hidden;white-space:nowrap">'+esc(x.p.nom)+' <small>'+posTx(x.p.pos)+' · '+x.p.edad+' años · '+x.p.ovr+'</small></span>'
-        +'<span style="width:120px;color:'+(q<=1?'#ff7a66':'inherit')+'">'+(q<=1?'Último año':'Hasta '+(x.c[0]+1))+'</span><span style="width:90px">'+x.c[1]+' mil €</span>'
-        +'<b data-ren="'+esc(x.p.nom)+'" style="width:96px;text-align:center;border-radius:5px;padding:3px 0;cursor:pointer;background:'+(no?'#666':'#2a8f4a')+';color:#fff">'+(no?'Roto':'Renovar')+'</b></div>';
+  function renderCtr(keep){
+    var el=$('ctrBody'),sc=el.scrollTop,sv=ctrSv();
+    if(!sv){el.innerHTML='<div class="sb">Sin datos</div>';return;}
+    var y=ctrAno(sv),sq=S.career.sq,L=ctrMios().map(function(p){return {p:p,c:contratoDe(p)};}).sort(function(a,b){return a.c[0]-b.c[0]||b.p.ovr-a.p.ovr;});
+    var th=function(l,w,t){return '<span style="left:'+l+'px;width:'+w+'px;font-size:14px">'+t+'</span>';};
+    var h='<div class="sb">Quien acaba contrato y no renueva se va gratis al terminar la temporada.</div><div class="stb"><div class="th" style="width:596px">'+th(140,190,'JUGADOR')+th(340,36,'GRL')+th(380,60,'HASTA')+th(440,70,'SUELDO')+'</div>';
+    L.forEach(function(x,i){
+      var fin=x.c[0]-y+1<=1,no=(sv.ctrNo||{})[x.p.nom]===sv.season;
+      h+=srow(x.p,sq,i,'<div style="left:340px;width:36px;text-align:center"><span style="background:'+grlC(x.p.ovr)+';color:'+grlTxt(x.p.ovr)+';padding:0 6px;border-radius:4px;font-weight:800">'+x.p.ovr+'</span></div>'
+        +'<div style="left:380px;width:60px;text-align:center;font-size:17px'+(fin?';color:#b3261a':';font-weight:400')+'">'+(x.c[0]+1)+'</div>'
+        +'<div style="left:440px;width:70px;text-align:right;font-size:15px;font-weight:400">'+salTx(x.c[1])+'</div>'
+        +'<b data-ren="'+esc(x.p.nom)+'"'+(no?' class="no"':'')+'>'+(no?'Roto':'Renovar')+'</b>');
     });
-    return h+'</div>';
+    h+='</div>';
+    el.innerHTML=h;el.scrollTop=keep?sc:0;
   }
   function ctrModal(msg){
     var N=S.ren;if(!N)return;
     var btn=function(k,t){return '<b data-rn="'+k+'" style="display:inline-block;min-width:36px;margin:0 6px;padding:4px 10px;border-radius:6px;background:#2a3a8f;color:#fff;cursor:pointer">'+t+'</b>';};
     smShow('<div class="smc w2 top" style="width:480px"><h2>Renovar contrato</h2><div class="smt">'+esc(N.p.nom)+'<br>'+msg+'</div>'
       +(N.fin?'<div style="margin:14px 0;text-align:center">'+btn('x','Cerrar')+'</div>'
-      :'<div style="margin:12px 0;text-align:center">Sueldo '+btn('s-','−')+'<strong>'+N.sal+' mil €</strong>'+btn('s+','+')+'</div><div style="margin:12px 0;text-align:center">Años más '+btn('a-','−')+'<strong>'+N.anos+'</strong>'+btn('a+','+')+'</div><div style="margin:14px 0;text-align:center">'+btn('ok','Ofrecer')+btn('x','Cancelar')+'</div>')+'</div>');
+      :'<div style="margin:12px 0;text-align:center">Sueldo '+btn('s-','−')+'<strong>'+salTx(N.sal)+'</strong>'+btn('s+','+')+'</div><div style="margin:12px 0;text-align:center">Años más '+btn('a-','−')+'<strong>'+N.anos+'</strong>'+btn('a+','+')+'</div><div style="margin:14px 0;text-align:center">'+btn('ok','Ofrecer')+btn('x','Cancelar')+'</div>')+'</div>');
   }
   function ctrAbrir(nom){
     var sv=ctrSv();if(!sv)return;
@@ -11852,28 +11870,28 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if((sv.ctrNo||{})[nom]===sv.season){toast('No quiere negociar más esta temporada');return;}
     if(contratoDe(p)[0]-ctrAno(sv)>=4){toast('Ya tiene contrato para muchos años');return;}
     S.ren={p:p,sal:contratoDe(p)[1],anos:ctrPide(p).anos,int:0};
-    ctrModal('Cobra '+S.ren.sal+' mil €. Haz tu oferta.');
+    ctrModal('Cobra '+salTx(S.ren.sal)+'. Haz tu oferta.');
   }
   function ctrClick(k){
     var N=S.ren,sv=ctrSv();if(!N||!sv)return;
-    if(k==='x'){S.ren=null;smHide();renderSal(S.career,true);return;}
+    if(k==='x'){S.ren=null;smHide();renderCtr(true);return;}
     if(N.fin)return;
-    var paso=Math.max(1,Math.round(ctrBase(N.p)*.05));
-    if(k==='s+')N.sal+=paso;if(k==='s-')N.sal=Math.max(1,N.sal-paso);
+    var paso=N.sal<1||(N.sal===1&&k==='s-')?.1:Math.max(1,Math.round(ctrBase(N.p)*.05));
+    if(k==='s+')N.sal=Math.round((N.sal+paso)*10)/10;if(k==='s-')N.sal=Math.max(.1,Math.round((N.sal-paso)*10)/10);
     if(k==='a+')N.anos=Math.min(5,N.anos+1);if(k==='a-')N.anos=Math.max(1,N.anos-1);
     if(k!=='ok'){ctrModal('Haz tu oferta.');return;}
     var P=ctrPide(N.p),r=N.sal/P.sal-.04*Math.abs(N.anos-P.anos),c=contratoDe(N.p);
     if(r>=1){sv.ctr[N.p.nom]=[Math.max(c[0],ctrAno(sv)+N.anos),N.sal];N.fin=1;persist();ctrModal('¡Acepta! Firma hasta '+(sv.ctr[N.p.nom][0]+1)+'.');return;}
     N.int++;
     if(N.int>=3||r<.7){sv.ctrNo=sv.ctrNo||{};sv.ctrNo[N.p.nom]=sv.season;N.fin=1;persist();ctrModal('Rechaza la oferta y rompe las negociaciones.');return;}
-    ctrModal('Pide más: '+P.sal+' mil € y '+P.anos+(P.anos===1?' año.':' años.')+' Intentos: '+(3-N.int));
+    ctrModal('Pide más: '+salTx(P.sal)+' y '+P.anos+(P.anos===1?' año.':' años.')+' Intentos: '+(3-N.int));
   }
   function ctrMsg(sv,t,x){sv.euMsg=sv.euMsg?{t:sv.euMsg.t,x:sv.euMsg.x+' '+x}:{t:t,x:x};}
   function ctrAviso(){
     var sv=ctrSv();if(!sv||(S.week||1)<26||sv.ctrWarn===sv.season)return;
     var y=ctrAno(sv),n=ctrMios().filter(function(p){return contratoDe(p)[0]<=y;}).length;
     sv.ctrWarn=sv.season;
-    if(n)ctrMsg(sv,'Contratos',n+' jugador(es) acaban contrato esta temporada. Renuévalos en Fichajes o se irán gratis.');
+    if(n)ctrMsg(sv,'Contratos',n+' jugador(es) acaban contrato esta temporada. Renuévalos en Equipo > Contratos o se irán gratis.');
   }
   /* al cerrar la temporada: se van los que acaban contrato (con un mínimo de 16 en plantilla; el resto prorroga un año) */
   function ctrFin(sv){
@@ -11893,8 +11911,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     ctrMsg(sv,'Fin de contrato','Se van libres: '+fuera.join(', ')+'.');
   }
   $('sm').addEventListener('click',function(e){var b=e.target.closest('[data-rn]');if(b){e.stopPropagation();ctrClick(b.getAttribute('data-rn'));}});
-  $('salBody').addEventListener('click',function(e){var b=e.target.closest('[data-ren]');if(b)ctrAbrir(b.getAttribute('data-ren'));});
-  function sueldoDe(p){var c=S.career&&S.career.sq&&S.career.sq.pl.indexOf(p)>=0?contratoDe(p):null;return (c?c[1]:ctrBase(p))+' mil €';} /* al año */
+  $('ctrBody').addEventListener('click',function(e){var b=e.target.closest('[data-ren]');if(b)ctrAbrir(b.getAttribute('data-ren'));});
+  function sueldoDe(p){var c=S.career&&S.career.sq&&S.career.sq.pl.indexOf(p)>=0?contratoDe(p):null;return salTx(c?c[1]:ctrBase(p));} /* al año */
   function gcol(p){var d=p.ovrAnt==null?0:p.ovr-p.ovrAnt;return d>0?'#3ddc6b':d<0?'#ff5a5a':'inherit';}
   var POS_PEN={0:0,1:4,2:7,3:10,6:18,9:40};
   function effOvr(p,sp){return sp?Math.max(1,p.ovr-(POS_PEN[posScore(sp,p)]||0)):p.ovr;}
@@ -14189,7 +14207,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   function renderSal(t,keep){
     var sc0=$('salBody').scrollTop;
     if(!t||!t.sq){$('salBody').innerHTML='<h3>Sin datos</h3>';return;}
-    var sq=t.sq,offs=genOffers(t),h=ctrHtml()+'<h3>Ofertas Recibidas</h3><div class="stb"><div class="th" style="width:596px"><span style="left:140px;width:230px">JUGADOR</span><span style="left:300px;width:100px">VALOR</span><span style="left:395px;width:100px">OFERTA</span></div>';
+    var sq=t.sq,offs=genOffers(t),h='<h3>Ofertas Recibidas</h3><div class="stb"><div class="th" style="width:596px"><span style="left:140px;width:230px">JUGADOR</span><span style="left:300px;width:100px">VALOR</span><span style="left:395px;width:100px">OFERTA</span></div>';
     offs.forEach(function(o,i){
       h+=srow(o.p,sq,i,'<div class="vl" style="left:290px;width:110px">'+fmtM(o.val)+'</div><div class="of" style="left:395px;width:90px">'+fmtM(o.off)+'</div><div class="cb">'+crestOf(o.club,24)+'</div>',i);
     });
