@@ -13687,7 +13687,452 @@
        "valoracion": 36,
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/152573.png?size=120x&lossy=1",
-       "jugadores": [],
+       "jugadores": [
+        {
+         "nombre": "Martí Puig",
+         "dorsal": 1,
+         "posiciones": [
+          "POR"
+         ],
+         "pos": "GK",
+         "nac": "ES",
+         "nacido": 2001,
+         "pie": "D",
+         "gr": 58,
+         "potencial": 60,
+         "valor": 0.009,
+         "sueldo": 14.0,
+         "atributos": {
+          "REF": 58,
+          "COL": 56,
+          "MAN": 55,
+          "SAL": 57,
+          "SAQ": 52,
+          "PIE": 50
+         },
+         "avatar": {
+          "piel": "#e6b183",
+          "pelo": "corto",
+          "colorPelo": "#3a2418",
+          "barba": "barba",
+          "colorBarba": "#3a2418",
+          "colorOjos": "#3a2a1a",
+          "c1": "#c8102e",
+          "c2": null,
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Sergi Muñoz",
+         "dorsal": 13,
+         "posiciones": [
+          "POR"
+         ],
+         "pos": "GK",
+         "nac": "ES",
+         "nacido": 2002,
+         "pie": "D",
+         "gr": 60,
+         "potencial": 63,
+         "valor": 0.012,
+         "sueldo": 16.0,
+         "atributos": {
+          "REF": 60,
+          "COL": 58,
+          "MAN": 57,
+          "SAL": 59,
+          "SAQ": 54,
+          "PIE": 55
+         },
+         "avatar": {
+          "piel": "#e6b183",
+          "pelo": "degradado",
+          "colorPelo": "#b9b6ae",
+          "barba": "barba",
+          "colorBarba": "#b9b6ae",
+          "colorOjos": "#5a3d1e",
+          "c1": "#c8102e",
+          "c2": null,
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Ferran Ruiz",
+         "dorsal": 4,
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 1999,
+         "pie": "D",
+         "gr": 60,
+         "potencial": 62,
+         "valor": 0.015,
+         "sueldo": 18.0,
+         "atributos": {
+          "RIT": 62,
+          "TIR": 58,
+          "PAS": 56,
+          "REG": 61,
+          "DEF": 50,
+          "FÍS": 60
+         },
+         "avatar": {
+          "piel": "#d29a68",
+          "pelo": "corto",
+          "colorPelo": "#1a120d",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#3a2a1a",
+          "c1": "#c8102e",
+          "c2": null,
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Albert Reina Ferrando",
+         "dorsal": 5,
+         "posiciones": [
+          "CIE"
+         ],
+         "pos": "DF",
+         "nac": "ES",
+         "nacido": 1996,
+         "pie": "D",
+         "gr": 61,
+         "potencial": 61,
+         "valor": 0.014,
+         "sueldo": 19.0,
+         "atributos": {
+          "RIT": 55,
+          "TIR": 52,
+          "PAS": 60,
+          "REG": 54,
+          "DEF": 63,
+          "FÍS": 62
+         },
+         "avatar": {
+          "piel": "#d29a68",
+          "pelo": "corto",
+          "colorPelo": "#1a120d",
+          "barba": "barba",
+          "colorBarba": "#1a120d",
+          "colorOjos": "#3a2a1a",
+          "c1": "#c8102e",
+          "c2": null,
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Pol Sisteró",
+         "dorsal": 6,
+         "posiciones": [
+          "CIE"
+         ],
+         "pos": "DF",
+         "nac": "ES",
+         "nacido": 2000,
+         "pie": "D",
+         "gr": 58,
+         "potencial": 61,
+         "valor": 0.011,
+         "sueldo": 16.0,
+         "atributos": {
+          "RIT": 58,
+          "TIR": 50,
+          "PAS": 57,
+          "REG": 55,
+          "DEF": 60,
+          "FÍS": 58
+         },
+         "avatar": {
+          "piel": "#e6b183",
+          "pelo": "rizoscortos",
+          "colorPelo": "#55341f",
+          "barba": "perilla",
+          "colorBarba": "#55341f",
+          "colorOjos": "#5a3d1e",
+          "c1": "#c8102e",
+          "c2": null,
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Àlex Andrés Castilla",
+         "dorsal": 7,
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2001,
+         "pie": "D",
+         "gr": 60,
+         "potencial": 63,
+         "valor": 0.015,
+         "sueldo": 18.0,
+         "atributos": {
+          "RIT": 63,
+          "TIR": 56,
+          "PAS": 58,
+          "REG": 64,
+          "DEF": 48,
+          "FÍS": 55
+         },
+         "avatar": {
+          "piel": "#e6b183",
+          "pelo": "rizado",
+          "colorPelo": "#55341f",
+          "barba": "perillabigote",
+          "colorBarba": "#3a2418",
+          "colorOjos": "#3a6b5a",
+          "c1": "#c8102e",
+          "c2": null,
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Marc Sánchez",
+         "dorsal": 9,
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2003,
+         "pie": "I",
+         "gr": 58,
+         "potencial": 63,
+         "valor": 0.012,
+         "sueldo": 15.0,
+         "atributos": {
+          "RIT": 64,
+          "TIR": 55,
+          "PAS": 55,
+          "REG": 62,
+          "DEF": 47,
+          "FÍS": 54
+         },
+         "avatar": {
+          "piel": "#d29a68",
+          "pelo": "rizoscortos",
+          "colorPelo": "#3a2418",
+          "barba": "barba",
+          "colorBarba": "#3a2418",
+          "colorOjos": "#3a2a1a",
+          "c1": "#c8102e",
+          "c2": null,
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Arnau García Ciuró",
+         "dorsal": 10,
+         "posiciones": [
+          "PIV"
+         ],
+         "pos": "FW",
+         "nac": "ES",
+         "nacido": 1997,
+         "pie": "D",
+         "gr": 62,
+         "potencial": 62,
+         "valor": 0.014,
+         "sueldo": 20.0,
+         "atributos": {
+          "RIT": 55,
+          "TIR": 63,
+          "PAS": 58,
+          "REG": 60,
+          "DEF": 45,
+          "FÍS": 66
+         },
+         "avatar": {
+          "piel": "#e6b183",
+          "pelo": "ondulado",
+          "colorPelo": "#55341f",
+          "barba": "perilla",
+          "colorBarba": "#55341f",
+          "colorOjos": "#3a2a1a",
+          "c1": "#c8102e",
+          "c2": null,
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Octavi Ribé",
+         "dorsal": 11,
+         "posiciones": [
+          "PIV"
+         ],
+         "pos": "FW",
+         "nac": "ES",
+         "nacido": 2002,
+         "pie": "D",
+         "gr": 59,
+         "potencial": 63,
+         "valor": 0.013,
+         "sueldo": 17.0,
+         "atributos": {
+          "RIT": 56,
+          "TIR": 60,
+          "PAS": 55,
+          "REG": 58,
+          "DEF": 44,
+          "FÍS": 62
+         },
+         "avatar": {
+          "piel": "#d29a68",
+          "pelo": "corto",
+          "colorPelo": "#1a120d",
+          "barba": "barba",
+          "colorBarba": "#1a120d",
+          "colorOjos": "#3a2a1a",
+          "c1": "#c8102e",
+          "c2": null,
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Aitor Molina",
+         "dorsal": 14,
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2004,
+         "pie": "I",
+         "gr": 56,
+         "potencial": 61,
+         "valor": 0.009,
+         "sueldo": 12.0,
+         "atributos": {
+          "RIT": 62,
+          "TIR": 54,
+          "PAS": 54,
+          "REG": 60,
+          "DEF": 46,
+          "FÍS": 53
+         },
+         "avatar": {
+          "piel": "#d29a68",
+          "pelo": "degradado",
+          "colorPelo": "#1a120d",
+          "barba": "perilla",
+          "colorBarba": "#1a120d",
+          "colorOjos": "#3a2a1a",
+          "c1": "#c8102e",
+          "c2": null,
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Iker Codina",
+         "dorsal": 15,
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2005,
+         "pie": "I",
+         "gr": 55,
+         "potencial": 61,
+         "valor": 0.008,
+         "sueldo": 11.0,
+         "atributos": {
+          "RIT": 61,
+          "TIR": 53,
+          "PAS": 55,
+          "REG": 59,
+          "DEF": 45,
+          "FÍS": 52
+         },
+         "avatar": {
+          "piel": "#e6b183",
+          "pelo": "lado",
+          "colorPelo": "#1a120d",
+          "barba": "bigote",
+          "colorBarba": "#1a120d",
+          "colorOjos": "#3a2a1a",
+          "c1": "#c8102e",
+          "c2": null,
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Marc Garcia",
+         "dorsal": 21,
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 1998,
+         "pie": "D",
+         "gr": 59,
+         "potencial": 60,
+         "valor": 0.011,
+         "sueldo": 16.0,
+         "atributos": {
+          "RIT": 60,
+          "TIR": 57,
+          "PAS": 57,
+          "REG": 61,
+          "DEF": 49,
+          "FÍS": 57
+         },
+         "avatar": {
+          "piel": "#e6b183",
+          "pelo": "arriba",
+          "colorPelo": "#55341f",
+          "barba": "barba",
+          "colorBarba": "#55341f",
+          "colorOjos": "#5a3d1e",
+          "c1": "#c8102e",
+          "c2": null,
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Guillem Armengol",
+         "dorsal": 77,
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2000,
+         "pie": "D",
+         "gr": 58,
+         "potencial": 61,
+         "valor": 0.012,
+         "sueldo": 16.0,
+         "atributos": {
+          "RIT": 57,
+          "TIR": 58,
+          "PAS": 56,
+          "REG": 59,
+          "DEF": 48,
+          "FÍS": 61
+         },
+         "avatar": {
+          "piel": "#d29a68",
+          "pelo": "corto",
+          "colorPelo": "#3a2418",
+          "barba": "barba",
+          "colorBarba": "#3a2418",
+          "colorOjos": "#3a2a1a",
+          "c1": "#c8102e",
+          "c2": null,
+          "mood": "normal"
+         }
+        }
+       ],
        "palmares": {},
        "estadio": "Pavelló Municipal de Sant Quirze",
        "aforo": 450,
@@ -19589,5 +20034,5 @@
    ]
   }
  ],
- "version": 1796461964
+ "version": 1796462344
 }

@@ -450,6 +450,39 @@ PLANTILLAS = {'barca': """
 30,Bruno Petry,PIV,D,37,78,78,20000,48000,70 82 76 77 71 83
 47,Aimar Iraurgui,PIV ALA,D,25,75,78,32000,32000,75 77 73 75 70 78
 """}
+PLANTILLAS['sant-quirze'] = """
+1,Martí Puig,POR,D,25,58,60,9000,14000,58 56 55 57 52 50
+13,Sergi Muñoz,POR,D,24,60,63,12000,16000,60 58 57 59 54 55
+4,Ferran Ruiz,ALA PIV,D,27,60,62,15000,18000,62 58 56 61 50 60
+5,Albert Reina Ferrando,CIE,D,30,61,61,14000,19000,55 52 60 54 63 62
+6,Pol Sisteró,CIE,D,26,58,61,11000,16000,58 50 57 55 60 58
+7,Àlex Andrés Castilla,ALA,D,25,60,63,15000,18000,63 56 58 64 48 55
+9,Marc Sánchez,ALA,I,23,58,63,12000,15000,64 55 55 62 47 54
+10,Arnau García Ciuró,PIV,D,29,62,62,14000,20000,55 63 58 60 45 66
+11,Octavi Ribé,PIV,D,24,59,63,13000,17000,56 60 55 58 44 62
+14,Aitor Molina,ALA,I,22,56,61,9000,12000,62 54 54 60 46 53
+15,Iker Codina,ALA,I,21,55,61,8000,11000,61 53 55 59 45 52
+21,Marc Garcia,ALA,D,28,59,60,11000,16000,60 57 57 61 49 57
+77,Guillem Armengol,ALA PIV,D,26,58,61,12000,16000,57 58 56 59 48 61
+"""
+
+# avatares del Sant Quirze Vallès FS (según las fotos del club)
+AVATARES = {
+ 'Martí Puig': {'piel':'#e6b183','pelo':'corto','colorPelo':'#3a2418','barba':'barba','colorBarba':'#3a2418','colorOjos':'#3a2a1a'},
+ 'Sergi Muñoz': {'piel':'#e6b183','pelo':'degradado','colorPelo':'#b9b6ae','barba':'barba','colorBarba':'#b9b6ae','colorOjos':'#5a3d1e'},
+ 'Ferran Ruiz': {'piel':'#d29a68','pelo':'corto','colorPelo':'#1a120d','barba':'ninguna','colorBarba':None,'colorOjos':'#3a2a1a'},
+ 'Albert Reina Ferrando': {'piel':'#d29a68','pelo':'corto','colorPelo':'#1a120d','barba':'barba','colorBarba':'#1a120d','colorOjos':'#3a2a1a'},
+ 'Pol Sisteró': {'piel':'#e6b183','pelo':'rizoscortos','colorPelo':'#55341f','barba':'perilla','colorBarba':'#55341f','colorOjos':'#5a3d1e'},
+ 'Àlex Andrés Castilla': {'piel':'#e6b183','pelo':'rizado','colorPelo':'#55341f','barba':'perillabigote','colorBarba':'#3a2418','colorOjos':'#3a6b5a'},
+ 'Marc Sánchez': {'piel':'#d29a68','pelo':'rizoscortos','colorPelo':'#3a2418','barba':'barba','colorBarba':'#3a2418','colorOjos':'#3a2a1a'},
+ 'Arnau García Ciuró': {'piel':'#e6b183','pelo':'ondulado','colorPelo':'#55341f','barba':'perilla','colorBarba':'#55341f','colorOjos':'#3a2a1a'},
+ 'Octavi Ribé': {'piel':'#d29a68','pelo':'corto','colorPelo':'#1a120d','barba':'barba','colorBarba':'#1a120d','colorOjos':'#3a2a1a'},
+ 'Aitor Molina': {'piel':'#d29a68','pelo':'degradado','colorPelo':'#1a120d','barba':'perilla','colorBarba':'#1a120d','colorOjos':'#3a2a1a'},
+ 'Iker Codina': {'piel':'#e6b183','pelo':'lado','colorPelo':'#1a120d','barba':'bigote','colorBarba':'#1a120d','colorOjos':'#3a2a1a'},
+ 'Marc Garcia': {'piel':'#e6b183','pelo':'arriba','colorPelo':'#55341f','barba':'barba','colorBarba':'#55341f','colorOjos':'#5a3d1e'},
+ 'Guillem Armengol': {'piel':'#d29a68','pelo':'corto','colorPelo':'#3a2418','barba':'barba','colorBarba':'#3a2418','colorOjos':'#3a2a1a'},
+}
+
 NACS = {'Alan Rojas':'PY', 'David Vatamaniuc':'HU', 'Franco Grillo':'AR', 'Shunta Uchida':'JP', 'Bruno Petry':'BR'}
 def reales(texto):
     out = []
@@ -500,6 +533,11 @@ for cid, nombre, c1, c2, val, puntos in CLUBES:
     for j, otra in zip(r.sample(alas, 2), ['CIE', 'PIV']):
         j['posiciones'] = ['ALA', otra]
     jug = next((reales(t) for k, t in PLANTILLAS.items() if cid.startswith(k)), jug)
+    for _j in jug:
+        _av=AVATARES.get(_j['nombre'])
+        if _av:
+            _a=dict(_av); _a['c1']=c1; _a['c2']=None; _a['mood']='normal'
+            _j['avatar']=_a
     clubes.append({'id': cid, 'nombre': nombre, 'nombre_corto': CORTOS[cid][0], 'corto': CORTOS[cid][1], 'c1': c1, 'c2': c2, 'valoracion': val,
                    'puntos': puntos, 'zona': ZONA_P.get(nombre, 1), 'logo': escudo(cid) or LOGOS.get(cid), 'estadio': PISTAS[cid][0], 'ciudad': PISTAS[cid][1], 'aforo': PISTAS[cid][2], **presupuesto(cid), **equipaciones(cid), 'jugadores': jug})
 
@@ -711,6 +749,14 @@ for nombre_div, lista in _DIV.divisiones():
                       'c1': c1, 'c2': c2, 'valoracion': val, 'puntos': 0,
                       'logo': _DIV.LOGOS.get(nombre),
                       'jugadores': [], 'palmares': {}}
+        if nombre == 'Sant Quirze Vallès FS':
+            _jug = reales(PLANTILLAS['sant-quirze'])
+            for _j in _jug:
+                _av = AVATARES.get(_j['nombre'])
+                if _av:
+                    _a = dict(_av); _a['c1'] = c1; _a['c2'] = None; _a['mood'] = 'normal'
+                    _j['avatar'] = _a
+            fila['jugadores'] = _jug
         if nombre in FILIALES:
             padre = next((c['id'] for c in clubes if c['nombre'] == FILIALES[nombre] or c['nombre_corto'] == FILIALES[nombre]), _slug(FILIALES[nombre]))
             fila['esFilialDe'] = padre
