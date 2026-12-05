@@ -5462,9 +5462,13 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
     var s=String(n||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
     if(/apertura/.test(s))return 'ape';
     if(/clausura/.test(s))return 'cla';
-    if(/^supercopa( de espana)?$/.test(s))return 'sup';
-    if(/^copa de espana$|^copa del rey$/.test(s))return 'copa';
+    if(/^supercopa( de espana)?$/.test(s))return 'supes';
+    if(/^copa de espana$/.test(s))return 'copaes';
+    if(/^copa del rey$/.test(s))return 'copa';
     if(/futsal champions|recopa de europa|^copa intercontinental$/.test(s))return 'sup';
+    if(/^segunda division( espanola)?$/.test(s))return 'seg';
+    if(/^segunda division b$/.test(s))return 'segb';
+    if(/^tercera division( nacional| espanola)?$/.test(s))return 'ter';
     if(/liga prime|^primera division|^liga$|^playoffs?/.test(s))return 'liga';
     return null;
   }
@@ -5488,23 +5492,105 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
     }
     var h=E(100,231,66,6,'#000',.28);
     if(k==='liga'){
-      var as='M70 54 C34 42 24 76 46 88 C66 99 66 112 77 124';
-      var as2='M130 54 C166 42 176 76 154 88 C134 99 134 112 123 124';
-      h+=L(as,S1,9)+L(as2,S1,9)+L(as,G,2.5)+L(as2,G,2.5)
-        +P('M58 22 H142 C140 78 128 116 108 130 H92 C72 116 60 78 58 22Z',S1)
-        +E(100,22,42,7,G)+E(100,22,37,4.5,'#4a505b')
-        +P('M92 130 H108 L105 156 C106 166 116 170 124 176 H76 C84 170 94 166 95 156Z',S1)
-        +R(88,129,24,6,G,3)+R(72,175,56,7,G,3)+L('M70 32 C72 70 80 100 92 118','#fff',4,.75)
-        +R(66,182,68,18,W)+R(54,200,92,26,W,3)+R(64,182,72,3,'#ffffff22')+R(78,206,44,13,S1)+L('M86 212.5 H114','#555c68',1.5);
+      /* balón plateado sostenido por figuras doradas, peana cilíndrica granate */
+      h+='<circle cx="100" cy="56" r="40" fill="'+S1+'" stroke="#646b77" stroke-width="1.2"/>'
+        +P('M100 25 L117 34 V52 L100 62 L83 52 V34Z','#3f5568',' stroke="#eef1f6" stroke-width="3"')
+        +L('M100 25 V17 M117 34 L132 27 M117 52 L136 62 M83 52 L64 62 M83 34 L68 27','#646b77',1.5,.8)
+        +E(95,36,6,4,'#fff',.7);
+      /* jugadores estilizados con los brazos en alto */
+      [[70,-9],[100,0],[130,9]].forEach(function(q){
+        var x=q[0],t=q[1],bx=100+t*2;
+        h+=L('M'+bx+' 180 C'+(x-12)+' 150 '+(x+10)+' 132 '+x+' 106',G,9)
+          +L('M'+x+' 112 C'+(x-14)+' 100 '+(x-14)+' 84 '+(x-9)+' 68 M'+x+' 112 C'+(x+14)+' 100 '+(x+14)+' 84 '+(x+9)+' 68',G,5.5)
+          +'<circle cx="'+x+'" cy="97" r="7" fill="'+G+'"/>';
+      });
+      h+=L('M84 180 C60 150 56 110 64 62 M116 180 C140 150 144 110 136 62',G,4)
+        +E(100,181,36,5,S1)+R(64,181,72,6,S1,2)
+        +P('M62 187 H138 V225 Q100 235 62 225Z',W)+E(100,187,38,4,'#7a4322')
+        +L('M70 192 V224','#fff',3,.3)
+        +R(76,196,48,22,S1)+L('M82 203 H118 M86 208 H114 M90 213 H110','#555c68',1.3);
+    }else if(k==='copaes'){
+      /* alas rectas escalonadas */
+      var wl='M66 28 H22 L58 78 L70 66 L52 42 H66Z',wr='M134 28 H178 L142 78 L130 66 L148 42 H134Z';
+      h+=P(wl,S1,' stroke="#646b77" stroke-width="1"')+P(wr,S1,' stroke="#646b77" stroke-width="1"')
+        +L('M32 29 V40 M43 29 V41 M54 29 V41 M168 29 V40 M157 29 V41 M146 29 V41 M35 46 L45 38 M43 57 L53 49 M51 68 L61 60 M165 46 L155 38 M157 57 L147 49 M149 68 L139 60','#646b77',1.3,.8)
+        /* balón en copa */
+        +P('M64 26 H136 C142 66 124 90 100 90 C76 90 58 66 64 26Z',S1,' stroke="#646b77" stroke-width="1"')
+        +E(100,26,36,5,S1)+E(100,26,31,3,'#4a505b')
+        +L('M100 42 L113 52 L108 67 H92 L87 52Z M100 42 V31 M113 52 L129 46 M108 67 L118 82 M92 67 L82 82 M87 52 L71 46','#646b77',1.8,.85)
+        +L('M72 36 C70 56 76 72 88 82','#fff',4,.7)
+        +R(74,88,52,8,S1)
+        /* tres columnas trenzadas */
+      ;[82,100,118].forEach(function(x){h+=R(x-3.5,96,7,76,S1,1);for(var y=99;y<170;y+=6)h+=L('M'+(x-3)+' '+(y+3)+' L'+(x+3)+' '+y,'#646b77',1.4,.85);});
+      h+=E(100,172,40,5,S1)+R(60,172,80,10,S1,3)
+        +P('M62 182 H138 C140 196 142 208 146 216 H54 C58 208 60 196 62 182Z',B)+R(50,215,100,13,B,5)+R(54,216,92,2,'#ffffff44')
+        +R(70,189,60,20,G);
+      [78,89,100,111,122].forEach(function(x){h+=E(x,199,3.5,5,S1);});
     }else if(k==='copa'){
-      var a1='M58 74 C20 66 16 126 60 134',a2='M142 74 C180 66 184 126 140 134';
-      h+=L(a1,S1,13)+L(a2,S1,13)+L(a1,G,4)+L(a2,G,4)
-        +P('M72 40 H128 L122 62 C150 74 160 104 148 132 C138 156 120 162 112 168 H88 C80 162 62 156 52 132 C40 104 50 74 78 62Z',S1)
-        +R(66,32,68,10,G,4)+E(100,32,26,8,S1)+E(100,22,8,8,G)
-        +R(74,60,52,6,G,3)+P('M52 126 Q100 140 148 126 L145 136 Q100 150 55 136Z',G)
-        +'<circle cx="100" cy="100" r="21" fill="'+G+'"/><circle cx="100" cy="100" r="16" fill="'+S1+'"/>'+ball(100,100,11,G)
-        +L('M64 88 C58 106 62 126 74 142','#fff',5,.65)
-        +P('M88 168 H112 L120 188 H80Z',S1)+R(76,167,48,5,G)+R(58,188,84,14,W)+R(42,202,116,25,W,3)+R(72,208,56,13,G)+L('M82 214.5 H118','#6b4a08',1.5);
+      var a1='M66 84 C44 66 26 78 34 98 C40 116 54 122 70 130',a2='M134 84 C156 66 174 78 166 98 C160 116 146 122 130 130';
+      h+=L(a1,S1,7)+L(a2,S1,7)+L('M64 94 C50 88 42 94 48 104','#aab1bd',3)+L('M136 94 C150 88 158 94 152 104','#aab1bd',3)
+        /* tapa con remate */
+        +P('M100 8 L105 18 L100 24 L95 18Z',S1)+E(100,30,10,9,S1)+R(90,36,20,6,S1)
+        +P('M80 58 C80 44 92 40 100 40 C108 40 120 44 120 58Z',S1)+P('M62 76 C62 62 80 56 100 56 C120 56 138 62 138 76Z',S1)
+        +R(60,74,80,8,S1,3)+L('M66 70 H134 M82 53 H118','#646b77',1.2,.7)
+        /* cuerpo */
+        +P('M64 82 H136 C132 102 136 120 126 138 C118 152 108 156 100 156 C92 156 82 152 74 138 C64 120 68 102 64 82Z',S1)
+        +L('M66 92 H134','#646b77',1.2,.7)
+        +'<circle cx="100" cy="106" r="8" fill="'+G+'"/>'+L('M84 121 H116 M88 127 H112','#555c68',1.5,.8)
+        +L('M74 90 C72 112 76 130 88 146','#fff',4,.75)
+        /* pie y peana negra escalonada */
+        +E(100,159,17,5,S1)+P('M91 160 H109 L107 176 C109 186 122 188 128 195 H72 C78 188 91 186 93 176Z',S1)
+        +R(66,193,68,11,B,4)+R(58,202,84,14,B,4)+R(50,214,100,15,B,6)+R(60,203,80,2,'#ffffff33')+R(53,215,94,2,'#ffffff44');
+    }else if(k==='supes'){
+      var h1='M76 38 C60 14 34 22 38 52 C42 86 50 104 70 118',h2='M124 38 C140 14 166 22 162 52 C158 86 150 104 130 118';
+      h+=L(h1,S1,8)+L(h2,S1,8)+L(h1,'#646b77',8,.35).replace('stroke-linecap="round"','stroke-dasharray="1.5 4"')+L(h2,'#646b77',8,.35).replace('stroke-linecap="round"','stroke-dasharray="1.5 4"')
+        /* cuello y cuerpo cincelado */
+        +P('M80 38 H120 L116 48 C134 54 140 70 138 90 C137 118 122 134 106 138 H94 C78 134 63 118 62 90 C60 70 66 54 84 48Z',S1)
+        +R(72,28,56,8,S1,3)+E(100,28,26,4,S1)+R(78,36,44,4,'#aab1bd')
+        +R(62,84,76,5,S1)+L('M63 90 H137 M66 106 H134 M68 59 H132','#646b77',1.2,.7);
+      [[82,70],[100,70],[118,70]].forEach(function(q){h+=L('M'+q[0]+' '+(q[1]-8)+' q-9 8 0 16 q9 -8 0 -16 M'+(q[0]-6)+' '+q[1]+' h12','#646b77',1.3,.7);});
+      [72,86,100,114,128].forEach(function(x){h+='<circle cx="'+x+'" cy="98" r="5" fill="none" stroke="#646b77" stroke-width="1.2" opacity=".7"/>';});
+      h+=L('M72 62 C66 84 70 108 84 126','#fff',4,.75)
+        /* patas, bola central y peana negra alta */
+        +E(100,152,11,11,S1)+R(92,136,16,5,S1)
+        +L('M82 128 C74 144 92 150 80 170 M118 128 C126 144 108 150 120 170',S1,7)
+        +P('M78 166 H122 L134 180 H66Z',S1)
+        +R(60,179,80,7,B,3)+P('M64 186 H136 V220 H64Z',B)+R(52,219,96,12,B,4)+R(54,220,92,2,'#ffffff44')
+        +R(80,192,40,22,S1)+L('M87 199 H113 M90 205 H110','#555c68',1.5);
+    }else if(k==='seg'){
+      /* Segunda: copa de plata lisa, asas en C, peana de un nivel y cinta celeste */
+      var c1='M66 74 C36 70 36 124 78 126',c2='M134 74 C164 70 164 124 122 126',az='#03B8FF';
+      h+=L(c1,S1,8)+L(c2,S1,8)
+        +P('M60 62 H140 C138 112 124 140 100 142 C76 140 62 112 60 62Z',S1)
+        +E(100,62,40,7,S1)+E(100,62,35,4.5,'#4a505b')
+        +L('M70 74 C72 104 78 122 90 134','#fff',4,.75)
+        +P('M92 141 H108 L106 164 C108 175 120 178 126 186 H74 C80 178 92 175 94 164Z',S1)
+        /* cinta celeste */
+        +P('M97 148 L84 176 L90 174 L93 180 L102 150Z',az)+P('M103 148 L116 176 L110 174 L107 180 L98 150Z',az)
+        +P('M100 147 C86 134 80 146 84 152 C88 158 96 152 100 147 C114 134 120 146 116 152 C112 158 104 152 100 147Z',az)
+        +R(93,143,14,9,az,3)
+        +P('M68 186 H132 L140 226 H60Z',W)+R(68,186,64,3,'#ffffff22')+R(80,198,40,17,S1)+L('M87 204 H113 M91 209 H109','#555c68',1.4);
+    }else if(k==='segb'){
+      /* Segunda B: copa pequeña de bronce, asas sencillas y peana corta */
+      var Z=U('z'),h1='M74 108 C52 104 52 138 82 144',h2='M126 108 C148 104 148 138 118 144';
+      d=d.replace('</defs>',lg('z',['#5a2d12','#c9783c','#ffd2a6','#a65a28','#e09a5e','#4a230d'])+'</defs>');
+      h+=L(h1,Z,6)+L(h2,Z,6)
+        +P('M70 98 H130 C128 136 118 156 100 158 C82 156 72 136 70 98Z',Z)
+        +E(100,98,30,5.5,Z)+E(100,98,26,3.5,'#4a2a18')
+        +L('M78 108 C80 130 85 142 93 150','#ffe8d2',3.5,.8)
+        +P('M93 157 H107 L105 174 C107 184 116 188 120 194 H80 C84 188 93 184 95 174Z',Z)+R(90,170,20,5,Z)
+        +R(72,193,56,6,W)+P('M74 199 H126 L131 226 H69Z',W)+R(74,199,52,2,'#ffffff22')
+        +R(84,205,32,15,Z)+L('M90 210 H110 M93 215 H107','#4a230d',1.3);
+    }else if(k==='ter'){
+      /* Tercera: cáliz moderno sin asas, acero satinado y pedestal cuadrado */
+      var A=U('a');
+      d=d.replace('</defs>',lg('a',['#5d636b','#9aa1a9','#c3c8ce','#8f969e','#aab0b7','#555b63'])+'</defs>');
+      h+=P('M76 108 H124 L116 156 C113 166 106 168 100 168 C94 168 87 166 84 156Z',A)
+        +E(100,108,24,4.5,A)+E(100,108,20,2.8,'#4a505b')
+        +L('M83 118 L89 154','#eef1f4',4,.35)
+        +R(95,167,10,18,A)+P('M95 184 H105 L118 194 H82Z',A)
+        +R(74,193,52,5,W)+R(77,198,46,29,W)+R(77,198,46,2,'#ffffff22')
+        +R(86,204,28,16,A)+L('M91 210 H109 M94 215 H106','#454b53',1.3);
     }else if(k==='sup'){
       h+=P('M72 52 H128 L108 194 H92Z',S1)
         +P('M72 52 C84 100 124 120 108 194 L102 194 C112 130 76 108 72 52Z',G)
@@ -5524,7 +5610,7 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
     return '<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">'+d+h+'</svg>';
   }
   /* trofeo dibujado de la UEFA Futsal Champions League */
-  var TRO_UCL="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 330\" style=\"width:100%;height:100%\" preserveAspectRatio=\"xMidYMid meet\">\n  <defs>\n    <linearGradient id=\"uclSil\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n      <stop offset=\"0\" stop-color=\"#474c55\"/><stop offset=\".13\" stop-color=\"#a7aeba\"/>\n      <stop offset=\".27\" stop-color=\"#ffffff\"/><stop offset=\".43\" stop-color=\"#dbe0e8\"/>\n      <stop offset=\".58\" stop-color=\"#949ca8\"/><stop offset=\".73\" stop-color=\"#eef2f7\"/>\n      <stop offset=\".88\" stop-color=\"#bfc5cf\"/><stop offset=\"1\" stop-color=\"#43484f\"/>\n    </linearGradient>\n    <linearGradient id=\"uclSilV\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".35\" stop-color=\"#d3d8e0\"/>\n      <stop offset=\".8\" stop-color=\"#949ca8\"/><stop offset=\"1\" stop-color=\"#525861\"/>\n    </linearGradient>\n    <radialGradient id=\"uclGlobe\" cx=\".35\" cy=\".28\" r=\".9\">\n      <stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".34\" stop-color=\"#eaeef4\"/>\n      <stop offset=\".68\" stop-color=\"#b6bdc9\"/><stop offset=\".92\" stop-color=\"#8b929e\"/>\n      <stop offset=\"1\" stop-color=\"#6f7682\"/>\n    </radialGradient>\n    <radialGradient id=\"uclGlow\" cx=\".3\" cy=\".22\" r=\".5\">\n      <stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\".95\"/>\n      <stop offset=\".55\" stop-color=\"#ffffff\" stop-opacity=\".2\"/>\n      <stop offset=\"1\" stop-color=\"#ffffff\" stop-opacity=\"0\"/>\n    </radialGradient>\n    <linearGradient id=\"uclRed\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#8d1a1f\"/><stop offset=\".45\" stop-color=\"#e64448\"/>\n      <stop offset=\"1\" stop-color=\"#6f1216\"/>\n    </linearGradient>\n    <linearGradient id=\"uclAcr\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n      <stop offset=\"0\" stop-color=\"#cfd8e3\" stop-opacity=\".35\"/><stop offset=\".32\" stop-color=\"#ffffff\" stop-opacity=\".9\"/>\n      <stop offset=\".66\" stop-color=\"#eef3f8\" stop-opacity=\".7\"/><stop offset=\"1\" stop-color=\"#b9c3cf\" stop-opacity=\".4\"/>\n    </linearGradient>\n    <filter id=\"uclSoft\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\"><feGaussianBlur stdDeviation=\"2.6\"/></filter>\n  </defs>\n\n  <ellipse cx=\"100\" cy=\"316\" rx=\"64\" ry=\"7\" fill=\"#000\" opacity=\".25\" filter=\"url(#uclSoft)\"/>\n\n  <!-- plinto -->\n  <path d=\"M46 297v9c0 6.4 24.2 11.6 54 11.6s54-5.2 54-11.6v-9\" fill=\"url(#uclAcr)\" stroke=\"#a8b2be\" stroke-opacity=\".45\"/>\n  <ellipse cx=\"100\" cy=\"297\" rx=\"54\" ry=\"11\" fill=\"url(#uclAcr)\" stroke=\"#a8b2be\" stroke-opacity=\".5\"/>\n  <ellipse cx=\"100\" cy=\"297\" rx=\"47\" ry=\"8\" fill=\"#ffffff\" opacity=\".35\"/>\n\n  <!-- pie -->\n  <path d=\"M81 256c-2 12-9 24-23 36 11 9 26 14 42 14s31-5 42-14c-14-12-21-24-23-36z\" fill=\"url(#uclSil)\" stroke=\"#565c66\" stroke-width=\"1\"/>\n  <path d=\"M90 260c-3 13-9 24-18 31\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4\" opacity=\".6\"/>\n  <path d=\"M112 262c2 11 8 20 16 26\" fill=\"none\" stroke=\"#6d747f\" stroke-width=\"2.2\" opacity=\".45\"/>\n  <ellipse cx=\"100\" cy=\"256\" rx=\"19\" ry=\"5.6\" fill=\"url(#uclSilV)\" stroke=\"#565c66\" stroke-width=\"1\"/>\n  <ellipse cx=\"100\" cy=\"254.8\" rx=\"14.5\" ry=\"3.6\" fill=\"#ffffff\" opacity=\".5\"/>\n  <text x=\"100\" y=\"278\" text-anchor=\"middle\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"6.2\" letter-spacing=\"1.7\" fill=\"#5a616c\" opacity=\".9\">FUTSAL</text>\n  <text x=\"100\" y=\"285.5\" text-anchor=\"middle\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"4.2\" letter-spacing=\"1\" fill=\"#5a616c\" opacity=\".72\">CHAMPIONS LEAGUE</text>\n\n  <!-- cuello -->\n  <path d=\"M93 140h14c-1.6 38-1.2 74 1.4 112H91.6c2.6-38 3-74 1.4-112z\" fill=\"url(#uclSilV)\" stroke=\"#565c66\" stroke-width=\".9\"/>\n  <path d=\"M96 144c-1 36-.6 72 .9 106\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.8\" opacity=\".7\"/>\n  <path d=\"M105 146c.6 32 .8 66 1.7 100\" fill=\"none\" stroke=\"#6d747f\" stroke-width=\"1.4\" opacity=\".45\"/>\n\n  <!-- alas: cuchillas que abrazan la esfera -->\n  <path d=\"M69 62c-13 30-16 84-10 132 3 28 8 50 15 66l9-6c-7-24-9-56-6-88 3-36 6-72 7-96z\" fill=\"url(#uclSil)\" stroke=\"#565c66\" stroke-width=\".9\"/>\n  <path d=\"M131 62c13 30 16 84 10 132-3 28-8 50-15 66l-9-6c7-24 9-56 6-88-3-36-6-72-7-96z\" fill=\"url(#uclSil)\" stroke=\"#565c66\" stroke-width=\".9\"/>\n  <path d=\"M67 68c-9 32-11 84-6 124\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\" opacity=\".65\"/>\n  <path d=\"M133 68c9 32 11 84 6 124\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\" opacity=\".35\"/>\n  <path d=\"M62 74c-6 32-6 78-1 116\" fill=\"none\" stroke=\"url(#uclRed)\" stroke-width=\"2.6\" opacity=\".9\"/>\n  <path d=\"M138 74c6 32 6 78 1 116\" fill=\"none\" stroke=\"url(#uclRed)\" stroke-width=\"2.6\" opacity=\".9\"/>\n  <path d=\"M64 214c3 18 6 32 11 44\" fill=\"none\" stroke=\"#7c838e\" stroke-width=\"1.3\" opacity=\".75\"/>\n  <path d=\"M136 214c-3 18-6 32-11 44\" fill=\"none\" stroke=\"#7c838e\" stroke-width=\"1.3\" opacity=\".75\"/>\n\n  <!-- esfera -->\n  <circle cx=\"100\" cy=\"96\" r=\"46\" fill=\"url(#uclGlobe)\"/>\n  <g fill=\"none\" stroke=\"#7b828e\" stroke-width=\".85\" opacity=\".7\">\n    <ellipse cx=\"100\" cy=\"96\" rx=\"46\" ry=\"13\"/>\n    <ellipse cx=\"100\" cy=\"96\" rx=\"46\" ry=\"26\"/>\n    <ellipse cx=\"100\" cy=\"96\" rx=\"46\" ry=\"38.5\"/>\n    <ellipse cx=\"100\" cy=\"96\" rx=\"13\" ry=\"46\"/>\n    <ellipse cx=\"100\" cy=\"96\" rx=\"26\" ry=\"46\"/>\n    <ellipse cx=\"100\" cy=\"96\" rx=\"38.5\" ry=\"46\"/>\n    <path d=\"M100 50v92M54 96h92\"/>\n  </g>\n  <g fill=\"#636a76\" opacity=\".8\">\n    <circle cx=\"100\" cy=\"73\" r=\"3.2\"/><circle cx=\"82\" cy=\"87\" r=\"2.8\"/><circle cx=\"118\" cy=\"87\" r=\"2.8\"/>\n    <circle cx=\"100\" cy=\"119\" r=\"3\"/><circle cx=\"89\" cy=\"103\" r=\"2.4\"/><circle cx=\"111\" cy=\"103\" r=\"2.4\"/>\n    <circle cx=\"74\" cy=\"104\" r=\"2.2\"/><circle cx=\"126\" cy=\"104\" r=\"2.2\"/>\n  </g>\n  <circle cx=\"100\" cy=\"96\" r=\"46\" fill=\"url(#uclGlow)\"/>\n  <path d=\"M64 70c9-16 24-25 41-24-16 3-29 12-36 27z\" fill=\"#ffffff\" opacity=\".75\"/>\n  <circle cx=\"100\" cy=\"96\" r=\"46\" fill=\"none\" stroke=\"url(#uclSil)\" stroke-width=\"4.4\"/>\n  <circle cx=\"100\" cy=\"96\" r=\"46\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1\" opacity=\".55\"/>\n  <ellipse cx=\"100\" cy=\"96\" rx=\"47.5\" ry=\"14\" fill=\"none\" stroke=\"url(#uclSilV)\" stroke-width=\"2.2\" opacity=\".75\"/>\n  <ellipse cx=\"100\" cy=\"140\" rx=\"17\" ry=\"5\" fill=\"url(#uclSilV)\" stroke=\"#565c66\" stroke-width=\".9\"/>\n</svg>\n";
+  var TRO_UCL="<svg viewBox=\"0 0 200 240\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"ucls\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#6f7682\"/><stop offset=\"0.2\" stop-color=\"#eef1f6\"/><stop offset=\"0.4\" stop-color=\"#ffffff\"/><stop offset=\"0.6\" stop-color=\"#aab1bd\"/><stop offset=\"0.8\" stop-color=\"#e7eaf0\"/><stop offset=\"1\" stop-color=\"#646b77\"/></linearGradient><linearGradient id=\"uclg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#8a6310\"/><stop offset=\"0.2\" stop-color=\"#f7d96b\"/><stop offset=\"0.4\" stop-color=\"#fff4bd\"/><stop offset=\"0.6\" stop-color=\"#c9981f\"/><stop offset=\"0.8\" stop-color=\"#f0cd55\"/><stop offset=\"1\" stop-color=\"#7a560c\"/></linearGradient><linearGradient id=\"uclb\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#050507\"/><stop offset=\"0.333333\" stop-color=\"#3c3f48\"/><stop offset=\"0.666667\" stop-color=\"#17181d\"/><stop offset=\"1\" stop-color=\"#000000\"/></linearGradient></defs><ellipse cx=\"100\" cy=\"231\" rx=\"66\" ry=\"6\" fill=\"#000\" opacity=\"0.28\"/><path d=\"M92 138 H108 C108 172 118 189 138 204 H62 C82 189 92 172 92 138Z\" fill=\"url(#ucls)\"/><path d=\"M76 84 Q100 98 124 84 C112 104 106 120 108 142 H92 C94 120 88 104 76 84Z\" fill=\"url(#ucls)\"/><path d=\"M52 60 C74 82 94 108 92 142 H99 C100 108 88 84 61 62Z\" fill=\"url(#ucls)\"/><path d=\"M148 60 C126 82 106 108 108 142 H101 C100 108 112 84 139 62Z\" fill=\"url(#ucls)\"/><path d=\"M52 60 C74 82 94 108 92 142\" fill=\"none\" stroke=\"#c0453a\" stroke-width=\"2.5\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M148 60 C126 82 106 108 108 142\" fill=\"none\" stroke=\"#c0453a\" stroke-width=\"2.5\" stroke-linecap=\"round\" opacity=\"1\"/><rect x=\"90\" y=\"139\" width=\"20\" height=\"5\" rx=\"2\" fill=\"url(#uclg)\"/><circle cx=\"100\" cy=\"53\" r=\"40\" fill=\"url(#ucls)\" stroke=\"#646b77\" stroke-width=\"1.5\"/><circle cx=\"100\" cy=\"53\" r=\"33\" fill=\"#aab1bd\" opacity=\".75\"/><path d=\"M69 51 Q100 31 131 51\" fill=\"none\" stroke=\"#c0453a\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M78 31 L122 75 M122 31 L78 75 M100 21 V38\" fill=\"none\" stroke=\"#eef1f6\" stroke-width=\"2.5\" stroke-linecap=\"round\" opacity=\"1\"/><circle cx=\"100\" cy=\"53\" r=\"14\" fill=\"none\" stroke=\"#eef1f6\" stroke-width=\"2.5\"/><circle cx=\"100\" cy=\"53\" r=\"6\" fill=\"none\" stroke=\"#eef1f6\" stroke-width=\"2.5\"/><path d=\"M80 11 Q100 3 120 11\" fill=\"none\" stroke=\"#646b77\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M80 11 Q100 3 120 11\" fill=\"none\" stroke=\"#eef1f6\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M55 42 Q51 53 55 66\" fill=\"none\" stroke=\"#646b77\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M55 42 Q51 53 55 66\" fill=\"none\" stroke=\"#eef1f6\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M145 42 Q149 53 145 66\" fill=\"none\" stroke=\"#646b77\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M145 42 Q149 53 145 66\" fill=\"none\" stroke=\"#eef1f6\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M66 83 Q73 90 82 94\" fill=\"none\" stroke=\"#646b77\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M66 83 Q73 90 82 94\" fill=\"none\" stroke=\"#eef1f6\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M134 83 Q127 90 118 94\" fill=\"none\" stroke=\"#646b77\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M134 83 Q127 90 118 94\" fill=\"none\" stroke=\"#eef1f6\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M74 40 Q82 26 97 23\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\"0.7\"/><path d=\"M95 150 C94 172 88 186 77 197\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"0.75\"/><rect x=\"60\" y=\"203\" width=\"80\" height=\"7\" rx=\"3\" fill=\"url(#uclg)\"/><path d=\"M64 210 H136 L142 228 H58Z\" fill=\"url(#uclb)\"/><rect x=\"66\" y=\"211\" width=\"68\" height=\"2\" rx=\"2\" fill=\"#ffffff44\"/><rect x=\"82\" y=\"215\" width=\"36\" height=\"9\" rx=\"2\" fill=\"url(#ucls)\"/></svg>";
   function trofeo(nombre){
     if(/champions league/i.test(nombre)&&/futsal|uefa/i.test(nombre))return TRO_UCL;
     var fs=trofeoFS(nombre);if(fs)return fs;
@@ -6728,7 +6814,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
 
   /* ===== Museo: competiciones jugables; en color las ya ganadas en cualquier partida ===== */
   var MUS_CO=[['Europa','EU'],['Sudamérica','SA'],['Norteamérica','NA'],['Asia','AS'],['Oceanía','OC'],['África','AF']];
-  var MUS=[{p:'ES',pn:'España',co:'Europa',l:['Primera División','Copa de España','Supercopa de España','Torneo Apertura','Torneo Clausura']}];
+  var MUS=[{p:'ES',pn:'España',co:'Europa',l:['Primera División','Segunda División','Segunda División B','Tercera División','Copa de España','Supercopa de España','Torneo Apertura','Torneo Clausura']}];
   var MUSF={p:'',co:'',open:''};
   /* banderas de continente (códigos propios: SA, NA... chocan con países) y bola del mundo para «todos» */
   function musCF(c){
@@ -6745,7 +6831,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   function musWon(){
     var won={};
     saves.forEach(function(sv){((sv&&sv.carTit)||[]).forEach(function(t){
-      var k=/supercopa/i.test(t.c)?'Supercopa de España':/^Torneo (Apertura|Clausura)$/.test(t.c)||/^Copa de España$/.test(t.c)?t.c:'Primera División';
+      var k=/supercopa/i.test(t.c)?'Supercopa de España':/^Torneo (Apertura|Clausura)$/.test(t.c)||/^Copa de España$/.test(t.c)?t.c:/^Segunda División( española)?$/.test(t.c)?'Segunda División':/^Segunda División B/.test(t.c)?'Segunda División B':/^Tercera División/.test(t.c)?'Tercera División':'Primera División';
       won[k]=(won[k]||0)+1;});});
     return won;
   }
