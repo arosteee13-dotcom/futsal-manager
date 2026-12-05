@@ -20621,7 +20621,350 @@
         "sc": 9,
         "ucl": 1
        },
-       "jugadores": []
+       "jugadores": [
+        {
+         "nombre": "Léo Gugiel",
+         "posiciones": [
+          "POR"
+         ],
+         "pos": "GK",
+         "nac": "BR",
+         "nacido": 1996,
+         "gr": 84,
+         "avatar": {
+          "piel": "#e6b183",
+          "pelo": "degradado",
+          "colorPelo": "#3a2418",
+          "barba": "barba",
+          "colorBarba": "#3a2418",
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "André Correia",
+         "posiciones": [
+          "POR"
+         ],
+         "pos": "GK",
+         "nac": "PT",
+         "nacido": 1998,
+         "gr": 81,
+         "avatar": {
+          "piel": "#e6b183",
+          "pelo": "degradado",
+          "colorPelo": "#3a2418",
+          "barba": "perillabigote",
+          "colorBarba": "#3a2418",
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Vasco Pinto",
+         "posiciones": [
+          "POR"
+         ],
+         "pos": "GK",
+         "nac": "PT",
+         "nacido": 2008,
+         "gr": 71,
+         "avatar": {
+          "piel": "#e8b29c",
+          "pelo": "despeinado",
+          "colorPelo": "#3a2418",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#3a2a1a",
+          "mood": "contento"
+         }
+        },
+        {
+         "nombre": "Afonso Jesus",
+         "posiciones": [
+          "CIE"
+         ],
+         "pos": "DF",
+         "nac": "PT",
+         "nacido": 1998,
+         "gr": 83,
+         "avatar": {
+          "piel": "#d49a72",
+          "pelo": "arriba",
+          "colorPelo": "#3a2418",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "André Coelho",
+         "posiciones": [
+          "CIE"
+         ],
+         "pos": "DF",
+         "nac": "PT",
+         "nacido": 1993,
+         "gr": 83,
+         "avatar": {
+          "piel": "#e6b183",
+          "pelo": "degradado",
+          "colorPelo": "#3a2418",
+          "barba": "barba",
+          "colorBarba": "#3a2418",
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Raul Moreira",
+         "posiciones": [
+          "CIE"
+         ],
+         "pos": "DF",
+         "nac": "PT",
+         "nacido": 2003,
+         "gr": 79,
+         "avatar": {
+          "piel": "#e8b29c",
+          "pelo": "corto",
+          "colorPelo": "#7a4a24",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Carlinhos",
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "PT",
+         "nacido": 2002,
+         "gr": 81,
+         "avatar": {
+          "piel": "#e6b183",
+          "pelo": "degradado",
+          "colorPelo": "#17120f",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#3a2a1a",
+          "mood": "contento"
+         }
+        },
+        {
+         "nombre": "Arthur",
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "BR",
+         "nacido": 1994,
+         "gr": 85,
+         "avatar": {
+          "piel": "#8d5a3a",
+          "pelo": "corto",
+          "colorPelo": "#17120f",
+          "barba": "barba",
+          "colorBarba": "#17120f",
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Edmilson Kutchy",
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "PT",
+         "nacido": 2002,
+         "gr": 82,
+         "avatar": {
+          "piel": "#8d5a3a",
+          "pelo": "corto",
+          "colorPelo": "#17120f",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Lúcio Rocha",
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "PT",
+         "nacido": 2004,
+         "gr": 82,
+         "avatar": {
+          "piel": "#d49a72",
+          "pelo": "rizoscortos",
+          "colorPelo": "#3a2418",
+          "barba": "perilla",
+          "colorBarba": "#3a2418",
+          "colorOjos": "#3a2a1a",
+          "mood": "contento"
+         }
+        },
+        {
+         "nombre": "Pany Varela",
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "PT",
+         "nacido": 1989,
+         "gr": 83,
+         "avatar": {
+          "piel": "#8d5a3a",
+          "pelo": "rastas",
+          "colorPelo": "#17120f",
+          "barba": "perillabigote",
+          "colorBarba": "#17120f",
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Diogo Almeida",
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "PT",
+         "nacido": 2007,
+         "gr": 73,
+         "avatar": {
+          "piel": "#e8b29c",
+          "pelo": "despeinado",
+          "colorPelo": "#3a2418",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Silvestre Ferreira",
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "PT",
+         "nacido": 1999,
+         "gr": 80,
+         "avatar": {
+          "piel": "#8d5a3a",
+          "pelo": "rastas",
+          "colorPelo": "#17120f",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#3a2a1a",
+          "mood": "contento"
+         }
+        },
+        {
+         "nombre": "Anderson Fortes",
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "PT",
+         "nacido": 2004,
+         "gr": 75,
+         "avatar": {
+          "piel": "#8d5a3a",
+          "pelo": "corto",
+          "colorPelo": "#17120f",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Rúben Gois",
+         "posiciones": [
+          "PIV"
+         ],
+         "pos": "FW",
+         "nac": "PT",
+         "nacido": 2001,
+         "gr": 79,
+         "avatar": {
+          "piel": "#d49a72",
+          "pelo": "rizoscortos",
+          "colorPelo": "#17120f",
+          "barba": "perillabigote",
+          "colorBarba": "#17120f",
+          "colorOjos": "#3a2a1a",
+          "mood": "contento"
+         }
+        },
+        {
+         "nombre": "Eduardo Tchuda",
+         "posiciones": [
+          "PIV"
+         ],
+         "pos": "FW",
+         "nac": "PT",
+         "nacido": 2007,
+         "gr": 73,
+         "avatar": {
+          "piel": "#8d5a3a",
+          "pelo": "rastas",
+          "colorPelo": "#17120f",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Cleber Souza",
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "PT",
+         "nacido": 1997,
+         "gr": 80,
+         "avatar": {
+          "piel": "#b57a52",
+          "pelo": "degradado",
+          "colorPelo": "#17120f",
+          "barba": "perillabigote",
+          "colorBarba": "#17120f",
+          "colorOjos": "#3a2a1a",
+          "mood": "contento"
+         }
+        },
+        {
+         "nombre": "Diego Ricardo Sousa Ferreira",
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "PT",
+         "nacido": 2010,
+         "gr": 68,
+         "avatar": {
+          "piel": "#d49a72",
+          "pelo": "rizoscortos",
+          "colorPelo": "#17120f",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        }
+       ]
       },
       {
        "id": "pt-braga",
@@ -20668,7 +21011,312 @@
        "palmares": {
         "cup": 1
        },
-       "jugadores": []
+       "jugadores": [
+        {
+         "nombre": "David Matos",
+         "posiciones": [
+          "POR"
+         ],
+         "pos": "GK",
+         "nac": "PT",
+         "nacido": 1992,
+         "gr": 75,
+         "avatar": {
+          "piel": "#d49a72",
+          "pelo": "degradado",
+          "colorPelo": "#3a2418",
+          "barba": "barba",
+          "colorBarba": "#3a2418",
+          "colorOjos": "#3a2a1a",
+          "mood": "contento"
+         }
+        },
+        {
+         "nombre": "Jaime Arthur",
+         "posiciones": [
+          "POR"
+         ],
+         "pos": "GK",
+         "nac": "BR",
+         "nacido": 2005,
+         "gr": 72,
+         "avatar": {
+          "piel": "#e6b183",
+          "pelo": "degradado",
+          "colorPelo": "#3a2418",
+          "barba": "barba",
+          "colorBarba": "#3a2418",
+          "colorOjos": "#3a2a1a",
+          "mood": "contento"
+         }
+        },
+        {
+         "nombre": "Martim Bidarra Borrego",
+         "posiciones": [
+          "POR"
+         ],
+         "pos": "GK",
+         "nac": "PT",
+         "nacido": 2007,
+         "gr": 68,
+         "avatar": {
+          "piel": "#e6b183",
+          "pelo": "caido",
+          "colorPelo": "#3a2418",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Uesler",
+         "posiciones": [
+          "CIE"
+         ],
+         "pos": "DF",
+         "nac": "BR",
+         "nacido": 1993,
+         "gr": 76,
+         "avatar": {
+          "piel": "#e6b183",
+          "pelo": "degradado",
+          "colorPelo": "#3a2418",
+          "barba": "barba",
+          "colorBarba": "#3a2418",
+          "colorOjos": "#3a2a1a",
+          "mood": "contento"
+         }
+        },
+        {
+         "nombre": "Lourenço Aguiar",
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "PT",
+         "nacido": 2005,
+         "gr": 73,
+         "avatar": {
+          "piel": "#e6b183",
+          "pelo": "degradado",
+          "colorPelo": "#17120f",
+          "barba": "perillabigote",
+          "colorBarba": "#17120f",
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Mário Freitas",
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "PT",
+         "nacido": 1990,
+         "gr": 74,
+         "avatar": {
+          "piel": "#e6b183",
+          "pelo": "despeinado",
+          "colorPelo": "#3a2418",
+          "barba": "perillabigote",
+          "colorBarba": "#3a2418",
+          "colorOjos": "#3a2a1a",
+          "mood": "contento"
+         }
+        },
+        {
+         "nombre": "Nem",
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "BR",
+         "nacido": 1995,
+         "gr": 77,
+         "avatar": {
+          "piel": "#d49a72",
+          "pelo": "rizoscortos",
+          "colorPelo": "#17120f",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Nuno Miranda",
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "PT",
+         "nacido": 1998,
+         "gr": 75,
+         "avatar": {
+          "piel": "#8d5a3a",
+          "pelo": "rastas",
+          "colorPelo": "#17120f",
+          "barba": "perillabigote",
+          "colorBarba": "#17120f",
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Peléh",
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "BR",
+         "nacido": 1999,
+         "gr": 81,
+         "avatar": {
+          "piel": "#8d5a3a",
+          "pelo": "corto",
+          "colorPelo": "#17120f",
+          "barba": "bigote",
+          "colorBarba": "#17120f",
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Renato Almeida",
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "PT",
+         "nacido": 2006,
+         "gr": 76,
+         "avatar": {
+          "piel": "#b57a52",
+          "pelo": "rizoscortos",
+          "colorPelo": "#17120f",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Tiago Tavares \"Tata\"",
+         "posiciones": [
+          "PIV"
+         ],
+         "pos": "FW",
+         "nac": "PT",
+         "nacido": 2003,
+         "gr": 73,
+         "avatar": {
+          "piel": "#8d5a3a",
+          "pelo": "rastas",
+          "colorPelo": "#17120f",
+          "barba": "perillabigote",
+          "colorBarba": "#17120f",
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Landelino Neto",
+         "posiciones": [
+          "PIV"
+         ],
+         "pos": "FW",
+         "nac": "BR",
+         "nacido": 2002,
+         "gr": 76,
+         "avatar": {
+          "piel": "#b57a52",
+          "pelo": "degradado",
+          "colorPelo": "#17120f",
+          "barba": "perillabigote",
+          "colorBarba": "#17120f",
+          "colorOjos": "#3a2a1a",
+          "mood": "contento"
+         }
+        },
+        {
+         "nombre": "Eduardo Job Matias",
+         "posiciones": [
+          "PIV"
+         ],
+         "pos": "FW",
+         "nac": "PT",
+         "nacido": 2007,
+         "gr": 69,
+         "avatar": {
+          "piel": "#e6b183",
+          "pelo": "despeinado",
+          "colorPelo": "#3a2418",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Luis Correia",
+         "posiciones": [
+          "CIE"
+         ],
+         "pos": "DF",
+         "nac": "PT",
+         "nacido": 2007,
+         "gr": 70,
+         "avatar": {
+          "piel": "#8d5a3a",
+          "pelo": "rastas",
+          "colorPelo": "#17120f",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Artur Vicente",
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "PT",
+         "nacido": 2010,
+         "gr": 66,
+         "avatar": {
+          "piel": "#e8b29c",
+          "pelo": "despeinado",
+          "colorPelo": "#7a4a24",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#3a2a1a",
+          "mood": "contento"
+         }
+        },
+        {
+         "nombre": "Martim Tarrinha",
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "PT",
+         "nacido": 2008,
+         "gr": 66,
+         "avatar": {
+          "piel": "#e6b183",
+          "pelo": "corto",
+          "colorPelo": "#3a2418",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#3a2a1a",
+          "mood": "contento"
+         }
+        }
+       ]
       },
       {
        "id": "pt-electrico",
@@ -25353,5 +26001,5 @@
    "coef": 40
   }
  ],
- "version": 1796506923
+ "version": 1796507206
 }
