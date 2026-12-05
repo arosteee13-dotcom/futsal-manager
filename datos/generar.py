@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Genera datos/futsal.json (formato importable por el juego) con plantillas ficticias.
 Escudos: deja imágenes en datos/escudos/<id>.png|jpg|svg|webp y vuelve a ejecutar."""
-import base64, json, mimetypes, pathlib, random, time
+import base64, json, mimetypes, pathlib, random, time, zlib
 
 D = pathlib.Path(__file__).parent
 CLUBES = [  # id, nombre, color1, color2, valoración, puntos
@@ -490,6 +490,12 @@ for cid, nombre, c1, c2, val, puntos in CLUBES:
 # palmarés real (clave: títulos)
 COMPS = [('league','Primera División'),('cup','Copa de España'),('sc','Supercopa de España'),('kingcup','Copa del Rey'),
          ('ucl','UEFA Futsal Champions League'),('cwc','Recopa de Europa'),('ic','Copa Intercontinental')]
+# logos de competición (los usa la cabecera de la pantalla de competición)
+COMP_LOGOS = {
+ 'league': 'https://cdn.resfu.com/media/img/league_logos/primera-division-futbolsala.png?size=120x&lossy=1',
+ 'cup': 'https://cdn.resfu.com/media/img/league_logos/copa-espana-futsal.png?size=120x&lossy=1',
+ 'sc': 'https://cdn.resfu.com/media/img/league_logos/rfef-super-copa-espa%C3%B1a-futbol-.png?size=120x&lossy=1',
+}
 def pal(*n): return {k: v for (k, _), v in zip(COMPS, n) if v}
 PALMARES = {'inter': pal(14,11,14,3,5), 'barca': pal(8,7,4,8,4), 'elpozo': pal(5,4,6,2,0,1), 'jimbee': pal(2,0,3),
             'jaen': pal(0,4), 'servigroup': pal(0,1), 'illes': pal(0,0,0,0,3,0,2)}
@@ -501,10 +507,37 @@ HIST = [{'nombre': n, 'logo': escudo(i), 'palmares': p} for n, i, p in (
     ('Caja Segovia FS','hist-segovia',pal(1,3,3)), ('Marsanz Torrejón','hist-marsanz',pal(1,2)),
     ('Pinturas Lepanto Zaragoza','hist-lepanto',pal(1,1)), ('Maspalomas Sol de Europa','hist-maspalomas',pal(1,1)))]
 
+
+# ---- divisiones inferiores (Segunda, Segunda B y Tercera) ----
+import divisiones as _DIV
+def _slug(t):
+    import unicodedata, re
+    t = unicodedata.normalize('NFD', t).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', '-', t).strip('-')
+PALETA = [('#c8102e','#ffffff'),('#0a4595','#ffffff'),('#00843d','#ffffff'),('#f2c200','#1a1a1a'),
+          ('#e35205','#ffffff'),('#5b2d8e','#ffffff'),('#00a3ad','#ffffff'),('#111111','#f2c200'),
+          ('#ffffff','#0a4595'),('#8a1538','#ffffff'),('#6cace4','#111111'),('#d50032','#111111')]
+NIVEL = {'Segunda División': (64, 72), 'Segunda División B': (57, 64), 'Tercera División': (50, 57)}
+bajas = []
+for nombre_div, lista in _DIV.divisiones():
+    base = 'Segunda División B' if nombre_div.startswith('Segunda División B') else nombre_div.split(' - ')[0]
+    lo, hi = NIVEL.get(base, (50, 57))
+    filas = []
+    for nombre in lista:
+        h = zlib.crc32(nombre.encode('utf-8'))
+        c1, c2 = PALETA[h % len(PALETA)]
+        val = lo + (h >> 5) % max(1, hi - lo + 1)
+        filas.append({'id': _slug(nombre), 'nombre': nombre, 'nombre_corto': nombre,
+                      'corto': ''.join(w[0] for w in nombre.replace('-', ' ').split()[:3]).upper(),
+                      'c1': c1, 'c2': c2, 'valoracion': val, 'puntos': 0,
+                      'jugadores': [], 'palmares': {}})
+    bajas.append({'nombre': nombre_div, 'clubes': filas, 'reglas': None, 'logo': None})
+print(sum(len(d['clubes']) for d in bajas), 'clubes en divisiones inferiores')
+
 db = {'tipo': 'golazo-db', 'paises': [{'nombre': 'España', 'codigo': 'ES', 'historicos': HIST,
-      'competiciones': [{'clave': k, 'nombre': n} for k, n in COMPS],
+      'competiciones': [dict({'clave': k, 'nombre': n}, **({'logo': COMP_LOGOS[k]} if k in COMP_LOGOS else {})) for k, n in COMPS],
       'divisiones': [{'nombre': 'Primera División', 'clubes': clubes, 'reglas': REGLAS,
-      'logo': 'https://cdn.resfu.com/media/img/league_logos/primera-division-futbolsala.png?size=120x&lossy=1'}]}]}
+      'logo': 'https://cdn.resfu.com/media/img/league_logos/primera-division-futbolsala.png?size=120x&lossy=1'}] + bajas}]}
 # conserva los avatares hechos en el editor (futsal.json exportado desde el juego)
 def jugadores_de(base):
     for p in base['paises']:
