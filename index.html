@@ -6207,23 +6207,27 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     return pl;
   }
   /* ===== Portugal: II Divisão en dos series de 12, con playoff de ascenso ===== */
-  var PT2={n:'Ascenso II Divisão'};
+  var PT2={n:'Ascenso II Divisão'},PT3={n:'Ascenso 3ª Divisão'};
+  /* 3ª Divisão (índices 3-6: series A, B, C y Açores): los 2 primeros no filiales de cada una juegan cuartos y los 4 ganadores suben */
+  function pt3De(ci,d){return !!(CTRY[ci]&&CTRY[ci].pt3&&d>=3);}
   function esPT2(ci){var c=CTRY[ci];return !!(c&&c.pt2);}
-  CTRY.forEach(function(c){if(c.f==='PT'&&c.d===3){c.pt2=1;c.pt2n=c.raw.map(function(a){return a[0].dn;});}});
+  CTRY.forEach(function(c){if(c.f==='PT'&&c.d>=3){c.pt2=1;if(c.d>=7)c.pt3=1;c.pt2n=c.raw.map(function(a){return a[0].dn;});}});
   /* Playoff de ascenso: 4 primeros no filiales de cada serie; cuartos y semis a ida y vuelta, final única */
-  function pt2Run(ci){
+  function pt2Run(ci,tres){
+    var P3=tres?[3,4,5,6].map(function(d){return lgTable(ci,d).filter(function(n){return !esFilial(n);}).slice(0,2);}):null,nm=(tres?PT3:PT2).n,NR=tres?1:3;
     var T=[1,2].map(function(d){return lgTable(ci,d).filter(function(n){return !esFilial(n);}).slice(0,4);}),A=T[0],B=T[1];
     var seed={};[A,B].forEach(function(l){l.forEach(function(n,i){seed[n]=i*2+(l===B?1:0);});});
+    if(P3){seed={};P3.forEach(function(l,g){l.forEach(function(n,i){seed[n]=i*4+g;});});}
     var yo=S.career&&S.career.ci===ci?S.career.name:null,res=curRes(),se=((saves[S.slot]||{}).season||''),
-      PW=poIni(22),rondas=[],cur=[[A[0],B[3]],[B[1],A[2]],[B[0],A[3]],[A[1],B[2]]],asc=[],champ=null;
+      PW=poIni(tres?26:22),rondas=[],cur=P3?[[P3[0][0],P3[1][1]],[P3[1][0],P3[0][1]],[P3[2][0],P3[3][1]],[P3[3][0],P3[2][1]]]:[[A[0],B[3]],[B[1],A[2]],[B[0],A[3]],[A[1],B[2]]],asc=[],champ=null;
     var noms=['Cuartos de final','Semifinales','Final'],w=PW,k;
-    for(k=0;k<3;k++){
+    for(k=0;k<NR;k++){
       var legs=k<2?2:1;
       var series=cur.map(function(p){
         var x=p[0],y=p[1];if(seed[y]<seed[x]){var z=x;x=y;y=z;}
         var s={a:x,b:y,m:[],win:null},ga=0,gb=0,pk=null,i,mio=x===yo||y===yo;
         for(i=0;i<legs;i++){
-          var casa=legs===2&&i===0?y:x,fuera=casa===x?y:x,n=PT2.n+' - '+noms[k]+(legs===2?(i?' - Vuelta':' - Ida'):''),m={n:n,w:w+i,h:casa,a:fuera,g:null};
+          var casa=legs===2&&i===0?y:x,fuera=casa===x?y:x,n=nm+' - '+noms[k]+(legs===2?(i?' - Vuelta':' - Ida'):''),m={n:n,w:w+i,h:casa,a:fuera,g:null};
           s.m.push(m);
           if(mio){
             var q=res.filter(function(r){return r.n===n&&r.h===casa&&r.a===fuera;})[0];
@@ -6237,20 +6241,22 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       });
       rondas.push({n:noms[k],w:w,legs:legs,series:series});
       if(series.some(function(s){return !s.win;}))break;
-      if(k===1)asc=series.map(function(s){return s.win;});
+      if(k===(tres?0:1))asc=series.map(function(s){return s.win;});
+      if(tres)break;
       if(k===2){champ=series[0].win;break;}
       cur=[];for(var j=0;j<series.length;j+=2)cur.push([series[j].win,series[j+1].win]);
       w+=legs;
     }
-    return {pl:A.concat(B),rondas:rondas,asc:asc,champ:champ};
+    return {pl:P3?[].concat.apply([],P3):A.concat(B),rondas:rondas,asc:asc,champ:champ};
   }
   /* partidos de tu equipo en el playoff (sin rival hasta que se sepa) */
   function pt2Filas(t,n){
+    var tres=pt3De(t.ci,t.d),NR=tres?1:3;if(tres)n=26;
     if((S.week||1)<ligaFin(n))return [];
-    var P=pt2Run(t.ci),yo=t.name,out=[],w=poIni(n),k;
+    var P=pt2Run(t.ci,tres),yo=t.name,out=[],w=poIni(n),k;
     if(P.pl.indexOf(yo)<0)return out;
-    for(k=0;k<3;k++){
-      var rd=P.rondas[k],s=rd&&rd.series.filter(function(x){return x.a===yo||x.b===yo;})[0],legs=k<2?2:1,nom=PT2.n+' - '+['Cuartos de final','Semifinales','Final'][k],i;
+    for(k=0;k<NR;k++){
+      var rd=P.rondas[k],s=rd&&rd.series.filter(function(x){return x.a===yo||x.b===yo;})[0],legs=k<2?2:1,nom=(tres?PT3:PT2).n+' - '+['Cuartos de final','Semifinales','Final'][k],i;
       if(rd&&!s)break;
       for(i=0;i<legs;i++){
         var f={w:w+i,c:'copa',n:nom+(legs===2?(i?' - Vuelta':' - Ida'):'')};
@@ -6271,6 +6277,13 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var P=pt2Run(ci),M=[],huecos=[];
     P.asc.forEach(function(n){var d=T[1].indexOf(n)>=0?1:2;M.push([n,d,0]);huecos.push(d);});
     T[0].slice(-huecos.length||T[0].length).forEach(function(n,i){if(huecos.length)M.push([n,0,huecos[i]]);});
+    return M;
+  }
+  /* los 4 ganadores suben a la II (2 por serie) y bajan los 2 últimos de cada serie a los huecos de la 3ª */
+  function pt3Moves(ci,T){
+    if(!CTRY[ci].pt3)return [];
+    var asc=pt2Run(ci,true).asc,baja=T[1].slice(-2).map(function(n){return [n,1];}).concat(T[2].slice(-2).map(function(n){return [n,2];})),M=[];
+    asc.forEach(function(n,i){var b=baja[i],d=3;while(d<6&&T[d].indexOf(n)<0)d++;if(b){M.push([n,d,b[1]]);M.push([b[0],b[1],d]);}});
     return M;
   }
   function impConvert(L,P){
@@ -7297,7 +7310,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       $('dvUp').classList.toggle('off',P.li<=0);
       $('dvDn').classList.toggle('off',P.li>=P.lv.length-1);
       $('dvg').className=ng>1?'on':'';
-      $('dvgLb').textContent=/S[ée]rie [AB]$/.test((CTRY[S.country].dn||[])[S.div]||'')?'AB'.charAt(P.gi):P.gi+1;
+      var sr=/S[ée]rie (\S+)$/.exec((CTRY[S.country].dn||[])[S.div]||'');$('dvgLb').textContent=sr?(sr[1]==='Açores'?'AÇ':sr[1]):P.gi+1;
       $('dvgUp').classList.toggle('off',P.gi<=0);
       $('dvgDn').classList.toggle('off',P.gi>=ng-1);
     }
@@ -11000,7 +11013,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(S.wl&&wcup())B=B.filter(function(x){return x[0]!=='cla';});
     var top0=B.length>=4?202:239;
     B.forEach(function(b,i){h+='<div class="cpb'+(b[2]?' off':'')+'" data-cp="'+b[0]+'" style="top:'+(top0+i*74)+'px"><div class="ci">'+ic[b[0]]+'</div><span>'+b[1]+'</span></div>';});
-    var tnm=String(wcup()||(t.nat?(t.conf||'Torneo'):(t.div||LGN[t.flag]||'Liga'))).replace(/\s+-\s+(?:Grupo|S[ée]rie)\s+(?:\d+|[IVX]+|[AB])$/i,'');
+    var tnm=String(wcup()||(t.nat?(t.conf||'Torneo'):(t.div||LGN[t.flag]||'Liga'))).replace(/\s+-\s+(?:Grupo|S[ée]rie)\s+(?:\d+|[IVX]+|[ABC]|Açores)$/i,'');
     h+=trofeo(tnm).replace('<svg ','<svg class="tro" style="pointer-events:none" ');
     $('comp').innerHTML=h;
   }
@@ -11024,7 +11037,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     return d===t.d?t:c[d][0];
   }
   /* categorías de un país: los "X - Grupo N" cuentan como una sola división con varios grupos */
-  function wtiers(ci){var out=[];clubsOf(ci).forEach(function(dv,d){var m=String(dv[0].div).match(/^(.*?)\s+-\s+(?:Grupo|S[ée]rie)\s+(\d+|[AB])$/i),n=m?m[1]:dv[0].div,l=out[out.length-1];if(!l||l.n!==n)out.push(l={n:n,ds:[],gr:[]});l.ds.push(d);l.gr.push(m?(+m[2]||m[2]):1);});return out;}
+  function wtiers(ci){var out=[];clubsOf(ci).forEach(function(dv,d){var m=String(dv[0].div).match(/^(.*?)\s+-\s+(?:Grupo|S[ée]rie)\s+(\d+|[ABC]|Açores)$/i),n=m?m[1]:dv[0].div,l=out[out.length-1];if(!l||l.n!==n)out.push(l={n:n,ds:[],gr:[]});l.ds.push(d);l.gr.push(m?(+m[2]||m[2]):1);});return out;}
   function wtierOf(T,d){for(var i=0;i<T.length;i++)if(T[i].ds.indexOf(d)>=0)return i;return 0;}
   function stepCd(k){
     if(S.wl){var T=wtiers(S.wl.ci),i0=wtierOf(T,S.wl.d),i1=Math.max(0,Math.min(T.length-1,i0+k));if(i1===i0)return;var c0=S.career,mio=c0&&!c0.nat&&c0.ci===S.wl.ci&&T[i1].ds.indexOf(c0.d)>=0;S.wl.d=mio?c0.d:T[i1].ds[0];S.wl.tab='liga';$('clasBody').scrollTop=0;renderWorld();return;}
@@ -13953,7 +13966,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       for(d=0;d<nd;d++)T.push(lgTable(ci,d));
       var mem=T.map(function(a){return a.slice();}),used={},mv=[];
       if(copaSala(ci)&&nd>9)mv=salaMoves(T);
-      if(esPT2(ci)){var S0=S.week;S.week=999;try{mv=pt2Moves(ci,T);}finally{S.week=S0;}}
+      if(esPT2(ci)){var S0=S.week;S.week=999;try{mv=pt2Moves(ci,T).concat(pt3Moves(ci,T));}finally{S.week=S0;}}
       for(d=0;d<nd-1&&!mv.length;d++){
         var top=T[d],bot=T[d+1];
         if(top.length<6||bot.length<6)continue;
