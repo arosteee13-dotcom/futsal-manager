@@ -99,12 +99,14 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 #coefBody .eh,#coefBody .er{grid-template-columns:50px 44px 1fr 130px 110px;height:40px}
 #coefBody .eh{height:36px;font-size:16px}
 #coefBody .er{font-size:18px}
-#coefTabs{position:absolute;left:50%;margin-left:-330px;top:104px;width:660px;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+#coefTabs{position:absolute;left:50%;margin-left:-330px;top:138px;width:660px;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 #coefTabs button{flex:0 0 auto;min-width:150px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:14px;font-weight:700;height:34px;border-radius:4px;cursor:pointer;white-space:nowrap;padding:0 12px}
 #coefTabs button.on{background:#2b3fa8;border-color:#fff}
-#coefBody{top:148px;height:437px}
-#coefInfo{display:none;position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:20;align-items:center;justify-content:center}
-#coefInfo.on{display:flex}
+#coefBody{top:186px;height:399px}
+#coefInfo{display:flex;position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:20;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s}
+#coefInfo.on{opacity:1;visibility:visible;transition:opacity .25s ease}
+#coefInfo .ci2{transform:translateY(14px) scale(.92);transition:transform .25s ease}
+#coefInfo.on .ci2{transform:none}
 #coefInfo .ci2{width:440px;background:#f0f0f2;color:#1a1a4a;border-radius:14px;padding:20px 26px;text-align:center}
 #coefInfo h3{margin:0 0 10px;font-size:22px}
 #coefInfo p{margin:0;font-size:15px;line-height:1.4}
@@ -583,7 +585,7 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 #hdr.blue.hbk #hbCont{display:none!important}
 #hdr.blue.bc #hbSmall{display:flex!important;background:linear-gradient(90deg,#1a3a8f,#08134e)}
 #strip.sal #hcrown{display:none!important}
-#strip.sal .hch:not(:last-child){display:none}
+#strip.sal .hch:not(.hcm){display:none}
 #sal{background:linear-gradient(#0a0a3c 0%,#0c0c52 70%,#16167a 100%)}
 #salBody{position:absolute;left:347px;top:110px;width:596px;height:475px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;color:#fff;padding:12px 0 30px}
 #salBody::-webkit-scrollbar{width:0}
@@ -780,7 +782,7 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 
 /* Calendario */
 #strip.cal #hcrown{display:none!important}
-#strip.cal .hch:not(:last-child){display:none}
+#strip.cal .hch:not(.hcm){display:none}
 #strip.cal #tacTab{display:flex}
 #calBody{position:absolute;left:200px;top:138px;width:865px;height:447px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;color:#222}
 #calBody::-webkit-scrollbar{width:0}
@@ -1710,7 +1712,7 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 <div id="tabTrof">TROFEOS</div><div id="tabEst">ESTADÍSTICAS</div>
 <div id="strip"><div id="tacTab">MI EQUIPO</div><div id="tabRoles">ROLES</div><div class="st" id="stT"></div><div class="ss" id="stS"></div>
   <div id="hcrown"><svg><use href="#i-crown"/></svg></div>
-  <div id="hchips"><div class="hch" id="hcSus" title="Sancionados" style="background:#5a1f1f"><svg width="14" height="20" viewBox="0 0 14 20" style="transform:rotate(8deg)"><rect x="1" y="1" width="12" height="18" rx="2" fill="#e0222a"/></svg><span>0</span></div><div class="hch" id="hcInj" title="Lesionados"><svg width="22" height="18" viewBox="0 0 22 18"><rect x="1" y="4" width="20" height="13" rx="2" fill="#fff"/><rect x="7" y="1" width="8" height="4" rx="1" fill="none" stroke="#fff" stroke-width="2"/><path d="M9.5 7h3v2.5H15v3h-2.5V15h-3v-2.5H7v-3h2.5z" fill="#e0332f"/></svg><span>0</span></div><div class="hch" style="background:#2a4a3a"><svg width="30" height="16" viewBox="0 0 30 16"><rect width="30" height="16" rx="2" fill="#2f9e44"/><circle cx="15" cy="8" r="5" fill="#dff5e0"/><text x="15" y="11.5" font-size="9" font-weight="800" fill="#2f9e44" text-anchor="middle" font-family="Arial">$</text></svg><span id="hMoney">€24.3M</span></div></div>
+  <div id="hchips"><div class="hch" id="hcSus" title="Sancionados" style="background:#5a1f1f"><svg width="14" height="20" viewBox="0 0 14 20" style="transform:rotate(8deg)"><rect x="1" y="1" width="12" height="18" rx="2" fill="#e0222a"/></svg><span>0</span></div><div class="hch" id="hcInj" title="Lesionados"><svg width="22" height="18" viewBox="0 0 22 18"><rect x="1" y="4" width="20" height="13" rx="2" fill="#fff"/><rect x="7" y="1" width="8" height="4" rx="1" fill="none" stroke="#fff" stroke-width="2"/><path d="M9.5 7h3v2.5H15v3h-2.5V15h-3v-2.5H7v-3h2.5z" fill="#e0332f"/></svg><span>0</span></div><div class="hch hcm" style="background:#2a4a3a"><svg width="30" height="16" viewBox="0 0 30 16"><rect width="30" height="16" rx="2" fill="#2f9e44"/><circle cx="15" cy="8" r="5" fill="#dff5e0"/><text x="15" y="11.5" font-size="9" font-weight="800" fill="#2f9e44" text-anchor="middle" font-family="Arial">$</text></svg><span id="hMoney">€24.3M</span></div><div class="hch hcm" id="hcSue" title="Sueldo disponible al año para jugadores" style="background:#23406e"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="5" r="4" fill="#fff"/><path d="M1.5 17c0-4.5 3.4-7 7.5-7s7.5 2.5 7.5 7z" fill="#fff"/></svg><span id="hSue">€0</span></div></div>
   <div id="bux"><svg width="18" height="18"><use href="#i-coin"/></svg><span id="buxN">646</span></div></div>
 
 <!-- Menu principal -->
@@ -1754,7 +1756,7 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 
 <section id="trm" class="screen sub"></section>
 <section id="est" class="screen sub"><div id="estBody"></div></section>
-<section id="coef" class="screen sub"><div id="coefTabs"></div><div id="coefBody"></div><div id="coefInfo"><div class="ci2"><h3>PUNTOS DE COEFICIENTE</h3><p>Los países ganan puntos de coeficiente según los resultados de sus clubes en competiciones continentales: 2 por victoria, 1 por empate, 2 por cada ronda eliminatoria alcanzada, 2 extra al campeón y 1 por jugar la Europa League (media de los clubes de cada país). El coeficiente suma las cinco últimas temporadas y las flechas indican los puestos que ha subido o bajado el país en la última temporada. El ranking decide cuántas plazas de Champions League tiene cada país a partir de la próxima temporada.</p><button id="coefOk">&#10003;</button></div></div></section>
+<section id="coef" class="screen sub"><div id="coefTabs"></div><div id="coefBody"></div><div id="coefInfo"><div class="ci2"><h3>PUNTOS DE COEFICIENTE</h3><p>El coeficiente ordena a los países según el nivel europeo de sus clubes. Ese ranking decide las plazas de Champions League: los 4 primeros países meten 2 equipos, del 5.º al 23.º meten 1 y el resto juega la ronda preliminar.</p><button id="coefOk">&#10003;</button></div></div></section>
 <section id="mgr" class="screen sub"><div id="mgrBody"></div></section>
 <section id="leg" class="screen sub"><div id="legBody"></div></section>
 <section id="std" class="screen sub"><div id="stdBody"></div></section>
@@ -3757,8 +3759,7 @@ window.__BOOT=function(){
 function interp(T,x){ if(x<=T[0][0]) return T[0][1]; for(var i=1;i<T.length;i++){ if(x<=T[i][0]){ var a=T[i-1],b=T[i]; return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]); } } return T[T.length-1][1]; }
 /* tabla de la Liga Prime Futsal: valor en millones (25-29 años) y sueldo en miles al año, por media */
 var VAL_SALA=[[44,0],[55,.001],[65,.005],[70,.012],[75,.030],[80,.060],[85,.110],[90,.200],[95,.350]];
-var SUE_SALA=[[29,0],[30,.4],[44,1.3],[45,1.3],[54,4],[55,4],[64,8],[65,8],[69,14],[75,20],[80,32],[85,60],[90,120],[95,250]];
-var SUE_ANT=[[29,0],[30,.5],[44,2],[45,2],[54,6],[55,6],[64,12],[65,12],[69,22],[75,30],[80,45],[85,75],[90,130],[95,250]]; /* curva anterior, para adaptar partidas guardadas */
+var SUE_SALA=[[29,0],[30,.2],[44,.5],[54,1],[64,2.5],[69,4],[75,8],[80,15],[85,24],[90,36],[95,50]];
 function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
   fe=e<=21?Math.min(1.5,1.2+(21-e)*.1):e<=24?1.15:e<=29?1:e<=32?.75:Math.max(.35,.5-(e-33)*.05),
   m=Math.max(0,potOf(p)-p.ovr), fp=m>=15?Math.min(1.4,1.3+(m-15)*.02):1+m*.02,
@@ -5929,6 +5930,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if($('tabTrof').className==='on')$('tabEst').style.left=($('tabTrof').offsetLeft+$('tabTrof').offsetWidth+10)+'px';
     $('bux').className=c.bux?'on':'';
     $('buxN').textContent=S.bux;
+    try{sueChip();}catch(e){console.error(e);}
     $('hbBack').style.display=(c.cont||c.dark)?'none':'flex';
     $('hbSmall').style.display=(c.cont&&!c.nobk)?'flex':'none';
     $('hbSkip').style.display=c.skip?'flex':'none';
@@ -7267,6 +7269,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(st.k===k)st.d=-st.d;else{st.k=k;st.d=(k==='pos'||k==='nac'||k==='nom')?1:-1;}
     renderEst(S.estT||S.team);
   });
+  /* ranking UEFA de países (clubes): [país,bandera]; los 4 primeros meten 2 equipos y del 24 en adelante van a la preliminar */
+  var UEFA_LIGAS=[['Portugal','PT'],['España','ES'],['Kazajistán','KZ'],['Croacia','HR'],['Francia','FR'],['Ucrania','UA'],['Polonia','PL'],['Bélgica','BE'],['Letonia','LV'],['Italia','IT'],['Rumanía','RO'],['Eslovenia','SI'],['República Checa','CZ'],['Hungría','HU'],['Serbia','RS'],['Azerbaiyán','AZ'],['Eslovaquia','SK'],['Bielorrusia','BY'],['Países Bajos','NL'],['Lituania','LT'],['Bosnia y Herzegovina','BA'],['Georgia','GE'],['Finlandia','FI'],['Suiza','CH'],['Malta','MT'],['Austria','AT'],['Dinamarca','DK'],['Alemania','DE'],['Grecia','GR'],['Irlanda','IE']];
   function renderCoef(){
     var sv=S.slot>=0&&saves[S.slot]||{};if(sv.cfh)coefHistOf(sv);
     var K=S.coefK||'eu',mv=K==='eu'?(sv.cfMv||{}):{},R;
@@ -7274,7 +7278,9 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     else{var cf=CONF.filter(function(q){return q.k===K;})[0],n=cf.t.length;R=cf.t.map(function(x,i){return {i:'x'+i,c:{n:x[0],f:PCODE[x[0]]||''},v:90-i*(70/Math.max(1,n-1))};});}
     $('coefTabs').innerHTML=[['eu','EUROPA'],['sa','AMÉRICA DEL SUR'],['na','AMÉRICA DEL NORTE'],['as','ASIA'],['af','ÁFRICA'],['oc','OCEANÍA']].map(function(t){return '<button data-ck="'+t[0]+'" class="'+(K===t[0]?'on':'')+'">'+t[1]+'</button>';}).join('');
     var up='<svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 2 3 11h5v9h6v-9h5z" fill="#0c7a1c"/></svg>',dn='<svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 20 3 11h5V2h6v9h5z" fill="#a01818"/></svg>';
-    var h='<div class="eh"><span>#</span><span></span><span style="text-align:left;padding-left:6px">País</span><span>Coeficiente</span><span data-cinfo="1" style="cursor:pointer"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="#fff"/><rect x="11.5" y="11" width="3" height="9" fill="#2b3fa8"/><circle cx="13" cy="7.5" r="1.8" fill="#2b3fa8"/></svg></span></div>';
+    var UL=K==='eu'&&CTRY.length<2;
+    var h='<div class="eh"><span>#</span><span></span><span style="text-align:left;padding-left:6px">País</span><span>Coeficiente</span><span data-cinfo="1" style="cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px">'+(UL?'Equipos':'')+'<svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="#fff"/><rect x="11.5" y="11" width="3" height="9" fill="#2b3fa8"/><circle cx="13" cy="7.5" r="1.8" fill="#2b3fa8"/></svg></span></div>';
+    if(UL){var es=coefNow(0);UEFA_LIGAS.forEach(function(x,r){var v=r===0?es+2.5:r===1?es:es-2.5-(r-2)*3;h+='<div class="er"><span>'+(r+1)+'</span><span class="fa">'+flagSVG(x[1],28)+'</span><span class="nm">'+x[0]+'</span><span>'+v.toFixed(3)+'</span><span>'+(r<4?'2 equipos':r<23?'1 equipo':'Preliminar')+'</span></div>';});R=[];}
     R.forEach(function(x,r){
       var d=mv[x.i]||0,m=d?'<span style="color:'+(d>0?'#0c7a1c':'#a01818')+';font-weight:600;font-size:15px;margin-right:6px">'+(d>0?'+':'')+d+'</span>'+(d>0?up:dn):'';
       h+='<div class="er"><span>'+(r+1)+'</span><span class="fa">'+flagSVG(x.c.f,28)+'</span><span class="nm">'+esc(x.c.n)+'</span><span>'+x.v.toFixed(3)+'</span><span style="display:flex;align-items:center;justify-content:flex-end;padding-right:12px">'+m+'</span></div>';
@@ -8039,7 +8045,10 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var capi=pl[0],pen=pl.filter(function(p){return lineaDe(p.pos).k!=='DEF'&&lineaDe(p.pos).k!=='POR'&&lineaDe(p.pos).k!=='MED';})[0]||pl[1],tl=pl.filter(function(p){return lineaDe(p.pos).k==='MED';})[0]||pl[2];
     function rl(c,bg,p){return '<div class="rl"><em style="background:'+bg+'">'+c+'</em><span class="nm2">'+esc(p?p.nom:'-')+'</span></div>';}
     h+=hcard('Pista','<div style="margin-top:10px"><span class="nm2">'+esc((sq&&sq.es)||'Pista')+'</span><br><span class="dim">'+(sq&&sq.af?sq.af.toLocaleString('es-ES')+' de aforo':'')+'</span></div>',{st:'grid-column:8;grid-row:2'});
-    var lw=CTRY.map(function(c,i){return {n:c.n,f:c.f,coef:coefNow(i)};}).sort(function(a,b){return b.coef-a.coef;}).slice(0,5);
+    var lw;
+    if(!CTRY.length)lw=[];
+    else if(CTRY.length<2){var e0=coefNow(0);lw=UEFA_LIGAS.slice(0,5).map(function(x,r){return {n:x[0],f:x[1],coef:(r===0?e0+2.5:r===1?e0:e0-2.5-(r-2)*3)};});}
+    else lw=CTRY.map(function(c,i){return {n:c.n,f:c.f,coef:coefNow(i)};}).sort(function(a,b){return b.coef-a.coef;}).slice(0,5);
     var lg=['ENG','IT','ES','DE','FR'].filter(function(k){return CTRY.some(function(c){return c.f===k;});}).map(function(k){var wi=CTRY.findIndex(function(c){return c.f===k;});return '<div class="ln" data-wl="'+wi+'" style="cursor:pointer"><span class="fl2">'+flag(k,k,true)+'</span><span class="nm2">'+esc(CTRY[wi].n)+'</span></div>';}).join('');
     h+=hcard('Ligas del mundo','<div class="tight" style="margin-top:0">'+lg+'</div>',{st:'grid-column:9;grid-row:1',sm:1});
     var cf=lw.map(function(c,i){return '<div class="ln" style="'+(c.f===code?'color:#6fb0ff':'')+'"><i>'+(i+1)+'</i><span class="fl2">'+flag(c.f,c.n,true)+'</span><span class="nm2">'+esc(c.n)+'</span></div>';}).join('');
@@ -9815,7 +9824,10 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var capi=pl[0],pen=pl.filter(function(p){return lineaDe(p.pos).k!=='DEF'&&lineaDe(p.pos).k!=='POR'&&lineaDe(p.pos).k!=='MED';})[0]||pl[1],tl=pl.filter(function(p){return lineaDe(p.pos).k==='MED';})[0]||pl[2];
     function rl(c,bg,p){return '<div class="rl"><em style="background:'+bg+'">'+c+'</em><span class="nm2">'+esc(p?p.nom:'-')+'</span></div>';}
     h+=hcard('Pista','<div style="margin-top:10px"><span class="nm2">'+esc((sq&&sq.es)||'Pista')+'</span><br><span class="dim">'+(sq&&sq.af?sq.af.toLocaleString('es-ES')+' de aforo':'')+'</span></div>',{st:'grid-column:8;grid-row:2'});
-    var lw=CTRY.map(function(c,i){return {n:c.n,f:c.f,coef:coefNow(i)};}).sort(function(a,b){return b.coef-a.coef;}).slice(0,5);
+    var lw;
+    if(!CTRY.length)lw=[];
+    else if(CTRY.length<2){var e0=coefNow(0);lw=UEFA_LIGAS.slice(0,5).map(function(x,r){return {n:x[0],f:x[1],coef:(r===0?e0+2.5:r===1?e0:e0-2.5-(r-2)*3)};});}
+    else lw=CTRY.map(function(c,i){return {n:c.n,f:c.f,coef:coefNow(i)};}).sort(function(a,b){return b.coef-a.coef;}).slice(0,5);
     var lg=['ENG','IT','ES','DE','FR'].filter(function(k){return CTRY.some(function(c){return c.f===k;});}).map(function(k){var wi=CTRY.findIndex(function(c){return c.f===k;});return '<div class="ln" data-wl="'+wi+'" style="cursor:pointer"><span class="fl2">'+flag(k,k,true)+'</span><span class="nm2">'+esc(CTRY[wi].n)+'</span></div>';}).join('');
     h+=hcard('Ligas del mundo','<div class="tight" style="margin-top:0">'+lg+'</div>',{st:'grid-column:9;grid-row:1',sm:1});
     var cf=lw.map(function(c,i){return '<div class="ln" style="'+(c.f===code?'color:#6fb0ff':'')+'"><i>'+(i+1)+'</i><span class="fl2">'+flag(c.f,c.n,true)+'</span><span class="nm2">'+esc(c.n)+'</span></div>';}).join('');
@@ -11039,6 +11051,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   function uclPais(){for(var i=0;i<CTRY.length;i++)if(CTRY[i].f==='ES')return i;return 0;}
   /* grupos reales de la primera temporada */
   var UCL_G1=[["Barça A","FC Semey","Futsal Minerva","Futsal Klub Lučenec"],["RSC Anderlecht","Kairat Almaty","TFK Beitar","United Galati"],["Sporting CP","Stalitsa Minsk","MNK Olmissum","Étoile Lavalloise"],["SL Benfica","FC HIT Kyiv","ElPozo Murcia Costa Cálida","Tigers Roermond"],["Piast Gliwice","Buba Mara","Araz-Naxçivan","Ujpest"],["Kauno Žalgiris","Unisport","Differdange","Doukas"],["L84 Torino","Luxol St. Andrews","Mad Max","Hjørring"],["SC Athletic Futsal","Chrudim","KMF Loznica-Grad 2018","Athletic Club Graz"]];
+  /* plazas por liga según el ranking UEFA (de mejor a peor); España va aparte (líder y playoff) */
+  var UCL_CUOTA=[['PT',2],['KZ',2],['HR',2],['FR',1],['UA',1],['PL',1],['BE',1],['LV',1],['IT',1],['RO',1],['SI',1],['CZ',1],['HU',1],['RS',1],['AZ',1],['SK',1],['BY',1],['NL',1],['LT',1],['BA',1],['GE',1],['FI',1]];
   /* los 32 de la temporada: líder de la liga y campeón de playoffs (si coinciden, el 2.º), campeón vigente y extranjeros */
   function uclSorteo(sv,se){
     var sp=uclPais(),d0=(clubsOf(sp)[0]||[]).slice().sort(function(a,b){return b.avg-a.avg;}),X=uclClubes(),
@@ -11053,8 +11067,12 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(se!=='2026/27'){
       /* ronda preliminar: entran directos el campeón vigente, los españoles y los mejores extranjeros hasta 8 */
       var dir=[],principal=UCL_CLUBES.map(function(c){return c[0];}).filter(function(n){return !UCL_PRE.some(function(c){return c[0]===n;});}).sort(porGrl);
-      if(vig&&X[vig])dir.push(vig);
-      principal.forEach(function(n){if(es.length+dir.length<24&&dir.indexOf(n)<0)dir.push(n);});
+      var uso={},cap=24-es.length;
+      if(vig&&X[vig]){dir.push(vig);uso[X[vig].flag]=1;}
+      /* cada liga mete solo las plazas que le toca; las ligas fuera del ranking (o sin plaza) van a la preliminar */
+      UCL_CUOTA.forEach(function(q){principal.forEach(function(n){if(dir.length<cap&&X[n].flag===q[0]&&dir.indexOf(n)<0&&(uso[q[0]]||0)<q[1]){dir.push(n);uso[q[0]]=(uso[q[0]]||0)+1;}});});
+      /* si no hay clubes de ligas con plaza para llenar las 24 directas, entran los mejores que queden (así la Champions sigue en 32) */
+      principal.forEach(function(n){if(dir.length<cap&&dir.indexOf(n)<0)dir.push(n);});
       var bolsa=UCL_PRE.map(function(c){return c[0];}).concat(principal).filter(function(n){return dir.indexOf(n)<0;}).slice(0,32),mez=baraja(bolsa);
       P=[0,1,2,3,4,5,6,7].map(function(i){return mez.slice(i*4,i*4+4);});
       fuera=dir.concat(uclPrelim(se,P,function(n){return X[n];}).map(function(g){return gtab(g,999)[0].t.name;}));
@@ -12114,20 +12132,22 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   /* ===== Contratos y renovaciones: sv.ctr[nombre]=[año de inicio de su última temporada, sueldo en miles] ===== */
   function ctrSv(){return S.slot>=0&&saves[S.slot]&&S.career&&S.career.sq?saves[S.slot]:null;}
   function ctrAno(sv){return parseInt(sv.season,10)||2026;}
-  function ctrBase(p){if(p.w!=null)return p.w;return Math.round(interp(SUE_SALA,p.ovr)*10)/10;}
-  /* factor de sueldos del club: plantilla + cuerpo tecnico (x1,3) = 48 % del presupuesto; se fija una vez por carrera */
+  /* sueldo anual en miles: el de la base o la curva por media, sin pasar de la curva ni del 25 % del valor */
+  function ctrBase(p){var c=interp(SUE_SALA,p.ovr);return ctrRed(Math.min(p.w!=null?p.w:c,c,valorDe(p)*250));}
+  /* factor de sueldos del club: si hace falta rebaja para que plantilla + cuerpo tecnico (x1,3) arranquen en el
+     36 % del presupuesto (tope 48 %, hay margen para renovar); nunca sube. Se fija una vez por carrera */
   function sueFac(){
     var sv=ctrSv(),t=S.career,sq=t&&t.sq;if(!sv||!sq||!(sq.pr>0))return 1;
-    if(!sv.fsue||sv.fsue.c!==t.name||sv.fsue.v!==3){
-      /* partidas con la curva anterior: se rebajan los contratos ya firmados */
-      (sq.pl||[]).forEach(function(p){var c=(sv.ctr||{})[p.nom],a=interp(SUE_ANT,p.ovr);if(c&&a>0)c[1]=Math.round(c[1]*interp(SUE_SALA,p.ovr)/a*10)/10;});
-      var tot=(sq.pl||[]).reduce(function(a,p){return a+(p.ced?.5:1)*ctrBase(p);},0),f=tot>0?Math.max(.6,Math.min(1.3,sq.pr*480/(1.3*tot))):1,old=sv.fsue&&sv.fsue.c===t.name?sv.fsue.f:1,k;
-      sv.fsue={c:t.name,f:f,v:3};
-      for(k in sv.ctr||{})sv.ctr[k][1]=Math.round(sv.ctr[k][1]*f/(old||1)*10)/10;
+    if(!sv.fsue||sv.fsue.c!==t.name||sv.fsue.v!==5){
+      var tot=(sq.pl||[]).reduce(function(a,p){return a+(p.ced?.5:1)*ctrBase(p);},0),f=tot>0?Math.min(1,sq.pr*360/(1.3*tot)):1;
+      /* contratos ya firmados: se llevan a la escala nueva */
+      (sq.pl||[]).forEach(function(p){var c=(sv.ctr||{})[p.nom];if(c)c[1]=ctrRed(ctrBase(p)*f);});
+      sv.fsue={c:t.name,f:f,v:5};
     }
     return sv.fsue.f;
   }
-  function ctrMia(p){if(p.w!=null)return p.w;return Math.round(ctrBase(p)*sueFac()*10)/10;}
+  function ctrRed(x){return Math.max(.1,Math.round(x*10)/10);}
+  function ctrMia(p){return ctrRed(ctrBase(p)*sueFac());}
   function contratoDe(p){
     var sv=ctrSv();if(!sv||p.ced)return null;
     sueFac();
@@ -12141,7 +12161,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     return a.filter(function(p){return !p.ced;});
   }
   function ctrPide(p){
-    var c=contratoDe(p),f=p.edad<=23?1.3:p.edad<=29?1.15:p.edad<=32?1.05:.9;
+    var c=contratoDe(p),f=p.edad<=23?1.15:p.edad<=29?1.08:p.edad<=32?1:.9;
     return {sal:Math.round(Math.max(ctrMia(p),c[1])*f*10)/10,anos:p.edad<=23?4:p.edad<=29?3:p.edad<=32?2:1};
   }
   function renderCtr(keep){
@@ -14366,7 +14386,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(loan)p.ced=fromClub.name;else delete p.ced;
     p.n=freeNum(sq);sq.pl.push(p);sq._rows=null;
     S.money=rnd2((S.money||0)-price);$('hMoney').textContent=fmtM(S.money);finMov('fic',(loan?'Cesión de ':'Fichaje de ')+p.nom,-price);
-    if(S.slot>=0&&saves[S.slot]){var sv=saves[S.slot];if(sv.ctr)delete sv.ctr[p.nom];if(!loan)sv.ctr=Object.assign(sv.ctr||{},{[p.nom]:[ctrAno(sv)+(p.edad>=31?1:3),ctrBase(p)]});sv.bought=(sv.bought||[]).concat([{p:JSON.parse(JSON.stringify(p)),from:fromClub.name,loan:loan||0,endW:loan?loanEndW(loan):0}]);sv.money=S.money;persist();}
+    if(S.slot>=0&&saves[S.slot]){var sv=saves[S.slot];if(sv.ctr)delete sv.ctr[p.nom];if(!loan)sv.ctr=Object.assign(sv.ctr||{},{[p.nom]:[ctrAno(sv)+(p.edad>=31?1:3),ctrMia(p)]});sv.bought=(sv.bought||[]).concat([{p:JSON.parse(JSON.stringify(p)),from:fromClub.name,loan:loan||0,endW:loan?loanEndW(loan):0}]);sv.money=S.money;persist();}
     if(S.buy&&S.buy.x){S.buy.x.t=own;}
   }
 
@@ -14774,11 +14794,20 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   /* economia de futbol sala: todo en millones al año, sobre el presupuesto del club (B) */
   function finCostes(){
     var t=S.career,sq=t.sq||{},cap=sq.af||2000,B=sq.pr>0?sq.pr:Math.max(.3,budgetOf(t)*4),
-        fichas=(sq.pl||[]).reduce(function(a,p){return a+(p.ced?.5:1)*((contratoDe(p)||[0,ctrBase(p)])[1])/1000;},0);
+        fichas=(sq.pl||[]).reduce(function(a,p){return a+(p.ced?.5:1)*((contratoDe(p)||[0,ctrMia(p)])[1])/1000;},0);
     return {B:B,cap:cap,sue:fichas*1.3,pab:B*.04,med:B*.04,fed:B*.06,
       pat:B*.55,sub:B*.25,tv:Math.min(.1,Math.max(.05,B*.07)),abo:cap*.15*90/1e6};
   }
   var FIN_SEM=46;
+  /* sueldo libre al año: 48 % del presupuesto menos plantilla y cuerpo técnico */
+  function sueChip(){
+    var el=$('hSue');if(!el)return;
+    var ok=!!ctrSv();$('hcSue').style.display=ok?'':'none';if(!ok)return;
+    var C=finCostes(),v=Math.round((C.B*.48-C.sue)*1000)/1000;
+    el.textContent=Math.abs(v)<0.001?'€0':(v<0?'-':'')+fmtM(Math.abs(v));
+    el.style.color=v<0?'#ff7b7b':'';
+  }
+  new MutationObserver(function(){try{sueChip();}catch(e){console.error(e);}}).observe($('hMoney'),{childList:true});
   function finPon(cat,txt,v){
     v=Math.round(v*1000)/1000;if(!v)return;
     S.money=Math.round((S.money+v)*1000)/1000;finMov(cat,txt,v);
