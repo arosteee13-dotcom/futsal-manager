@@ -18,6 +18,7 @@ Sala 5 Martorell
 Union África Ceutí
 Xerez Toyota Nimauto
 Zambu Pinatar
+C.F.S Ribera Navarra
 [Segunda División B - Grupo 1]
 5 Coruña FS
 Albense

@@ -11453,6 +11453,18 @@
        "puntos": 0,
        "jugadores": [],
        "palmares": {}
+      },
+      {
+       "id": "c-f-s-ribera-navarra",
+       "nombre": "C.F.S Ribera Navarra",
+       "nombre_corto": "C.F.S Ribera Navarra",
+       "corto": "CRN",
+       "c1": "#111111",
+       "c2": "#f2c200",
+       "valoracion": 66,
+       "puntos": 0,
+       "jugadores": [],
+       "palmares": {}
       }
      ],
      "reglas": null,
@@ -16884,5 +16896,5 @@
    ]
   }
  ],
- "version": 1796432827
+ "version": 1796433585
 }
