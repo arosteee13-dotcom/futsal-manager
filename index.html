@@ -10215,7 +10215,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       if(supN){
         var SB=supBracket(S.country),me1=null;
         SB.sf.forEach(function(m){if(m.h.name===t.name)me1={o:m.a,h:1};else if(m.a.name===t.name)me1={o:m.h,h:0};});
-        if(me1)rows.push({w:5,c:'copa',n:supSfN(supN,SB),o:me1.o,h:me1.h});
+        if(me1)rows.push({w:5,c:'copa',n:supSfN(supN,SB),o:me1.o,h:me1.h,neu:CTRY[S.country].f==='PT'?1:0});
         else rows.push({w:5,c:'copa',n:supSfN(supN,SB)});
         if(SB.fi){
           /* la final solo tiene rival cuando has ganado tu semifinal */
@@ -12547,7 +12547,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     TR:['Galatasaray SK','Fenerbahçe','Trabzonspor','Samsunspor'],
     SA:['Al-Nassr','Al-Qadsiah FC','Al-Ittihad','Al-Ahli SFC'],
     IT:['Napoli','Bologna'], ENG:['Arsenal','Manchester City'], DE:['Borussia Dortmund','Bayern München'],
-    PT:['FC Porto','Torreense'], NL:['PSV Eindhoven','Ajax'], BE:['Club Brugge','Union Saint-Gilloise'],
+    PT:['SL Benfica','Sporting CP'], NL:['PSV Eindhoven','Ajax'], BE:['Club Brugge','Union Saint-Gilloise'],
     BG:['Levski Sofia','CSKA Sofia'], RU:['Zenit','Spartak Moskva'], RO:['Universitatea Cluj','Universitatea Craiova'],
     GR:['AEK Athens','OFI'], SM:['Tre Fiori','La Fiorita'], BR:['Corinthians','CR Flamengo'],
     JP:['Sanfrecce Hiroshima','Vissel Kobe'], AD:["Inter Club d'Escaldes",'FC Santa Coloma'],
@@ -12575,7 +12575,9 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       if(!ch&&firstSeason&&!cu.length){cpFirst=true;} /* primera temporada sin campeones: participantes reales */
       else{ch=null;firstSeason=false;L=cu[0]||null;C=cu[1]||null;los=cu.slice(2);}
     }
-    if(ch){L=findClubByName(ch.liga);C=findClubByName(ch.copa===ch.liga?ch.copaSub:ch.copa);}
+    if(ch){L=findClubByName(ch.liga);C=findClubByName(ch.copa===ch.liga?ch.copaSub:ch.copa);
+      /* Portugal: si liga y Taça son del mismo, entra el subcampeón de liga */
+      if(CTRY[ci].f==='PT'&&ch.copa===ch.liga)C=findClubByName((ch.tabla||[]).filter(function(n){return n!==ch.liga;})[0]);}
     clubsOf(ci).forEach(function(dv){dv.forEach(function(c){all.push(c);});});
     all.sort(function(x,y){return y.avg-x.avg;});
     /* primera temporada: participantes reales por país (Mister); si no hay mapa, se usa el criterio anterior */
@@ -13317,8 +13319,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
         if(S.career&&S.career.ci===ci)mv.forEach(function(m){if(m[0]===S.career.name)um=m;});
       }
       lg[ci]=mem;if(T[0]&&T[0].length)ep[ci]=T[0].slice();
-      if(T[0]&&T[0][0]&&wcups(ci).some(function(n){return /^supercopa/i.test(n);})){
-        var cf=cupFin(ci);champ[ci]={liga:T[0][0],copa:cf.win,copaSub:cf.lose};
+      if(T[0]&&T[0][0]&&wcups(ci).some(function(n){return /^supercopa/i.test(n)||/^supertaça/i.test(n);})){
+        var cf=cupFin(ci);champ[ci]={liga:T[0][0],copa:cf.win,copaSub:cf.lose};champ[ci].tabla=T[0].slice(0,3);
         if(S.career&&S.career.ci===ci&&S.career.d===0&&esPO(S.career)){var pf=playoffRun(S.career).champ;if(pf)champ[ci].liga=pf.name;}
         if(copaSala(ci)){
           /* Supercopa: playoffs, Apertura, Clausura y Copa; los huecos, por la acumulada */
@@ -13952,7 +13954,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   function volverHub(){
     var w=S.trofeoWin;S.trofeoWin=null;
     if(!w){S.hubAnim=1;reset('hub');return;}
-    var pct=w.liga?.35:(w.n===euroNames().sc)?.10:isSupName(w.n)?.05:.20,prem=w.n==='Taça da Liga'?.04:w.n==='UEFA Futsal Champions League'?.15:Math.max(.005,Math.round(budgetOf(S.career||S.team)*pct*1000)/1000);
+    var pct=w.liga?.35:(w.n===euroNames().sc)?.10:isSupName(w.n)?.05:.20,prem=/^Supertaça /.test(w.n)?.025:w.n==='Taça da Liga'?.04:w.n==='UEFA Futsal Champions League'?.15:Math.max(.005,Math.round(budgetOf(S.career||S.team)*pct*1000)/1000);
     /* el premio se abona ya, para que no se pierda si se cierra el juego */
     var sv=S.slot>=0&&saves[S.slot];
     if(S.money!=null){S.money=Math.round((S.money+prem)*1000)/1000;if($('hMoney'))$('hMoney').textContent=fmtM(S.money);if(sv){sv.money=S.money;finMov('pre','Premio: '+w.n,prem);persist();}}
@@ -13997,11 +13999,12 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     }else if(/ - Final$/.test(f.n||'')&&/^c[1-9]/.test(cupKey(f.n,S.country)||'')){
       if(gf>ga){won=true;name=f.n.replace(/ - Final$/,'');}
     }else if(f.n===cupName(S.country)+' - Final'){
-      var cup=esIng(S.country)?cupName(S.country):wcups(S.country).filter(function(x){return !/^supercopa/i.test(x);})[0];
+      var cup=esIng(S.country)?cupName(S.country):wcups(S.country).filter(function(x){return !/^(supercopa|supertaça)/i.test(x);})[0];
       if(cup){var w=gf>ga||(gf===ga&&c.avg>=opp.avg);if(w){won=true;name=cup;}}
-    }else if(/^Supercopa /.test(f.n||'')&&!/Semifinal/.test(f.n)){
+    }else if(/^(Supercopa |Supertaça )/.test(f.n||'')&&!/Semifinal/.test(f.n)){
       if(gf>ga||(gf===ga&&c.avg>=opp.avg)){won=true;name=f.n;}
     }
+    if(/^Supertaça /.test(f.n||'')&&!won&&S.money!=null){S.money=Math.round((S.money+.01)*1000)/1000;sv.money=S.money;finMov('pre','Premio: subcampeón Supertaça',.01);persist();}
     if(f.n==='Taça da Liga - Final'&&!won&&S.money!=null){S.money=Math.round((S.money+.015)*1000)/1000;sv.money=S.money;finMov('pre','Premio: subcampeón Taça da Liga',.015);persist();}
     if(won&&name){
       S.carTit=(S.carTit||[]).concat([{c:name,a:season,n:'Campeón',d:c.name}]);sv.carTit=S.carTit;
