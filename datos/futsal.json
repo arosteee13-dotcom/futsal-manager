@@ -20371,7 +20371,294 @@
        "valoracion": 74,
        "logo": "https://img.sofascore.com/api/v1/team/1115731/image",
        "palmares": {},
-       "jugadores": []
+       "jugadores": [
+        {
+         "nombre": "Guilherme Oliveira",
+         "posiciones": [
+          "POR"
+         ],
+         "pos": "GK",
+         "nac": "BR",
+         "nacido": 2000,
+         "gr": 75,
+         "avatar": {
+          "piel": "#d49a72",
+          "pelo": "degradado",
+          "colorPelo": "#17120f",
+          "barba": "perillabigote",
+          "colorBarba": "#17120f",
+          "colorOjos": "#3a2a1a",
+          "mood": "contento"
+         }
+        },
+        {
+         "nombre": "Pedro Nunes \"Xot\"",
+         "posiciones": [
+          "POR"
+         ],
+         "pos": "GK",
+         "nac": "PT",
+         "nacido": 2003,
+         "gr": 72,
+         "avatar": {
+          "piel": "#e8b29c",
+          "pelo": "corto",
+          "colorPelo": "#3a2418",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Cláudio Carvalho",
+         "posiciones": [
+          "POR"
+         ],
+         "pos": "GK",
+         "nac": "PT",
+         "nacido": 1995,
+         "gr": 70,
+         "avatar": {
+          "piel": "#d49a72",
+          "pelo": "degradado",
+          "colorPelo": "#17120f",
+          "barba": "barba",
+          "colorBarba": "#17120f",
+          "colorOjos": "#3a2a1a",
+          "mood": "contento"
+         }
+        },
+        {
+         "nombre": "Buzuzu",
+         "posiciones": [
+          "CIE"
+         ],
+         "pos": "DF",
+         "nac": "PT",
+         "nacido": 1996,
+         "gr": 76,
+         "avatar": {
+          "piel": "#8d5a3a",
+          "pelo": "afro",
+          "colorPelo": "#17120f",
+          "barba": "perilla",
+          "colorBarba": "#17120f",
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Daniel Silva",
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "BR",
+         "nacido": 1998,
+         "gr": 76,
+         "avatar": {
+          "piel": "#d49a72",
+          "pelo": "despeinado",
+          "colorPelo": "#17120f",
+          "barba": "perillabigote",
+          "colorBarba": "#17120f",
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Rúben Santos",
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "PT",
+         "nacido": 1999,
+         "gr": 75,
+         "avatar": {
+          "piel": "#d49a72",
+          "pelo": "degradado",
+          "colorPelo": "#17120f",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#3a2a1a",
+          "mood": "contento"
+         }
+        },
+        {
+         "nombre": "Rui Rego",
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "PT",
+         "nacido": 1996,
+         "gr": 75,
+         "avatar": {
+          "piel": "#e6b183",
+          "pelo": "arriba",
+          "colorPelo": "#3a2418",
+          "barba": "barba",
+          "colorBarba": "#3a2418",
+          "colorOjos": "#3a2a1a",
+          "mood": "contento"
+         }
+        },
+        {
+         "nombre": "Gui Torres",
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "PT",
+         "nacido": 2001,
+         "gr": 76,
+         "avatar": {
+          "piel": "#d49a72",
+          "pelo": "corto",
+          "colorPelo": "#17120f",
+          "barba": "perillabigote",
+          "colorBarba": "#17120f",
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Gustavo Santos",
+         "posiciones": [
+          "PIV"
+         ],
+         "pos": "FW",
+         "nac": "PT",
+         "nacido": 2003,
+         "gr": 72,
+         "avatar": {
+          "piel": "#8d5a3a",
+          "pelo": "rizoscortos",
+          "colorPelo": "#17120f",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#3a2a1a",
+          "mood": "contento"
+         }
+        },
+        {
+         "nombre": "João Miguel",
+         "posiciones": [
+          "PIV"
+         ],
+         "pos": "FW",
+         "nac": "PT",
+         "nacido": 1992,
+         "gr": 73,
+         "avatar": {
+          "piel": "#e6b183",
+          "pelo": "degradado",
+          "colorPelo": "#17120f",
+          "barba": "barba",
+          "colorBarba": "#17120f",
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Filipe Costa",
+         "posiciones": [
+          "CIE"
+         ],
+         "pos": "DF",
+         "nac": "PT",
+         "nacido": 2007,
+         "gr": 70,
+         "avatar": {
+          "piel": "#e6b183",
+          "pelo": "corto",
+          "colorPelo": "#17120f",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Simão Cordeiro",
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "PT",
+         "nacido": 2006,
+         "gr": 70,
+         "avatar": {
+          "piel": "#e8b29c",
+          "pelo": "despeinado",
+          "colorPelo": "#3a2418",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        },
+        {
+         "nombre": "Leandro Ribeiro",
+         "posiciones": [
+          "PIV"
+         ],
+         "pos": "FW",
+         "nac": "PT",
+         "nacido": 2006,
+         "gr": 69,
+         "avatar": {
+          "piel": "#d49a72",
+          "pelo": "rizoscortos",
+          "colorPelo": "#17120f",
+          "barba": "barba",
+          "colorBarba": "#17120f",
+          "colorOjos": "#3a2a1a",
+          "mood": "contento"
+         }
+        },
+        {
+         "nombre": "Jefferson",
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "PT",
+         "nacido": 2004,
+         "gr": 70,
+         "avatar": {
+          "piel": "#d49a72",
+          "pelo": "caido",
+          "colorPelo": "#17120f",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#3a2a1a",
+          "mood": "contento"
+         }
+        },
+        {
+         "nombre": "Diogo Sequeira",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "pos": "DF",
+         "nac": "PT",
+         "nacido": 1995,
+         "gr": 69,
+         "avatar": {
+          "piel": "#e6b183",
+          "pelo": "arriba",
+          "colorPelo": "#17120f",
+          "barba": "perillabigote",
+          "colorBarba": "#17120f",
+          "colorOjos": "#3a2a1a",
+          "mood": "normal"
+         }
+        }
+       ]
       },
       {
        "id": "pt-torreense",
@@ -24685,5 +24972,5 @@
    "coef": 40
   }
  ],
- "version": 1796505775
+ "version": 1796506780
 }
