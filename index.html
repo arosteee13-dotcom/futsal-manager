@@ -6395,7 +6395,10 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
             if(!gks.length)pl=pl.concat(impGen(cr,code,rg).slice(0,2));
           }else{pl=impGen(cr,code,rg);nG++;}
           nC++;
-          sq={id:id,pr:+cl.presupuesto||0,eq:cl.equipaciones||null,ci:c.nombre,es:cl.estadio||('Pista de '+nm),af:+cl.aforo>0?Math.round(+cl.aforo):Math.round(clamp(2500+(cr.rating-40)*1100+rg()*3000,1500,95000)/100)*100,fu:1890+h%110,c1:cl.c1||'#2a4069',c2:cl.c2||'#ffffff',tt:Object.keys(cl.palmares||{}).reduce(function(a,k){return a+(cl.palmares[k]||0);},0),pal:cl.palmares||{},pal0:JSON.parse(JSON.stringify(cl.palmares||{}))};
+          /* los filiales visten la misma equipación que su primer equipo */
+          var eqv=cl.equipaciones||null;
+          if(cl.esFilialDe){var _pn=NM[cl.esFilialDe],_ps=_pn&&SQn[_pn];if(_ps&&_ps.eq)eqv=_ps.eq;}
+          sq={id:id,pr:+cl.presupuesto||0,eq:eqv,ci:c.nombre,es:cl.estadio||('Pista de '+nm),af:+cl.aforo>0?Math.round(+cl.aforo):Math.round(clamp(2500+(cr.rating-40)*1100+rg()*3000,1500,95000)/100)*100,fu:1890+h%110,c1:cl.c1||'#2a4069',c2:cl.c2||'#ffffff',tt:Object.keys(cl.palmares||{}).reduce(function(a,k){return a+(cl.palmares[k]||0);},0),pal:cl.palmares||{},pal0:JSON.parse(JSON.stringify(cl.palmares||{}))};
           impBuild(sq,pl);
           NM[cl.id]=nm;BUILT.push({cl:cl,sq:sq,code:code});
           EXT[id]={n:nm,p:code,c:c.nombre,c1:sq.c1,c2:sq.c2,f:IMPF[h%IMPF.length],s:IMPS[(h>>3)%IMPS.length],logo:cl.logo||null,sg:cl.corto||null,full:cl.nombre};
