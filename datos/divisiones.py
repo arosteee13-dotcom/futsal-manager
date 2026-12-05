@@ -924,7 +924,7 @@ LOGOS = {
  'Navalmoral FS': 'https://cdn.resfu.com/img_data/equipos/5204.png?size=120x&lossy=1',
  'Boomerang': 'https://cdn.resfu.com/img_data/equipos/142633.png?size=120x&lossy=1',
  'Melistar Futsal B': 'https://cdn.resfu.com/img_data/equipos/142635.png?size=120x&lossy=1',
- 'Sant Quirze Vallès FS': 'https://cdn.resfu.com/img_data/equipos/152573.png?size=120x&lossy=1',
+ 'Sant Quirze Vallès FS': 'https://admin.asturfutsal.es/clubes/logos/40x40/bl1664189135284.png',
  'Dehesa Villalba': 'https://cdn.resfu.com/img_data/equipos/142432.png?size=120x&lossy=1',
  'Lauburu KE Ibarra B': 'https://cdn.resfu.com/img_data/equipos/3185.png?size=120x&lossy=1',
  'CD Xota FS': 'https://cdn.resfu.com/img_data/escudos/medium/8159.jpg?size=120x&lossy=1',

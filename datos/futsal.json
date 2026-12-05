@@ -13686,7 +13686,7 @@
        "c2": "#ffffff",
        "valoracion": 36,
        "puntos": 0,
-       "logo": "https://cdn.resfu.com/img_data/equipos/152573.png?size=120x&lossy=1",
+       "logo": "https://admin.asturfutsal.es/clubes/logos/40x40/bl1664189135284.png",
        "jugadores": [
         {
          "nombre": "Martí Puig",
@@ -13712,7 +13712,7 @@
          },
          "avatar": {
           "piel": "#e6b183",
-          "pelo": "corto",
+          "pelo": "caido",
           "colorPelo": "#3a2418",
           "barba": "barba",
           "colorBarba": "#3a2418",
@@ -13745,15 +13745,16 @@
           "PIE": 55
          },
          "avatar": {
-          "piel": "#e6b183",
-          "pelo": "degradado",
-          "colorPelo": "#b9b6ae",
-          "barba": "barba",
+          "piel": 1,
+          "pelo": "despeinado",
+          "colorPelo": "#55341f",
+          "barba": "ninguna",
           "colorBarba": "#b9b6ae",
           "colorOjos": "#5a3d1e",
           "c1": "#c8102e",
           "c2": null,
-          "mood": "normal"
+          "mood": "normal",
+          "puntas": "#d9b45a"
          }
         },
         {
@@ -13780,7 +13781,7 @@
           "FÍS": 60
          },
          "avatar": {
-          "piel": "#d29a68",
+          "piel": 1,
           "pelo": "corto",
           "colorPelo": "#1a120d",
           "barba": "ninguna",
@@ -13814,11 +13815,11 @@
           "FÍS": 62
          },
          "avatar": {
-          "piel": "#d29a68",
-          "pelo": "corto",
-          "colorPelo": "#1a120d",
+          "piel": 1,
+          "pelo": "arriba",
+          "colorPelo": "#3a2418",
           "barba": "barba",
-          "colorBarba": "#1a120d",
+          "colorBarba": "#3a2418",
           "colorOjos": "#3a2a1a",
           "c1": "#c8102e",
           "c2": null,
@@ -13950,10 +13951,10 @@
           "FÍS": 66
          },
          "avatar": {
-          "piel": "#e6b183",
-          "pelo": "ondulado",
+          "piel": 1,
+          "pelo": "caido",
           "colorPelo": "#55341f",
-          "barba": "perilla",
+          "barba": "ninguna",
           "colorBarba": "#55341f",
           "colorOjos": "#3a2a1a",
           "c1": "#c8102e",
@@ -13984,11 +13985,11 @@
           "FÍS": 62
          },
          "avatar": {
-          "piel": "#d29a68",
-          "pelo": "corto",
-          "colorPelo": "#1a120d",
-          "barba": "barba",
-          "colorBarba": "#1a120d",
+          "piel": 0,
+          "pelo": "volumen",
+          "colorPelo": "#3a2418",
+          "barba": "abierta",
+          "colorBarba": "#3a2418",
           "colorOjos": "#3a2a1a",
           "c1": "#c8102e",
           "c2": null,
@@ -14018,10 +14019,10 @@
           "FÍS": 53
          },
          "avatar": {
-          "piel": "#d29a68",
+          "piel": 1,
           "pelo": "degradado",
           "colorPelo": "#1a120d",
-          "barba": "perilla",
+          "barba": "perillabigote",
           "colorBarba": "#1a120d",
           "colorOjos": "#3a2a1a",
           "c1": "#c8102e",
@@ -14052,10 +14053,10 @@
           "FÍS": 52
          },
          "avatar": {
-          "piel": "#e6b183",
-          "pelo": "lado",
+          "piel": 1,
+          "pelo": "caido",
           "colorPelo": "#1a120d",
-          "barba": "bigote",
+          "barba": "perillabigote",
           "colorBarba": "#1a120d",
           "colorOjos": "#3a2a1a",
           "c1": "#c8102e",
@@ -14086,10 +14087,10 @@
           "FÍS": 57
          },
          "avatar": {
-          "piel": "#e6b183",
-          "pelo": "arriba",
+          "piel": 1,
+          "pelo": "caido",
           "colorPelo": "#55341f",
-          "barba": "barba",
+          "barba": "ninguna",
           "colorBarba": "#55341f",
           "colorOjos": "#5a3d1e",
           "c1": "#c8102e",
@@ -20054,5 +20055,5 @@
    ]
   }
  ],
- "version": 1796462453
+ "version": 1796463018
 }

@@ -728,13 +728,14 @@ Malta|Pabellón Félix Santana|Las Palmas|D50032|101820
 Matanza|Pabellón Municipal de La Matanza|La Matanza|00843D|FFFFFF
 Tenerife Iberia|Pabellón Quico Cabrera|Santa Cruz de Tenerife|00529F|FFFFFF'''.splitlines())
 # aforo y presupuesto (millones) de Segunda B: [nombre, aforo, presupuesto], en el mismo orden
-AFORO_B = iter(json.loads((D/'segunda_b.json').read_text(encoding='utf-8')))
+CATEGORIAS = json.loads((D/'categorias.json').read_text(encoding='utf-8'))
+AFORO_B = iter(CATEGORIAS['segunda_b'])
 # Tercera División: grupo -> [nombre, pista, aforo, color1, color2, presupuesto en millones]
 def _clave(s):
     s = unicodedata.normalize('NFD', re.sub(r'\(.*?\)', '', s)).lower()
     s = re.sub(r' (fs|ke|melilla)\s*$', '', s.strip())
     return re.sub(r'[^a-z0-9]', '', s).replace('eurosiris', 'eurosisis').replace('talayuela', 'tarayuela')
-TERCERA = {(int(g), _clave(r[0])): r for g, filas_g in json.loads((D/'tercera.json').read_text(encoding='utf-8')).items() for r in filas_g}
+TERCERA = {(int(g), _clave(r[0])): r for g, filas_g in CATEGORIAS['tercera'].items() for r in filas_g}
 bajas = []
 for nombre_div, lista in _DIV.divisiones():
     base = 'Segunda División B' if nombre_div.startswith('Segunda División B') else nombre_div.split(' - ')[0]
