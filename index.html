@@ -8084,6 +8084,57 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(sv&&c){sv.copaAp={se:se,ci:ci,n:n};persist();}
     return n;
   }
+  /* ---- pirámide española de futsal: filiales, clasificados a la Copa y movimientos de temporada ---- */
+  function esFilial(n){return /(^|\s)B(\s|$)/.test(n)||n==='Barça Atlétic'||/ciudad de murcia/i.test(n)||n==='CD Avanza Jaén';}
+  /* 65 equipos para la eliminatoria previa: 36 de Segunda B (6 por grupo) y 29 de Tercera (campeones + 6 mejores segundos) */
+  function cupSalaClas(ci){
+    var sv=S.slot>=0&&saves[S.slot],se=(sv&&sv.season)||'',g=sv&&sv.copaQ;
+    if(g&&g.se===se&&g.ci===ci)return g.n.map(findClubByName).filter(Boolean);
+    var dvs=clubsOf(ci),out=[],i;
+    for(i=2;i<8;i++){var B=lgTable(ci,i).filter(function(n){return !esFilial(n);});B.slice(0,6).forEach(function(n){out.push(n);});}
+    var champ=[],second=[];
+    for(i=8;i<dvs.length;i++){var T=lgTable(ci,i).filter(function(n){return !esFilial(n);});if(T[0])champ.push(T[0]);if(T[1])second.push(T[1]);}
+    second.sort(function(a,b){return hash(a+'|copaQ')-hash(b+'|copaQ');});
+    var names=out.concat(champ,second.slice(0,6));
+    if(sv&&S.career){sv.copaQ={se:se,ci:ci,n:names};persist();}
+    return names.map(findClubByName).filter(Boolean);
+  }
+  /* eliminatoria a partido único con cuadro determinista */
+  function salaKO(a,key){var x=a.slice(),r=0;while(x.length>1){var nx=[],i;for(i=0;i<x.length;i+=2)nx.push(lgWin(x[i],x[i+1],key+'|'+r+'|'+i));x=nx;r++;}return x[0];}
+  /* ascensos y descensos de la pirámide: 2 de Primera, 3 de Segunda, 3 por grupo de 2ªB y 18 desde Tercera */
+  function salaMoves(T){
+    var M=[],FI={},d,i;
+    for(d=0;d<T.length;d++)T[d].forEach(function(n){FI[n]=d;});
+    function add(n,to){var f=FI[n];if(f==null||f===to)return;M.push([n,f,to]);}
+    var gs=[2,3,4,5,6,7];
+    if(!T[0]||!T[1]||!T[2])return M;
+    T[0].slice(-2).forEach(function(n){add(n,1);});
+    add(T[1][0],0);
+    add(salaKO(T[1].slice(1,5),'salaSeg'),0);
+    var segDown=T[1].slice(-3),champs=[],second=[];
+    gs.forEach(function(g){champs.push(T[g][0]);second.push(T[g][1],T[g][2]);});
+    var w1=[],w2=[],w3=[];
+    for(i=0;i<second.length;i+=2)w1.push(lgWin(second[i],second[i+1],'salaB1|'+i));
+    var r2=w1.concat(champs);
+    for(i=0;i<r2.length;i+=2)w2.push(lgWin(r2[i],r2[i+1],'salaB2|'+i));
+    for(i=0;i<w2.length;i+=2)w3.push(lgWin(w2[i],w2[i+1],'salaB3|'+i));
+    var upSeg=w3.slice(0,3);
+    upSeg.forEach(function(n){add(n,1);});
+    var downB=[];
+    gs.forEach(function(g){T[g].slice(-3).forEach(function(n){downB.push(n);});});
+    var tIdx=[];
+    for(d=8;d<T.length;d++)tIdx.push(d);
+    tIdx.sort(function(a,b){return hash('salaT|'+a)-hash('salaT|'+b);});
+    var upT=tIdx.slice(0,18).map(function(g){return {n:T[g][0],g:g};});
+    var pool=segDown.concat(upT.map(function(x){return x.n;}));
+    gs.forEach(function(g){
+      var gone=downB.filter(function(n){return FI[n]===g;}).length+upSeg.filter(function(n){return FI[n]===g;}).length;
+      var need=16-(T[g].length-gone),k;
+      for(k=0;k<need&&pool.length;k++)add(pool.shift(),g);
+    });
+    upT.forEach(function(x,j){if(downB[j])add(downB[j],x.g);});
+    return M;
+  }
   function cupSala(ci){
     var orden=copaOrden(ci);if(!orden)return [];
     var dvs=clubsOf(ci),mp={};
@@ -8116,7 +8167,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       return ok?gan:null;
     }
     /* 1. Ronda previa (semana 8): Segunda B y Tercera, 65 clubes → 32 eliminatorias y 1 exento */
-    var baja=[];dvs.forEach(function(dv,di){if(di<2)return;dv.forEach(function(c){if(!filial(c.name))baja.push(c);});});
+    var baja=cupSalaClas(ci);
     if(baja.length<17){
       /* sin divisiones inferiores en la base: cuadro reducido solo con Primera */
       var z1=ronda(22,'Cuarta eliminatoria',T.slice(6),8);if(!z1)return rounds;
@@ -9721,7 +9772,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       return ok?gan:null;
     }
     /* 1. Ronda previa (semana 8): Segunda B y Tercera, 65 clubes → 32 eliminatorias y 1 exento */
-    var baja=[];dvs.forEach(function(dv,di){if(di<2)return;dv.forEach(function(c){if(!filial(c.name))baja.push(c);});});
+    var baja=cupSalaClas(ci);
     if(baja.length<17){
       /* sin divisiones inferiores en la base: cuadro reducido solo con Primera */
       var z1=ronda(22,'Cuarta eliminatoria',T.slice(6),8);if(!z1)return rounds;
@@ -12622,7 +12673,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       var nd=c.d,T=[],d;
       for(d=0;d<nd;d++)T.push(lgTable(ci,d));
       var mem=T.map(function(a){return a.slice();}),used={},mv=[];
-      for(d=0;d<nd-1;d++){
+      if(copaSala(ci)&&nd>9)mv=salaMoves(T);
+      for(d=0;d<nd-1&&!mv.length;d++){
         var top=T[d],bot=T[d+1];
         if(top.length<6||bot.length<6)continue;
         var down=top.slice(-3),R=poRun(ci,d,true),pl=R.pl,w=R.w;
