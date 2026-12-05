@@ -757,6 +757,10 @@ for nombre_div, lista in _DIV.divisiones():
                     _a = dict(_av); _a['c1'] = c1; _a['c2'] = None; _a['mood'] = 'normal'
                     _j['avatar'] = _a
             fila['jugadores'] = _jug
+            fila['equipaciones'] = {
+                'primera': {'s': '#0d5c3a', 't': '#d81f2a', 'sh': '#0d5c3a', 'so': '#0d5c3a', 'pat': 'sqf1'},
+                'segunda': {'s': '#f2f2f2', 't': '#d81f2a', 'sh': '#151516', 'so': '#ffffff', 'pat': 'sqf2'},
+                'portero': ['#ffd400', '#5bc2e7']}
         if nombre in FILIALES:
             padre = next((c['id'] for c in clubes if c['nombre'] == FILIALES[nombre] or c['nombre_corto'] == FILIALES[nombre]), _slug(FILIALES[nombre]))
             fila['esFilialDe'] = padre

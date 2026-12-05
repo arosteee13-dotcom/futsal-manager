@@ -14134,6 +14134,26 @@
         }
        ],
        "palmares": {},
+       "equipaciones": {
+        "primera": {
+         "s": "#0d5c3a",
+         "t": "#d81f2a",
+         "sh": "#0d5c3a",
+         "so": "#0d5c3a",
+         "pat": "sqf1"
+        },
+        "segunda": {
+         "s": "#f2f2f2",
+         "t": "#d81f2a",
+         "sh": "#151516",
+         "so": "#ffffff",
+         "pat": "sqf2"
+        },
+        "portero": [
+         "#ffd400",
+         "#5bc2e7"
+        ]
+       },
        "estadio": "Pavelló Municipal de Sant Quirze",
        "aforo": 450,
        "presupuesto": 0.015,
@@ -20034,5 +20054,5 @@
    ]
   }
  ],
- "version": 1796462344
+ "version": 1796462453
 }

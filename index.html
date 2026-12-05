@@ -7518,6 +7518,20 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       o+='<path d="M54 96l9 34-4 60h-5zM146 96l-9 34 4 60h5z" fill="#f07c1c"/>'
         +'<path d="M18 52L36 102M182 52L164 102" stroke="'+k.t+'" stroke-width="11"/>';
     }
+    else if(k.pat==='sqf1'){
+      /* verde con franja central roja ribeteada en blanco, cuello y puños rojos */
+      o+='<rect x="86" y="30" width="28" height="160" fill="'+k.t+'"/>'
+        +'<rect x="82" y="30" width="3.5" height="160" fill="#ffffff"/>'
+        +'<rect x="114.5" y="30" width="3.5" height="160" fill="#ffffff"/>'
+        +'<path d="M18 52L36 102M182 52L164 102" stroke="'+k.t+'" stroke-width="13"/>'
+        +'<path d="M59 100l10 6v18l-10-6zM141 100l-10 6v18l10-6z" fill="'+k.t+'"/>';
+    }
+    else if(k.pat==='sqf2'){
+      /* blanca con hombros y puños rojos y costados negros */
+      o+='<path d="M72 31L54 96L10 110V40zM128 31L146 96L190 110V40z" fill="'+k.t+'"/>'
+        +'<path d="M18 52L36 102M182 52L164 102" stroke="'+k.t+'" stroke-width="13"/>'
+        +'<path d="M54 96l7 30-2 64h-6zM146 96l-7 30 2 64h6z" fill="#1b1b1d"/>';
+    }
     else if(k.pat==='parrulo1'||k.pat==='parrulo2'){
       o+='<path d="M18 52L36 102M182 52L164 102" stroke="'+k.t+'" stroke-width="'+(k.pat==='parrulo1'?11:5)+'"/>';
     }
@@ -7537,7 +7551,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       o+=['M52 70L96 30h12L52 86z','M54 128L140 40l8 12L84 112l-6 14-24 22z','M56 184l34-48 40-34 22-34 4 22-30 40-34 26-18 32z','M104 190l26-44 22-24v26l-20 20-10 22z','M150 40l32 22-4 14-30-24z','M20 66l22 16-4 12-22-14z'].map(function(p){return '<path d="'+p+'" fill="'+k.t+'" opacity=".8"/>'}).join('')
         +'<path d="M18 52L36 102M182 52L164 102" stroke="'+k.t+'" stroke-width="11"/>';
     }
-    var barca=k.pat==='blaugrana'||k.pat==='rayo',col=k.pat==='rayo'?k.t:'#152a63',conEsc=barca||/^(catgas|palma|jaen|jimbee|vina|cordoba|noia|pen|parrulo|osasuna|wanapix)/.test(k.pat);
+    var barca=k.pat==='blaugrana'||k.pat==='rayo',col=k.pat==='rayo'?k.t:'#152a63',conEsc=barca||/^(catgas|palma|jaen|jimbee|vina|cordoba|noia|pen|parrulo|osasuna|wanapix|sqf)/.test(k.pat);
     var d='M70 30q30 22 60 0l52 22-18 50-18-6v94H54V96l-18 6-18-50z',id='mfk'+(k.id);
     return '<svg viewBox="0 0 200 300" width="210" height="315"><ellipse cx="100" cy="18" rx="22" ry="9" fill="#55565e"/><rect x="82" y="16" width="36" height="28" fill="#44454d"/><clipPath id="'+id+'"><path d="'+d+'"/></clipPath><path d="'+d+'" fill="'+k.s+'"/><g clip-path="url(#'+id+')">'+o+'</g>'+(k.pat==='ribete'
         ?'<path d="M70 30q30 22 60 0" fill="none" stroke="'+k.t+'" stroke-width="9"/><path d="M70 30q30 22 60 0" fill="none" stroke="'+k.s+'" stroke-width="2.5"/>'
@@ -12057,6 +12071,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     else if(pat==='jamon')o+='<path d="M10 30l5 1-2 4 3 3-3 5-2-5-2-2 2-3z" fill="#c4122f"/>';
     else if(pat==='blaugrana'){for(i=0;i<4;i++)o+='<rect x="'+(11+i*4)+'" y="30" width="2" height="16" fill="'+tr+'"/>';}
     else if(pat==='rayo')o+='<path d="M17 30l-1 3 2 3-2 3 2 3-1 4h12V30z" fill="#6fd8d3"/>';
+    else if(pat==='sqf1')o+='<rect x="15" y="30" width="3" height="16" fill="'+tr+'"/><path d="M9.8 33v13M24.2 33v13" stroke="'+tr+'" stroke-width=".8"/>';
+    else if(pat==='sqf2')o+='<path d="M9 30 3 40l4 2 2-4zM25 30l6 10-4 2-2-4z" fill="'+tr+'"/><path d="M9.8 33v13M24.2 33v13" stroke="'+tr+'" stroke-width=".8"/>';
     else if(pat==='ribete')o+='<path d="M13 30q4 4 8 0" fill="none" stroke="'+tr+'" stroke-width="1.4"/><path d="M9.8 33v13M24.2 33v13" stroke="'+tr+'" stroke-width=".8"/><circle cx="20.5" cy="35.5" r="1.5" fill="#fff" stroke="#2e7d46" stroke-width=".4"/>';
     o+='<path d="M9 30 3 40l4 2 2-4zM25 30l6 10-4 2-2-4z" fill="'+(pat==='halves'?tr:sh)+'"/><circle cx="4.5" cy="43" r="2" fill="#e6b183"/><circle cx="29.5" cy="43" r="2" fill="#e6b183"/>'
       +'<rect x="9" y="46" width="16" height="6" fill="'+sho+'"/><path d="M16.500 46h1v6h-1z" fill="rgba(0,0,0,.25)"/>'
