@@ -24947,7 +24947,7 @@
      ]
     },
     {
-     "nombre": "II Divisão - Série A",
+     "nombre": "2ª Divisão - Série A",
      "logo": null,
      "reglas": {
       "zones": [
@@ -29511,7 +29511,7 @@
      ]
     },
     {
-     "nombre": "II Divisão - Série B",
+     "nombre": "2ª Divisão - Série B",
      "logo": null,
      "reglas": {
       "zones": [
@@ -39373,5 +39373,5 @@
    "coef": 40
   }
  ],
- "version": 1796511710
+ "version": 1796512572
 }
