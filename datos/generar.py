@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Genera datos/futsal.json (formato importable por el juego) con plantillas ficticias.
 Escudos: deja imágenes en datos/escudos/<id>.png|jpg|svg|webp y vuelve a ejecutar."""
-import base64, json, mimetypes, pathlib, random, time, zlib
+import base64, json, mimetypes, pathlib, random, re, time, unicodedata, zlib
 
 D = pathlib.Path(__file__).parent
 CLUBES = [  # id, nombre, color1, color2, valoración, puntos
@@ -533,7 +533,7 @@ def _slug(t):
 PALETA = [('#c8102e','#ffffff'),('#0a4595','#ffffff'),('#00843d','#ffffff'),('#f2c200','#1a1a1a'),
           ('#e35205','#ffffff'),('#5b2d8e','#ffffff'),('#00a3ad','#ffffff'),('#111111','#f2c200'),
           ('#ffffff','#0a4595'),('#8a1538','#ffffff'),('#6cace4','#111111'),('#d50032','#111111')]
-NIVEL = {'Segunda División': (64, 72), 'Segunda División B': (57, 64), 'Tercera División': (50, 57)}
+NIVEL = {'Segunda División': (64, 72), 'Segunda División B': (56, 62), 'Tercera División': (36, 46)}
 LOGO_DIV = {
  'Segunda División': 'https://cdn.resfu.com/media/img/league_logos/segunda-division-futsal.png?size=120x&lossy=1',
  'Segunda División B': 'https://cdn.resfu.com/media/img/league_logos/segunda-division-b-futsal.png?size=120x&lossy=1',
@@ -568,8 +568,135 @@ FILIALES = {
  'Matanza Tenerife B FS': 'Matanza Tenerife FS',
  'Gran Canaria B': 'Gran Canaria FS',
  'CD El Valle B': 'CD El Valle',
+ 'AE Manacor B': 'Llevant de Manacor FS',
+ 'AD San Juan FS B': 'AD San Juan FS',
+ 'CD Xota FS': 'CA Osasuna Magna',
  'Ciudad de Torrejón B': 'Ciudad de Torrejón',
 }
+# Segunda División: nombre -> (pista, ciudad, aforo, color1, color2, presupuesto min, max en millones)
+B, A = '#ffffff', '#0033a0'
+SEGUNDA = {
+ 'Alzira FS': ("Palau d'Esports d'Alzira", 'Alzira', 2800, '#00529f', B, .35, .45),
+ 'Barça Atlétic': ('Ciutat Esportiva Joan Gamper', 'Sant Joan Despí', 1000, '#004d98', '#a50044', .4, .55),
+ 'Burela FS': ('Pabellón Municipal de Vista Alegre', 'Burela', 1400, '#ff6600', A, .4, .5),
+ 'CD Avanza Jaén': ('Pabellón Municipal de La Salobreja', 'Jaén', 1400, '#ffcd00', A, .25, .35),
+ 'CD Leganés FS': ('Pabellón Deportivo Europa', 'Leganés', 4250, '#004b87', B, .22, .3),
+ 'Ciudad de Móstoles FS': ('Pabellón Eva Manguán (Villafontana)', 'Móstoles', 400, '#00843d', B, .2, .28),
+ 'ElPozo Ciudad de Murcia': ('Palacio de los Deportes de Murcia', 'Murcia', 7450, '#d50032', B, .3, .4),
+ 'Entrerríos Zaragoza': ('Centro Deportivo Municipal La Granja', 'Zaragoza', 1000, A, B, .22, .3),
+ 'Gasifred Atlético': ('Pabellón Polideportivo Sa Blanca Dona', 'Ibiza', 500, '#0055a5', B, .25, .35),
+ 'Mataró Futsal': ('Pavelló Teresa Maria Roca i Vallmajor', 'Mataró', 1000, '#d50032', B, .18, .25),
+ 'Melistar Futsal': ('Pabellón Javier Imbroda Ortiz', 'Melilla', 2900, '#00529f', '#ffcd00', .35, .48),
+ 'Sala 5 Martorell': ('Pabellón Deportivo Municipal de Martorell', 'Martorell', 2000, '#d50032', '#101820', .22, .3),
+ 'Union África Ceutí': ('Pabellón Guillermo Molina Ríos', 'Ceuta', 1000, B, '#101820', .35, .48),
+ 'Xerez Toyota Nimauto': ('Polideportivo José María Ruiz-Mateos', 'Jerez de la Frontera', 1650, '#004c97', B, .22, .3),
+ 'Zambu Pinatar': ('Pabellón Príncipe de Asturias', 'San Pedro del Pinatar', 500, '#004b87', '#ffcd00', .22, .3),
+ 'C.F.S Ribera Navarra': ('Pabellón Ciudad de Tudela', 'Tudela', 1200, '#ff6600', '#101820', .38, .48),
+}
+# Segunda División B, en el orden de divisiones.py: comienzo del nombre|pista|ciudad|color1|color2
+SEGUNDA_B = iter('''5 Coruña|Polideportivo Barrio de las Flores|A Coruña|00529F|FFFFFF
+Albense|Pabellón Municipal de Alba de Tormes|Alba de Tormes|00843D|FFFFFF
+Atlético Benavente|Pabellón Municipal La Rosaleda|Benavente|004C97|FFFFFF
+CD Composala|Pabellón Municipal Quiroga Palacios|Santiago de Compostela|0055A5|FFFFFF
+CD Lugo Sala|Palacio Municipal de los Deportes|Lugo|D50032|FFFFFF
+CD Tierno|Pabellón Lalo García|Valladolid|00843D|FFFFFF
+FS Salamanca|Pabellón Municipal de La Alamedilla|Salamanca|D50032|101820
+Guardo|Pabellón Municipal de Guardo|Guardo|004B87|FFCD00
+Leis|Pabellón Municipal de los Deportes|Pontevedra|00529F|FFFFFF
+Noia|Pabellón Municipal Agustín Mourís|Noia|FFFFFF|003DA5
+O Esteo|Pabellón Municipal de A Fraga|As Pontes|004C97|FFFFFF
+Racing|Polideportivo Sur de Mieres|Mieres|FFFFFF|101820
+Ribeira|Pabellón Municipal Chao de Pousadoiro|Ribeira de Piquín|00843D|FFFFFF
+River|Pabellón Municipal Ángel Nieto|Zamora|D50032|FFFFFF
+SD Xove|Pabellón Municipal de Xove|Xove|00843D|FFFFFF
+Vilalba|Pabellón Municipal de Vilalba|Vilalba|D50032|0033A0
+AD San Juan|Polideportivo Agrupación Deportiva San Juan|Pamplona|00843D|FFFFFF
+Antiguoko|Polideportivo Municipal Benta Berri|San Sebastián|004C97|FFFFFF
+CD Pinseque|Pabellón Municipal Ángel de la Guarda|Pinseque|D50032|101820
+CD Tafa|Ciudad Deportiva de Tafalla|Tafalla|004C97|FFFFFF
+Coras|Pabellón Colegio Corazonistas|Zaragoza|0033A0|FFFFFF
+EMD Cadrete|Pabellón Municipal de Cadrete|Cadrete|D50032|FFFFFF
+Entrerríos|CDM La Granja|Zaragoza|0033A0|FFFFFF
+Ibararte|Polideportivo Zubiri|Zubiri|00843D|D22630
+Juv. del|Polideportivo Círculo|Burgos|00843D|FFFFFF
+Lauburu|Polideportivo Belabieta|Ibarra|662D91|FFFFFF
+Mondrate|Polideportivo Musakola|Arrasate|D50032|FFFFFF
+Otxartabe|Polideportivo Txurdinaga|Bilbao|FF6600|101820
+Rioja|Palacio de los Deportes de La Rioja|Logroño|D50032|FFFFFF
+Sala Quinto|Pabellón Municipal de Quinto|Quinto|00843D|101820
+Tauste|Pabellón Casa de Cultura de Tauste|Tauste|004C97|FFFFFF
+Zierbena|Polideportivo Municipal de Zierbena|Zierbena|8B4513|FFFFFF
+AE Les Corts|Pavelló Municipal de l'Illa Diagonal|Barcelona|00843D|FFFFFF
+CCR Castelldefels|Poliesportiu Municipal Can Vinader|Castelldefels|FFCD00|0033A0
+CFS Ibi|Pabellón Rubén Plaza|Ibi|D50032|FFFFFF
+Canet|Pavelló Municipal de Canet de Mar|Canet de Mar|004C97|FFFFFF
+Club Manresa|Pavelló Municipal del Pujolet|Manresa|D50032|FFFFFF
+Colegio El Pilar|Pabellón Colegio El Pilar|Valencia|004C97|FFFFFF
+Hospitalet|Poliesportiu Municipal Sergio Manzano|L'Hospitalet de Llobregat|D50032|FFFFFF
+Industrias|Pavelló Nou|Santa Coloma de Gramenet|FFFFFF|0055A5
+La Nucía|Pabellón Camilo Cano|La Nucía|D50032|FFFFFF
+Llevant|Pavelló Miquel Àngel Nadal|Manacor|D50032|FFFFFF
+Natació|Pavelló Club Natació Sabadell|Sabadell|00529F|FFFFFF
+Palma|Palau Municipal Son Moix|Palma|84BD00|101820
+Picassent|Pabellón Municipal de Picassent|Picassent|004C97|FFFFFF
+Ripollet|Pavelló Joan Creus|Ripollet|FFCD00|101820
+Sant Joan|Poliesportiu Salvador Gimeno|Sant Joan Despí|00843D|FFFFFF
+Ye Faky|Pabellón Municipal de Cocentaina|Cocentaina|D50032|101820
+AD Alcorcón|Pabellón Polideportivo Los Cantos|Alcorcón|FFCD00|0033A0
+Athletic|Pabellón Municipal Villafontana|Móstoles|D50032|FFFFFF
+Bambat|Pabellón Municipal de Rena|Rena|00843D|FFFFFF
+Bargas|Pabellón El Balcón|Bargas|004C97|FFFFFF
+CD Albacete|Pabellón Universitario de Albacete|Albacete|FFFFFF|101820
+CD El Valle|Pabellón Colegio El Valle Sanchinarro|Madrid|004B87|FFCD00
+CD San Crist|Pabellón Municipal de San Cristóbal|Segovia|004C97|FFFFFF
+CDU Loeches|Pabellón Municipal José María Peñalver|Loeches|00843D|FFFFFF
+Ciudad de Torrej|Pabellón Nuria Fernández|Torrejón de Ardoz|004C97|FFFFFF
+Cobisa|Pabellón Municipal de Cobisa|Cobisa|D50032|FFFFFF
+FS El Álamo|Pabellón Municipal de El Álamo|El Álamo|00843D|FFFFFF
+FS Talavera|Polideportivo Primero de Mayo|Talavera|00529F|FFFFFF
+Grupo López|Pabellón Municipal de Fuente del Maestre|Fuente del Maestre|004C97|FFFFFF
+Inter|Pabellón Fundación Montemadrid|Alcalá de Henares|004C97|FFFFFF
+Sierra|Pabellón Municipal de Navamorcuende|Navamorcuende|00843D|FFFFFF
+Unión Tres|Pabellón La Luz|Tres Cantos|D50032|101820
+Atlético Meng|Pabellón Sebastián Moya Lorca|Mengíbar|D50032|FFFFFF
+Blanca|Pabellón Municipal de Blanca|Blanca|004C97|FFFFFF
+Bujalance|Pabellón José Pérez Pozuelo|Bujalance|D50032|FFFFFF
+CDB Salvatierra|Pabellón Municipal de Salvatierra de los Barros|Salvatierra de los Barros|00843D|FFFFFF
+CFS Pinatar|Pabellón Príncipe de Asturias|San Pedro del Pinatar|004B87|FFCD00
+Crevillent|Pabellón Félix Candela|Crevillente|004C97|FFFFFF
+Dos Hermanas|Pabellón Francisco de Dios Jiménez|Dos Hermanas|00843D|FFFFFF
+Granada|Complejo Deportivo Núñez Blanca|Granada|D50032|FFFFFF
+Imperio|Pabellón La Libertad|Ceuta|004C97|FFFFFF
+Jimbee|Palacio de los Deportes de Cartagena|Cartagena|DA291C|FFFFFF
+Jumilla|Pabellón Carlos García|Jumilla|00529F|FFFFFF
+Malacitano|Pabellón José Luis Pérez Canca|Málaga|5BC2E7|FFFFFF
+Moral|Pabellón Municipal de Moral de Calatrava|Moral de Calatrava|004B87|FFFFFF
+Nueva Era|Pabellón Guillermo García Pezzi|Melilla|004C97|FFCD00
+Sporting|Pabellón Municipal Rafael Florido|Almería|D50032|FFFFFF
+Virgili|Complejo Deportivo Ciudad de Cádiz|Cádiz|FFCD00|0033A0
+AD Duggi|Pabellón Municipal Quico Cabrera|Santa Cruz de Tenerife|004C97|FFFFFF
+Aguas de Teror|Pabellón Municipal de Teror|Teror|00843D|FFFFFF
+Agüimes|Pabellón Municipal de Agüimes|Agüimes|D50032|FFFFFF
+Basilea|Pabellón Juan Beltrán Sierra|Las Palmas|D50032|0033A0
+CD Salesianos|Pabellón Colegio Salesianos|La Orotava|D50032|FFFFFF
+CFS Chinguaro|Pabellón Municipal de Güímar|Güímar|004C97|FFCD00
+Cisneros|Pabellón Colegio Cisneros|La Laguna|004C97|FFFFFF
+FS Bugedo|Pabellón Municipal de Tacoronte|Tacoronte|00843D|FFFFFF
+Gran Canaria|Centro Insular de Deportes|Las Palmas|FFCD00|0033A0
+Juv. Los Pinos|Pabellón Municipal de Los Realejos|Los Realejos|00843D|FFFFFF
+La Salle|Pabellón La Salle|Santa Cruz de Tenerife|004C97|FFCD00
+Las Cuevecitas|Pabellón Municipal de Candelaria|Candelaria|D50032|FFFFFF
+Malta|Pabellón Félix Santana|Las Palmas|D50032|101820
+Matanza|Pabellón Municipal de La Matanza|La Matanza|00843D|FFFFFF
+Tenerife Iberia|Pabellón Quico Cabrera|Santa Cruz de Tenerife|00529F|FFFFFF'''.splitlines())
+# aforo y presupuesto (millones) de Segunda B: [nombre, aforo, presupuesto], en el mismo orden
+AFORO_B = iter(json.loads((D/'segunda_b.json').read_text(encoding='utf-8')))
+# Tercera División: grupo -> [nombre, pista, aforo, color1, color2, presupuesto en millones]
+def _clave(s):
+    s = unicodedata.normalize('NFD', re.sub(r'\(.*?\)', '', s)).lower()
+    s = re.sub(r' (fs|ke|melilla)\s*$', '', s.strip())
+    return re.sub(r'[^a-z0-9]', '', s).replace('eurosiris', 'eurosisis').replace('talayuela', 'tarayuela')
+TERCERA = {(int(g), _clave(r[0])): r for g, filas_g in json.loads((D/'tercera.json').read_text(encoding='utf-8')).items() for r in filas_g}
 bajas = []
 for nombre_div, lista in _DIV.divisiones():
     base = 'Segunda División B' if nombre_div.startswith('Segunda División B') else nombre_div.split(' - ')[0]
@@ -587,6 +714,23 @@ for nombre_div, lista in _DIV.divisiones():
         if nombre in FILIALES:
             padre = next((c['id'] for c in clubes if c['nombre'] == FILIALES[nombre] or c['nombre_corto'] == FILIALES[nombre]), _slug(FILIALES[nombre]))
             fila['esFilialDe'] = padre
+        if base == 'Segunda División':
+            pista, ciudad, aforo, c1, c2, mn, mx = SEGUNDA[nombre]
+            fila.update({'estadio': pista, 'ciudad': ciudad, 'aforo': aforo, 'c1': c1, 'c2': c2,
+                         'presupuesto': round((mn + mx) / 2, 3), 'presupuesto_rango': [mn, mx]})
+        if base == 'Segunda División B':
+            ini, pista, ciudad, c1, c2 = next(SEGUNDA_B).split('|')
+            assert nombre.startswith(ini), (nombre, ini)
+            fila_b = next(AFORO_B)
+            assert fila_b[0].startswith(ini), (fila_b[0], ini)
+            fila.update({'estadio': pista, 'ciudad': ciudad, 'c1': '#' + c1.lower(), 'c2': '#' + c2.lower(),
+                         'aforo': fila_b[1], 'presupuesto': fila_b[2]})
+        if base == 'Tercera División':
+            _, pista, aforo, c1, c2, pr = TERCERA.pop((int(nombre_div.split()[-1]), _clave(nombre)))
+            ciudad = re.search(r'\(([^()]*)\)\s*$', pista)
+            fila.update({'estadio': pista[:ciudad.start()].strip() if ciudad else pista, 'aforo': aforo,
+                         'c1': c1, 'c2': c2, 'presupuesto': pr})
+            if ciudad: fila['ciudad'] = ciudad[1]
         filas.append(fila)
     idx = len(bajas)
     for f in filas:
@@ -597,6 +741,7 @@ for nombre_div, lista in _DIV.divisiones():
         else:
             f['zona'] = ZONA_3A[min(len(ZONA_3A)-1, idx-7)]
     bajas.append({'nombre': nombre_div, 'clubes': filas, 'reglas': None, 'logo': LOGO_DIV.get(base)})
+assert not TERCERA, list(TERCERA)[:5]
 print(sum(len(d['clubes']) for d in bajas), 'clubes en divisiones inferiores,', sum(1 for d in bajas for c in d['clubes'] if c.get('logo')), 'con logo')
 
 db = {'tipo': 'golazo-db', 'paises': [{'nombre': 'España', 'codigo': 'ES', 'historicos': HIST,

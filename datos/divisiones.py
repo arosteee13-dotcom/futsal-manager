@@ -223,7 +223,7 @@ Santurtzi FS
 Tolosala AFKE
 UFS Usansolo
 [Tercera División - Grupo 7]
-AD San Juan FS
+AD San Juan FS B
 Aralar Mendi
 Ardoi FS
 BF Taldea
@@ -521,6 +521,7 @@ LOGOS = {
  'SD Xove': 'https://cdn.resfu.com/img_data/equipos/8344.png?size=120x&lossy=1',
  'Vilalba FS': 'https://cdn.resfu.com/img_data/equipos/69625.png?size=120x&lossy=1',
  'AD San Juan FS': 'https://cdn.resfu.com/img_data/equipos/112526.png?size=120x&lossy=1',
+ 'AD San Juan FS B': 'https://cdn.resfu.com/img_data/equipos/112526.png?size=120x&lossy=1',
  'Antiguoko KE': 'https://cdn.resfu.com/img_data/equipos/7662.png?size=120x&lossy=1',
  'CD Pinseque': 'https://cdn.resfu.com/img_data/equipos/8014.png?size=120x&lossy=1',
  'CD Tafa FS': 'https://cdn.resfu.com/img_data/equipos/8158.png?size=120x&lossy=1',
