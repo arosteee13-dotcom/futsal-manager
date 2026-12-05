@@ -20168,15 +20168,15 @@
     },
     {
      "clave": "cup",
-     "nombre": "Taça de Portugal"
+     "nombre": "Taça de Portugal de Futsal"
     },
     {
      "clave": "sc",
-     "nombre": "Supertaça Cândido de Oliveira"
+     "nombre": "Supertaça de Futsal"
     },
     {
      "clave": "lc",
-     "nombre": "Taça da Liga"
+     "nombre": "Taça da Liga de Futsal"
     },
     {
      "clave": "ucl",
@@ -20196,7 +20196,7 @@
       "descensos": 2,
       "copas2": [
        {
-        "nombre": "Taça da Liga",
+        "nombre": "Taça da Liga de Futsal",
         "corte": 11
        }
       ]
@@ -24685,5 +24685,5 @@
    "coef": 40
   }
  ],
- "version": 1796505136
+ "version": 1796505775
 }

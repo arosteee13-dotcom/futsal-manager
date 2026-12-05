@@ -5513,6 +5513,9 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
     if(/futsal champions|recopa de europa|^copa intercontinental$/.test(s))return 'sup';
     if(s==='kazakhstan futsal championship')return 'kzliga';
     if(s==='kazakhstan futsal super cup')return 'kzsup';
+    if(s==='taca da liga de futsal')return 'ptlc';
+    if(s==='taca de portugal de futsal')return 'pttaca';
+    if(s==='liga placard')return 'ptliga';
     if(/liga prime|^primera division|^liga$|^playoffs?/.test(s))return 'liga';
     return null;
   }
@@ -5579,6 +5582,65 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
         /* pie */
         +E(100,168,12,5,G)+P('M95 170 H105 L104 180 C110 190 122 196 126 206 H74 C78 196 90 190 96 180Z',S1)
         +L('M90 191 H110 M85 196 H115 M81 201 H119','#646b77',1.3,.7)+R(68,204,64,9,S1,3)+R(60,212,80,17,B,5)+R(63,213,74,2,'#ffffff44');
+    }else if(k==='ptlc'){
+      /* Taça da Liga de Futsal: láminas de plata retorcidas, interior dorado y base ovalada */
+      var K=' stroke="#646b77" stroke-width="1"',Go=' stroke="#7a560c" stroke-width="1"';
+      /* disco de cristal */
+      h+=E(100,222,62,10,'#cfe3ee',.55)+E(100,219,56,7,'#ffffff',.6)
+        /* láminas doradas del fondo */
+        +P('M82 62 L90 20 L108 10 C106 60 112 110 104 160 L92 160 C94 120 80 90 82 62Z',G,Go)
+        +P('M110 50 L118 14 L134 12 C132 60 120 120 108 170 L100 150 C108 120 112 90 110 50Z',G,Go)
+        /* lámina trasera derecha */
+        +P('M126 52 L148 24 C152 80 126 130 120 170 C118 190 122 200 126 212 L106 212 C104 170 130 110 126 52Z',S1,K)
+        /* lámina izquierda */
+        +P('M54 56 L72 30 C70 90 94 120 98 160 C100 184 94 200 96 214 L76 212 C82 192 84 170 78 148 C70 118 52 96 54 56Z',S1,K)
+        /* lámina central que cruza */
+        +P('M78 62 C92 52 108 50 120 56 C118 110 80 140 82 180 C82 196 88 208 94 214 L80 213 C70 196 68 174 76 152 C86 124 106 104 100 70 C96 62 86 60 78 62Z',S1,K)
+        +P('M120 90 C112 130 90 150 92 186 C93 200 100 210 106 214 H122 C112 196 108 176 112 156 C116 132 124 112 120 90Z',S1,K)
+        +L('M62 56 C60 96 82 124 86 156','#fff',3.5,.85)+L('M142 40 C142 84 122 122 114 160','#fff',3,.8)+L('M112 62 C108 108 76 136 74 176','#fff',2.5,.75)
+        +L('M72 30 L54 56 M148 24 L126 52 M108 10 L90 20','#fff4bd',1.5,.9)
+        /* base ovalada dorada */
+        +P('M74 210 L88 178 Q100 168 112 178 L128 210 Q100 224 74 210Z',G,Go)+E(101,211,27,7,'#7a560c')+E(101,209,27,6,G)
+        +L('M89 194 H113 M92 200 H110','#5a3f08',1.6,.85);
+    }else if(k==='pttaca'){
+      /* Taça de Portugal: copa de plata labrada, asas altas, columna doble y peana negra alta */
+      var K='#646b77';
+      /* asas con volutas y remates */
+      ['M78 66 C62 68 58 56 62 48 C66 40 52 38 56 28 C58 22 52 20 52 12','M122 66 C138 68 142 56 138 48 C134 40 148 38 144 28 C142 22 148 20 148 12'].forEach(function(q){h+=L(q,K,6)+L(q,S1,4);});
+      [[61,50,-1],[56,30,-1],[139,50,1],[144,30,1]].forEach(function(q){h+=L('M'+q[0]+' '+q[1]+' q'+(q[2]*10)+' -1 '+(q[2]*7)+' 8 q'+(-q[2]*5)+' 2 '+(-q[2]*4)+' -4',S1,2.5);});
+      [52,148].forEach(function(x){h+=E(x,10,3,5,S1)+'<circle cx="'+x+'" cy="3.5" r="2" fill="'+S1+'"/>';});
+      /* vaso */
+      h+=P('M82 38 C84 28 116 28 118 38Z',S1)+E(100,39,24,4,S1)
+        +P('M76 42 H124 C130 54 130 70 120 80 C112 88 88 88 80 80 C70 70 70 54 76 42Z',S1,' stroke="'+K+'" stroke-width="1"')
+        +R(73,56,54,4,S1,2)+L('M74 56 H126 M74 61 H126',K,1,.8)+'<circle cx="100" cy="50" r="5" fill="'+S1+'" stroke="'+K+'" stroke-width="1"/>';
+      [82,91,109,118].forEach(function(x){h+=L('M'+x+' 45 q-5 4 0 8 q5 -4 0 -8',K,1.2,.75);});
+      for(var x=80;x<=120;x+=8)h+=L('M'+x+' 64 Q'+(x+(100-x)*.15)+' 76 '+(x+(100-x)*.35)+' 83',K,1.3,.65);
+      h+=L('M79 47 C75 60 79 74 88 80','#fff',3.5,.8)
+        +E(100,89,13,4,S1)+P('M94 90 H106 L104 98 H96Z',S1)+E(100,99,10,3.5,S1)
+        /* columna doble cincelada */
+        +R(91,100,8,56,S1,1)+R(101,100,8,56,S1,1);
+      for(var y=104;y<154;y+=5)h+=L('M92 '+(y+3)+' L98 '+y+' M102 '+y+' L108 '+(y+3),K,1,.75);
+      h+=E(100,157,14,4,S1)
+        +P('M88 158 H112 C128 162 132 170 126 176 H74 C68 170 72 162 88 158Z',S1,' stroke="'+K+'" stroke-width="1"');
+      for(var z=80;z<=120;z+=8)h+='<circle cx="'+z+'" cy="169" r="3.4" fill="none" stroke="'+K+'" stroke-width="1" opacity=".7"/>';
+      /* peana torneada */
+      h+=R(70,175,60,8,B,4)+P('M76 182 H124 L126 212 H74Z',B)+R(68,211,64,7,B,3)+R(58,217,84,7,B,3)+R(50,223,100,9,B,4)
+        +R(73,176,54,1.5,'#ffffff44')+R(53,224,94,1.5,'#ffffff44')+L('M82 186 V208','#fff',2.5,.25)
+        /* escudo */
+        +P('M91 188 H109 V199 C109 205 104 207 100 209 C96 207 91 205 91 199Z',S1,' stroke="'+K+'" stroke-width="1"')+L('M100 190 V206 M93 196 H107',K,1)+L('M92 187 q4 -5 8 0 q4 -5 8 0',S1,2);
+    }else if(k==='ptliga'){
+      /* Liga Placard: cuerpo de plata entallado y corona de láminas doradas */
+      var K=' stroke="#646b77" stroke-width="1"',Go=' stroke="#7a560c" stroke-width=".9"';
+      /* láminas del fondo y delanteras */
+      for(var i=0;i<9;i++){var x=62+i*9.5,y=30-i*1.6;h+=P('M'+x+' '+y+' l6 -1 L'+(88+i*3.2)+' 130 h-4Z','#a97a22',Go);}
+      for(var j=0;j<9;j++){var u=56+j*10,v=36-j*2;h+=P('M'+u+' '+v+' l7.5 -1.5 L'+(83+j*4.4)+' 140 h-4.5Z',G,Go);}
+      /* cuerpo de plata con corte diagonal */
+      h+=P('M72 100 L128 134 C118 160 116 180 132 224 Q100 234 68 224 C84 180 84 140 72 100Z',S1,K)
+        /* parche de plata superior */
+        +P('M137 62 C108 64 100 98 129 112Z',S1,K)
+        +E(82,150,4.5,13,G)+E(120,188,4.5,15,G)
+        +L('M96 128 C100 160 96 190 86 218','#fff',4,.75);
+      [['FPF',201,5],['LIGA',210,10],['FUTSAL',218,7]].forEach(function(q){h+='<text x="100" y="'+q[1]+'" font-family="Arial,sans-serif" font-size="'+q[2]+'" font-weight="800" text-anchor="middle" fill="#1b1b1f">'+q[0]+'</text>';});
     }else if(k==='liga'){
       /* balón plateado sostenido por figuras doradas, peana cilíndrica granate */
       h+='<circle cx="100" cy="56" r="40" fill="'+S1+'" stroke="#646b77" stroke-width="1.2"/>'
@@ -5723,7 +5785,7 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
       return [0, sub];
     }
     if(/^liga prime/.test(n)) return [1, 1];
-    if(n==='kazakhstan futsal championship') return [1, 1];
+    if(n==='kazakhstan futsal championship'||/^liga placard/.test(n)) return [1, 1];
     if(/^primera division/.test(n)) return [1, 1];
     if(/^segunda division/.test(n)) return [1, 2];
     if(/^tercera division/.test(n)) return [1, 3];
@@ -6988,7 +7050,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   var MUS_CO=[['Europa','EU'],['Sudamérica','SA'],['Norteamérica','NA'],['Asia','AS'],['Oceanía','OC'],['África','AF']];
   var MUS=[{p:'EU',pn:'Europa',co:'Europa',l:['UEFA Futsal Champions League']},
     {p:'ES',pn:'España',co:'Europa',l:['Liga Prime Futsal','Torneo Apertura','Torneo Clausura','Segunda División','Segunda División B','Tercera División','Copa de España','Supercopa de España']},
-    {p:'PT',pn:'Portugal',co:'Europa',l:['Liga Placard','II Divisão','Taça de Portugal','Taça da Liga','Supertaça Cândido de Oliveira']}];
+    {p:'PT',pn:'Portugal',co:'Europa',l:['Liga Placard','II Divisão','Taça de Portugal de Futsal','Taça da Liga de Futsal','Supertaça de Futsal']}];
   var MUSF={p:'',co:'',open:''};
   /* banderas de continente (códigos propios: SA, NA... chocan con países) y bola del mundo para «todos» */
   function musCF(c){
@@ -7005,7 +7067,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   function musWon(){
     var won={};
     saves.forEach(function(sv){((sv&&sv.carTit)||[]).forEach(function(t){
-      var k=/^(UEFA Futsal Champions League|Liga Placard|II Divisão|Taça de Portugal|Taça da Liga|Supertaça Cândido de Oliveira)$/.test(t.c)?t.c:/supercopa/i.test(t.c)?'Supercopa de España':/^Torneo (Apertura|Clausura)$/.test(t.c)||/^Copa de España$/.test(t.c)?t.c:/^Segunda División( española)?$/.test(t.c)?'Segunda División':/^Segunda División B/.test(t.c)?'Segunda División B':/^Tercera División/.test(t.c)?'Tercera División':'Liga Prime Futsal';
+      var tc={'1.ª Divisão de Futsal':'Liga Placard','Taça de Portugal':'Taça de Portugal de Futsal','Taça da Liga':'Taça da Liga de Futsal','Supertaça Cândido de Oliveira':'Supertaça de Futsal'}[t.c]||t.c,k=/^(UEFA Futsal Champions League|Liga Placard|II Divisão|Taça de Portugal de Futsal|Taça da Liga de Futsal|Supertaça de Futsal)$/.test(tc)?tc:/supercopa/i.test(t.c)?'Supercopa de España':/^Torneo (Apertura|Clausura)$/.test(t.c)||/^Copa de España$/.test(t.c)?t.c:/^Segunda División( española)?$/.test(t.c)?'Segunda División':/^Segunda División B/.test(t.c)?'Segunda División B':/^Tercera División/.test(t.c)?'Tercera División':'Liga Prime Futsal';
       won[k]=(won[k]||0)+1;});});
     return won;
   }
@@ -8321,7 +8383,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   }
   /* logos de competiciones europeas (el resto sigue con el trofeo dibujado) */
   var COMP_IMG={'UEFA Futsal Champions League':'https://img.sofascore.com/api/v1/unique-tournament/770/image'};
-  /* logos de Portugal: uno para la Taça de Portugal y otro para el resto de sus competiciones */
+  /* logos de Portugal: uno para la Taça de Portugal de Futsal y otro para el resto de sus competiciones */
   function ptLogo(nm,ci){
     var n=String(nm||'').toLowerCase(),c=ci!=null?CTRY[ci]:null,B='https://img.sofascore.com/api/v1/unique-tournament/';
     if(/champions|uefa|europa|conference|continental|amistos/.test(n))return null;
@@ -8731,7 +8793,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   }
   /* Rivales de pretemporada: equipos mas flojos, de casa (cualquier division) o de fuera */
   /* ===== Reparto de semanas: amistosos 1-2 (3-4 libres), Supercopa 5, Apertura 6-20, Clausura 21-36 (parón en la 30), playoffs 39-44 ===== */
-  function semLiga(r,n){if(n===22&&r>=11&&parPT())return 7+r; /* parón de la Taça da Liga */
+  function semLiga(r,n){if(n===22&&r>=11&&parPT())return 7+r; /* parón de la Taça da Liga de Futsal */
   if(n!==30||r<15)return 6+r;var w=21+r-15;return w>=30?w+1:w;}
   function rondaDe(w,n){for(var r=0;r<n;r++)if(semLiga(r,n)===w)return r;return -1;}
   function parPT(){var ci=S.career&&S.career.ci!=null?S.career.ci:S.country,cy=CTRY[ci];return !!(cy&&cy.f==='PT'&&((cy.rules&&cy.rules[0]&&cy.rules[0].copas2)||[]).some(function(c){return c.corte;}));}
@@ -10260,7 +10322,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(sf)ronda(30,'Final',sf,1,true);
     return rounds;
   }
-  /* copa de los 8 primeros tras la jornada `corte`, a partido único y en una sola semana (Taça da Liga) */
+  /* copa de los 8 primeros tras la jornada `corte`, a partido único y en una sola semana (Taça da Liga de Futsal) */
   function cupCorte(ci,k,cp){
     var d=clubsOf(ci)[0]||[],w=6+cp.corte;
     if(d.length<8||(S.week||1)<w)return [];
@@ -11139,8 +11201,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     ["Haladás VSE",79,"HU","Szombathely","#00843d","#ffffff"]];
   /* palmarés de los clubes de la ronda principal: [competición, títulos] */
   var UCL_PAL={
-    "Sporting CP":[["UEFA Futsal Champions League",2],["Liga Placard",19],["Taça de Portugal",10],["Taça da Liga",6],["Supertaça Cândido de Oliveira",12]],
-    "SL Benfica":[["UEFA Futsal Champions League",1],["Liga Placard",8],["Taça de Portugal",8],["Taça da Liga",4],["Supertaça Cândido de Oliveira",9]],
+    "Sporting CP":[["UEFA Futsal Champions League",2],["Liga Placard",19],["Taça de Portugal de Futsal",10],["Taça da Liga de Futsal",6],["Supertaça de Futsal",12]],
+    "SL Benfica":[["UEFA Futsal Champions League",1],["Liga Placard",8],["Taça de Portugal de Futsal",8],["Taça da Liga de Futsal",4],["Supertaça de Futsal",9]],
     "Kairat Almaty":[["UEFA Futsal Champions League",2],["Kazakhstan Futsal Championship",20],["Kazakhstan Futsal Cup",18],["Kazakhstan Futsal Super Cup",9]],
     "FC Semey":[["Kazakhstan Futsal Championship",1],["Kazakhstan Futsal Cup",1]],
     "RSC Anderlecht":[["Belgian Futsal Division 1",9],["Belgian Futsal Cup",8],["Belgian Futsal Super Cup",5]],
@@ -14522,7 +14584,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   function volverHub(){
     var w=S.trofeoWin;S.trofeoWin=null;
     if(!w){S.hubAnim=1;reset('hub');return;}
-    var pct=w.liga?.35:(w.n===euroNames().sc)?.10:isSupName(w.n)?.05:.20,prem=/^Supertaça /.test(w.n)?.025:w.n==='Taça da Liga'?.04:w.n==='UEFA Futsal Champions League'?.15:Math.max(.005,Math.round(budgetOf(S.career||S.team)*pct*1000)/1000);
+    var pct=w.liga?.35:(w.n===euroNames().sc)?.10:isSupName(w.n)?.05:.20,prem=/^Supertaça /.test(w.n)?.025:w.n==='Taça da Liga de Futsal'?.04:w.n==='UEFA Futsal Champions League'?.15:Math.max(.005,Math.round(budgetOf(S.career||S.team)*pct*1000)/1000);
     /* el premio se abona ya, para que no se pierda si se cierra el juego */
     var sv=S.slot>=0&&saves[S.slot];
     if(S.money!=null){S.money=Math.round((S.money+prem)*1000)/1000;if($('hMoney'))$('hMoney').textContent=fmtM(S.money);if(sv){sv.money=S.money;finMov('pre','Premio: '+w.n,prem);persist();}}
@@ -14575,7 +14637,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       if(gf>ga||(gf===ga&&c.avg>=opp.avg)){won=true;name=f.n;}
     }
     if(/^Supertaça /.test(f.n||'')&&!won&&S.money!=null){S.money=Math.round((S.money+.01)*1000)/1000;sv.money=S.money;finMov('pre','Premio: subcampeón Supertaça',.01);persist();}
-    if(f.n==='Taça da Liga - Final'&&!won&&S.money!=null){S.money=Math.round((S.money+.015)*1000)/1000;sv.money=S.money;finMov('pre','Premio: subcampeón Taça da Liga',.015);persist();}
+    if(f.n==='Taça da Liga de Futsal - Final'&&!won&&S.money!=null){S.money=Math.round((S.money+.015)*1000)/1000;sv.money=S.money;finMov('pre','Premio: subcampeón Taça da Liga de Futsal',.015);persist();}
     if(won&&name){
       S.carTit=(S.carTit||[]).concat([{c:name,a:season,n:'Campeón',d:c.name}]);sv.carTit=S.carTit;
       /* el título también suma al palmarés del club y al historial de la competición en esta partida */
