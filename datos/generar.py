@@ -522,6 +522,38 @@ LOGO_DIV = {
  'Segunda División': 'https://cdn.resfu.com/media/img/league_logos/segunda-division-futsal.png?size=120x&lossy=1',
  'Segunda División B': 'https://cdn.resfu.com/media/img/league_logos/segunda-division-b-futsal.png?size=120x&lossy=1',
  'Tercera División': 'https://admin.asturfutsal.es/clubes/log-competicion/tercera-8.jpg'}
+# filiales: club dependiente -> primer equipo (por nombre). No pueden ascender ni jugar la Copa.
+FILIALES = {
+ 'Barça Atlétic': 'Barça A',
+ 'ElPozo Ciudad de Murcia': 'ElPozo Murcia Costa Cálida',
+ 'Noia Portus B': 'Noia Portus Apostoli',
+ 'Entrerríos Automatización': 'Entrerríos Zaragoza',
+ 'Industrias Santa Coloma B': 'Catgas Energía A',
+ 'Palma Futsal B': 'Illes Balears Palma Futsal',
+ 'Inter JP Financial FS B': 'Inter JP Financial',
+ 'Moral FS': 'Viña Albali Valdepeñas',
+ 'CFS Pinatar B': 'Zambu Pinatar',
+ 'Jimbee Cartagena B': 'Jimbee Cartagena Costa Cálida',
+ 'Peñíscola FS B': 'Servigroup Peñíscola',
+ 'Wanapix Sala 10 B': 'Wanapix',
+ 'Viña Albali Valdepeñas B': 'Viña Albali Valdepeñas',
+ 'Córdoba Patrimonio B': 'Córdoba Patrimonio de la Humanidad',
+ 'Granada FS B': 'Granada FS',
+ 'Avanza Jaén FS B': 'CD Avanza Jaén',
+ 'Mataró B': 'Mataró Futsal',
+ 'Melistar Futsal B': 'Melistar Futsal',
+ 'Nueva Era Melilla FS B': 'Nueva Era Melilla FS',
+ 'Ibararte B FS': 'Ibararte FS',
+ 'Lauburu KE Ibarra B': 'Lauburu KE Ibarra',
+ 'FS Salamanca B': 'FS Salamanca',
+ 'River Zamora FS B': 'River Zamora FS',
+ 'Lugo Sala B': 'CD Lugo Sala',
+ 'Las Cuevecitas B': 'Las Cuevecitas',
+ 'Matanza Tenerife B FS': 'Matanza Tenerife FS',
+ 'Gran Canaria B': 'Gran Canaria FS',
+ 'CD El Valle B': 'CD El Valle',
+ 'Ciudad de Torrejón B': 'Ciudad de Torrejón',
+}
 bajas = []
 for nombre_div, lista in _DIV.divisiones():
     base = 'Segunda División B' if nombre_div.startswith('Segunda División B') else nombre_div.split(' - ')[0]
@@ -531,11 +563,15 @@ for nombre_div, lista in _DIV.divisiones():
         h = zlib.crc32(nombre.encode('utf-8'))
         c1, c2 = PALETA[h % len(PALETA)]
         val = lo + (h >> 5) % max(1, hi - lo + 1)
-        filas.append({'id': _slug(nombre), 'nombre': nombre, 'nombre_corto': nombre,
+        fila={'id': _slug(nombre), 'nombre': nombre, 'nombre_corto': nombre,
                       'corto': ''.join(w[0] for w in nombre.replace('-', ' ').split()[:3]).upper(),
                       'c1': c1, 'c2': c2, 'valoracion': val, 'puntos': 0,
                       'logo': _DIV.LOGOS.get(nombre),
-                      'jugadores': [], 'palmares': {}})
+                      'jugadores': [], 'palmares': {}}
+        if nombre in FILIALES:
+            padre = next((c['id'] for c in clubes if c['nombre'] == FILIALES[nombre] or c['nombre_corto'] == FILIALES[nombre]), _slug(FILIALES[nombre]))
+            fila['esFilialDe'] = padre
+        filas.append(fila)
     bajas.append({'nombre': nombre_div, 'clubes': filas, 'reglas': None, 'logo': LOGO_DIV.get(base)})
 print(sum(len(d['clubes']) for d in bajas), 'clubes en divisiones inferiores,', sum(1 for d in bajas for c in d['clubes'] if c.get('logo')), 'con logo')
 
