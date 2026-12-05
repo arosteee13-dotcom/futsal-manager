@@ -518,6 +518,10 @@ PALETA = [('#c8102e','#ffffff'),('#0a4595','#ffffff'),('#00843d','#ffffff'),('#f
           ('#e35205','#ffffff'),('#5b2d8e','#ffffff'),('#00a3ad','#ffffff'),('#111111','#f2c200'),
           ('#ffffff','#0a4595'),('#8a1538','#ffffff'),('#6cace4','#111111'),('#d50032','#111111')]
 NIVEL = {'Segunda División': (64, 72), 'Segunda División B': (57, 64), 'Tercera División': (50, 57)}
+LOGO_DIV = {
+ 'Segunda División': 'https://cdn.resfu.com/media/img/league_logos/segunda-division-futsal.png?size=120x&lossy=1',
+ 'Segunda División B': 'https://cdn.resfu.com/media/img/league_logos/segunda-division-b-futsal.png?size=120x&lossy=1',
+ 'Tercera División': 'https://cdn.resfu.com/media/img/league_logos/tercera-futsal.png?size=120x&lossy=1'}
 bajas = []
 for nombre_div, lista in _DIV.divisiones():
     base = 'Segunda División B' if nombre_div.startswith('Segunda División B') else nombre_div.split(' - ')[0]
@@ -532,7 +536,7 @@ for nombre_div, lista in _DIV.divisiones():
                       'c1': c1, 'c2': c2, 'valoracion': val, 'puntos': 0,
                       'logo': _DIV.LOGOS.get(nombre),
                       'jugadores': [], 'palmares': {}})
-    bajas.append({'nombre': nombre_div, 'clubes': filas, 'reglas': None, 'logo': None})
+    bajas.append({'nombre': nombre_div, 'clubes': filas, 'reglas': None, 'logo': LOGO_DIV.get(base)})
 print(sum(len(d['clubes']) for d in bajas), 'clubes en divisiones inferiores,', sum(1 for d in bajas for c in d['clubes'] if c.get('logo')), 'con logo')
 
 db = {'tipo': 'golazo-db', 'paises': [{'nombre': 'España', 'codigo': 'ES', 'historicos': HIST,

@@ -8457,14 +8457,27 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   }
   /* logos de las competiciones españolas de futsal (respaldo si la base no los trae) */
   var ES_COMP_LOGOS={'primera división':'https://cdn.resfu.com/media/img/league_logos/primera-division-futbolsala.png?size=120x&lossy=1',
+    'segunda división':'https://cdn.resfu.com/media/img/league_logos/segunda-division-futsal.png?size=120x&lossy=1',
+    'segunda división b':'https://cdn.resfu.com/media/img/league_logos/segunda-division-b-futsal.png?size=120x&lossy=1',
+    'tercera división':'https://cdn.resfu.com/media/img/league_logos/tercera-futsal.png?size=120x&lossy=1',
     'copa de españa':'https://cdn.resfu.com/media/img/league_logos/copa-espana-futsal.png?size=120x&lossy=1',
     'supercopa de españa':'https://cdn.resfu.com/media/img/league_logos/rfef-super-copa-espa%C3%B1a-futbol-.png?size=120x&lossy=1'};
+  /* resuelve el logo por categoría, aunque el nombre lleve " - Grupo N" */
+  function esCompLogo(nm){
+    var k=String(nm||'').toLowerCase().trim();if(!k)return null;
+    if(ES_COMP_LOGOS[k])return ES_COMP_LOGOS[k];
+    if(/^segunda división b/.test(k))return ES_COMP_LOGOS['segunda división b'];
+    if(/^tercera división/.test(k))return ES_COMP_LOGOS['tercera división'];
+    if(/^segunda división/.test(k))return ES_COMP_LOGOS['segunda división'];
+    if(/^primera división/.test(k))return ES_COMP_LOGOS['primera división'];
+    return null;
+  }
   /* logo de una competición concreta de un país (liga, copa, supercopa) */
   function compLogoFor(ci,nm,d){
     var c=CTRY[ci!=null?ci:S.country],i,n;if(!c)return null;
     var L=c.comps||[],code=c.f||c.code;
     for(i=0;i<L.length;i++){n=L[i]&&L[i].nombre;if(n&&L[i].logo&&(n===nm||(nm&&nm.length>4&&(nm.indexOf(n)>=0||n.indexOf(nm)>=0))))return L[i].logo;}
-    if(code==='ES'&&nm&&ES_COMP_LOGOS[String(nm).toLowerCase()])return ES_COMP_LOGOS[String(nm).toLowerCase()];
+    if(code==='ES'&&nm){var lges=esCompLogo(nm);if(lges)return lges;}
     if(nm&&c.dnames)for(i=0;i<c.dnames.length;i++)if(c.dnames[i]===nm)return (c.dlogo&&c.dlogo[i])||null;
     if(d!=null&&c.dlogo&&c.dlogo[d])return c.dlogo[d];
     return null;
@@ -10012,14 +10025,27 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   }
   /* logos de las competiciones españolas de futsal (respaldo si la base no los trae) */
   var ES_COMP_LOGOS={'primera división':'https://cdn.resfu.com/media/img/league_logos/primera-division-futbolsala.png?size=120x&lossy=1',
+    'segunda división':'https://cdn.resfu.com/media/img/league_logos/segunda-division-futsal.png?size=120x&lossy=1',
+    'segunda división b':'https://cdn.resfu.com/media/img/league_logos/segunda-division-b-futsal.png?size=120x&lossy=1',
+    'tercera división':'https://cdn.resfu.com/media/img/league_logos/tercera-futsal.png?size=120x&lossy=1',
     'copa de españa':'https://cdn.resfu.com/media/img/league_logos/copa-espana-futsal.png?size=120x&lossy=1',
     'supercopa de españa':'https://cdn.resfu.com/media/img/league_logos/rfef-super-copa-espa%C3%B1a-futbol-.png?size=120x&lossy=1'};
+  /* resuelve el logo por categoría, aunque el nombre lleve " - Grupo N" */
+  function esCompLogo(nm){
+    var k=String(nm||'').toLowerCase().trim();if(!k)return null;
+    if(ES_COMP_LOGOS[k])return ES_COMP_LOGOS[k];
+    if(/^segunda división b/.test(k))return ES_COMP_LOGOS['segunda división b'];
+    if(/^tercera división/.test(k))return ES_COMP_LOGOS['tercera división'];
+    if(/^segunda división/.test(k))return ES_COMP_LOGOS['segunda división'];
+    if(/^primera división/.test(k))return ES_COMP_LOGOS['primera división'];
+    return null;
+  }
   /* logo de una competición concreta de un país (liga, copa, supercopa) */
   function compLogoFor(ci,nm,d){
     var c=CTRY[ci!=null?ci:S.country],i,n;if(!c)return null;
     var L=c.comps||[],code=c.f||c.code;
     for(i=0;i<L.length;i++){n=L[i]&&L[i].nombre;if(n&&L[i].logo&&(n===nm||(nm&&nm.length>4&&(nm.indexOf(n)>=0||n.indexOf(nm)>=0))))return L[i].logo;}
-    if(code==='ES'&&nm&&ES_COMP_LOGOS[String(nm).toLowerCase()])return ES_COMP_LOGOS[String(nm).toLowerCase()];
+    if(code==='ES'&&nm){var lges=esCompLogo(nm);if(lges)return lges;}
     if(nm&&c.dnames)for(i=0;i<c.dnames.length;i++)if(c.dnames[i]===nm)return (c.dlogo&&c.dlogo[i])||null;
     if(d!=null&&c.dlogo&&c.dlogo[d])return c.dlogo[d];
     return null;
