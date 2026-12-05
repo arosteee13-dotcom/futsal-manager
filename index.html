@@ -266,7 +266,7 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 #dv .ar.off{opacity:.35;pointer-events:none}
 #dv .lb{height:33px;background:#6a6a85;color:#fff;font-weight:700;font-size:17px;text-align:center;line-height:33px}
 
-#musBody{position:absolute;left:0;right:0;top:150px;bottom:0;overflow-y:auto;padding:0 40px 20px;color:#fff}
+#musBody{position:absolute;left:226px;top:128px;width:804px;height:457px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:16px 0 24px;color:#fff}
 #musBody .fl{display:flex;gap:12px;margin:6px 0 4px}
 #musBody .fl{position:relative;display:flex;gap:12px;margin:6px 0 4px;z-index:2}
 #musBody .dd{position:relative;flex:1}
@@ -1691,6 +1691,21 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 .dsTh span{display:block;font-size:11px;margin-top:3px;opacity:.85}.dsTh.on{border-color:#b4b0ff;background:#2c2c8a}
 #dpxBox{background:#2fe22f;line-height:0;padding:6px;border-radius:6px;display:inline-block;margin-bottom:8px}#dpxCv{image-rendering:pixelated;width:256px;height:256px;cursor:crosshair}#dsCtl{max-height:455px;overflow-y:auto;padding-right:6px}
 .dsSw{width:34px;height:34px;border-radius:50%;cursor:pointer;border:2px solid #0006}.dsSw.on{outline:3px solid #fff}
+/* Perfil del entrenador: ficha + apariencia en paneles, con los márgenes de las demás pestañas */
+#dsBody.prf{left:226px;top:128px;width:804px;height:457px;box-sizing:border-box;padding:16px 0 24px;gap:14px;align-items:stretch}
+#dsBody.prf #dsPrevWrap,#dsBody.prf #dsCtl{box-sizing:border-box;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07)}
+#dsBody.prf #dsPrevWrap{width:250px;padding:14px;overflow-y:auto}
+#dsBody.prf #dsPrev,#dsBody.prf #dsPrev svg{width:220px;height:220px}
+#dsBody.prf #dsCtl{width:540px;max-height:none;padding:12px;overflow-x:hidden}
+#dsBody.prf .misIn{width:220px;gap:4px}
+#dsBody.prf .misIn label{font-size:13px;font-weight:700;opacity:.7;margin-top:6px}
+#dsBody.prf .misIn input{height:40px;font-size:16px;font-weight:700;color:#fff;background:#16165a;border:1px solid rgba(255,255,255,.25);border-radius:10px}
+#dsBody.prf .dsTabs{flex-wrap:nowrap}
+#dsBody.prf .dsTab{flex:1;text-align:center;font-weight:700;color:#fff;background:#16165a;border:1px solid rgba(255,255,255,.25);border-radius:10px}
+#dsBody.prf .dsTab.on{background:#4a2fd0}
+#dsBody.prf .dsGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-height:none;overflow:visible}
+#dsBody.prf .dsSws{display:flex;gap:8px;padding:3px}
+#dsBody.prf .dsTh{width:auto}
 </style>
 </head>
 <body>
@@ -7017,7 +7032,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     }).join('')+'</div>';
   }
   function dsSw(k,L,label,size){
-    return '<div class="dsT">'+label+'</div><div class="dsGrid">'+L.map(function(c){
+    return '<div class="dsT">'+label+'</div><div class="dsGrid dsSws">'+L.map(function(c){
       var none=c[1]==='__none',on=none?!DSAV[k]:DSAV[k]===c[1];
       var st=none?'background:repeating-linear-gradient(45deg,rgba(255,255,255,.25) 0 4px,rgba(0,0,0,.25) 4px 8px)':'background:'+c[1];
       return '<div class="dsSw'+(on?' on':'')+'" data-k="'+k+'" data-v="'+(none?'':c[1])+'" title="'+c[0]+'" style="'+(size?'width:'+size+'px;height:'+size+'px;':'')+st+'"></div>';
@@ -7030,7 +7045,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   function dsOpen(prf){
     if(!DSDIS)DSDIS=DSAV;
     DSPRF=prf?misLoad():null;DSAV=prf?DSPRF.av:DSDIS;DSTAB='pelo';
-    $('dsBody').innerHTML='';go('dis');dsRender();
+    $('dsBody').innerHTML='';$('dsBody').classList.toggle('prf',!!prf);go('dis');dsRender();
     if(prf)$('stT').textContent='Perfil del entrenador';
   }
   $('dsBody').addEventListener('input',function(e){var k=e.target.getAttribute('data-mis');if(k&&DSPRF){DSPRF[k]=e.target.value;misSave();}});
@@ -7039,7 +7054,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var keep=dsScroll();
     var tinte=!!DS_TINTE[DSAV.colorPelo];
     var inp=function(k,ph){return '<input data-mis="'+k+'" placeholder="'+ph+'" maxlength="16" autocomplete="off" value="'+esc(DSPRF[k])+'">';};
-    var h='<div id="dsPrevWrap"><div id="dsPrev"'+(DSPRF?' class="mini"':'')+'>'+dsSvg(null,DSAV.mood,DSPRF?250:320,null,dsBg(DSAV.c1))+'</div>'+(DSPRF?'<div class="misIn">'+inp('nom','Nombre')+inp('ape','Apellido')+'</div>':'')+
+    var h='<div id="dsPrevWrap"><div id="dsPrev"'+(DSPRF?' class="mini"':'')+'>'+dsSvg(null,DSAV.mood,DSPRF?220:320,null,dsBg(DSAV.c1))+'</div>'+(DSPRF?'<div class="misIn"><label>Nombre</label>'+inp('nom','Nombre')+'<label>Apellido</label>'+inp('ape','Apellido')+'</div>':'')+
       (tinte?'<div id="dsNote">Tinte de pelo: las cejas y la barba mantienen su color natural.</div>':'')+'</div><div id="dsCtl"><div class="dsTabs">';
     DSTABS.forEach(function(t){if(DSPRF&&t[0]==='camiseta')return;h+='<div class="dsTab'+(DSTAB===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</div>';});
     h+='</div>';
