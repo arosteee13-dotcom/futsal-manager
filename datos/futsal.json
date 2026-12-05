@@ -1333,7 +1333,7 @@
          }
         },
         {
-         "nombre": "Higor de Souza",
+         "nombre": "Higor Souza",
          "dorsal": 7,
          "posiciones": [
           "PIV"
@@ -4765,7 +4765,7 @@
          }
         },
         {
-         "nombre": "Eloy de Pablos",
+         "nombre": "Eloy Pablos",
          "dorsal": 70,
          "posiciones": [
           "ALA",
@@ -5601,7 +5601,7 @@
          }
         },
         {
-         "nombre": "Gonzalo Santa Cruz",
+         "nombre": "Gonzalo Santa",
          "dorsal": 17,
          "posiciones": [
           "PIV",
@@ -8177,7 +8177,7 @@
          }
         },
         {
-         "nombre": "Titi del Rey",
+         "nombre": "Titi Rey",
          "dorsal": 22,
          "posiciones": [
           "ALA"
@@ -9961,7 +9961,7 @@
          }
         },
         {
-         "nombre": "Nil Tent 'Niel·lo'",
+         "nombre": "Niel·lo",
          "dorsal": 18,
          "posiciones": [
           "CIE",
@@ -10809,7 +10809,7 @@
          }
         },
         {
-         "nombre": "Juan Bautista Brasesco",
+         "nombre": "Juan Brasesco",
          "dorsal": 5,
          "posiciones": [
           "ALA",
@@ -11155,7 +11155,7 @@
          }
         },
         {
-         "nombre": "Augusto Van De Casteele",
+         "nombre": "Augusto Casteele",
          "dorsal": 18,
          "posiciones": [
           "PIV",
@@ -13881,7 +13881,7 @@
          }
         },
         {
-         "nombre": "Albert Reina Ferrando",
+         "nombre": "Albert Reina",
          "dorsal": 5,
          "posiciones": [
           "CIE"
@@ -13949,7 +13949,7 @@
          }
         },
         {
-         "nombre": "Àlex Andrés Castilla",
+         "nombre": "Àlex Andrés",
          "dorsal": 7,
          "posiciones": [
           "ALA"
@@ -14017,7 +14017,7 @@
          }
         },
         {
-         "nombre": "Arnau García Ciuró",
+         "nombre": "Arnau García",
          "dorsal": 10,
          "posiciones": [
           "PIV"
@@ -20946,7 +20946,7 @@
          }
         },
         {
-         "nombre": "Diego Ricardo Sousa Ferreira",
+         "nombre": "Diego Sousa",
          "posiciones": [
           "ALA"
          ],
@@ -21078,7 +21078,7 @@
          }
         },
         {
-         "nombre": "Fábio \"Peixinho\"",
+         "nombre": "Peixinho",
          "posiciones": [
           "CIE"
          ],
@@ -21852,7 +21852,7 @@
          }
         },
         {
-         "nombre": "Martim Bidarra Borrego",
+         "nombre": "Martim Borrego",
          "posiciones": [
           "POR"
          ],
@@ -22004,7 +22004,7 @@
          }
         },
         {
-         "nombre": "Tiago Tavares \"Tata\"",
+         "nombre": "Tata",
          "posiciones": [
           "PIV"
          ],
@@ -22042,7 +22042,7 @@
          }
         },
         {
-         "nombre": "Eduardo Job Matias",
+         "nombre": "Eduardo Job",
          "posiciones": [
           "PIV"
          ],
@@ -22171,7 +22171,7 @@
          }
         },
         {
-         "nombre": "Leonardo Freire Atanásio",
+         "nombre": "Leonardo Freire",
          "posiciones": [
           "POR"
          ],
@@ -22419,7 +22419,7 @@
          }
         },
         {
-         "nombre": "João André Parreira Nascimento",
+         "nombre": "João Parreira",
          "posiciones": [
           "PIV"
          ],
@@ -22664,9 +22664,10 @@
         {
          "nombre": "Rui Fortes",
          "posiciones": [
+          "PIV",
           "ALA"
          ],
-         "pos": "MF",
+         "pos": "FW",
          "nac": "PT",
          "nacido": 1994,
          "gr": 81,
@@ -22738,7 +22739,7 @@
          }
         },
         {
-         "nombre": "Lucas Albani \"Chapinha\"",
+         "nombre": "Chapinha",
          "posiciones": [
           "ALA"
          ],
@@ -22852,7 +22853,7 @@
          }
         },
         {
-         "nombre": "Guilherme Canuto Ferreira",
+         "nombre": "Guilherme Canuto",
          "posiciones": [
           "ALA"
          ],
@@ -22871,7 +22872,7 @@
          }
         },
         {
-         "nombre": "Gonçalo Rodrigues Marmelo",
+         "nombre": "Gonçalo Rodrigues",
          "posiciones": [
           "ALA"
          ],
@@ -23492,9 +23493,10 @@
         {
          "nombre": "Martín Dorda",
          "posiciones": [
+          "PIV",
           "CIE"
          ],
-         "pos": "DF",
+         "pos": "FW",
          "nac": "AR",
          "nacido": 1997,
          "gr": 79,
@@ -23509,7 +23511,7 @@
          }
         },
         {
-         "nombre": "João Lopes \"Cigano\"",
+         "nombre": "Cigano",
          "posiciones": [
           "ALA"
          ],
@@ -23547,7 +23549,7 @@
          }
         },
         {
-         "nombre": "Pedro Rodrigues \"Carabette\"",
+         "nombre": "Carabette",
          "posiciones": [
           "ALA"
          ],
@@ -23623,7 +23625,7 @@
          }
         },
         {
-         "nombre": "José Martins \"Zezinho\"",
+         "nombre": "Zezinho",
          "posiciones": [
           "ALA"
          ],
@@ -23848,7 +23850,7 @@
          }
         },
         {
-         "nombre": "David Manuel Caeiro Tavares",
+         "nombre": "David Caeiro",
          "posiciones": [
           "CIE"
          ],
@@ -23886,7 +23888,7 @@
          }
         },
         {
-         "nombre": "Wilson Cabral \"Sissi\"",
+         "nombre": "Sissi",
          "posiciones": [
           "ALA"
          ],
@@ -24077,7 +24079,7 @@
          }
         },
         {
-         "nombre": "Luís Montes \"Cigano\"",
+         "nombre": "Cigano",
          "posiciones": [
           "ALA"
          ],
@@ -24130,7 +24132,7 @@
          }
         },
         {
-         "nombre": "Pedro Nunes \"Xot\"",
+         "nombre": "Xot",
          "posiciones": [
           "POR"
          ],
@@ -24412,7 +24414,7 @@
        "palmares": {},
        "jugadores": [
         {
-         "nombre": "Tiago Miguel Correia",
+         "nombre": "Tiago Correia",
          "posiciones": [
           "POR"
          ],
@@ -24602,7 +24604,7 @@
          }
         },
         {
-         "nombre": "Luis de Oliveira \"Tintim\"",
+         "nombre": "Tintim",
          "posiciones": [
           "PIV"
          ],
@@ -25213,7 +25215,7 @@
          }
         },
         {
-         "nombre": "Joao Pedro Nogueira Goncalves",
+         "nombre": "Joao Nogueira",
          "pos": "DF",
          "posiciones": [
           "CIE",
@@ -26009,7 +26011,7 @@
          }
         },
         {
-         "nombre": "Jefferson Dos Santos Jeje",
+         "nombre": "Jefferson Santos",
          "pos": "FW",
          "posiciones": [
           "PIV",
@@ -26105,7 +26107,7 @@
          }
         },
         {
-         "nombre": "Jackson Sant Anna",
+         "nombre": "Jackson Sant",
          "pos": "GK",
          "posiciones": [
           "POR"
@@ -26894,7 +26896,7 @@
          }
         },
         {
-         "nombre": "Alisson Tailan Santos",
+         "nombre": "Alisson Santos",
          "pos": "DF",
          "posiciones": [
           "CIE",
@@ -27181,7 +27183,7 @@
          }
         },
         {
-         "nombre": "Jonathan Nicolau Da Silva",
+         "nombre": "Jonathan Silva",
          "pos": "MF",
          "posiciones": [
           "ALA",
@@ -29035,5 +29037,5 @@
    "coef": 40
   }
  ],
- "version": 1796508607
+ "version": 1796508882
 }
