@@ -8428,8 +8428,9 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   function ptLogo(nm,ci){
     var n=String(nm||'').toLowerCase(),c=ci!=null?CTRY[ci]:null,B='https://img.sofascore.com/api/v1/unique-tournament/';
     if(/champions|uefa|europa|conference|continental|amistos/.test(n))return null;
-    if(/ta[cç]a de portugal|^copa de portugal/.test(n))return B+'23910/image';
-    if(/liga placard|ta[cç]a da liga|superta[cç]a|supercopa de portugal|copa de la liga portuguesa/.test(n)||(c&&(c.code==='PT'||c.f==='PT')))return B+'596/image';
+    if(/ta[cç]a de portugal|^copa de portugal/.test(n))return 'https://imgs.futsalportugal.com/maincompetition/o4ZQICsiBXkwmLy1VVIT4CDiD0JLiDPq5F8cMlPx.jpg';
+    if(/liga placard/.test(n))return 'https://imgs.futsalportugal.com/maincompetition/vyaPgxqu9fXHQ8RcvmWUpVYDO9N16GBZdpSLA5Om.png';
+    if(/[23]ª divis|ta[cç]a da liga|superta[cç]a|supercopa de portugal|copa de la liga portuguesa/.test(n)||(c&&(c.code==='PT'||c.f==='PT')))return B+'596/image';
     return null;
   }
   function compImg(nm){
