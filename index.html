@@ -381,24 +381,23 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 #dbed .e_pcd b[style*="color:#EA580B" i]{color:#c4511a!important}
 #dbed .e_pcd b[style*="color:#EF4444" i]{color:#d62c2c!important}
 #dbed .e_pcd b[style*="color"]{filter:brightness(.78) saturate(1.25)}
-#ccv{position:absolute;inset:0;z-index:65;display:none;flex-direction:column;background:linear-gradient(#050a3c,#14147a);color:#fff}
-#ccv .cc_h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 24px;background:#0e0e11;text-align:center}
-#ccv .cc_h b{display:block;font-size:20px}#ccv .cc_h small{font-size:14px;color:#a9a9e8}
-#ccv .ccb{flex:1;min-height:0;overflow:auto;padding:14px 24px 30px;-webkit-overflow-scrolling:touch;touch-action:pan-y}
-#ccv .cc_r{display:flex;gap:8px;overflow-x:auto;white-space:nowrap;margin-bottom:10px;flex-wrap:wrap}
-#ccv .cc_t{border:0;border-radius:6px;padding:10px 16px;font-size:16px;font-weight:700;color:#fff;background:rgba(255,255,255,.16);cursor:pointer}
-#ccv .cc_t.on{background:#4338f0}
-#ccv .cc_g{display:flex;flex-wrap:wrap;gap:10px}
-#ccv .cc_c{width:calc(33.3% - 7px);box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:#e4e4ea;color:#16161c;font-weight:700;cursor:pointer;overflow:hidden;white-space:nowrap}
-#ccv .cc_c.on{background:#ffd84a}
-#ccv .cc_col{display:flex;flex-direction:column;align-items:center;font-size:13px;color:#c9c9ff}#ccv .cc_col input{width:64px;height:40px;padding:2px;border-radius:8px;border:1px solid #5a5ac0;background:#08083a}
-#ccv .cc_p{width:96px;display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:8px;background:#d7d7de;color:#16161c;font-size:12px;font-weight:700;cursor:pointer;text-align:center}#ccv .cc_p.on{background:#ffd84a}
-#ccv .cc_c i{flex:none;font-style:normal;font-size:11px;color:#fff;border-radius:4px;padding:2px 5px}#ccv .cc_c span{flex:1;overflow:hidden;text-overflow:ellipsis}#ccv .cc_c>svg{flex:none}
-#ccv .cc_f select{width:100%;height:42px;border-radius:8px;border:1px solid #5a5ac0;background:#08083a;color:#fff;font-size:17px;padding:0 8px}
+#ccv .ccb{position:absolute;left:133px;top:152px;width:1000px;height:414px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y;color:#fff}
+#ccv .cc_next{position:absolute;right:133px;top:530px;height:44px;padding:0 30px;border:0;border-radius:4px;background:linear-gradient(90deg,#1c3a8e,#0a1250);color:#fff;font-size:18px;font-weight:700;cursor:pointer}
+#ccv .cc_2{display:flex;gap:16px;align-items:stretch}
+#ccv .cc_pn{display:flex;flex-direction:column;min-width:0}#ccv .cc_pn h4{margin:0;height:34px;line-height:34px;padding:0 14px;background:#2c2c2c;font-size:15px;letter-spacing:.5px}
+#ccv .cc_bd{flex:1;background:#c9c9d3;color:#16161c;padding:12px 14px}
+#ccv .cc_r{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#ccv .cc_t{border:0;border-radius:4px;padding:8px 16px;font-size:16px;font-weight:700;color:#fff;background:rgba(255,255,255,.16);cursor:pointer}
+#ccv .cc_bd .cc_t{background:#55556a}#ccv .cc_t.on,#ccv .cc_bd .cc_t.on{background:#2b3fa8}
+#ccv .cc_g{display:flex;flex-wrap:wrap;gap:8px 10px}
+#ccv .cc_c{width:calc(50% - 5px);height:40px;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:0 12px;border-left:6px solid #8686d0;background:#c9c9d3;color:#111;font-weight:700;font-size:17px;cursor:pointer;overflow:hidden;white-space:nowrap;margin-bottom:-4px}
+#ccv .cc_c i{flex:none;font-style:normal;font-size:11px;color:#fff;border-radius:3px;padding:2px 5px}#ccv .cc_c span{flex:1;overflow:hidden;text-overflow:ellipsis}#ccv .cc_c>svg{flex:none}
+#ccv .cc_f{display:block;width:calc(50% - 5px)}#ccv .cc_f span{display:block;font-size:13px;font-weight:700;color:#3c3c52;margin-bottom:3px}
+#ccv .cc_f input{width:100%;box-sizing:border-box;height:40px;border-radius:4px;border:1px solid #8a8a9c;background:#fff;color:#111;font-size:17px;padding:0 12px;-webkit-user-select:text;user-select:text}
+#ccv .cc_f input[type=color]{padding:3px;width:90px}#ccv .cc_3{display:flex;gap:10px}#ccv .cc_3 .cc_f{width:auto}#ccv .cc_3 input[type=color]{width:100%;min-width:70px}
+#ccv .cc_col{display:flex;flex-direction:column;align-items:center;font-size:13px;color:#fff}#ccv .cc_col input{width:64px;height:38px;padding:2px;border-radius:4px;border:1px solid #8a8a9c;background:#fff}
+#ccv .cc_p{width:96px;display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:4px;background:#c9c9d3;color:#111;font-size:12px;font-weight:700;cursor:pointer;text-align:center}#ccv .cc_p.on{background:#fff;box-shadow:inset 0 0 0 3px #2b3fa8}
 #dbed #edCCok{display:none}#dbed.ccm #edCCok{display:flex}#dbed.ccm #edAp,#dbed.ccm #edEx,#dbed.ccm #edDl,#dbed.ccm [data-a=up],#dbed.ccm [data-a=clubform]{display:none!important}
-#ccv .cc_f{display:block;width:calc(50% - 5px)}#ccv .cc_f span{display:block;font-size:13px;color:#c9c9ff;margin-bottom:4px}
-#ccv .cc_f input{width:100%;box-sizing:border-box;height:42px;border-radius:8px;border:1px solid #5a5ac0;background:#08083a;color:#fff;font-size:17px;padding:0 12px;-webkit-user-select:text;user-select:text}
-#ccv .cc_f input[type=color]{padding:3px;width:90px}
 #dbed .e_m{position:absolute;top:0;left:0;right:0;bottom:0;z-index:60;background:rgba(0,0,12,.74);display:flex;align-items:center;justify-content:center}
 #dbed .e_mb{width:460px;max-width:92%;max-height:92%;overflow:auto;background:linear-gradient(160deg,#1a1a7c,#10105e);border:1px solid rgba(143,137,255,.4);border-radius:18px;padding:18px 20px;box-shadow:0 12px 40px rgba(0,0,0,.6);color:#fff}
 #dbed .e_mb input{width:100%;height:44px;font-size:20px;text-align:center;border:1px solid #3d3da0;border-radius:12px;background:#08083a;color:#fff;outline:0;-webkit-user-select:text;user-select:text}
@@ -5656,12 +5655,18 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
   var TRO_UCL="<svg viewBox=\"0 0 200 240\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"ucls\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#6f7682\"/><stop offset=\"0.2\" stop-color=\"#eef1f6\"/><stop offset=\"0.4\" stop-color=\"#ffffff\"/><stop offset=\"0.6\" stop-color=\"#aab1bd\"/><stop offset=\"0.8\" stop-color=\"#e7eaf0\"/><stop offset=\"1\" stop-color=\"#646b77\"/></linearGradient><linearGradient id=\"uclg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#8a6310\"/><stop offset=\"0.2\" stop-color=\"#f7d96b\"/><stop offset=\"0.4\" stop-color=\"#fff4bd\"/><stop offset=\"0.6\" stop-color=\"#c9981f\"/><stop offset=\"0.8\" stop-color=\"#f0cd55\"/><stop offset=\"1\" stop-color=\"#7a560c\"/></linearGradient><linearGradient id=\"uclb\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#050507\"/><stop offset=\"0.333333\" stop-color=\"#3c3f48\"/><stop offset=\"0.666667\" stop-color=\"#17181d\"/><stop offset=\"1\" stop-color=\"#000000\"/></linearGradient></defs><ellipse cx=\"100\" cy=\"231\" rx=\"66\" ry=\"6\" fill=\"#000\" opacity=\"0.28\"/><path d=\"M92 138 H108 C108 172 118 189 138 204 H62 C82 189 92 172 92 138Z\" fill=\"url(#ucls)\"/><path d=\"M76 84 Q100 98 124 84 C112 104 106 120 108 142 H92 C94 120 88 104 76 84Z\" fill=\"url(#ucls)\"/><path d=\"M52 60 C74 82 94 108 92 142 H99 C100 108 88 84 61 62Z\" fill=\"url(#ucls)\"/><path d=\"M148 60 C126 82 106 108 108 142 H101 C100 108 112 84 139 62Z\" fill=\"url(#ucls)\"/><path d=\"M52 60 C74 82 94 108 92 142\" fill=\"none\" stroke=\"#c0453a\" stroke-width=\"2.5\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M148 60 C126 82 106 108 108 142\" fill=\"none\" stroke=\"#c0453a\" stroke-width=\"2.5\" stroke-linecap=\"round\" opacity=\"1\"/><rect x=\"90\" y=\"139\" width=\"20\" height=\"5\" rx=\"2\" fill=\"url(#uclg)\"/><circle cx=\"100\" cy=\"53\" r=\"40\" fill=\"url(#ucls)\" stroke=\"#646b77\" stroke-width=\"1.5\"/><circle cx=\"100\" cy=\"53\" r=\"33\" fill=\"#aab1bd\" opacity=\".75\"/><path d=\"M69 51 Q100 31 131 51\" fill=\"none\" stroke=\"#c0453a\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M78 31 L122 75 M122 31 L78 75 M100 21 V38\" fill=\"none\" stroke=\"#eef1f6\" stroke-width=\"2.5\" stroke-linecap=\"round\" opacity=\"1\"/><circle cx=\"100\" cy=\"53\" r=\"14\" fill=\"none\" stroke=\"#eef1f6\" stroke-width=\"2.5\"/><circle cx=\"100\" cy=\"53\" r=\"6\" fill=\"none\" stroke=\"#eef1f6\" stroke-width=\"2.5\"/><path d=\"M80 11 Q100 3 120 11\" fill=\"none\" stroke=\"#646b77\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M80 11 Q100 3 120 11\" fill=\"none\" stroke=\"#eef1f6\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M55 42 Q51 53 55 66\" fill=\"none\" stroke=\"#646b77\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M55 42 Q51 53 55 66\" fill=\"none\" stroke=\"#eef1f6\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M145 42 Q149 53 145 66\" fill=\"none\" stroke=\"#646b77\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M145 42 Q149 53 145 66\" fill=\"none\" stroke=\"#eef1f6\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M66 83 Q73 90 82 94\" fill=\"none\" stroke=\"#646b77\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M66 83 Q73 90 82 94\" fill=\"none\" stroke=\"#eef1f6\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M134 83 Q127 90 118 94\" fill=\"none\" stroke=\"#646b77\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M134 83 Q127 90 118 94\" fill=\"none\" stroke=\"#eef1f6\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M74 40 Q82 26 97 23\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\"0.7\"/><path d=\"M95 150 C94 172 88 186 77 197\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"0.75\"/><rect x=\"60\" y=\"203\" width=\"80\" height=\"7\" rx=\"3\" fill=\"url(#uclg)\"/><path d=\"M64 210 H136 L142 228 H58Z\" fill=\"url(#uclb)\"/><rect x=\"66\" y=\"211\" width=\"68\" height=\"2\" rx=\"2\" fill=\"#ffffff44\"/><rect x=\"82\" y=\"215\" width=\"36\" height=\"9\" rx=\"2\" fill=\"url(#ucls)\"/></svg>";
   /* trofeo predeterminado: competiciones sin trofeo propio */
   var TRO_DEF='<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg"><ellipse cx="100" cy="228" rx="58" ry="6" fill="#000" opacity=".28"/><path d="M54 40H30C28 82 44 106 76 112M146 40H170C172 82 156 106 124 112" fill="none" stroke="#c9981f" stroke-width="11" stroke-linecap="round"/><path d="M50 24H150C150 92 132 130 100 134C68 130 50 92 50 24Z" fill="#e9bd3a"/><path d="M100 24H150C150 92 132 130 100 134Z" fill="#c9981f"/><rect x="46" y="18" width="108" height="12" rx="4" fill="#f7d96b"/><path d="M64 38C65 70 72 94 84 110" fill="none" stroke="#fff4bd" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="70" r="22" fill="#fff4bd"/><path d="M100 59L111 67L107 80H93L89 67Z" fill="#8a6310"/><path d="M100 59V48M111 67L121 64M107 80L113 89M93 80L87 89M89 67L79 64" stroke="#8a6310" stroke-width="2.5"/><path d="M90 132H110L114 172L128 184H72L86 172Z" fill="#c9981f"/><rect x="64" y="184" width="72" height="40" rx="5" fill="#1b2150"/><rect x="64" y="184" width="72" height="7" rx="3" fill="#f7d96b"/><rect x="80" y="200" width="40" height="15" rx="2" fill="#e9bd3a"/></svg>';
+  /* copa propia por categoría: plata en Segunda, bronce en Segunda B, azul en Tercera, verde en Cuarta */
+  function troCat(n){
+    var k=String(n||'').toLowerCase(),p=/^segunda divisi[oó]n b/.test(k)?['#a8683a','#cd8a55','#ecb98c','#ffe3c9']:/^segunda divisi|^ii divis/.test(k)?['#8d95a3','#c3cad6','#e4e9f1','#ffffff']:/^tercera divisi/.test(k)?['#4f7aa8','#7fa8d0','#b4d2ee','#e8f4ff']:/^cuarta divisi/.test(k)?['#3f8a60','#62b385','#9ddab8','#e0fff0']:null;
+    if(!p)return TRO_DEF;
+    return TRO_DEF.replace(/#c9981f/g,p[0]).replace(/#e9bd3a/g,p[1]).replace(/#f7d96b/g,p[2]).replace(/#fff4bd/g,p[3]);
+  }
   function trofeo(nombre){
     if(/champions league/i.test(nombre)&&/futsal|uefa/i.test(nombre))return TRO_UCL;
     var fs=trofeoFS(nombre);if(fs)return fs;
     var u=null,n=String(nombre||''),i;
     for(i=0;i<TRO_CONT.length;i++)if(TRO_CONT[i][0].test(n)){u='https://cdn.resfu.com/img_data/competiciones/copa/'+TRO_CONT[i][1]+'.png?size=300x&lossy=1';break;}
-    if(!u)return TRO_DEF;
+    if(!u)return troCat(n);
     return '<svg viewBox="0 0 24 24"><image href="'+u+'" width="24" height="24"/></svg>';
   }
   function titleCat(name){
@@ -5920,6 +5925,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     dirv:{blue:1,hub:1,bk:1,bux:1,t:'Directiva'},
     dbed:{t:'Editor de base de datos'},
     mus:{t:'Museo de trofeos'},
+    ccv:{t:'Crear equipo',cont:1,contT:'SIGUIENTE'},
     ph:{}
   };
   /* si no hay partido tuyo hasta una semana posterior, la semana actual salta a esa (también en partidas guardadas) */
@@ -7017,8 +7023,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(d){var k2=d.getAttribute('data-dd');MUSF.open=MUSF.open===k2?'':k2;renderMus();}
   });
   function go(id){if(cur==='hub'&&id!=='hub'){try{S.hubSL=$('hubBody').scrollLeft;S.hubKeep=1;}catch(e){}}if(cur!==id)hist.push(cur);cur=id;apply(id);}
-  function back(){if(cur==='dbed'&&ED.ccm){ccEdClose();return;}if(S.ofm&&cur==='country'){ofeSalir();return;}if(cur==='team'&&FICHA_RET&&hist[hist.length-1]===FICHA_RET.from){var fr=FICHA_RET;FICHA_RET=null;cur=hist.pop();S.team=fr.team;S.rival=fr.rival;S.viewClub=fr.view;apply(cur);fichaBack(fr);return;}if(cur==='clas'&&S.wl&&S.wl.view&&S.wl.view!=='paises'&&!S.wl.hub&&hist[hist.length-1]!=='comp'){S.wl.view='paises';S.wl.tab='liga';$('clasBody').scrollTop=0;renderWorld();return;}var pv=cur;cur=hist.length?hist.pop():'menu';while(cur===pv&&hist.length)cur=hist.pop();if(cur==='hub')S.wl=null;if(S.rival&&cur==='hub'){S.rival=0;if(S.career)S.team=S.career;}apply(cur);}
-  function reset(id){if(S.ofm&&(id==='menu'||id==='hub')){var om=ofeRestaura();if(om)om.o.remove();}hist=[];cur=id;if(id==='hub'){S.evt=null;S.evq=[];S.cmpB=null;}if(S.rival){S.rival=0;if(S.career)S.team=S.career;}apply(id);}
+  function back(){if(S.ofm&&S.ofm.direct&&cur==='team'){ofeSalir();return;}if(S.offV&&cur==='team'){var ov=S.offV;S.offV=null;S.team=ov.team;S.viewClub=ov.view;cur=hist.length?hist.pop():'offers';apply(cur);return;}if(cur==='ccv'&&CC&&CC.step>1){CC.step-=CC.step===3?2:1;ccRender();return;}if(cur==='dbed'&&ED.ccm){ccEdClose();return;}if(S.ofm&&cur==='country'){ofeSalir();return;}if(cur==='team'&&FICHA_RET&&hist[hist.length-1]===FICHA_RET.from){var fr=FICHA_RET;FICHA_RET=null;cur=hist.pop();S.team=fr.team;S.rival=fr.rival;S.viewClub=fr.view;apply(cur);fichaBack(fr);return;}if(cur==='clas'&&S.wl&&S.wl.view&&S.wl.view!=='paises'&&!S.wl.hub&&hist[hist.length-1]!=='comp'){S.wl.view='paises';S.wl.tab='liga';$('clasBody').scrollTop=0;renderWorld();return;}var pv=cur;cur=hist.length?hist.pop():'menu';while(cur===pv&&hist.length)cur=hist.pop();if(cur==='hub')S.wl=null;if(S.rival&&cur==='hub'){S.rival=0;if(S.career)S.team=S.career;}apply(cur);}
+  function reset(id){S.offV=null;if(S.ofm&&(id==='menu'||id==='hub')){var om=ofeRestaura();if(om)om.o.remove();}hist=[];cur=id;if(id==='hub'){S.evt=null;S.evq=[];S.cmpB=null;}if(S.rival){S.rival=0;if(S.career)S.team=S.career;}apply(id);}
   function placeholder(title,text){$('phT').textContent=title;$('phP').textContent=text||'Pantalla pendiente de construir.';go('ph');}
 
   /* ===== Lista de partidas ===== */
@@ -7230,7 +7236,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     return 'DEF: '+t.def+' MED: '+t.med+' ATA: '+t.ata+' &nbsp;'+goldStars(t.st,24);
   }
   /* ===== Ficha de club desde cualquier pantalla: escudo (siempre) o nombre (en listas de solo lectura) ===== */
-  var FICHA_NO={menu:1,play:1,pack:1,type:1,conf:1,country:1,teams:1,offers:1,team:1,tro:1,est:1,mv:1,dis:1,dbed:1,ajus:1,ph:1},FICHA_RET=null;
+  var FICHA_NO={ccv:1,menu:1,play:1,pack:1,type:1,conf:1,country:1,teams:1,offers:1,team:1,tro:1,est:1,mv:1,dis:1,dbed:1,ajus:1,ph:1},FICHA_RET=null;
   function fichaClub(el){
     var key=null,nm=null,c=el.closest('[data-club]'),d=el.closest('[data-tm]'),found=null;
     if(c)key=c.getAttribute('data-club');
@@ -7566,6 +7572,10 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     return '<g clip-path="url(#'+id+')">'+h+'</g>';
   }
   function mfShirt(k){
+    var h=mfShirt0(k);if(!k.d)return h;
+    return h.replace(/<\/svg>$/,'<g fill="none" stroke="'+k.d+'" stroke-linecap="round"><path d="M70 30q30 22 60 0" stroke-width="6"/><path d="M21 51L37 96M179 51L163 96" stroke-width="5"/><path d="M57 193l-6 65M143 193l6 65" stroke-width="3.5"/></g></svg>');
+  }
+  function mfShirt0(k){
     var o='',i;
     if(k.pat==='stripes')for(i=0;i<4;i++)o+='<rect x="'+(48+i*30)+'" y="0" width="15" height="200" fill="'+k.t+'"/>';
     else if(k.pat==='hoops')for(i=0;i<4;i++)o+='<rect x="0" y="'+(48+i*36)+'" width="200" height="17" fill="'+k.t+'"/>';
@@ -8274,7 +8284,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     return def;
   }
   /* logos de competiciones europeas (el resto sigue con el trofeo dibujado) */
-  var COMP_IMG={'UEFA Futsal Champions League':'https://static.flashscore.com/res/image/data/I1ZAzMRp-Mywksgsb.png'};
+  var COMP_IMG={'UEFA Futsal Champions League':'https://img.sofascore.com/api/v1/unique-tournament/770/image'};
   /* logos de Portugal: uno para la Taça de Portugal y otro para el resto de sus competiciones */
   function ptLogo(nm,ci){
     var n=String(nm||'').toLowerCase(),c=ci!=null?CTRY[ci]:null,B='https://img.sofascore.com/api/v1/unique-tournament/';
@@ -10417,7 +10427,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     return null;
   }
   function cmpName(){return S.fix?S.fix.n:'Amistoso';}
-  function cmpIcon(t){if(S.fix&&S.fix.eu)return '<div style="width:64px;height:64px;border-radius:50%;overflow:hidden;background:#fff">'+flag('EU','Europa',true)+'</div>';return (S.fix&&S.fix.c!=='ami')?'<div style="width:64px;height:64px;border-radius:50%;overflow:hidden;background:#fff">'+flag(t.flag,t.name,true)+'</div>':compIcon();}
+  function cmpIcon(t){if(S.fix&&S.fix.eu)return evLogo(euroNames()[S.fix.eu],'EU');return (S.fix&&S.fix.c!=='ami')?'<div style="width:64px;height:64px;border-radius:50%;overflow:hidden;background:#fff">'+flag(t.flag,t.name,true)+'</div>':compIcon();}
   function calCard(t){
     return calOf(t).filter(function(r){return r.w>=(S.week||1);}).slice(0,5).map(function(r){
       return r.o?'<div><i>S '+r.w+'</i><span class="ci">'+crestOf(r.o,17)+'</span><span>'+esc(abr(r.o.name))+'</span><span class="dim">'+(r.c==='ami'?'Amistoso':(r.neu?'N':r.h?'L':'V')+' &nbsp;'+esc(r.n))+'</span></div>'
@@ -10640,7 +10650,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(c.kind!=='sup'&&!euroKey(c.n)&&!(esIng(c.ci)&&ingList(c.ci).some(function(x){return x.k>=2&&x.label===c.n;}))){if(B[B.length-1][0]==='cla')B.pop();B.push(['cla','RONDAS']);}
     var top0=B.length>=4?202:239,h='';
     B.forEach(function(b,i){h+='<div class="cpb" data-cp="'+b[0]+'" style="top:'+(top0+i*74)+'px"><div class="ci">'+ic[b[0]]+'</div><span>'+b[1]+'</span></div>';});
-    var fsb=trofeoFS(S.cmpB.n||S.cmpB.name||S.cmpB.nm);h+=fsb?fsb.replace('<svg ','<svg class="tro" '):bigTroSVG(c.kind==='sup'?['#e6c24a','#f5dc7a','#c9a22e']:['#d6d6dc','#eeeef2','#a9a9b2']);
+    h+=trofeo(S.cmpB.n||S.cmpB.name||S.cmpB.nm).replace('<svg ','<svg class="tro" ');
     $('comp').innerHTML=h;
   }
   /* clasificación de las copas inglesas: tablas de grupo + rondas, sin adelantar resultados */
@@ -10867,13 +10877,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(S.wl&&wcup())B=B.filter(function(x){return x[0]!=='cla';});
     var top0=B.length>=4?202:239;
     B.forEach(function(b,i){h+='<div class="cpb'+(b[2]?' off':'')+'" data-cp="'+b[0]+'" style="top:'+(top0+i*74)+'px"><div class="ci">'+ic[b[0]]+'</div><span>'+b[1]+'</span></div>';});
-    var tc=supCup?['#e6c24a','#f5dc7a','#c9a22e']:t.nat?['#e6c24a','#f5dc7a','#c9a22e']:(t.d>=3?['#8fb4d8','#bcd6ee','#6f94b8']:t.d===2?['#cf9457','#e6b887','#a8723c']:t.d===1?['#e6c24a','#f5dc7a','#c9a22e']:['#d6d6dc','#eeeef2','#a9a9b2']);
-    h+='<svg class="tro" viewBox="0 0 220 300"><defs><radialGradient id="trg" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#6a64d8" stop-opacity=".55"/><stop offset="1" stop-color="#6a64d8" stop-opacity="0"/></radialGradient></defs><ellipse cx="110" cy="130" rx="125" ry="140" fill="url(#trg)"/>'
-      +'<path d="M62 30H20c0 55 25 85 55 100" fill="none" stroke="'+tc[2]+'" stroke-width="13" stroke-linecap="round"/><path d="M158 30h42c0 55-25 85-55 100" fill="none" stroke="'+tc[2]+'" stroke-width="13" stroke-linecap="round"/>'
-      +'<path d="M62 10h96v70c0 45-18 75-34 95v25h-28v-25C80 155 62 125 62 80z" fill="'+tc[0]+'"/><path d="M70 10h22v70c0 45 8 75 22 95h-12C84 155 70 125 70 80z" fill="'+tc[1]+'" opacity=".8"/>'
-      +'<path d="M90 200h40l25 12v22H65v-22z" fill="'+tc[2]+'"/><path d="M62 232h96l12 38H50z" fill="#222"/><rect x="42" y="270" width="136" height="22" rx="4" fill="#161616"/>'
-      +'<g fill="#e9e9ee"><path d="M86 244l10 6v10l-10 6-10-6v-10z"/><path d="M110 244l10 6v10l-10 6-10-6v-10z"/><path d="M134 244l10 6v10l-10 6-10-6v-10z"/></g>'
-      +'<g fill="#fff"><path d="M150 5l3 14 14 3-14 3-3 14-3-14-14-3 14-3z" opacity=".95"/><path d="M60 80l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" opacity=".8"/></g></svg>';
+    var tnm=String(wcup()||(t.nat?(t.conf||'Torneo'):(t.div||LGN[t.flag]||'Liga'))).replace(/\s+-\s+(?:Grupo|S[ée]rie)\s+(?:\d+|[IVX]+|[AB])$/i,'');
+    h+=trofeo(tnm).replace('<svg ','<svg class="tro" style="pointer-events:none" ');
     $('comp').innerHTML=h;
   }
   $('comp').addEventListener('click',function(e){
@@ -11213,6 +11218,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   function uclLogo(n){return UCL_LOGO[n]?'https://img.uefa.com/imgml/TP/teams/logos/240x240/'+UCL_LOGO[n]+'.png':null;}
   var UCL_EQ=null;
   /* los clubes extranjeros (ronda principal y preliminar), con plantilla de 14 generada alrededor de su GRL (siempre la misma) */
+  var GRAZ_PL=[{"n":1,"nom":"Jure Holešek","pos":"POR","nac":"SI","edad":27,"ovr":72,"pot":74,"val":0.18,"w":93.6,"pie":"D","at":[74,72,70,69,71,68],"av":{"piel":1,"pelo":"corto","colorPelo":"#55341f","colorBarba":"#55341f","barba":"barba"}},{"n":96,"nom":"Tjaž Lovrenčič","pos":"POR","nac":"SI","edad":30,"ovr":67,"pot":67,"val":0.085,"w":57.2,"pie":"D","at":[68,68,66,65,67,64],"av":{"piel":1,"pelo":"corto","colorPelo":"#1a120d","colorBarba":"#1a120d","barba":"ninguna"}},{"n":8,"nom":"Vanč Florjančič","pos":"DFC","nac":"SI","edad":24,"ovr":69,"pot":75,"val":0.15,"w":78.0,"pie":"D","at":[71,62,69,67,72,71],"sec":["MC"],"av":{"piel":1,"pelo":"corto","colorPelo":"#55341f","colorBarba":"#55341f","barba":"ninguna"}},{"n":14,"nom":"Matej Fideršek","pos":"MC","nac":"SI","edad":35,"ovr":73,"pot":73,"val":0.14,"w":98.8,"pie":"I","at":[67,74,75,73,70,68],"sec":["DFC","DC"],"av":{"piel":1,"pelo":"corto","colorPelo":"#1a120d","colorBarba":"#1a120d","barba":"barba"}},{"n":17,"nom":"Tilen Gajser","pos":"MC","nac":"SI","edad":26,"ovr":70,"pot":74,"val":0.165,"w":83.2,"pie":"D","at":[73,69,70,71,66,68],"sec":["DFC"],"av":{"piel":1,"pelo":"corto","colorPelo":"#b98542","colorBarba":"#b98542","barba":"barba"}},{"n":7,"nom":"Žiga Čeh","pos":"MC","nac":"SI","edad":31,"ovr":71,"pot":71,"val":0.155,"w":88.4,"pie":"D","at":[72,72,69,72,65,69],"sec":["DC"],"av":{"piel":1,"pelo":"corto","colorPelo":"#55341f","colorBarba":"#55341f","barba":"ninguna"}},{"n":9,"nom":"Jeremy Bukovec","pos":"MC","nac":"SI","edad":26,"ovr":72,"pot":76,"val":0.21,"w":104.0,"pie":"D","at":[75,74,67,74,63,72],"sec":["DC"],"av":{"piel":1,"pelo":"corto","colorPelo":"#55341f","colorBarba":"#55341f","barba":"barba"}},{"n":23,"nom":"Mario Črnčević","pos":"DC","nac":"HR","edad":32,"ovr":72,"pot":72,"val":0.16,"w":96.2,"pie":"I","at":[65,74,70,69,66,77],"sec":["MC","DFC"],"av":{"piel":1,"pelo":"corto","colorPelo":"#1a120d","colorBarba":"#1a120d","barba":"barba"}},{"n":77,"nom":"Josip Jurić","pos":"MC","nac":"HR","edad":35,"ovr":69,"pot":69,"val":0.095,"w":70.2,"pie":"D","at":[65,69,70,68,66,69],"sec":["DC","DFC"],"av":{"piel":1,"pelo":"corto","colorPelo":"#1a120d","colorBarba":"#1a120d","barba":"barba"}},{"n":10,"nom":"Antonijo Papac","pos":"MC","nac":"HR","edad":26,"ovr":68,"pot":72,"val":0.12,"w":67.6,"pie":"D","at":[71,67,68,69,65,67],"sec":["DFC"],"av":{"piel":1,"pelo":"corto","colorPelo":"#1a120d","colorBarba":"#1a120d","barba":"ninguna"}},{"n":15,"nom":"Edvin Bosnić","pos":"MC","nac":"AT","edad":23,"ovr":66,"pot":73,"val":0.095,"w":52.0,"pie":"D","at":[70,64,66,67,64,66],"sec":["DFC"],"av":{"piel":1,"pelo":"corto","colorPelo":"#55341f","colorBarba":"#55341f","barba":"ninguna"}},{"n":16,"nom":"Bruno Kovačić","pos":"DFC","nac":"HR","edad":27,"ovr":68,"pot":70,"val":0.11,"w":65.0,"pie":"D","at":[68,65,68,66,70,70],"sec":["MC"],"av":{"piel":1,"pelo":"lado","colorPelo":"#55341f","colorBarba":"#55341f","barba":"ninguna"}},{"n":28,"nom":"Al Mahić","pos":"MC","nac":"AT","edad":25,"ovr":67,"pot":71,"val":0.1,"w":59.8,"pie":"I","at":[69,66,67,68,65,67],"sec":["DFC"],"av":{"piel":1,"pelo":"corto","colorPelo":"#1a120d","colorBarba":"#1a120d","barba":"ninguna"}},{"n":29,"nom":"Marcel Vindiš","pos":"DFC","nac":"SI","edad":34,"ovr":68,"pot":68,"val":0.09,"w":65.0,"pie":"D","at":[64,64,69,65,70,69],"sec":["MC"],"av":{"piel":1,"pelo":"corto","colorPelo":"#55341f","colorBarba":"#55341f","barba":"ninguna"}},{"n":13,"nom":"Jakob Jantscher","pos":"MC","nac":"AT","edad":37,"ovr":66,"pot":66,"val":0.06,"w":57.2,"pie":"D","at":[60,68,68,65,62,64],"sec":["DC"],"av":{"piel":1,"pelo":"corto","colorPelo":"#55341f","colorBarba":"#55341f","barba":"barba"}}];
+  var PROEKT_PL=[{"n":1,"nom":"Ivan Stojanovski","pos":"POR","nac":"MK","edad":36,"ovr":68,"pot":68,"val":0.075,"w":59.8,"pie":"D","at":[70,69,67,66,67,65]},{"n":12,"nom":"Antonio Petrovski","pos":"POR","nac":"MK","edad":33,"ovr":66,"pot":66,"val":0.065,"w":52.0,"pie":"D","at":[67,67,65,64,65,63]},{"n":24,"nom":"Mirko Sokolov","pos":"POR","nac":"MK","edad":31,"ovr":63,"pot":63,"val":0.045,"w":41.6,"pie":"D","at":[64,64,62,62,63,61]},{"n":9,"nom":"Mario Blagojevski","pos":"MC","nac":"MK","edad":29,"ovr":70,"pot":70,"val":0.135,"w":80.6,"pie":"D","at":[71,72,68,71,64,69],"sec":["DC"]},{"n":17,"nom":"Ivan Krstevski","pos":"DFC","nac":"MK","edad":34,"ovr":68,"pot":68,"val":0.085,"w":65.0,"pie":"D","at":[63,65,68,66,70,69],"sec":["MC"]},{"n":18,"nom":"Naum Blazhevski","pos":"DFC","nac":"MK","edad":29,"ovr":67,"pot":67,"val":0.095,"w":62.4,"pie":"D","at":[67,64,67,66,68,68],"sec":["MC"]},{"n":88,"nom":"Goran Stojanov","pos":"MC","nac":"MK","edad":26,"ovr":67,"pot":70,"val":0.105,"w":62.4,"pie":"D","at":[70,69,65,68,62,68],"sec":["DC"]},{"n":10,"nom":"Dimitar Janev","pos":"MC","nac":"MK","edad":25,"ovr":66,"pot":69,"val":0.09,"w":57.2,"pie":"I","at":[69,67,66,67,62,66],"sec":["DC"]},{"n":5,"nom":"Martin Todorovski","pos":"MC","nac":"MK","edad":38,"ovr":66,"pot":66,"val":0.05,"w":52.0,"pie":"D","at":[59,68,68,65,62,63],"sec":["DC"]},{"n":7,"nom":"Trajche Dimitriev","pos":"MC","nac":"MK","edad":21,"ovr":65,"pot":73,"val":0.095,"w":49.4,"pie":"D","at":[71,65,64,67,61,64],"sec":["DFC"]},{"n":77,"nom":"Bojan Janev","pos":"MC","nac":"MK","edad":22,"ovr":65,"pot":72,"val":0.09,"w":49.4,"pie":"D","at":[70,66,63,67,60,65],"sec":["DC"]},{"n":20,"nom":"David Blazhevski","pos":"MC","nac":"MK","edad":23,"ovr":64,"pot":70,"val":0.075,"w":46.8,"pie":"D","at":[68,65,64,66,61,65],"sec":["DC"]},{"n":4,"nom":"Kristijan Gavrovski","pos":"DFC","nac":"MK","edad":20,"ovr":63,"pot":71,"val":0.07,"w":41.6,"pie":"D","at":[67,59,64,63,66,65],"sec":["MC"]},{"n":14,"nom":"Adrijan Trajkov","pos":"DFC","nac":"MK","edad":19,"ovr":62,"pot":71,"val":0.065,"w":39.0,"pie":"D","at":[67,58,63,62,65,64],"sec":["MC"]}];
   function uclClubes(){
     if(UCL_EQ)return UCL_EQ;
     var sp=uclPais(),POS=['POR','CIE','ALA','ALA','PIV','POR','CIE','CIE','ALA','ALA','ALA','ALA','PIV','PIV'],NUM=[1,4,7,10,9,12,3,5,6,8,11,14,15,17],
@@ -11229,6 +11236,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       });
       var sq=SQ[c[0]]={id:'ucl_'+hash(c[0]),ci:sp,es:'Pabellón de '+c[3],af:3000,fu:1990,c1:c[4],c2:c[5],tt:0,xi:NUM.slice(0,5),pl:pl};
       var P=PRE[c[0]];sq.nac=UCL_PAL[c[0]]||(P?[[P[8],P[6]]].concat(P[9]?[[P[9],P[7]]]:[]):[]);sq.tt=sq.nac.reduce(function(n,x){return n+x[1];},0);
+      if(c[0]==='Proekt'){sq.pl=JSON.parse(JSON.stringify(PROEKT_PL));sq.xi=[1,17,18,9,88];c=c.slice();c[1]=68;}
+      if(c[0]==='Athletic Club Graz'){sq.pl=JSON.parse(JSON.stringify(GRAZ_PL));sq.xi=[1,8,14,9,23];c=c.slice();c[1]=72;}
       var lg=uclLogo(c[0]);if(lg)CLUBES_EXT[sq.id]={logo:lg,c1:c[4],c2:c[5]};
       UCL_EQ[c[0]]={name:c[0],def:c[1],med:c[1],ata:c[1],avg:c[1],st:starsOf(c[1]),sq:sq,ci:sp,d:0,last:false,cost:Math.max(5,Math.round((c[1]-45)*2.5)),
         div:UCL_N,flag:c[2],city:c[3],init:initials(c[0]),color:c[4],fg:c[5]};
@@ -12596,7 +12605,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   function cDist(a,b){var x=cHex(a),y=cHex(b);return Math.sqrt(Math.pow(x[0]-y[0],2)+Math.pow(x[1]-y[1],2)+Math.pow(x[2]-y[2],2));}
   function kitOf(t,w){
     var E=t.sq&&t.sq.eq,k=E&&(w?E.segunda:E.primera);
-    if(k)return {s:k.s,t:k.t,sh:k.sh,so:k.so,pat:k.pat};
+    if(k)return {s:k.s,t:k.t,sh:k.sh,so:k.so,pat:k.pat,d:k.d};
     var c1=(t.sq&&t.sq.c1)||t.color||'#2255aa',c2=(t.sq&&t.sq.c2)||t.fg||'#ffffff',pat=['plain','stripes','hoops','halves','plain'][hash(t.name)%5];
     return w?{s:c2,t:c1,sh:c1,so:c2,pat:pat}:{s:c1,t:c2,sh:c2,so:c1,pat:pat};
   }
@@ -12621,6 +12630,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     o+='<path d="M9 30 3 40l4 2 2-4zM25 30l6 10-4 2-2-4z" fill="'+(pat==='halves'?tr:sh)+'"/><circle cx="4.5" cy="43" r="2" fill="#e6b183"/><circle cx="29.5" cy="43" r="2" fill="#e6b183"/>'
       +'<rect x="9" y="46" width="16" height="6" fill="'+sho+'"/><path d="M16.500 46h1v6h-1z" fill="rgba(0,0,0,.25)"/>'
       +'<rect x="10" y="52" width="5.500" height="4.500" fill="'+so+'"/><rect x="18.500" y="52" width="5.500" height="4.500" fill="'+so+'"/><rect x="9.500" y="56.500" width="6.500" height="1.500" fill="#111"/><rect x="18" y="56.500" width="6.500" height="1.500" fill="#111"/>';
+    if(!gk&&kit.d)o+='<g fill="none" stroke="'+kit.d+'" stroke-width="1.2"><path d="M13 30q4 4 8 0"/><path d="M3.6 39l4 2M30.400 39l-4 2"/><path d="M9.600 46v6M24.400 46v6"/></g>';
     return '<svg class="av" viewBox="0 0 34 58">'+o+face+'</svg>';
   }
   function lineupOf(t){
@@ -12809,9 +12819,15 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var g=';color:#5c5c64';
     return {h:w&&w!==m.h.name?g:'',a:w&&w!==m.a.name?g:'',x:tx?'<div class="kx">'+tx+'</div>':''};
   }
+  function evLogo(nm,fl){
+    var ci=null;CTRY.forEach(function(c,k){if(ci==null&&c&&(c.f===fl||c.code===fl))ci=k;});
+    var im=compImg(nm);
+    if(!im){var u=ci!=null?compLogoFor(ci,nm):null;if(u)im='<img src="'+esc(u)+'" onerror="this.remove()" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:5px;box-sizing:border-box">';}
+    return '<div style="position:relative;width:64px;height:64px;border-radius:50%;overflow:hidden;background:#fff">'+flag(fl,nm,true)+(im||'')+'</div>';
+  }
   function renderEvt(res){
     var E=S.evt,t=S.career||S.team,h='',L=E.ms;
-    $('tmHead').innerHTML='<div class="cr"><div style="width:64px;height:64px;border-radius:50%;overflow:hidden;background:#fff">'+flag(E.fl,E.n,true)+'</div></div><div class="nm">'+esc(E.n)+'<small>'+(E.sub?esc(E.sub)+' - ':'')+(res?'Resultados':'Partidos')+'</small></div><div class="cmpTag">COMPETICIÓN</div>';
+    $('tmHead').innerHTML='<div class="cr">'+evLogo(E.n,E.fl)+'</div><div class="nm">'+esc(E.n)+'<small>'+(E.sub?esc(E.sub)+' - ':'')+(res?'Resultados':'Partidos')+'</small></div><div class="cmpTag">COMPETICIÓN</div>';
     L.forEach(function(m){
       var me=t&&(m.h.name===t.name||m.a.name===t.name),k=res?koInfo(m):{h:'',a:'',x:m.eu&&m.leg===2?kgTx(m.ida):''};
       h+='<div class="mr'+(me?' me':'')+'"><div class="hn" style="'+k.h+'">'+esc(abr(m.h.name))+'</div><div class="hc">'+crestOf(m.h,32)+'</div>'+(res?'<div class="vs sc">'+m.gh+' - '+m.ga+'</div>':'<div class="vs">vs.</div>')+'<div class="ac" data-tm="'+esc(m.a.name)+'" style="cursor:pointer">'+crestOf(m.a,32)+'</div><div class="an" data-tm="'+esc(m.a.name)+'" style="cursor:pointer'+k.a+'">'+esc(abr(m.a.name))+'</div>'+k.x+'</div>';
@@ -13397,7 +13413,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(g.mode==='her'&&base){sq=JSON.parse(JSON.stringify(base,function(k,v){return k.charAt(0)==='_'?undefined:v;}));if(sq.xi0)sq.xi=sq.xi0.slice();['tac','dors','yel','susp','fit','trn','can','cantl','inj','xi0','cedIn','cedOut'].forEach(function(k){delete sq[k];});}
     else{sq={pr:base&&base.pr||0,fu:2026,tt:0};impBuild(sq,impGen({rating:g.rating},CTRY[ci].f,rngOf(h)));}
     if(g.pl)ccSquad(sq,g.pl);
-    sq.id=id;sq.eq=g.kit?JSON.parse(JSON.stringify({primera:g.kit.a,segunda:g.kit.b,portero:g.kit.gk})):null;sq.ci=g.city;sq.es=g.pav;sq.af=g.aforo;sq.c1=g.c1;sq.c2=g.c2;sq.fu=2026;sq.tt=0;sq.pal={};sq.pal0={};
+    sq.id=id;sq.eq=g.kit?JSON.parse(JSON.stringify({primera:g.kit.a,segunda:g.kit.b,portero:g.kit.gk})):null;sq.ci=g.city;sq.es=g.pav;sq.af=g.aforo;sq.c1=g.c1;sq.c2=g.c2;sq.c3=g.c3;sq.fu=2026;sq.tt=0;sq.pal={};sq.pal0={};
     var ent={n:g.name,c:g.city,a:g.c1,b:g.c2,dn:old.dn};
     LG0[ci]=orig.map(function(a){return a.map(function(x){return x===old?ent:x;});});
     LGMAP[g.name]=ent;SQ[g.name]=sq;
@@ -13452,7 +13468,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     ED.db={paises:[{codigo:CTRY[CC.ci].f,nombre:'',divisiones:[{nombre:'',clubes:[{id:'ccx',nombre:CC.name,c1:CC.c1,c2:CC.c2,jugadores:CC.pl}]}]}]};
     ED.lv=3;ED.pi=0;ED.di=0;ED.ci=0;ED.ji=-1;ED.obj=null;ED.merge=null;ED.tab='';
     if(a==='new'){var p=edNewPlayer(),n=1;while(CC.pl.some(function(x){return x.nombre==='Jugador '+n;}))n++;p.nombre='Jugador '+n;p.gr=CC.rating||60;delete p.atributos;CC.pl.push(p);i=CC.pl.length-1;}
-    $('ccv').style.display='none';$('dbed').classList.add('ccm');
+    $('dbed').classList.add('ccm');
     if(!$('edCCok')){var ok=document.createElement('div');ok.id='edCCok';ok.className='e_eb';ok.textContent='LISTO, VOLVER A CREAR EQUIPO';ok.onclick=function(){back();};$('edT').appendChild(ok);}
     go('dbed');edRender();edRight();edS('Plantilla de '+CC.name+'. Pulsa LISTO al terminar.');
     var row=$('edL').querySelector('.e_er[data-a=pl][data-i="'+i+'"]');if(row)row.click();
@@ -13465,7 +13481,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   function ccEdClose(){
     var a=document.activeElement;if(a&&a.blur)a.blur();
     var m=ccEdRestore();back();
-    if(CC){$('ccv').style.display='flex';ccRender();var B=$('ccv').querySelector('.ccb');if(B)B.scrollTop=m.top;}
+    if(CC){ccRender();var B=$('ccv').querySelector('.ccb');if(B)B.scrollTop=m.top;}
   }
   function ccSquad(sq,list){
     var pl=list.map(function(p){return p.nombre!=null?ccToGame(p):ccClean(p);});pl.forEach(function(p){if(!p.dor&&p.n)p.dor=p.n;delete p.n;});
@@ -13473,50 +13489,50 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     sq.pl.forEach(function(p){if(sq.xi.length<11&&sq.xi.indexOf(p.n)<0)sq.xi.push(p.n);});
   }
   var CC_PAT=[['plain','Lisa'],['stripes','Rayas'],['hoops','Aros'],['halves','Mitades'],['blaugrana','Franjas'],['rayo','Rayo'],['jamon','Jamón'],['ribete','Ribete'],['sqf1','Banda central'],['sqf2','Mangas'],['palma1','Rayas finas'],['palma2','Rayas finas II'],['catgas1','Puños'],['catgas2','Raglán'],['jaen1','Especial 1'],['jaen2','Especial 2'],['jimbee1','Especial 3'],['jimbee2','Especial 4'],['vina1','Especial 5'],['vina2','Especial 6'],['cordoba1','Especial 7'],['cordoba2','Especial 8'],['noia1','Especial 9'],['noia2','Especial 10'],['pen1','Especial 11'],['pen2','Especial 12'],['parrulo1','Especial 13'],['parrulo2','Especial 14'],['osasuna1','Especial 15'],['osasuna2','Especial 16'],['wanapix1','Especial 17'],['wanapix2','Zarpazos']];
-  function ccKitDef(){var a=CC.c1,b=CC.c2;return {a:{s:a,t:b,sh:b,so:a,pat:'plain'},b:{s:b,t:a,sh:a,so:b,pat:'plain'},gk:['#f4e22a','#222222']};}
-  function ccShirt(k,id,w){return mfShirt({s:k.s,t:k.t,sh:k.sh,so:k.so,pat:k.pat,id:id}).replace('width="210" height="315"','width="'+w+'" height="'+Math.round(w*1.5)+'"');}
+  function ccKitDef(){var a=CC.c1,b=CC.c2,d=CC.c3;return {a:{s:a,t:b,d:d,sh:b,so:a,pat:'plain'},b:{s:b,t:a,d:d,sh:a,so:b,pat:'plain'},gk:['#f4e22a','#222222']};}
+  function ccShirt(k,id,w){return mfShirt({s:k.s,t:k.t,d:k.d,sh:k.sh,so:k.so,pat:k.pat,id:id}).replace('width="210" height="315"','width="'+w+'" height="'+Math.round(w*1.5)+'"');}
   function ccGkKit(){var g=CC.kit.gk;return {s:g[0],t:g[1],sh:g[1],so:g[0],pat:'plain'};}
   function ccKitHTML(){
     var K=CC.kit,tab=CC.ktab,k=tab==='gk'?ccGkKit():K[tab];
     function bt(v,t){return '<button type="button" class="cc_t'+(tab===v?' on':'')+'" data-cckt="'+v+'">'+t+'</button>';}
     function col(key,l,v){return '<label class="cc_col"><input type="color" data-cckc="'+key+'" value="'+v+'"><span>'+l+'</span></label>';}
-    var cols=tab==='gk'?col('0','Camiseta',K.gk[0])+col('1','Pantalón',K.gk[1]):col('s','Camiseta',k.s)+col('t','Detalle',k.t)+col('sh','Pantalón',k.sh)+col('so','Medias',k.so);
+    var cols=tab==='gk'?col('0','Camiseta',K.gk[0])+col('1','Pantalón',K.gk[1]):col('s','Camiseta',k.s)+col('t','Diseño',k.t)+col('d','Detalles',k.d)+col('sh','Pantalón',k.sh)+col('so','Medias',k.so);
     var h='<div class="cc_r">'+bt('a','Primera')+bt('b','Segunda')+bt('gk','Portero')+'</div><div style="display:flex;gap:18px;align-items:flex-start"><div id="ccKPrev" style="flex:none;width:170px">'+ccShirt(k,'ccm',170)+'</div><div style="flex:1;min-width:0"><div class="cc_r" style="gap:18px">'+cols+'</div>';
-    if(tab!=='gk')h+='<div class="cc_g">'+CC_PAT.map(function(p,i){return '<div class="cc_p'+(k.pat===p[0]?' on':'')+'" data-ccp="'+p[0]+'">'+ccShirt({s:k.s,t:k.t,sh:k.sh,so:k.so,pat:p[0]},'ccp'+i,58)+'<span>'+p[1]+'</span></div>';}).join('')+'</div>';
+    if(tab!=='gk')h+='<div class="cc_g">'+CC_PAT.map(function(p,i){return '<div class="cc_p'+(k.pat===p[0]?' on':'')+'" data-ccp="'+p[0]+'">'+ccShirt({s:k.s,t:k.t,d:k.d,sh:k.sh,so:k.so,pat:p[0]},'ccp'+i,58)+'<span>'+p[1]+'</span></div>';}).join('')+'</div>';
     return h+'</div></div>';
   }
   function ccOpen(sel){
-    var pk=sel?{n:sel.name,d:sel.d,city:sel.city||'',pav:(sel.sq&&sel.sq.es)||'',af:(sel.sq&&sel.sq.af)||1000,r:Math.round(sel.avg)}:null;if(!pk)return;
+    var pk=sel?{n:sel.name,d:sel.d,city:sel.city&&sel.city!==CTRY[S.country].n?sel.city:'',pav:(sel.sq&&sel.sq.es)||'',af:(sel.sq&&sel.sq.af)||1000,r:Math.round(sel.avg)}:null;if(!pk)return;
     ccUndo();lgApply();
-    CC={step:1,ci:S.country,d:pk.d,old:pk.n,rating:pk.r,name:'',short:'',city:pk.city,pav:pk.pav,aforo:pk.af,c1:'#1d3f94',c2:'#ffffff',logo:'',mode:'her'};
+    CC={step:1,ci:S.country,d:pk.d,old:pk.n,rating:pk.r,name:'',short:'',city:pk.city,pav:pk.pav,aforo:pk.af,c1:'#1d3f94',c2:'#ffffff',c3:'#e63946',logo:'',mode:'her'};
     var o=$('ccv');
-    if(!o){o=document.createElement('div');o.id='ccv';$('clas').parentNode.appendChild(o);o.addEventListener('click',ccClick);o.addEventListener('input',ccInput);o.addEventListener('change',ccFile);}
-    o.style.display='flex';o.innerHTML='';ccRender();
+    if(!o){o=document.createElement('section');o.id='ccv';o.className='screen sub';$('clas').parentNode.appendChild(o);o.addEventListener('click',ccClick);o.addEventListener('input',ccInput);o.addEventListener('change',ccFile);}
+    o.innerHTML='';go('ccv');ccRender();
   }
-  function ccClose(){var o=$('ccv');if(o)o.style.display='none';CC=null;}
-  function ccCrest(sz){return CC.logo?'<img src="'+esc(CC.logo)+'" referrerpolicy="no-referrer" style="width:'+sz+'px;height:'+sz+'px;object-fit:contain">':'<span style="display:inline-flex;width:'+sz+'px;height:'+sz+'px;border-radius:50%;align-items:center;justify-content:center;background:'+CC.c1+';color:'+CC.c2+';border:3px solid '+CC.c2+';font-weight:800;font-size:'+Math.round(sz/3.4)+'px">'+esc((CC.short||CC.name.slice(0,3)||'?').toUpperCase())+'</span>';}
+  function ccClose(){CC=null;}
+  function ccCrest(sz){return CC.logo?'<img src="'+esc(CC.logo)+'" referrerpolicy="no-referrer" style="width:'+sz+'px;height:'+sz+'px;object-fit:contain">':'<span style="display:inline-flex;width:'+sz+'px;height:'+sz+'px;border-radius:50%;align-items:center;justify-content:center;background:'+CC.c1+';color:'+CC.c2+';border:3px solid '+CC.c2+';box-shadow:inset 0 0 0 3px '+CC.c3+';font-weight:800;font-size:'+Math.round(sz/3.4)+'px">'+esc((CC.short||CC.name.slice(0,3)||'?').toUpperCase())+'</span>';}
   function ccRender(){
-    var o=$('ccv'),B=o.querySelector('.ccb'),top=B&&o.getAttribute('data-s')==CC.step?B.scrollTop:0,h='',T=['','Identidad · sustituyes a '+CC.old,'Logo','Equipaciones','Plantilla'];
+    var o=$('ccv'),B=o.querySelector('.ccb'),top=B&&o.getAttribute('data-s')==CC.step?B.scrollTop:0,h='',T=['','Datos del club (sustituyes a '+CC.old+')','','Equipaciones','Plantilla'];
     function bt(a,v,t,on){return '<button type="button" class="cc_t'+(on?' on':'')+'" data-'+a+'="'+v+'">'+esc(t)+'</button>';}
     function inp(k,l,type,max){return '<label class="cc_f"><span>'+l+'</span><input data-cck="'+k+'" type="'+type+'" value="'+esc(String(CC[k]))+'"'+(max?' maxlength="'+max+'"':'')+'></label>';}
     if(CC.step===1){
-      h='<div class="cc_g">'+inp('name','Nombre del club','text',28)+inp('short','Siglas (3)','text',3)+inp('city','Ciudad','text',24)+inp('pav','Pabellón','text',32)+inp('aforo','Aforo','number')+'<div class="cc_f" style="display:flex;gap:16px">'+inp('c1','Color principal','color')+inp('c2','Color secundario','color')+'</div></div>';
-    }else if(CC.step===2){
-      h='<div style="display:flex;gap:24px;align-items:center"><div id="ccPrev" style="width:130px;text-align:center">'+ccCrest(120)+'</div><div style="flex:1"><label class="cc_t on" style="display:inline-block">Importar imagen<input type="file" accept="image/*" id="ccFile" style="display:none"></label> '+(CC.logo?bt('ccx',1,'Quitar logo'):'')
-        +'<label class="cc_f" style="width:100%;margin-top:14px"><span>O pega el enlace de una imagen</span><input data-cck="logo" type="url" value="'+esc(CC.logo.indexOf('data:')===0?'':CC.logo)+'"></label><div style="opacity:.75;font-size:14px">Sin logo se genera un escudo con tus colores.</div></div></div>';
+      h='<div class="cc_2"><div class="cc_pn" style="width:280px;flex:none"><h4>ESCUDO</h4><div class="cc_bd" style="text-align:center"><div id="ccPrev" style="height:104px">'+ccCrest(100)+'</div><div class="cc_r" style="justify-content:center;margin:8px 0"><label class="cc_t on">Importar<input type="file" accept="image/*" id="ccFile" style="display:none"></label>'+(CC.logo?bt('ccx',1,'Quitar'):'')+'</div><label class="cc_f" style="width:100%"><span>O pega un enlace</span><input data-cck="logo" type="url" value="'+esc(CC.logo.indexOf('data:')===0?'':CC.logo)+'"></label></div></div>'
+        +'<div class="cc_pn" style="flex:1"><h4>INFORMACIÓN</h4><div class="cc_bd"><div class="cc_g">'+inp('name','Nombre del club','text',28)+inp('short','Siglas (3)','text',3)+inp('city','Ciudad','text',24)+inp('pav','Pabellón','text',32)+inp('aforo','Aforo','number')+'<div class="cc_f cc_3">'+inp('c1','Color 1','color')+inp('c2','Color 2','color')+inp('c3','Detalles','color')+'</div></div></div></div></div>';
     }else if(CC.step===3){h=ccKitHTML();
     }else{
       h='<div class="cc_r">'+bt('ccm','her','Heredar la plantilla de '+CC.old,CC.mode==='her')+bt('ccm','gen','Generar plantilla nueva',CC.mode==='gen')+bt('ccm','vac','Plantilla vacía',CC.mode==='vac')+'</div><div style="display:flex;gap:20px;align-items:center;margin-top:14px">'+ccCrest(100)+'<div style="font-size:17px;line-height:1.6"><b style="font-size:24px">'+esc(CC.name)+'</b><br>'+esc(CC.city)+' · '+esc(CC.pav)+' ('+(+CC.aforo)+')<br>Sustituye a '+esc(CC.old)+' en '+esc(clubsOf(CC.ci)[CC.d][0].div)+'</div></div><div style="margin-top:14px">'+ccPlHTML()+'</div>';
     }
     o.setAttribute('data-s',CC.step);
-    o.innerHTML='<div class="cc_h">'+bt('ccn',-1,'Anterior')+'<div><b>Crear equipo · '+CC.step+'/4</b><small>'+T[CC.step]+'</small></div>'+bt('ccn',1,CC.step<4?'Siguiente':'Crear y empezar',1)+'</div><div class="ccb">'+h+'</div>';
+    o.innerHTML='<div class="ccb">'+h+'</div>';
+    if(cur==='ccv')$('hbContT').textContent=CC.step<4?'SIGUIENTE':'EMPEZAR';
+    if(cur==='ccv')$('stT').textContent='Crear equipo · '+(CC.step<2?1:CC.step-1)+'/3 · '+T[CC.step];
     o.querySelector('.ccb').scrollTop=top;
   }
   function ccInput(e){
     var kc=e.target.getAttribute('data-cckc');
     if(kc&&CC){if(CC.ktab==='gk')CC.kit.gk[+kc]=e.target.value;else CC.kit[CC.ktab][kc]=e.target.value;var pv=$('ccKPrev');if(pv)pv.innerHTML=ccShirt(CC.ktab==='gk'?ccGkKit():CC.kit[CC.ktab],'ccm',170);return;}
     var k=e.target.getAttribute('data-cck');if(!k||!CC)return;CC[k]=e.target.value.trim?e.target.value:'';
-    if(k==='logo'){var p=$('ccPrev');if(p)p.innerHTML=ccCrest(120);}
+    if(k==='logo'||k==='c1'||k==='c2'||k==='c3'||k==='short'){var p=$('ccPrev');if(p)p.innerHTML=ccCrest(120);}
   }
   function ccFile(e){
     if(e.target.getAttribute('data-cckc')){ccRender();return;}
@@ -13538,7 +13554,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     else if(v('ccx')!=null)CC.logo='';
     else{
       var n=+v('ccn');
-      if(n<0){if(CC.step<2){ccClose();return;}CC.step--;}
+      if(n<0){back();return;}
       else{
         if(CC.step===0&&!CC.old){toast('Elige un club');return;}
         if(CC.step===1){
@@ -13552,15 +13568,15 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
           if(G>3||CC.pl.length>26){toast('Máximo 26 jugadores y 3 porteros');return;}
           if(dup){toast('Hay jugadores sin nombre o repetidos');return;}
           ccStart();return;}
-        CC.step++;
+        CC.step+=CC.step===1?2:1;
         if(CC.step===4)ccPlInit();
-        if(CC.step===3&&CC.kitFor!==CC.c1+CC.c2){CC.kit=ccKitDef();CC.kitFor=CC.c1+CC.c2;CC.ktab='a';}
+        if(CC.step===3&&CC.kitFor!==CC.c1+CC.c2+CC.c3){CC.kit=ccKitDef();CC.kitFor=CC.c1+CC.c2+CC.c3;CC.ktab='a';}
       }
     }
     ccRender();
   }
   function ccStart(){
-    var g={ci:CC.ci,old:CC.old,name:CC.name,short:CC.short,city:CC.city,pav:CC.pav,aforo:CC.aforo,c1:CC.c1,c2:CC.c2,logo:String(CC.logo).trim(),mode:CC.mode,rating:CC.rating,kit:CC.kit,pl:CC.pl};
+    var g={ci:CC.ci,old:CC.old,name:CC.name,short:CC.short,city:CC.city,pav:CC.pav,aforo:CC.aforo,c1:CC.c1,c2:CC.c2,c3:CC.c3,logo:String(CC.logo).trim(),mode:CC.mode,rating:CC.rating,kit:CC.kit,pl:CC.pl};
     if(!ccSet(g)){toast('No se pudo crear el club');return;}
     lgApply();
     var t=null;clubsOf(g.ci).forEach(function(a){a.forEach(function(x){if(x.name===g.name)t=x;});});
@@ -14125,16 +14141,21 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   function ofeControlar(){
     var M=S.ofm,c=S.team;if(!M||!c)return;
     if(S.career&&c.name===S.career.name){toast('Ya eres el entrenador de este club');return;}
-    if((c.cost||0)>S.bux){toast('No tienes suficientes Bux');return;}
+    if(!M.direct&&(c.cost||0)>S.bux){toast('No tienes suficientes Bux');return;}
     if(c.ci==null)c.ci=S.country;
-    S.ofm=null;ofeFichar(M.o,c,c.cost||0);
+    S.ofm=null;ofeFichar(M.o,c,M.direct?0:(c.cost||0));
+  }
+  /* tocar una oferta abre la ficha del club: volver o tomar el control */
+  function ofeFicha(o,c){
+    S.ofm={o:o,direct:1,country:S.country,team:S.team,type:S.type,div:S.div,tctx:S.tctx,view:S.viewClub,cur:cur,hist:hist.slice()};
+    o.style.display='none';S.type='clubs';if(c.ci!=null)S.country=c.ci;S.viewClub=0;S.rival=0;openTeam(c);
   }
   /* devuelve true cuando se rechazan las ofertas y hay que seguir */
   function ofeTocar(o,e,F){
     var q=function(a){return e.target.closest('['+a+']');},d=o.querySelector('[data-odlg]'),x;
     if(d){if(q('data-osi'))ofeFichar(o,d._c,d._k);else if(q('data-ono'))d.remove();return false;}
     if(q('data-ootras'))ofeOtras(o);
-    else if(x=q('data-ojob')){var k=ofeLista(F)[+x.getAttribute('data-ojob')];if(k)ofeDlg(o,k,0);}
+    else if(x=q('data-ojob')){var k=ofeLista(F)[+x.getAttribute('data-ojob')];if(k)ofeFicha(o,k);}
     else if(q('data-orech')){var sv=saves[S.slot];sv.dir=sv.dir||{};sv.dir.bonus=(sv.dir.bonus||0)+5;F.rech=1;persist();return true;}
     return false;
   }
@@ -14955,6 +14976,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var n=e.target.closest('[data-nav]');
     if(n){
       var nv=n.getAttribute('data-nav');
+      if(cur==='ccv'){if(nv==='back')back();else ccClick({target:{closest:function(){return {getAttribute:function(a){return a==='data-ccn'?'1':null;}};}}});return;}
       if(cur==='tac'&&S.lv&&S.lv.paused){lvResume();return;}
       if(nv==='back'){if(cur==='oj'&&S.ojHire){S.ojHire=0;renderOj();return;}back();return;}
       if(cur==='bus'){if(S.asgMode){assignSearch();return;}S.busPage=0;S.repMode=0;go('busRes');return;}
@@ -14971,6 +14993,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
         if(S.fix&&S.fix.c==='liga'&&S.career&&S.career.sq){S.postRes=1;S.wl=null;go('clas');return;}
         volverHub();return;
       }
+      if(S.offV&&(cur==='team'||cur==='tro')){var oc=S.offV.c;S.offV=null;S.job=null;dirFichar(oc);return;}
       if(S.ofm){if(cur==='team'||cur==='tro'){ofeControlar();return;}if(cur==='country'){S.tctx='';openTeams();return;}}
       if(S.rival&&(cur==='team'||cur==='tro')){back();return;}
       if(cur==='team'||cur==='tro'){startCareer(S.team);return;}
@@ -15157,7 +15180,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var J=S.job,sv=saves[S.slot];sv.dir=sv.dir||{};
     if(el.hasAttribute('data-rech')){S.job=null;sv.dir.bonus=(sv.dir.bonus||0)+5;persist();reset('hub');toast('La directiva agradece tu compromiso');return;}
     var c=J.O[+el.getAttribute('data-job')];if(!c)return;
-    S.job=null;dirFichar(c);
+    S.offV={c:c,team:S.team,view:S.viewClub};S.viewClub=0;S.rival=0;openTeam(c);
   },true);
   /* mini clasificación: tu puesto y los rivales de alrededor */
   function miniClas(){
