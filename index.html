@@ -6143,7 +6143,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(id==='hub'&&S.hubAnim){S.hubAnim=0;var hs=$('hub');hs.classList.remove('sc');void hs.offsetWidth;hs.classList.add('sc');}
     if(id==='ln'||id==='mv'||id==='mtch'||id==='rs'||id==='tac'||id==='cal'||id==='fin'||id==='comp'||id==='clas'||id==='palm'||id==='gol'||id==='asi'){var es=$(id);es.classList.remove('sc');void es.offsetWidth;es.classList.add('sc');}
     if(id==='rs')renderMtch(S.career||S.team,1);
-    $('dv').className=(id==='teams'&&S.type==='clubs')?'on':'';if(id!=='teams'||S.type!=='clubs')$('dvg').className='';
+    $('dv').className=(id==='teams'&&S.type==='clubs')?'on':'';var vg=id==='teams'&&S.type==='clubs';if(vg){var Pg=dvPos(S.country,S.div);vg=Pg.lv[Pg.li].ix.length>1;}$('dvg').className=vg?'on':'';
   }
   /* ===== Importar base de datos (ligas + jugadores de otro juego; se guarda en IndexedDB) ===== */
   var NOMP={
