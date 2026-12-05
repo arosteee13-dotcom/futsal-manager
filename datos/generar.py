@@ -1778,12 +1778,14 @@ PT_CLUBES = [  # id, nombre, estadio, ciudad, aforo, color1, color2, presupuesto
  ('vendanova','UP Venda Nova','Pavilhão Municipal da Venda Nova','Amadora',500,'#004C97','#FFFFFF',.35,74,394867),
  ('famalicao','FC Famalicão','Pavilhão Municipal de Vila Nova de Famalicão','Famalicão',1000,'#004C97','#FFFFFF',.35,74,1115731),
  ('torreense','SCU Torreense','Pavilhão Física Torres Vedras','Torres Vedras',800,'#004C97','#D50032',.35,74,394054)]
-PT_PAL = {'sporting': {'league':19,'cup':10,'sc':12,'ucl':2}, 'benfica': {'league':8,'cup':8,'sc':9,'ucl':1},
+PT_PAL = {'sporting': {'league':19,'cup':10,'lc':6,'sc':12,'ucl':2}, 'benfica': {'league':8,'cup':8,'lc':4,'sc':9,'ucl':1},
           'fundao': {'cup':1}, 'braga': {'cup':1,'sc':1}}
-PORTUGAL = {'nombre': 'Portugal', 'codigo': 'PT', 'historicos': [],
-  'competiciones': [{'clave':'league','nombre':'Liga Placard'},{'clave':'cup','nombre':'Taça de Portugal'},{'clave':'sc','nombre':'Supertaça Cândido de Oliveira'}],
+PORTUGAL = {'nombre': 'Portugal', 'codigo': 'PT', 'historicos': [
+  {'nombre': 'AR Freixieiro', 'logo': SOFA % 26257, 'palmares': {'league': 1}},
+  {'nombre': 'Instituto D. João V', 'logo': SOFA % 26264, 'palmares': {'league': 1}}],
+  'competiciones': [{'clave':'league','nombre':'Liga Placard'},{'clave':'cup','nombre':'Taça de Portugal'},{'clave':'sc','nombre':'Supertaça Cândido de Oliveira'},{'clave':'lc','nombre':'Taça da Liga'}],
   'divisiones': [{'nombre': 'Liga Placard', 'logo': None,
-    'reglas': {'playoffs': {'equipos': 8, 'al_mejor_de': 3, 'final_al_mejor_de': 5}, 'descensos': 2},
+    'reglas': {'playoffs': {'equipos': 8, 'al_mejor_de': 3, 'final_al_mejor_de': 5}, 'descensos': 2, 'copas2': [{'nombre': 'Taça da Liga', 'corte': 11}]},
     'clubes': [{'id': 'pt-'+i, 'nombre': n, 'estadio': e, 'ciudad': c, 'aforo': a, 'c1': c1, 'c2': c2, 'presupuesto': p,
                 'valoracion': v, 'logo': SOFA % sf, 'palmares': PT_PAL.get(i, {}), 'jugadores': []}
                for i, n, e, c, a, c1, c2, p, v, sf in PT_CLUBES]}]}

@@ -20145,7 +20145,22 @@
   {
    "nombre": "Portugal",
    "codigo": "PT",
-   "historicos": [],
+   "historicos": [
+    {
+     "nombre": "AR Freixieiro",
+     "logo": "https://img.sofascore.com/api/v1/team/26257/image",
+     "palmares": {
+      "league": 1
+     }
+    },
+    {
+     "nombre": "Instituto D. João V",
+     "logo": "https://img.sofascore.com/api/v1/team/26264/image",
+     "palmares": {
+      "league": 1
+     }
+    }
+   ],
    "competiciones": [
     {
      "clave": "league",
@@ -20158,6 +20173,10 @@
     {
      "clave": "sc",
      "nombre": "Supertaça Cândido de Oliveira"
+    },
+    {
+     "clave": "lc",
+     "nombre": "Taça da Liga"
     }
    ],
    "divisiones": [
@@ -20170,7 +20189,13 @@
        "al_mejor_de": 3,
        "final_al_mejor_de": 5
       },
-      "descensos": 2
+      "descensos": 2,
+      "copas2": [
+       {
+        "nombre": "Taça da Liga",
+        "corte": 11
+       }
+      ]
      },
      "clubes": [
       {
@@ -20187,6 +20212,7 @@
        "palmares": {
         "league": 19,
         "cup": 10,
+        "lc": 6,
         "sc": 12,
         "ucl": 2
        },
@@ -20206,6 +20232,7 @@
        "palmares": {
         "league": 8,
         "cup": 8,
+        "lc": 4,
         "sc": 9,
         "ucl": 1
        },
@@ -20361,5 +20388,5 @@
    ]
   }
  ],
- "version": 1796468933
+ "version": 1796469529
 }
