@@ -20177,6 +20177,10 @@
     {
      "clave": "lc",
      "nombre": "Taça da Liga"
+    },
+    {
+     "clave": "ucl",
+     "nombre": "UEFA Futsal Champions League"
     }
    ],
    "divisiones": [
@@ -20774,20 +20778,24 @@
    "competiciones": [
     {
      "clave": "league",
-     "nombre": "Superliga"
+     "nombre": "Kazakhstan Futsal Championship"
     },
     {
      "clave": "cup",
-     "nombre": "Copa de Kazajistán"
+     "nombre": "Kazakhstan Futsal Cup"
     },
     {
      "clave": "sc",
-     "nombre": "Supercopa de Kazajistán"
+     "nombre": "Kazakhstan Futsal Super Cup"
+    },
+    {
+     "clave": "ucl",
+     "nombre": "UEFA Futsal Champions League"
     }
    ],
    "divisiones": [
     {
-     "nombre": "Superliga",
+     "nombre": "Kazakhstan Futsal Championship",
      "logo": "https://static.flashscore.com/res/image/data/nXToDlfU-zwWxiHua.png",
      "reglas": null,
      "clubes": [
@@ -24677,5 +24685,5 @@
    "coef": 40
   }
  ],
- "version": 1796504444
+ "version": 1796505136
 }
