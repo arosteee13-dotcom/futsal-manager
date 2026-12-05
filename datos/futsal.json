@@ -28,7 +28,8 @@
      "palmares": {
       "league": 1,
       "cup": 3,
-      "sc": 3
+      "sc": 3,
+      "seg": 2
      }
     },
     {
@@ -53,6 +54,27 @@
      "palmares": {
       "league": 1,
       "cup": 1
+     }
+    },
+    {
+     "nombre": "Elche CF Sala",
+     "logo": "https://cdn-clientes.besoccerapps.com/lnfs/shields_futsal/png/6.png?size=75",
+     "palmares": {
+      "seg": 2
+     }
+    },
+    {
+     "nombre": "Gáldar FS",
+     "logo": "https://cdn.resfu.com/img_data/equipos/96995.png?size=120x&lossy=1",
+     "palmares": {
+      "seg": 2
+     }
+    },
+    {
+     "nombre": "Real Betis Futsal",
+     "logo": "https://cdn-clientes.besoccerapps.com/lnfs/shields_futsal/png/12.png?size=75",
+     "palmares": {
+      "seg": 1
      }
     },
     {
@@ -143,6 +165,10 @@
     {
      "clave": "ic",
      "nombre": "Copa Intercontinental"
+    },
+    {
+     "clave": "seg",
+     "nombre": "Segunda División"
     }
    ],
    "divisiones": [
@@ -2751,7 +2777,9 @@
          }
         }
        ],
-       "palmares": {}
+       "palmares": {
+        "seg": 1
+       }
       },
       {
        "id": "inter-jp-financial",
@@ -6248,7 +6276,8 @@
         }
        ],
        "palmares": {
-        "cup": 1
+        "cup": 1,
+        "seg": 1
        }
       },
       {
@@ -6894,7 +6923,9 @@
          }
         }
        ],
-       "palmares": {}
+       "palmares": {
+        "seg": 1
+       }
       },
       {
        "id": "jimbee-cartagena-costa-calida",
@@ -9124,7 +9155,9 @@
          }
         }
        ],
-       "palmares": {}
+       "palmares": {
+        "seg": 1
+       }
       },
       {
        "id": "ca-osasuna-magna",
@@ -11213,7 +11246,9 @@
          }
         }
        ],
-       "palmares": {}
+       "palmares": {
+        "seg": 1
+       }
       }
      ],
      "reglas": {
@@ -11358,7 +11393,9 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/108903.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {},
+       "palmares": {
+        "seg": 1
+       },
        "estadio": "Palau d'Esports d'Alzira",
        "ciudad": "Alzira",
        "aforo": 2800,
@@ -11380,7 +11417,9 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/5172.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {},
+       "palmares": {
+        "seg": 1
+       },
        "esFilialDe": "barca-a",
        "estadio": "Ciutat Esportiva Joan Gamper",
        "ciudad": "Sant Joan Despí",
@@ -11403,7 +11442,9 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/3094.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {},
+       "palmares": {
+        "seg": 2
+       },
        "estadio": "Pabellón Municipal de Vista Alegre",
        "ciudad": "Burela",
        "aforo": 1400,
@@ -11491,7 +11532,9 @@
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/3105.png?size=120x&lossy=1",
        "jugadores": [],
-       "palmares": {},
+       "palmares": {
+        "seg": 1
+       },
        "esFilialDe": "elpozo-murcia-costa-calida",
        "estadio": "Palacio de los Deportes de Murcia",
        "ciudad": "Murcia",
@@ -11690,7 +11733,9 @@
        "puntos": 0,
        "logo": "https://cdn-clientes.besoccerapps.com/lnfs/shields_futsal/png/17.png?size=120",
        "jugadores": [],
-       "palmares": {},
+       "palmares": {
+        "seg": 1
+       },
        "estadio": "Pabellón Ciudad de Tudela",
        "ciudad": "Tudela",
        "aforo": 1200,
@@ -20112,5 +20157,5 @@
    ]
   }
  ],
- "version": 1796465682
+ "version": 1796467131
 }

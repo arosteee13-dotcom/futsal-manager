@@ -5474,15 +5474,10 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
   var TFS_N=0;
   function tfsKind(n){
     var s=String(n||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-    if(/apertura/.test(s))return 'ape';
-    if(/clausura/.test(s))return 'cla';
     if(/^supercopa( de espana)?$/.test(s))return 'supes';
     if(/^copa de espana$/.test(s))return 'copaes';
     if(/^copa del rey$/.test(s))return 'copa';
     if(/futsal champions|recopa de europa|^copa intercontinental$/.test(s))return 'sup';
-    if(/^segunda division( espanola)?$/.test(s))return 'seg';
-    if(/^segunda division b$/.test(s))return 'segb';
-    if(/^tercera division( nacional| espanola)?$/.test(s))return 'ter';
     if(/liga prime|^primera division|^liga$|^playoffs?/.test(s))return 'liga';
     return null;
   }
@@ -6833,7 +6828,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
 
   /* ===== Museo: competiciones jugables; en color las ya ganadas en cualquier partida ===== */
   var MUS_CO=[['Europa','EU'],['Sudamérica','SA'],['Norteamérica','NA'],['Asia','AS'],['Oceanía','OC'],['África','AF']];
-  var MUS=[{p:'ES',pn:'España',co:'Europa',l:['UEFA Futsal Champions League','Primera División','Segunda División','Segunda División B','Tercera División','Copa de España','Supercopa de España','Torneo Apertura','Torneo Clausura']}];
+  var MUS=[{p:'EU',pn:'Europa',co:'Europa',l:['UEFA Futsal Champions League']},
+    {p:'ES',pn:'España',co:'Europa',l:['Primera División','Segunda División','Segunda División B','Tercera División','Copa de España','Supercopa de España','Torneo Apertura','Torneo Clausura']}];
   var MUSF={p:'',co:'',open:''};
   /* banderas de continente (códigos propios: SA, NA... chocan con países) y bola del mundo para «todos» */
   function musCF(c){
@@ -6871,11 +6867,11 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       if(!ps.length)return;
       h+='<h3>'+c[0]+'</h3>';
       ps.forEach(function(g){
-        h+='<div class="sub2"><span class="fg">'+flag(g.p,g.pn)+'</span><span>'+g.pn+'</span></div><div class="gr">'+g.l.map(function(n){
-          return '<div class="mt'+(won[n]?'':' off')+'"><span class="bn">'+flag(g.p,g.pn)+'</span>'+(won[n]?'<em>×'+won[n]+'</em>':'')+'<div class="ic">'+trofeo(n)+'</div><div>'+n+'</div></div>';}).join('')+'</div>';
+        h+='<div class="sub2"><span class="fg">'+flag(g.p,g.pn,g.p==='EU')+'</span><span>'+g.pn+'</span></div><div class="gr">'+g.l.map(function(n){
+          return '<div class="mt'+(won[n]?'':' off')+'"><span class="bn">'+flag(g.p,g.pn,g.p==='EU')+'</span>'+(won[n]?'<em>×'+won[n]+'</em>':'')+'<div class="ic">'+trofeo(n)+'</div><div>'+n+'</div></div>';}).join('')+'</div>';
       });
     });
-    var pItems=musItem('p','','',"",'Todos los países',!MUSF.p)+MUS.map(function(g){return musItem('p',g.p,g.p,g.pn,g.pn,MUSF.p===g.p);}).join('');
+    var pItems=musItem('p','','',"",'Todos los países',!MUSF.p)+MUS.filter(function(g){return g.p!=='EU';}).map(function(g){return musItem('p',g.p,g.p,g.pn,g.pn,MUSF.p===g.p);}).join('');
     var cItems=musItem('co','','',"",'Todos los continentes',!MUSF.co)+MUS_CO.map(function(c){return musItem('co',c[0],c[1],c[0],c[0],MUSF.co===c[0]);}).join('');
     var pSel=MUS.filter(function(g){return g.p===MUSF.p;})[0],cSel=MUSF.co;
     $('musBody').innerHTML='<div class="fl">'
@@ -7712,7 +7708,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var oj=ojBy(o,'oje');return oj?oj.q:0;
   }
   function saveOj(){
-    if(S.slot>=0&&saves[S.slot]){saves[S.slot].oj=(S.oj?S.oj.hired:[]).map(function(x){return {nom:x.nom,fl:x.fl,q:x.q,role:x.role,cost:x.cost,tgt:x.tgt,busy:x.busy||null,last:x.last||null};});saves[S.slot].ojk=(S.oj&&S.oj.known)||{};saves[S.slot].money=S.money;persist();}
+    if(S.slot>=0&&saves[S.slot]){saves[S.slot].oj=(S.oj?S.oj.hired:[]).map(function(x){return {nom:x.nom,fl:x.fl,q:x.q,st:x.st,role:x.role,cost:x.cost,tgt:x.tgt,busy:x.busy||null,last:x.last||null};});saves[S.slot].ojk=(S.oj&&S.oj.known)||{};saves[S.slot].money=S.money;persist();}
   }
   var OJ_ROLES={ana:'Analista de rivales',oje:'Ojeador',ent:'2º entrenador',fis:'Fisio'},OJ_ORD=['ent','ana','oje','fis'],OJ_PRI=['ana','oje','ent','fis'];
   function ojBy(o,r){var m=null;o.hired.forEach(function(x){if(!m&&x.role===r)m=x;});return m;}
@@ -7724,7 +7720,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       var n=avg>=74?4:avg>=67?3:avg>=61?2:1,q=Math.max(1,Math.min(5,Math.round((avg-55)/7)+1)),used={};
       OJ_PRI.slice(0,n).forEach(function(r,k){
         var c=o.pool.filter(function(y){return !used[y.nom]&&y.q===q;});if(!c.length)c=o.pool.filter(function(y){return !used[y.nom];});
-        var y=c[hash(((t&&t.name)||'x')+r)%c.length];used[y.nom]=1;o.hired.push({nom:y.nom,fl:y.fl,q:y.q,role:r});
+        var y=c[hash(((t&&t.name)||'x')+r)%c.length];used[y.nom]=1;o.hired.push({nom:y.nom,fl:y.fl,q:y.q,st:y.st,role:r});
       });
       o.init=1;
     }
@@ -7766,6 +7762,9 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var b=x.st||[x.q,x.q,x.q];
     return [cl(b[0]+o[0]),cl(b[1]+o[1]),cl(b[2]+o[2])];
   }
+  /* precio y calidad salen de las estrellas que se ven en ese puesto */
+  function ojMed(x,role){var v=ojSt(x,role);return (v[0]+v[1]+v[2])/3;}
+  function ojCost(x,role){var T=[0.45,1.2,2.4,5.25,12],a=ojMed(x,role),k=Math.min(3,Math.floor(a)-1);return Math.round((T[k]+(T[k+1]-T[k])*(a-1-k))*ESC_SALA*1000)/1000;}
   function ojStars(n){return '<span class="s">'+stars(n,13)+'</span>';}
   function ojCard(x,i,mode,idx){
     var cl=function(v){return Math.max(1,Math.min(5,v));};
@@ -7797,7 +7796,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   }
   function ojCand(x,i){
     var cl=function(v){return Math.max(1,Math.min(5,v));},h0=hash(x.nom);
-    var cost=x.cost<1?Math.round(x.cost*1000)+'K':x.cost+'M';
+    var c=ojCost(x,S.ojHire),cost=c<1?Math.round(c*1000)+'K':c+'M';
     return '<div class="ojw"><div class="lf"><span class="rb">Candidato</span><div class="nn">'+flagSVG(x.fl,28)+'<span>'+esc(x.nom)+'</span></div><div class="av">'+ojAvatar(x)+'</div></div>'
       +'<div class="rt"><div class="jb jbA"><b class="ojA">CANDIDATO DISPONIBLE</b><button class="asg" data-oj="hire" data-i="'+i+'">CONTRATAR €'+cost+' ▶</button></div>'
       +'<div class="bt2"><div class="st">'+ojRows(x,S.ojHire)+'</div></div></div></div>';
@@ -7807,7 +7806,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(S.ojHire){
       h+='<h3>Candidatos: '+OJ_ROLES[S.ojHire]+'</h3>';
       var n=0;
-      o.pool.map(function(x,i){return i;}).sort(function(a,b){return (o.pool[a].q-o.pool[b].q)||(o.pool[a].cost-o.pool[b].cost);}).forEach(function(i){var x=o.pool[i];if(o.hired.some(function(y){return y.nom===x.nom;}))return;n++;h+=ojCand(x,i);});
+      o.pool.map(function(x,i){return i;}).sort(function(a,b){return ojCost(o.pool[a],S.ojHire)-ojCost(o.pool[b],S.ojHire);}).forEach(function(i){var x=o.pool[i];if(o.hired.some(function(y){return y.nom===x.nom;}))return;n++;h+=ojCand(x,i);});
       if(!n)h+='<div>No quedan candidatos.</div>';
     } else {
       OJ_ORD.forEach(function(r){var k=-1;o.hired.forEach(function(x,j){if(x.role===r)k=j;});h+=k>=0?ojWide(o.hired[k],k):ojWide(null,0,r);});
@@ -7826,7 +7825,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(a==='lrep'&&o.hired[i].last&&o.hired[i].last.search){showSearchList(o.hired[i].last.list);return;}
     if(a==='lrep'){var lr=o.hired[i].last,en=null;if(lr)busAll().forEach(function(z){if(!en&&z.p.nom===lr.nom&&z.t.name===lr.club)en=z;});if(en){S.brX=en;brOpen(en);}else toast('Informe no disponible');return;}
     if(a==='rep'){if(S.opp&&S.opp.sq){S.rival=1;S.viewClub=1;S.team=S.opp;openTeam(S.opp);}else toast('Aún no hay informe');return;}
-    if(a==='hire'){var x=o.pool[i];if(S.money<x.cost){toast('No tienes suficiente dinero');return;}S.money=Math.round((S.money-x.cost)*1000)/1000;$('hMoney').textContent=fmtM(S.money);o.hired.push({nom:x.nom,fl:x.fl,q:x.q,st:x.st,role:S.ojHire});S.ojHire=0;}
+    if(a==='hire'){var x=o.pool[i],pc=ojCost(x,S.ojHire);if(S.money<pc){toast('No tienes suficiente dinero');return;}S.money=Math.round((S.money-pc)*1000)/1000;$('hMoney').textContent=fmtM(S.money);o.hired.push({nom:x.nom,fl:x.fl,q:Math.round(ojMed(x,S.ojHire)),st:x.st,role:S.ojHire});S.ojHire=0;}
     saveOj();renderOj();
   });
   var BUS_POS=['Cualquiera','POR','CIE','ALA','PIV'];
@@ -9112,7 +9111,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       }else{
         var cols=[385,425,465,505,545,585,625,665];
         EU[ek].G.forEach(function(gr,gi){
-          h+='<div style="font-weight:700;opacity:.75;margin:12px 0 4px;font-size:16px">GRUPO '+String.fromCharCode(65+gi)+'</div><div class="zr hd"><i class="zn"></i><div class="zb"></div><span style="left:40px;width:40px;margin-left:-20px">#</span><span style="left:132px;text-align:left">EQUIPO</span>';
+          h+='<div style="font-weight:700;color:#fff;margin:12px 0 4px;font-size:16px">GRUPO '+String.fromCharCode(65+gi)+'</div><div class="zr hd"><i class="zn"></i><div class="zb"></div><span style="left:40px;width:40px;margin-left:-20px">#</span><span style="left:132px;text-align:left">EQUIPO</span>';
           ['J','G','E','P','GF','GC','+/-','PTS'].forEach(function(c,i){h+='<span class="zv" style="left:'+cols[i]+'px">'+c+'</span>';});
           h+='</div>';
           gtab(gr,wk2).forEach(function(r,i){
@@ -11348,7 +11347,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
         var pre=sub==='pre',espera=!pre&&PG&&wk2<=7;
         if(espera)h+='<div class="pend">Los grupos se conocerán al acabar la ronda preliminar.</div>';
         (espera?[]:pre?PG:EU[ek].G).forEach(function(gr,gi){
-          h+='<div style="font-weight:700;opacity:.75;margin:12px 0 4px;font-size:16px">GRUPO '+String.fromCharCode(65+gi)+'</div><div class="zr hd"><i class="zn"></i><div class="zb"></div><span style="left:40px;width:40px;margin-left:-20px">#</span><span style="left:132px;text-align:left">EQUIPO</span>';
+          h+='<div style="font-weight:700;color:#fff;margin:12px 0 4px;font-size:16px">GRUPO '+String.fromCharCode(65+gi)+'</div><div class="zr hd"><i class="zn"></i><div class="zb"></div><span style="left:40px;width:40px;margin-left:-20px">#</span><span style="left:132px;text-align:left">EQUIPO</span>';
           ['J','G','E','P','GF','GC','+/-','PTS'].forEach(function(c,i){h+='<span class="zv" style="left:'+cols[i]+'px">'+c+'</span>';});
           h+='</div>';
           gtab(gr,wk2).forEach(function(r,i){
@@ -11646,9 +11645,10 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       $('palmBody').innerHTML=hh;return;
     }
     var L=listOf(t).slice().sort(function(a,b){return b.avg-a.avg;}).slice(0,9),HC=histWinners('liga',L,null),pr=L.map(function(c){return {t:c,k:HC[c.name]||0};}).filter(function(r){return r.k>0;});
-    if(IMPON){pr=listOf(t).map(function(c){var k=(c.sq&&c.sq.pal&&c.sq.pal['league'])||0;return {t:c,k:k};}).filter(function(r){return r.k>0;}).concat(palHist('league')).sort(function(a,b){return b.k-a.k;}).slice(0,12);if(!pr.length)pr=[{t:t,k:0}];}
+    var lk=t.div==='Segunda División'?'seg':'league';
+    if(IMPON){pr=(lk==='seg'?palmDbRows(lk,S.wl?S.wl.ci:S.country):listOf(t).map(function(c){var k=(c.sq&&c.sq.pal&&c.sq.pal[lk])||0;return {t:c,k:k};}).filter(function(r){return r.k>0;}).concat(palHist(lk))).sort(function(a,b){return b.k-a.k;}).slice(0,lk==='seg'?20:12);if(!pr.length)pr=[{t:t,k:0}];}
     pr.sort(function(a,b){return b.k-a.k;});
-    var h=palRows(pr,t)+palHistRows('league');
+    var h=palRows(pr,t)+palHistRows(lk);
     $('palmBody').innerHTML=h;
   }
 
@@ -14747,7 +14747,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var hg=$('hg'),t=S.career,liga=hg.querySelector('.cd[data-hub="Liga"]');if(!liga)return;
     /* copia exacta de la tarjeta de liga de Competiciones */
     var c=liga.cloneNode(true);c.setAttribute('data-hub','MiniClas');c.style.display='';c.style.gridColumn='4';c.style.gridRow='2';
-    c.onclick=function(e){e.stopPropagation();S.wl=null;S.cmpB=null;go('clas');};
+    c.onclick=function(e){e.stopPropagation();var k=S.career;S.wl=k&&k.ci!=null?{ci:k.ci,d:k.d||0,tab:'liga',view:'tabla'}:null;S.cmpB=null;go('clas');};
     hg.appendChild(c);
   }
   /* ===== Finanzas ===== */

@@ -543,7 +543,8 @@ for cid, nombre, c1, c2, val, puntos in CLUBES:
 
 # palmarés real (clave: títulos)
 COMPS = [('league','Primera División'),('cup','Copa de España'),('sc','Supercopa de España'),('kingcup','Copa del Rey'),
-         ('ucl','UEFA Futsal Champions League'),('cwc','Recopa de Europa'),('ic','Copa Intercontinental')]
+         ('ucl','UEFA Futsal Champions League'),('cwc','Recopa de Europa'),('ic','Copa Intercontinental'),
+         ('seg','Segunda División')]
 # logos de competición (los usa la cabecera de la pantalla de competición)
 COMP_LOGOS = {
  'league': 'https://cdn.resfu.com/media/img/league_logos/primera-division-futbolsala.png?size=120x&lossy=1',
@@ -555,11 +556,19 @@ PALMARES = {'inter': pal(14,11,14,3,5), 'barca': pal(8,7,4,8,4), 'elpozo': pal(5
             'jaen': pal(0,4), 'servigroup': pal(0,1), 'illes': pal(0,0,0,0,3,0,2)}
 for c in clubes:
     c['palmares'] = next((v for k, v in PALMARES.items() if c['id'].startswith(k)), {})
+# títulos de Segunda División (id del club: veces)
+TITULOS_SEG = {'burela-fs':2, 'servigroup-peniscola':1, 'noia-portus-apostoli':1, 'wanapix':1, 'vina-albali-valdepenas':1,
+           'alzira-fs':1, 'elpozo-ciudad-de-murcia':1, 'barca-atletic':1, 'c-f-s-ribera-navarra':1, 'o-parrulo-ferrol-fs':1}
 # campeones desaparecidos
 HIST = [{'nombre': n, 'logo': escudo(i), 'palmares': p} for n, i, p in (
     ('Playas de Castellón FS','hist-playas',pal(2,3,0,0,2)), ('CLM Talavera','hist-talavera',pal(2,1)),
-    ('Caja Segovia FS','hist-segovia',pal(1,3,3)), ('Marsanz Torrejón','hist-marsanz',pal(1,2)),
+    ('Caja Segovia FS','hist-segovia',dict(pal(1,3,3), seg=2)), ('Marsanz Torrejón','hist-marsanz',pal(1,2)),
     ('Pinturas Lepanto Zaragoza','hist-lepanto',pal(1,1)), ('Maspalomas Sol de Europa','hist-maspalomas',pal(1,1)))]
+# campeones de Segunda que no están en el juego
+LNFS = 'https://cdn-clientes.besoccerapps.com/lnfs/shields_futsal/png/%d.png?size=75'
+HIST += [{'nombre': n, 'logo': i, 'palmares': {'seg': k}} for n, i, k in (
+    ('Elche CF Sala', LNFS % 6, 2), ('Gáldar FS', 'https://cdn.resfu.com/img_data/equipos/96995.png?size=120x&lossy=1', 2),
+    ('Real Betis Futsal', LNFS % 12, 1))]
 # campeones de Europa de fuera de España (solo Champions)
 UEFA = 'https://img.uefa.com/imgml/TP/teams/logos/240x240/%d.png'
 HIST += [{'nombre': n, 'logo': i if isinstance(i, str) else UEFA % i, 'palmares': {'ucl': k}} for n, i, k in (
@@ -1758,6 +1767,9 @@ db = {'tipo': 'golazo-db', 'paises': [{'nombre': 'España', 'codigo': 'ES', 'his
       'competiciones': [dict({'clave': k, 'nombre': n}, **({'logo': COMP_LOGOS[k]} if k in COMP_LOGOS else {})) for k, n in COMPS],
       'divisiones': [{'nombre': 'Primera División', 'clubes': clubes, 'reglas': REGLAS,
       'logo': 'https://cdn.resfu.com/media/img/league_logos/primera-division-futbolsala.png?size=120x&lossy=1'}] + bajas}]}
+for dv in db['paises'][0]['divisiones']:
+    for c in dv['clubes']:
+        if c['id'] in TITULOS_SEG: c['palmares'] = dict(c.get('palmares') or {}, seg=TITULOS_SEG[c['id']])
 # conserva los avatares hechos en el editor (futsal.json exportado desde el juego)
 def jugadores_de(base):
     for p in base['paises']:
