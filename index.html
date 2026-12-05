@@ -5468,7 +5468,6 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
 
   };
   /* imagen de los trofeos que no tienen una propia */
-  var TRO_NOFOTO='https://cdn.resfu.com/media/img/trophy_pic/cup_nofoto.png?size=300x&lossy=1';
   /* imágenes de los trofeos continentales (IDs de competición de resfu, tomados de Mister) */
   var TRO_CONT=[[/supercopa de europa/i,'133'],[/recopa sudamericana/i,'684'],[/^(?!.*(recopa|supercopa|caf|afc|ofc|concacaf|asia|áfrica|africa|ocean))(?=.*(champions|liga de campeones|copa de europa))/i,'107'],[/europa league|liga europa|copa de la uefa/i,'117'],[/^(?!.*(caf|afc|asia|áfrica|africa)).*(conference|conferencia)/i,'2492'],[/libertadores/i,'204'],[/sudamericana/i,'304'],[/intercontinental.*fifa|fifa.*intercontinental/i,'2976'],[/intercontinental/i,'2976'],[/mundial de clubes/i,'137']];
   /* Trofeos propios del futsal (SVG, viewBox 200x240) */
@@ -5626,11 +5625,14 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
   }
   /* trofeo dibujado de la UEFA Futsal Champions League */
   var TRO_UCL="<svg viewBox=\"0 0 200 240\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"ucls\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#6f7682\"/><stop offset=\"0.2\" stop-color=\"#eef1f6\"/><stop offset=\"0.4\" stop-color=\"#ffffff\"/><stop offset=\"0.6\" stop-color=\"#aab1bd\"/><stop offset=\"0.8\" stop-color=\"#e7eaf0\"/><stop offset=\"1\" stop-color=\"#646b77\"/></linearGradient><linearGradient id=\"uclg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#8a6310\"/><stop offset=\"0.2\" stop-color=\"#f7d96b\"/><stop offset=\"0.4\" stop-color=\"#fff4bd\"/><stop offset=\"0.6\" stop-color=\"#c9981f\"/><stop offset=\"0.8\" stop-color=\"#f0cd55\"/><stop offset=\"1\" stop-color=\"#7a560c\"/></linearGradient><linearGradient id=\"uclb\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#050507\"/><stop offset=\"0.333333\" stop-color=\"#3c3f48\"/><stop offset=\"0.666667\" stop-color=\"#17181d\"/><stop offset=\"1\" stop-color=\"#000000\"/></linearGradient></defs><ellipse cx=\"100\" cy=\"231\" rx=\"66\" ry=\"6\" fill=\"#000\" opacity=\"0.28\"/><path d=\"M92 138 H108 C108 172 118 189 138 204 H62 C82 189 92 172 92 138Z\" fill=\"url(#ucls)\"/><path d=\"M76 84 Q100 98 124 84 C112 104 106 120 108 142 H92 C94 120 88 104 76 84Z\" fill=\"url(#ucls)\"/><path d=\"M52 60 C74 82 94 108 92 142 H99 C100 108 88 84 61 62Z\" fill=\"url(#ucls)\"/><path d=\"M148 60 C126 82 106 108 108 142 H101 C100 108 112 84 139 62Z\" fill=\"url(#ucls)\"/><path d=\"M52 60 C74 82 94 108 92 142\" fill=\"none\" stroke=\"#c0453a\" stroke-width=\"2.5\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M148 60 C126 82 106 108 108 142\" fill=\"none\" stroke=\"#c0453a\" stroke-width=\"2.5\" stroke-linecap=\"round\" opacity=\"1\"/><rect x=\"90\" y=\"139\" width=\"20\" height=\"5\" rx=\"2\" fill=\"url(#uclg)\"/><circle cx=\"100\" cy=\"53\" r=\"40\" fill=\"url(#ucls)\" stroke=\"#646b77\" stroke-width=\"1.5\"/><circle cx=\"100\" cy=\"53\" r=\"33\" fill=\"#aab1bd\" opacity=\".75\"/><path d=\"M69 51 Q100 31 131 51\" fill=\"none\" stroke=\"#c0453a\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M78 31 L122 75 M122 31 L78 75 M100 21 V38\" fill=\"none\" stroke=\"#eef1f6\" stroke-width=\"2.5\" stroke-linecap=\"round\" opacity=\"1\"/><circle cx=\"100\" cy=\"53\" r=\"14\" fill=\"none\" stroke=\"#eef1f6\" stroke-width=\"2.5\"/><circle cx=\"100\" cy=\"53\" r=\"6\" fill=\"none\" stroke=\"#eef1f6\" stroke-width=\"2.5\"/><path d=\"M80 11 Q100 3 120 11\" fill=\"none\" stroke=\"#646b77\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M80 11 Q100 3 120 11\" fill=\"none\" stroke=\"#eef1f6\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M55 42 Q51 53 55 66\" fill=\"none\" stroke=\"#646b77\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M55 42 Q51 53 55 66\" fill=\"none\" stroke=\"#eef1f6\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M145 42 Q149 53 145 66\" fill=\"none\" stroke=\"#646b77\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M145 42 Q149 53 145 66\" fill=\"none\" stroke=\"#eef1f6\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M66 83 Q73 90 82 94\" fill=\"none\" stroke=\"#646b77\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M66 83 Q73 90 82 94\" fill=\"none\" stroke=\"#eef1f6\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M134 83 Q127 90 118 94\" fill=\"none\" stroke=\"#646b77\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M134 83 Q127 90 118 94\" fill=\"none\" stroke=\"#eef1f6\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"1\"/><path d=\"M74 40 Q82 26 97 23\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\"0.7\"/><path d=\"M95 150 C94 172 88 186 77 197\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"0.75\"/><rect x=\"60\" y=\"203\" width=\"80\" height=\"7\" rx=\"3\" fill=\"url(#uclg)\"/><path d=\"M64 210 H136 L142 228 H58Z\" fill=\"url(#uclb)\"/><rect x=\"66\" y=\"211\" width=\"68\" height=\"2\" rx=\"2\" fill=\"#ffffff44\"/><rect x=\"82\" y=\"215\" width=\"36\" height=\"9\" rx=\"2\" fill=\"url(#ucls)\"/></svg>";
+  /* trofeo predeterminado: competiciones sin trofeo propio */
+  var TRO_DEF='<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg"><ellipse cx="100" cy="228" rx="58" ry="6" fill="#000" opacity=".28"/><path d="M54 40H30C28 82 44 106 76 112M146 40H170C172 82 156 106 124 112" fill="none" stroke="#c9981f" stroke-width="11" stroke-linecap="round"/><path d="M50 24H150C150 92 132 130 100 134C68 130 50 92 50 24Z" fill="#e9bd3a"/><path d="M100 24H150C150 92 132 130 100 134Z" fill="#c9981f"/><rect x="46" y="18" width="108" height="12" rx="4" fill="#f7d96b"/><path d="M64 38C65 70 72 94 84 110" fill="none" stroke="#fff4bd" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="70" r="22" fill="#fff4bd"/><path d="M100 59L111 67L107 80H93L89 67Z" fill="#8a6310"/><path d="M100 59V48M111 67L121 64M107 80L113 89M93 80L87 89M89 67L79 64" stroke="#8a6310" stroke-width="2.5"/><path d="M90 132H110L114 172L128 184H72L86 172Z" fill="#c9981f"/><rect x="64" y="184" width="72" height="40" rx="5" fill="#1b2150"/><rect x="64" y="184" width="72" height="7" rx="3" fill="#f7d96b"/><rect x="80" y="200" width="40" height="15" rx="2" fill="#e9bd3a"/></svg>';
   function trofeo(nombre){
     if(/champions league/i.test(nombre)&&/futsal|uefa/i.test(nombre))return TRO_UCL;
     var fs=trofeoFS(nombre);if(fs)return fs;
-    var u=TRO_NOFOTO,n=String(nombre||''),i;
+    var u=null,n=String(nombre||''),i;
     for(i=0;i<TRO_CONT.length;i++)if(TRO_CONT[i][0].test(n)){u='https://cdn.resfu.com/img_data/competiciones/copa/'+TRO_CONT[i][1]+'.png?size=300x&lossy=1';break;}
+    if(!u)return TRO_DEF;
     return '<svg viewBox="0 0 24 24"><image href="'+u+'" width="24" height="24"/></svg>';
   }
   function titleCat(name){
@@ -7165,6 +7167,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       h+='<div>Edad media del equipo: '+(ed/sq.pl.length).toFixed(1)+'</div><div>Extranjeros: '+ex+'</div><div>Valor total equipo: €'+Math.round(val)+'M</div>';
     }
     h+='</div></div>';
+    if(sq&&sq.nac&&sq.nac.length)h+='<div style="display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px;color:#fff;font-size:15px">'+sq.nac.map(function(x){return '<span style="background:rgba(255,255,255,.16);border-radius:4px;padding:4px 10px">'+esc(x[0])+': <b>'+x[1]+'</b></span>';}).join('')+'</div>';
     if(sq){
       var r=sqRows(sq);
       var AK=ATR.map(function(a){return a[0];});
@@ -10437,7 +10440,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     $('tmHead').innerHTML='<div class="cr">'+(ci2?'<div style="position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff">'+ci2+'</div>':trofeo(nm).replace('<svg ','<svg width="46" height="46" '))+'</div><div class="nm">'+esc(nm)+'</div>';
   }
   function bigTroSVG(){
-    return '<svg class="tro" viewBox="0 0 220 300"><image href="'+TRO_NOFOTO+'" width="220" height="300"/></svg>';
+    return TRO_DEF.replace('<svg ','<svg class="tro" ');
   }
   function renderCompCup(){
     var c=S.cmpB;if(!c)return;
@@ -10551,7 +10554,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       h+='</div>';
       gtab(o.gr,lim).forEach(function(r,i){
         var v=[r.j,r.g,r.e,r.p,r.gf,r.gc,r.gf-r.gc,r.pts];
-        h+='<div class="zr'+(r.t.name===me?' me':'')+'"><i class="zn" style="background:'+(i<2?'#3fa45b':'#8a8a99')+'"></i><div class="zb"></div><span style="left:40px;width:40px;margin-left:-20px">'+(i+1)+'</span><span class="zk">'+crestOf(r.t,32)+'</span><span class="zt" style="max-width:228px;overflow:hidden;text-overflow:ellipsis">'+esc(abr(r.t.name))+'</span>';
+        h+='<div class="zr'+(r.t.name===me?' me':'')+'"><i class="zn" style="background:'+(i<(CTRY.length<2?1:2)?'#3fa45b':'#8a8a99')+'"></i><div class="zb"></div><span style="left:40px;width:40px;margin-left:-20px">'+(i+1)+'</span><span class="zk">'+crestOf(r.t,32)+'</span><span class="zt" style="max-width:228px;overflow:hidden;text-overflow:ellipsis">'+esc(abr(r.t.name))+'</span>';
         v.forEach(function(x,j){h+='<span class="zv" style="left:'+cols[j]+'px;'+(j===7?'font-weight:700':'')+'">'+x+'</span>';});
         h+='</div>';
       });
@@ -10869,16 +10872,92 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     });
     return T;
   }
-  /* ===== UEFA Futsal Champions League (base con un solo país): 16 clubes, 4 grupos a una vuelta (semanas 10, 14 y 18),
+  /* ===== UEFA Futsal Champions League (base con un solo país): 32 clubes, 8 grupos a una vuelta (semanas 10, 14 y 18),
      cuartos a ida y vuelta (26 y 28) y Final Four en la semana 36 ===== */
   var UCL_N='UEFA Futsal Champions League';
   var UCL_PREM={grupos:.05,cuartos:.03,four:.05,sub:.04,campeon:.15}; /* millones */
   /* [nombre, GRL, país, ciudad, color1, color2] */
-  var UCL_CLUBES=[['Sporting CP',89,'PT','Lisboa','#008057','#ffffff'],['SL Benfica',88,'PT','Lisboa','#e30613','#ffffff'],['Kairat Almaty',86,'KZ','Almaty','#ffd100','#111111'],
-    ['FC Semey',86,'KZ','Semey','#005bbb','#ffffff'],['RSC Anderlecht',85,'BE','Bruselas','#4b2e83','#ffffff'],['Araz-Naxçivan',85,'AZ','Naxçivan','#c8102e','#ffffff'],
-    ['L84 Torino',84,'IT','Turín','#111111','#ffffff'],['Étoile Lavalloise',83,'FR','Laval','#f26522','#111111'],['Piast Gliwice',82,'PL','Gliwice','#0057b8','#d50032'],
-    ['MNK Olmissum',81,'HR','Omiš','#0057b8','#ffffff'],['FC HIT Kyiv',81,'UA','Kyiv','#003da5','#ffd100'],['Chrudim',81,'CZ','Chrudim','#d50032','#ffffff'],
-    ['United Galati',80,'RO','Galati','#00205b','#ffffff'],['Ujpest',80,'HU','Budapest','#4b2e83','#ffffff']];
+  var UCL_CLUBES=[
+    ["Sporting CP",89,"PT","Lisboa","#008057","#ffffff"],
+    ["SL Benfica",88,"PT","Lisboa","#e30613","#ffffff"],
+    ["Kairat Almaty",86,"KZ","Almaty","#ffd100","#111111"],
+    ["FC Semey",86,"KZ","Semey","#005bbb","#ffffff"],
+    ["RSC Anderlecht",85,"BE","Bruselas","#4b2e83","#ffffff"],
+    ["Araz-Naxçivan",85,"AZ","Naxçivan","#c8102e","#ffffff"],
+    ["L84 Torino",84,"IT","Turín","#111111","#ffffff"],
+    ["Étoile Lavalloise",83,"FR","Laval","#f26522","#111111"],
+    ["Piast Gliwice",82,"PL","Gliwice","#0057b8","#d50032"],
+    ["MNK Olmissum",81,"HR","Omiš","#0057b8","#ffffff"],
+    ["FC HIT Kyiv",81,"UA","Kyiv","#003da5","#ffd100"],
+    ["United Galati",80,"RO","Galati","#00205b","#ffffff"],
+    ["Stalitsa Minsk",80,"BY","Minsk","#00843d","#ffffff"],
+    ["Kauno Žalgiris",80,"LT","Kaunas","#006341","#ffffff"],
+    ["SC Athletic Futsal",80,"UA","Dnipro","#111111","#ffd100"],
+    ["Luxol St. Andrews",79,"MT","St. Andrews","#c8102e","#ffffff"],
+    ["KMF Loznica-Grad 2018",79,"RS","Loznica","#c6363c","#0c4076"],
+    ["Futsal Minerva",78,"CH","Berna","#d50032","#ffffff"],
+    ["Futsal Klub Lučenec",78,"SK","Lučenec","#005bac","#ffffff"],
+    ["Tigers Roermond",78,"NL","Roermond","#f26522","#111111"],
+    ["TFK Beitar",77,"IL","Jerusalén","#ffd100","#111111"],
+    ["Differdange",76,"LU","Differdange","#c8102e","#ffffff"]];
+  /* palmarés de los clubes de la ronda principal: [competición, títulos] */
+  var UCL_PAL={
+    "Sporting CP":[["UEFA Futsal Champions League",2],["Liga Placard",19],["Taça de Portugal",10],["Taça da Liga",6],["Supertaça Cândido de Oliveira",12]],
+    "SL Benfica":[["UEFA Futsal Champions League",1],["Liga Placard",8],["Taça de Portugal",8],["Taça da Liga",4],["Supertaça Cândido de Oliveira",9]],
+    "Kairat Almaty":[["UEFA Futsal Champions League",2],["Kazakhstan Futsal Championship",20],["Kazakhstan Futsal Cup",18],["Kazakhstan Futsal Super Cup",9]],
+    "FC Semey":[["Kazakhstan Futsal Championship",1],["Kazakhstan Futsal Cup",1]],
+    "RSC Anderlecht":[["Belgian Futsal Division 1",9],["Belgian Futsal Cup",8],["Belgian Futsal Super Cup",5]],
+    "Araz-Naxçivan":[["Azerbaijan Futsal Premier League",19],["Azerbaijan Futsal Cup",15]],
+    "L84 Torino":[["Serie A Futsal",1],["Coppa Italia di calcio a 5",1]],
+    "Étoile Lavalloise":[["Division 1 Futsal",3],["Coupe Nationale Futsal",3]],
+    "Piast Gliwice":[["Fogo Futsal Ekstraklasa",2],["Puchar Polski w futsalu",1]],
+    "MNK Olmissum":[["SuperSport HMNL",2],["Hrvatski malonogometni kup",1],["Hrvatski malonogometni superkup",2]],
+    "FC HIT Kyiv":[["Ukrainian Futsal Extra-Liga",3],["Ukrainian Futsal Cup",1],["Ukrainian Futsal Super Cup",2]],
+    "United Galati":[["Liga I Futsal",4],["Cupa României",3],["Supercupa României",3]],
+    "Stalitsa Minsk":[["Belarusian Futsal Premier League",6],["Belarusian Futsal Cup",3],["Belarusian Futsal Super Cup",3]],
+    "Kauno Žalgiris":[["Lietuvos futsal A lyga",8],["LFF futsal taurė",7],["LFF futsal supertaurė",5]],
+    "SC Athletic Futsal":[["Ukrainian Futsal Extra-Liga",1],["Ukrainian Futsal Cup",1]],
+    "Luxol St. Andrews":[["Enemed Futsal League",7],["MFA Futsal Knock-Out Cup",5],["MFA Futsal Super Cup",4]],
+    "KMF Loznica-Grad 2018":[["Prva Futsal Liga Srbije",3],["Kup Srbije u futsalu",2]],
+    "Futsal Minerva":[["Swiss Futsal Premier League",6],["Swiss Futsal Cup",4]],
+    "Futsal Klub Lučenec":[["1. SLF",6],["Slovenský pohár",5]],
+    "Tigers Roermond":[["Eredivisie Zaalvoetbal",2],["KNVB Beker Zaalvoetbal",2],["Supercup Zaalvoetbal",1]],
+    "TFK Beitar":[["Ligat Ha'Al Futsal",1],["Gvia HaMedina",1]],
+    "Differdange":[["FLF Futsal Division Nationale",6],["Coupe de Luxembourg Futsal",5]]};
+  /* clubes de la ronda preliminar: [nombre, GRL, país, ciudad, color1, color2, ligas, copas, nombre de la liga, nombre de la copa] */
+  var UCL_PRE=[
+    ["Athletic Club Graz",71,"AT","Graz","#c8102e","#ffffff",2,1,"ÖFB Futsal Liga","ÖFB Futsal Cup"],
+    ["Vrhnika",71,"SI","Vrhnika","#0057b8","#ffffff",1,1,"1. SFL","Pokal Terme Olimia"],
+    ["Proekt",71,"MK","Skopje","#d20000","#ffe600",2,1,"Prva Futsal Liga","Kup na Makedonija"],
+    ["Maccabi Netanya",71,"IL","Netanya","#ffd100","#111111",2,1,"Ligat Ha'Al Futsal","Gvia HaMedina"],
+    ["Hjørring",71,"DK","Hjørring","#c60c30","#ffffff",2,1,"Futsal Ligaen","DBU Futsal Pokalen"],
+    ["Tirana",75,"AL","Tirana","#0033a0","#ffffff",8,5,"Kampionati Kombëtar i Futsallit","Kupa e Shqipërisë"],
+    ["APOEL",75,"CY","Nicosia","#ffcb05","#003087",6,5,"Protathlima Futsal A' Katigorias","Kypello Kyprou Futsal"],
+    ["Cardiff",72,"WAL","Cardiff","#8c1d40","#ffffff",3,2,"FAW Futsal League","FAW Futsal Cup"],
+    ["Buba Mara",71,"BA","Cazin","#d50032","#111111",1,1,"Premijer Futsal Liga BiH","Kup BiH u futsalu"],
+    ["MFC CIU",71,"GE","Tiflis","#1d3c8f","#ffffff",2,1,"Georgian Futsal League","Georgian Futsal Cup"],
+    ["Utleira",72,"NO","Trondheim","#00205b","#ffffff",3,1,"Eliteserien i futsal","Norgesmesterskapet"],
+    ["Lynx",75,"GI","Gibraltar","#111111","#f2a900",7,5,"Gibraltar Futsal Premier Division","Gibraltar Futsal Rock Cup"],
+    ["Drenica",70,"XK","Skënderaj","#c8102e","#111111",1,0,"Superliga e Kosovës në Futsall","Kupa e Kosovës"],
+    ["Sakarya Karasu 1933",70,"TR","Karasu","#006b3f","#111111",1,0,"TFF Futsal Ligi",""],
+    ["Murata",73,"SM","San Marino","#111111","#ffffff",4,3,"Campionato Sammarinese di Futsal","San Marino Futsal Cup"],
+    ["Unisport",71,"SK","Žilina","#005bac","#ffd100",1,1,"1. SLF","Slovenský pohár"],
+    ["Weilimdorf",72,"DE","Stuttgart","#e30613","#ffffff",3,1,"Futsal-Bundesliga","DFB-Futsal-Cup"],
+    ["Tallinn B.P.",71,"EE","Tallin","#f26522","#111111",1,1,"Saalijalgpalli Meistriliiga","Eesti karikavõistlused"],
+    ["Reykjavik",71,"IS","Reikiavik","#0057b8","#ffffff",2,1,"Íslandsmótið í futsal","Bikarkeppni KSÍ"],
+    ["Doukas",74,"GR","Atenas","#0d5eaf","#ffffff",5,4,"Futsal Super League","Kypello Ellados Futsal"],
+    ["London Genesis",71,"ENG","Londres","#4b2e83","#ffffff",2,1,"FA National Futsal Series","FA Futsal Cup"],
+    ["Blue Magic Dublin",74,"IE","Dublín","#005eb8","#ffffff",6,4,"FAI Futsal League","FAI Futsal Cup"],
+    ["Sparta Belfast",72,"NIR","Belfast","#c8102e","#ffffff",3,2,"NIFL Futsal League","Irish FA Futsal Cup"],
+    ["Chrudim",81,"CZ","Chrudim","#d50032","#ffffff",16,14,"1. Futsal liga","Pohár SFČR"],
+    ["Studentski Dom",71,"ME","Podgorica","#c40308","#d4af37",1,1,"Prva Futsal Liga Crne Gore","Kup Crne Gore"],
+    ["Saltires",73,"SCO","Perth","#005eb8","#ffffff",4,2,"Scottish Futsal League","Scottish Futsal Cup"],
+    ["Kalmar",70,"SE","Kalmar","#d50032","#ffffff",1,0,"Svenska Futsalligan",""],
+    ["Mad Max",71,"FI","Valkeakoski","#111111","#ffd100",2,1,"Miesten Futsal-Liiga","Futsal Cup"],
+    ["Clic Chişinău",72,"MD","Chisináu","#0046ae","#ffd200",3,2,"Divizia Națională","Cupa Moldovei"],
+    ["Amigo Northwest",72,"BG","Sofía","#00966e","#ffffff",3,2,"Natsionalna Futsal Liga","Kupa na Bulgaria"],
+    ["Ranger's",71,"AD","Andorra la Vella","#10069f","#fedd00",2,1,"Lliga Andorrana de Futsal","Copa Constitució de Futsal"],
+    ["Ujpest",80,"HU","Budapest","#4b2e83","#ffffff",1,1,"Férfi Futsal NB I","Magyar Kupa"]];
   /* nombres y apellidos por país para generar las plantillas */
   var UCL_NOM={PT:['João Tiago Diogo André Rui Pedro Miguel Afonso Tomás Bruno Hugo Nuno','Silva Santos Ferreira Pereira Costa Oliveira Rodrigues Martins Sousa Gomes Lopes Marques Alves Ribeiro Pinto Carvalho'],
     AZ:['Elvin Rashad Tural Orkhan Farid Kamran Nijat Vugar Samir Emil Ruslan Anar','Mammadov Aliyev Huseynov Hasanov Guliyev Ismayilov Abbasov Rzayev Karimov Jafarov Babayev Ahmadov Suleymanov Valiyev Safarov Mirzayev'],
@@ -10894,24 +10973,64 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     PL:['Jakub Kacper Michał Mateusz Piotr Bartosz Kamil Paweł Szymon Dawid Marcin Tomasz','Nowak Kowalski Wiśniewski Wójcik Kowalczyk Kamiński Lewandowski Zieliński Szymański Woźniak Dąbrowski Kozłowski Jankowski Mazur Krawczyk Piotrowski'],
     SI:['Žiga Luka Nejc Matic Rok Jan Tilen Gašper Anže Blaž Miha Urban','Novak Horvat Kovačič Krajnc Zupančič Potočnik Kovač Mlakar Kos Vidmar Golob Turk Božič Korošec Bizjak Zupan'],
     HU:['Bence Máté Levente Dávid Balázs Ádám Péter Gergő Márk Dániel Zsolt Attila','Nagy Kovács Tóth Szabó Horváth Varga Kiss Molnár Németh Farkas Balogh Papp Takács Juhász Lakatos Mészáros']};
+  var UCL_NOM2={
+    CH:["Luca Noah Nico Joel Fabio David Jan Simon", "Müller Meier Schmid Keller Weber Huber Frei Brunner"],
+    BY:["Aliaksandr Dzmitry Siarhei Artsiom Uladzislau Mikita Ilya Pavel", "Ivanou Kazlou Novik Kavalenka Zhuk Marozau Kuzniatsou Sokal"],
+    LT:["Lukas Matas Mantas Tomas Domantas Rokas Arnas Justinas", "Kazlauskas Jankauskas Petrauskas Stankevičius Butkus Žukauskas Paulauskas Urbonas"],
+    LU:["Tom Ben Max Yannick Kevin Dylan Gilles Pit", "Schmit Muller Weber Hoffmann Wagner Thill Kremer Reuter"],
+    MT:["Luke Matthew Andre Jurgen Clayton Ryan Dylan Karl", "Borg Camilleri Vella Farrugia Zammit Galea Micallef Grech"],
+    RS:["Nikola Marko Stefan Luka Lazar Miloš Aleksandar Filip", "Jovanović Petrović Nikolić Marković Đorđević Stojanović Ilić Pavlović"],
+    NL:["Daan Sem Luuk Thijs Jesse Ruben Mohamed Bram", "Jansen Visser Bakker Smit Meijer Mulder Peters Hendriks"],
+    AT:["Lukas Florian David Tobias Julian Fabian Michael Stefan", "Gruber Huber Bauer Wagner Pichler Steiner Moser Mayer"],
+    MK:["Aleksandar Stefan Nikola Bojan Marko Filip Darko Goran", "Trajkovski Stojanovski Petrovski Nikolovski Jovanovski Ristovski Ilievski Dimovski"],
+    IL:["Noam Itay Omer Yonatan Daniel Eitan Amit Tomer", "Cohen Levi Mizrahi Peretz Biton Dahan Avraham Friedman"],
+    DK:["Mads Frederik Emil Magnus Mikkel Rasmus Jonas Nikolaj", "Nielsen Jensen Hansen Pedersen Andersen Christensen Larsen Sørensen"],
+    AL:["Arlind Erjon Klevis Andi Ardit Endri Flamur Besnik", "Hoxha Shehu Gjoka Kola Leka Marku Dervishi Prifti"],
+    CY:["Andreas Giorgos Marios Christos Michalis Panagiotis Stelios Kyriakos", "Georgiou Charalambous Ioannou Christou Constantinou Nicolaou Antoniou Demetriou"],
+    WAL:["Rhys Dylan Owen Gareth Ieuan Morgan Evan Carwyn", "Jones Williams Davies Evans Thomas Roberts Hughes Lewis"],
+    BA:["Amar Adnan Emir Tarik Mirza Haris Kenan Armin", "Hodžić Hadžić Delić Mujić Softić Kovačević Begić Halilović"],
+    GE:["Giorgi Luka Nika Levan Irakli Sandro Davit Zurab", "Beridze Kapanadze Gelashvili Maisuradze Lomidze Giorgadze Tsiklauri Mamulashvili"],
+    NO:["Henrik Sander Jonas Magnus Eirik Sindre Kristian Vegard", "Hansen Johansen Olsen Larsen Berg Haugen Hagen Solberg"],
+    GI:["Liam Kyle Julian Ethan Jason Kevin Sean Aaron", "Garcia Britto Chipolina Olivero Santos Walker Pons Casciaro"],
+    XK:["Arben Valon Fisnik Blerim Granit Leotrim Kushtrim Drilon", "Krasniqi Gashi Berisha Hoti Shala Morina Kastrati Bytyqi"],
+    TR:["Emre Mehmet Burak Yusuf Furkan Kerem Onur Serkan", "Yılmaz Kaya Demir Çelik Şahin Yıldız Aydın Arslan"],
+    SM:["Matteo Luca Andrea Davide Nicola Marco Alex Michele", "Gasperoni Selva Guidi Bollini Zafferani Valentini Cecchetti Santi"],
+    SK:["Martin Tomáš Marek Lukáš Michal Peter Patrik Samuel", "Horváth Kováč Varga Tóth Nagy Baláž Molnár Szabó"],
+    DE:["Lukas Leon Jonas Finn Niklas Tim Felix Marcel", "Müller Schmidt Schneider Fischer Weber Becker Wagner Hoffmann"],
+    EE:["Rasmus Martin Markus Kristjan Karl Siim Rauno Taavi", "Tamm Saar Sepp Mägi Kask Kukk Rebane Ilves"],
+    IS:["Aron Jón Gunnar Arnar Kristján Birkir Viktor Stefán", "Jónsson Sigurðsson Guðmundsson Gunnarsson Ólafsson Einarsson Magnússon Kristjánsson"],
+    GR:["Giorgos Nikos Dimitris Kostas Giannis Christos Panos Vasilis", "Papadopoulos Nikolaidis Georgiou Vlachos Karagiannis Oikonomou Makris Ioannidis"],
+    ENG:["Jack Harry Oliver George Charlie Jacob Alfie Reece", "Smith Taylor Brown Wilson Johnson Wright Walker Green"],
+    IE:["Conor Sean Cian Oisin Darragh Eoin Niall Ciaran", "Murphy Kelly Byrne Ryan Walsh Doyle Brennan Gallagher"],
+    NIR:["Ryan Matthew Adam Ciaran Jordan Aaron Dean Shane", "McCann Campbell Thompson Wilson McAllister Boyd Quinn Donnelly"],
+    ME:["Nikola Marko Luka Stefan Miloš Vuk Balša Danilo", "Vujović Popović Radulović Jovanović Marković Đukanović Vuković Perović"],
+    SCO:["Callum Lewis Ross Euan Fraser Kieran Blair Scott", "Campbell Stewart Robertson MacDonald Murray Reid Paterson Fraser"],
+    SE:["Erik Oscar Filip Anton Viktor Simon Linus Albin", "Andersson Johansson Karlsson Nilsson Eriksson Larsson Olsson Persson"],
+    FI:["Juho Eetu Joni Aleksi Ville Mikko Lauri Sami", "Korhonen Virtanen Mäkinen Nieminen Mäkelä Laine Heikkinen Koskinen"],
+    MD:["Ion Vasile Andrei Victor Dumitru Sergiu Mihai Alexandru", "Rusu Ceban Ciobanu Munteanu Sandu Lungu Cojocaru Popa"],
+    BG:["Georgi Ivan Dimitar Nikolay Hristo Petar Martin Stoyan", "Ivanov Georgiev Dimitrov Petrov Nikolov Todorov Stoyanov Iliev"],
+    AD:["Marc Pol Jordi Eric Àlex Víctor Arnau Joel", "Martí Vidal Pujol Font Riba Areny Moles Sala"]};
+  Object.keys(UCL_NOM2).forEach(function(k){if(!UCL_NOM[k])UCL_NOM[k]=UCL_NOM2[k];});
   /* id de UEFA de cada club, para su escudo (nombre tal como sale en uefa.com) */
   var UCL_LOGO={"Athletic Club Graz":2614499,"Vrhnika":2613847,"Proekt":2611763,"Maccabi Netanya":2613271,"Hjørring":2613269,"Tirana":87614,"APOEL":2606432,"Cardiff":2612430,"Buba Mara":2613830,"MFC CIU":2611765,"Utleira":2611071,"Lynx":2606019,"Ujpest":2603398,"Drenica":2614661,"Sakarya Karasu 1933":2614662,"Murata":2602156,"Unisport":2614495,"Weilimdorf":2608041,"Tallinn B.P.":2613848,"Reykjavik":2614496,"Doukas":78216,"London Genesis":2614663,"Blue Magic Dublin":2602360,"Sparta Belfast":2608674,"Chrudim":87629,"Studentski Dom":2603175,"Saltires":2601551,"Kalmar":2614497,"Mad Max":92369,"Clic Chişinău":2613273,"Amigo Northwest":2612427,"Ranger's":2613257,
     "Sporting CP":78223,"SL Benfica":83886,"Kairat Almaty":87652,"FC Semey":2613272,"RSC Anderlecht":2607381,"MNK Olmissum":2611095,"Étoile Lavalloise":2612898,"Araz-Naxçivan":90395,"Luxol St. Andrews":2601531,"United Galati":2602140,"Futsal Minerva":2603202,"Stalitsa Minsk":2605824,"Kauno Žalgiris":2607074,"Differdange":2607283,"Futsal Klub Lučenec":2609750,"KMF Loznica-Grad 2018":2612426,"Piast Gliwice":2612432,"FC HIT Kyiv":2612932,"Tigers Roermond":2613288,"SC Athletic Futsal":2614498,"L84 Torino":2614668,"TFK Beitar":2614691};
   function uclLogo(n){return UCL_LOGO[n]?'https://img.uefa.com/imgml/TP/teams/logos/240x240/'+UCL_LOGO[n]+'.png':null;}
   var UCL_EQ=null;
-  /* los 14 clubes extranjeros, con plantilla de 14 generada alrededor de su GRL (siempre la misma) */
+  /* los clubes extranjeros (ronda principal y preliminar), con plantilla de 14 generada alrededor de su GRL (siempre la misma) */
   function uclClubes(){
     if(UCL_EQ)return UCL_EQ;
     var sp=uclPais(),POS=['POR','CIE','ALA','ALA','PIV','POR','CIE','CIE','ALA','ALA','ALA','ALA','PIV','PIV'],NUM=[1,4,7,10,9,12,3,5,6,8,11,14,15,17],
       DIF=[1,0,0,-1,0,-4,-3,-5,-3,-4,-6,-7,-4,-8];
     UCL_EQ={};
-    UCL_CLUBES.forEach(function(c){
+    var PRE={};UCL_PRE.forEach(function(c){PRE[c[0]]=c;});
+    UCL_CLUBES.concat(UCL_PRE.filter(function(c){return !UCL_CLUBES.some(function(x){return x[0]===c[0];});})).forEach(function(c){
       var rg=rngOf(hash('ucl|'+c[0])+7),nm=UCL_NOM[c[2]][0].split(' '),ap=UCL_NOM[c[2]][1].split(' '),usados={};
       var pl=POS.map(function(pos,i){
         var nom;do{nom=nm[Math.floor(rg()*nm.length)%nm.length]+' '+ap[Math.floor(rg()*ap.length)%ap.length];}while(usados[nom]);usados[nom]=1;
         return {n:NUM[i],nom:nom,pos:pos,nac:c[2],edad:19+Math.floor(rg()*15),ovr:c[1]+DIF[i]};
       });
       var sq=SQ[c[0]]={id:'ucl_'+hash(c[0]),ci:sp,es:'Pabellón de '+c[3],af:3000,fu:1990,c1:c[4],c2:c[5],tt:0,xi:NUM.slice(0,5),pl:pl};
+      var P=PRE[c[0]];sq.nac=UCL_PAL[c[0]]||(P?[[P[8],P[6]]].concat(P[9]?[[P[9],P[7]]]:[]):[]);sq.tt=sq.nac.reduce(function(n,x){return n+x[1];},0);
       var lg=uclLogo(c[0]);if(lg)CLUBES_EXT[sq.id]={logo:lg,c1:c[4],c2:c[5]};
       UCL_EQ[c[0]]={name:c[0],def:c[1],med:c[1],ata:c[1],avg:c[1],st:starsOf(c[1]),sq:sq,ci:sp,d:0,last:false,cost:Math.max(5,Math.round((c[1]-45)*2.5)),
         div:UCL_N,flag:c[2],city:c[3],init:initials(c[0]),color:c[4],fg:c[5]};
@@ -10919,7 +11038,9 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     return UCL_EQ;
   }
   function uclPais(){for(var i=0;i<CTRY.length;i++)if(CTRY[i].f==='ES')return i;return 0;}
-  /* los 16 de la temporada: líder de la liga y campeón de playoffs (si coinciden, el 2.º), campeón vigente y extranjeros */
+  /* grupos reales de la primera temporada */
+  var UCL_G1=[["Barça A","FC Semey","Futsal Minerva","Futsal Klub Lučenec"],["RSC Anderlecht","Kairat Almaty","TFK Beitar","United Galati"],["Sporting CP","Stalitsa Minsk","MNK Olmissum","Étoile Lavalloise"],["SL Benfica","FC HIT Kyiv","ElPozo Murcia Costa Cálida","Tigers Roermond"],["Piast Gliwice","Buba Mara","Araz-Naxçivan","Ujpest"],["Kauno Žalgiris","Unisport","Differdange","Doukas"],["L84 Torino","Luxol St. Andrews","Mad Max","Hjørring"],["SC Athletic Futsal","Chrudim","KMF Loznica-Grad 2018","Athletic Club Graz"]];
+  /* los 32 de la temporada: líder de la liga y campeón de playoffs (si coinciden, el 2.º), campeón vigente y extranjeros */
   function uclSorteo(sv,se){
     var sp=uclPais(),d0=(clubsOf(sp)[0]||[]).slice().sort(function(a,b){return b.avg-a.avg;}),X=uclClubes(),
       tabla=(sv&&sv.euPos&&sv.euPos[sp])||[],po=sv&&sv.champ&&sv.champ[sp]&&sv.champ[sp].liga,es=[];
@@ -10929,16 +11050,42 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(vig&&es.indexOf(vig)<0&&!X[vig]&&d0.some(function(c){return c.name===vig;})){es.push(vig);fuera.pop();} /* se cae el de menor GRL */
     var BY={};d0.forEach(function(c){BY[c.name]=c;});
     var rg=rngOf(hash('ucl|'+se)+3),baraja=function(l){return l.map(function(x){return [rg(),x];}).sort(function(a,b){return a[0]-b[0];}).map(function(x){return x[1];});},
-      G=[[],[],[],[]];
+      G=[[],[],[],[],[],[],[],[]],P=null,porGrl=function(a,b){return X[b].avg-X[a].avg;};
+    if(se!=='2026/27'){
+      /* ronda preliminar: entran directos el campeón vigente, los españoles y los mejores extranjeros hasta 8 */
+      var dir=[],principal=UCL_CLUBES.map(function(c){return c[0];}).filter(function(n){return !UCL_PRE.some(function(c){return c[0]===n;});}).sort(porGrl);
+      if(vig&&X[vig])dir.push(vig);
+      principal.forEach(function(n){if(es.length+dir.length<24&&dir.indexOf(n)<0)dir.push(n);});
+      var bolsa=UCL_PRE.map(function(c){return c[0];}).concat(principal).filter(function(n){return dir.indexOf(n)<0;}).slice(0,32),mez=baraja(bolsa);
+      P=[0,1,2,3,4,5,6,7].map(function(i){return mez.slice(i*4,i*4+4);});
+      fuera=dir.concat(uclPrelim(se,P,function(n){return X[n];}).map(function(g){return gtab(g,999)[0].t.name;}));
+    }
+    /* Barça y ElPozo se buscan por el principio del nombre (cambia según la base de datos) */
+    var G1=UCL_G1.map(function(g){return g.map(function(n){
+      var re=/^Bar[çc]a/.test(n)?/^(FC )?Bar[çc]a/i:/^ElPozo/.test(n)?/^ElPozo/i:null,c=re&&d0.filter(function(x){return re.test(x.name);})[0];
+      return c?c.name:n;});});
+    if(se==='2026/27'&&G1.every(function(g){return g.every(function(n){return BY[n]||X[n];});})){
+      var av1={};G1.forEach(function(g){g.forEach(function(n){av1[n]=(BY[n]||X[n]).avg;});});
+      return {se:se,G:G1,av:av1,P:null};
+    }
     baraja(es).forEach(function(n,i){G[i].push(n);});
-    var resto=fuera.sort(function(a,b){return X[b].avg-X[a].avg;}),pot=[];
+    d0.forEach(function(c){if(es.length+fuera.length<32&&es.indexOf(c.name)<0){es.push(c.name);G[es.length-1].push(c.name);}});
+    var resto=fuera.sort(porGrl),pot=[];
     /* por bombos: cada tanda de cuatro va a los grupos con menos equipos */
     while(resto.length){
-      pot=baraja(resto.splice(0,4));
-      pot.forEach(function(n){var m=0,g;for(g=1;g<4;g++)if(G[g].length<G[m].length)m=g;G[m].push(n);});
+      pot=baraja(resto.splice(0,8));
+      pot.forEach(function(n){var m=0,g;for(g=1;g<8;g++)if(G[g].length<G[m].length)m=g;G[m].push(n);});
     }
     var av={};G.forEach(function(g){g.forEach(function(n){av[n]=(BY[n]||X[n]).avg;});});
-    return {se:se,G:G,av:av};
+    return {se:se,G:G,av:av,P:P};
+  }
+  /* los 8 grupos de la preliminar, a una vuelta (solo extranjeros: siempre simulada) */
+  function uclPrelim(se,P,club){
+    var sch=[[[0,1],[2,3]],[[0,2],[3,1]],[[3,0],[1,2]]],pw=[3,5,7];
+    return P.map(function(ns){
+      var tm=ns.map(club);
+      return {t:tm,M:sch.map(function(j,md){return {w:pw[md],m:j.map(function(p){var h=tm[p[0]],a=tm[p[1]];return {h:h,a:a,g:miniSim(h,a,rngOf(hash('ucl|'+se+'|p|'+h.name+'|'+a.name)))};})};})};
+    });
   }
   function uclEuro(){
     var vac=function(){return {G:[],KO:[],win:null};},nada={cl:vac(),cc:vac(),ec:vac(),sc:[{n:'Final',w:-1,m:[]}]};
@@ -10948,7 +11095,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var X=uclClubes(),BY={};(clubsOf(uclPais())[0]||[]).forEach(function(c){BY[c.name]=c;});
     function club(n){return BY[n]||X[n];}
     var T=(sv&&sv.ucl&&sv.ucl.se===se)?sv.ucl:null;
-    if(T&&T.G.some(function(g){return g.some(function(n){return !club(n);});}))T=null;
+    if(T&&(T.G.length!==8||T.G.some(function(g){return g.some(function(n){return !club(n);});})))T=null;
     if(!T){if((clubsOf(uclPais())[0]||[]).length<2)return nada;T=uclSorteo(sv,se);if(sv)sv.ucl=T;}
     function av(c){return {avg:T.av[c.name]||c.avg};}
     function real(w,h,a){
@@ -10970,10 +11117,10 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       return {t:tm,M:sch.map(function(j,md){return {w:gw[md],m:j.map(function(p){var h=tm[p[0]],a=tm[p[1]],m={h:h,a:a,g:miniSim(av(h),av(a),rng('g',h,a))};pone(m,real(gw[md],h,a));return m;})};})};
     });
     var q=G.map(function(gr){return gtab(gr,999).map(function(r){return r.t;});});
-    /* 1.º contra el 2.º de otro grupo, con la vuelta en casa del 1.º */
+    /* los 8 campeones de grupo, de dos en dos */
     var ida=[],vta=[],sem=[];
-    [[0,1],[2,3],[1,0],[3,2]].forEach(function(p){
-      var uno=q[p[0]][0],dos=q[p[1]][1],m1={a:dos,b:uno,g:miniSim(av(dos),av(uno),rng('qi',dos,uno)),w:null,leg:1},m2={a:uno,b:dos,g:miniSim(av(uno),av(dos),rng('qv',uno,dos)),leg:2};
+    [[0,1],[2,3],[4,5],[6,7]].forEach(function(p){
+      var uno=q[p[0]][0],dos=q[p[1]][0],m1={a:dos,b:uno,g:miniSim(av(dos),av(uno),rng('qi',dos,uno)),w:null,leg:1},m2={a:uno,b:dos,g:miniSim(av(uno),av(dos),rng('qv',uno,dos)),leg:2};
       pone(m1,real(26,dos,uno));var r=pone(m2,real(28,uno,dos));
       m2.ida=[m1.g[1],m1.g[0]];m2.agg=[m2.g[0]+m2.ida[0],m2.g[1]+m2.ida[1]];
       if(m2.agg[0]===m2.agg[1])m2.w=tanda(m2,r,rng('qp',uno,dos));else m2.w=m2.agg[0]>m2.agg[1]?uno:dos;
@@ -10988,7 +11135,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var s1=unico('s',sem[0],sem[1]),s2=unico('s',sem[2],sem[3]),t3=unico('t',pierde(s1),pierde(s2)),fin=unico('f',s1.w,s2.w);
     var KO=[{n:'Cuartos de final - Ida',w:26,m:ida},{n:'Cuartos de final - Vuelta',w:28,m:vta},{n:'Semifinales',w:36,m:[s1,s2],dia:1},
       {n:'3.er y 4.º puesto',w:36,m:[t3],dia:2,tercero:1},{n:'Final',w:36,m:[fin],dia:2}];
-    S._eu={cl:{G:G,KO:KO,win:fin.w},cc:vac(),ec:vac(),sc:nada.sc};S._euK=key;S._euSv=sv;
+    S._eu={cl:{G:G,KO:KO,win:fin.w,PG:T.P?uclPrelim(se,T.P,function(n){return X[n];}):null},cc:vac(),ec:vac(),sc:nada.sc};S._euK=key;S._euSv=sv;
     return S._eu;
   }
   /* premios de tu club en la Champions (el de campeón se abona al levantar el trofeo) */
@@ -11181,26 +11328,31 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     }
     if(W.view==='ucl'){
       var EU=euro(),wk2=S.week||1,ek=CTRY.length>1&&/^(cc|ec|sc)$/.test(W.tab||'')?W.tab:'cl',en=euroNames(),
-        sub=ek==='sc'?'eli':(W.sub||(wk2>18?'eli':'cla'));
+        PG=ek==='cl'&&EU.cl.PG,
+        sub=ek==='sc'?'eli':(W.sub||(wk2>18?'eli':PG&&wk2<=7?'pre':'cla'));
+      if(sub==='pre'&&!PG)sub='cla';
       function bt(attr,v,txt,on){return '<button '+attr+'="'+v+'" style="border:0;border-radius:4px;padding:8px 16px;font-size:16px;font-weight:700;color:#fff;cursor:pointer;background:'+(on?'#2b3fa8':'rgba(255,255,255,.16)')+'">'+esc(txt)+'</button>';}
       $('cdv').style.display='none';
       $('tmHead').innerHTML='<div class="cr"><div style="position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff">'+(compImg(en[ek])||trofeo(en[ek]))+'</div></div><div class="nm">'+en[ek]+'</div>';
       h='<div style="display:flex;gap:8px;margin-bottom:10px;overflow-x:auto;white-space:nowrap">'+(CTRY.length<2?['cl']:['cl','cc','ec','sc']).map(function(k){return bt('data-wlt',k,en[k],k===ek);}).join('')+'</div>';
       if(ek!=='sc'){
-        var isC=sub==='cla',ar2=function(to,ch,ok){return '<button data-wls="'+to+'" style="border:0;background:rgba(255,255,255,.16);color:#fff;width:46px;height:40px;border-radius:4px;font-size:24px;font-weight:700;cursor:pointer;opacity:'+(ok?1:.3)+'">'+ch+'</button>';};
-        h+='<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">'+ar2('cla','&#8249;',!isC)
-          +'<div style="flex:1;text-align:center;background:#2b3fa8;border-radius:4px;padding:6px 10px;color:#fff;font-weight:700;font-size:18px;line-height:1.15">'+(isC?'Clasificación':'Eliminatorias')+'</div>'+ar2('eli','&#8250;',isC)+'</div>';
+        var VS=(PG?['pre']:[]).concat(['cla','eli']),vi=VS.indexOf(sub),
+          ar2=function(to,ch,ok){return '<button data-wls="'+to+'" style="border:0;background:rgba(255,255,255,.16);color:#fff;width:46px;height:40px;border-radius:4px;font-size:24px;font-weight:700;cursor:pointer;opacity:'+(ok?1:.3)+'">'+ch+'</button>';};
+        h+='<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">'+ar2(VS[vi-1]||sub,'&#8249;',vi>0)
+          +'<div style="flex:1;text-align:center;background:#2b3fa8;border-radius:4px;padding:6px 10px;color:#fff;font-weight:700;font-size:18px;line-height:1.15">'+{pre:'Ronda preliminar',cla:'Clasificación',eli:'Eliminatorias'}[sub]+'</div>'+ar2(VS[vi+1]||sub,'&#8250;',vi<VS.length-1)+'</div>';
       }
       if(sub==='eli'){
         h+=rondasH(EU[ek].KO||EU[ek],ek==='sc'?null:18);
       }else{
         var cols=[385,425,465,505,545,585,625,665];
-        EU[ek].G.forEach(function(gr,gi){
+        var pre=sub==='pre',espera=!pre&&PG&&wk2<=7;
+        if(espera)h+='<div class="pend">Los grupos se conocerán al acabar la ronda preliminar.</div>';
+        (espera?[]:pre?PG:EU[ek].G).forEach(function(gr,gi){
           h+='<div style="font-weight:700;opacity:.75;margin:12px 0 4px;font-size:16px">GRUPO '+String.fromCharCode(65+gi)+'</div><div class="zr hd"><i class="zn"></i><div class="zb"></div><span style="left:40px;width:40px;margin-left:-20px">#</span><span style="left:132px;text-align:left">EQUIPO</span>';
           ['J','G','E','P','GF','GC','+/-','PTS'].forEach(function(c,i){h+='<span class="zv" style="left:'+cols[i]+'px">'+c+'</span>';});
           h+='</div>';
           gtab(gr,wk2).forEach(function(r,i){
-            var v=[r.j,r.g,r.e,r.p,r.gf,r.gc,r.gf-r.gc,r.pts],col=i<2?'#8686d0':'#8a8a99';
+            var v=[r.j,r.g,r.e,r.p,r.gf,r.gc,r.gf-r.gc,r.pts],col=i<(pre||CTRY.length<2?1:2)?'#8686d0':'#8a8a99';
             h+='<div class="zr'+((S.career&&r.t.name===S.career.name)?' me':'')+'" data-tm="'+esc(r.t.name)+'" style="cursor:pointer"><i class="zn" style="background:'+col+'"></i><div class="zb"></div><span style="left:40px;width:40px;margin-left:-20px">'+(i+1)+'</span><span class="zk">'+crestOf(r.t,32)+'</span><span class="zt">'+esc(abr(r.t.name))+'</span>';
             v.forEach(function(x,k){h+='<span class="zv" style="left:'+cols[k]+'px;'+(k===7?'font-weight:700':'')+'">'+x+'</span>';});
             h+='</div>';
