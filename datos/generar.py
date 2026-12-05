@@ -563,7 +563,961 @@ HIST = [{'nombre': n, 'logo': escudo(i), 'palmares': p} for n, i, p in (
 
 
 # ---- divisiones inferiores (Segunda, Segunda B y Tercera) ----
-import divisiones as _DIV
+# Divisiones inferiores del futsal español (Segunda, Segunda B y Tercera).
+# Cada bloque empieza por [Nombre de la división]; el resto de líneas son clubes.
+DIV_TEXTO = """
+[Segunda División]
+Alzira FS
+Barça Atlétic
+Burela FS
+CD Avanza Jaén
+CD Leganés FS
+Ciudad de Móstoles FS
+ElPozo Ciudad de Murcia
+Entrerríos Zaragoza
+Gasifred Atlético
+Mataró Futsal
+Melistar Futsal
+Sala 5 Martorell
+Union África Ceutí
+Xerez Toyota Nimauto
+Zambu Pinatar
+C.F.S Ribera Navarra
+[Segunda División B - Grupo 1]
+5 Coruña FS
+Albense
+Atlético Benavente FS
+CD Composala
+CD Lugo Sala
+CD Tierno Galván
+FS Salamanca
+Guardo
+Leis Pontevedra
+Noia Portus B
+O Esteo
+Racing de Mieres
+Ribeira de Piquín
+River Zamora FS
+SD Xove
+Vilalba FS
+[Segunda División B - Grupo 2]
+AD San Juan FS
+Antiguoko KE
+CD Pinseque
+CD Tafa FS
+Coras FS
+EMD Cadrete Forjas Casado
+Entrerríos Automatización
+Ibararte FS
+Juv. del Círculo Católico
+Lauburu KE Ibarra
+Mondrate CD
+Otxartabe CD
+Rioja Sala
+Sala Quinto CD Futsal
+Tauste FS
+Zierbena CDF
+[Segunda División B - Grupo 3]
+AE Les Corts FS
+CCR Castelldefels
+CFS Ibi
+Canet FS
+Club Manresa FS
+Colegio El Pilar Valencia
+Hospitalet Bellsport
+Industrias Santa Coloma B
+La Nucía
+Llevant de Manacor FS
+Natació Sabadell
+Palma Futsal B
+Picassent
+Ripollet
+Sant Joan Despí CFS
+Ye Faky
+[Segunda División B - Grupo 4]
+AD Alcorcón FS
+Athletic Móstoles
+Bambatán Rena FS
+Bargas CD
+CD Albacete FS
+CD El Valle
+CD San Cristóbal Nuñez
+CDU Loeches FS
+Ciudad de Torrejón
+Cobisa FS
+FS El Álamo
+FS Talavera
+Grupo López Bolaños
+Inter JP Financial FS B
+Sierra San Vicente FS
+Unión Tres Cantos
+[Segunda División B - Grupo 5]
+Atlético Mengíbar FS
+Blanca FS
+Bujalance FS
+CDB Salvatierra
+CFS Pinatar B
+Crevillent FS
+Dos Hermanas FS
+Granada FS
+Imperio Los Rosales FS
+Jimbee Cartagena B
+Jumilla FS
+Malacitano Futsal
+Moral FS
+Nueva Era Melilla FS
+Sporting FS Almería
+Virgili de Cádiz
+[Segunda División B - Grupo 6]
+AD Duggi Futsal
+Aguas de Teror
+Agüimes
+Basilea FS
+CD Salesianos Tenerife
+CFS Chinguaro
+Cisneros
+FS Bugedo
+Gran Canaria FS
+Juv. Los Pinos
+La Salle San Ildefonso
+Las Cuevecitas
+Malta 97
+Matanza Tenerife FS
+Tenerife Iberia Toscal
+[Tercera División - Grupo 1]
+Arrels AE FS
+CEFS Manlleu
+CEFS Prosperitat
+CFS Arenys de Munt
+CFS La Unión Futsal
+CN Caldes FS
+Castellar FS
+EFS Palafolls
+Escola Pia Sabadell
+Mataró B
+Montsant FS
+Olímpic Floresta FS
+Racing Pineda
+Rubí FS
+Sant Joan de Vilassar
+Sant Quirze Vallès FS
+[Tercera División - Grupo 2]
+Athletic Vilatorrada
+Atlètic La Seu d'Urgell FS
+Balaguer Comtat d'Urgell
+CE Barri Riera
+ENFAF
+Eixample Diferoptics
+Esparreguera CFS
+FS Castelldefels
+FS Montbui
+Frederic Mistral
+Futsal Lleida
+Guixes Fibra FS Solsona
+Salou FS
+Sant Sadurní
+Tecnovit Alforja
+Vilomara FS
+[Tercera División - Grupo 3]
+AD Obispo Perelló
+Aranjuez FS
+Arganda Futsal
+Atl. Trabenco Zarzaquemada
+CDE Andrés Segovia
+CDE Casco Antiguo
+Ciudad Villa de Vallecas
+Eurosisis
+FS Diagonal
+Futsala Villaverde
+La Villa Móstoles
+Pinar Alcorcón
+Rivas Futsal
+Simancas FS
+Sporting Las Águilas
+Sporting Morata
+[Tercera División - Grupo 4]
+AA Pilaristas Flex Futsal
+AD Collado-Villalba
+AD Escurialense
+Agustiniano
+CD El Valle B
+Ciudad de Torrejón B
+Dehesa Villalba
+Educa & Play
+FS Chamberí
+FS San Fernando
+Futsal Sanse
+Lope de Vega
+Parque Norte FS
+San Lorenzo Abantos
+Spínola Chamartín
+Torrejón Sala Five-Play
+[Tercera División - Grupo 5]
+Alto Aller FS
+Amigos Soto Barco
+Arenas de Manzaneda
+Avilés Sport
+Concejo Valdés FS
+Deportivo Laviana
+Gijón Playas
+Infiesto FS Futsal
+La Isla de Siero FS
+Lugones Rangers
+Rodiles FS
+Rompiente FS
+Salinas
+San Cucao FS
+Santa Cruz
+Txamón Oviedo
+[Tercera División - Grupo 6]
+AF Antxo
+Aguraingo Oriamendi
+Albardero Rivabellosa
+Aurrera de Vitoria FS
+Beti Araba D13 Futsal
+Donipari KE
+Eskoriatza
+Gernikako Lagunak
+Jarrilleros
+Kukuyaga
+Lauburu KE Ibarra B
+Mamarigako FS
+Oiartzun KE
+Santurtzi FS
+Tolosala AFKE
+UFS Usansolo
+[Tercera División - Grupo 7]
+AD San Juan FS B
+Aralar Mendi
+Ardoi FS
+BF Taldea
+CD Anaitasuna
+CD Xota FS
+Cintruénigo FS
+Gazte Berriak Ansoain
+Ibararte B FS
+Mendialdea KE
+SD Alsasua
+Universidad de Navarra FS
+[Tercera División - Grupo 8]
+AD FS Bueu
+Alto do Vento FS
+Cidade de Narón
+Concello de Begonte FS
+Gri Carballiño FS
+IES Coruxo
+Lugo Sala B
+Marín Futsal
+Os Meigallos FS
+Outeiro de Rei
+Pazos de Borbén FS
+Pecheches FS
+Poio FS
+Redondela FS
+Sala Ourense 2014
+Sport Sala Culleredo FS
+[Tercera División - Grupo 9]
+Arcos de la Llana FS
+CD Inter Sala
+CD Ponfesala
+CD Tres Columnas
+FS Cuéllar Cojalba Futsal
+FS Salamanca B
+FS Valverde
+La Bañeza FS
+Racing Cuéllar
+River Zamora FS B
+Tierra Castellana
+Trepalio León Sala
+Unión Arroyo FS
+Valladolid Sport Sala
+Villaquilambre FS
+Zarzuela del Pinar
+[Tercera División - Grupo 10]
+AFS Alcañiz
+Ainzón
+Boca Híjar
+Borja FS
+CD Muel FS
+CD Paniza FS
+Daroca
+El Burgo
+Exea
+FS Caspe
+La Unión Calatayud
+Mancomunidad Altiplano
+Pirineos Sagrado Corazón
+Utebo FS
+Wanapix Sala 10 B
+Zafán
+[Tercera División - Grupo 11]
+CFS Gotiagua
+Cruce de Arinaga
+Gran Canaria B
+Interisleta GC
+Los Alares FS
+MaspaSala
+Santidad Banot
+Tiñosa ADCR
+Tricán Lanzarote FS
+UD San Nicolás FS
+Valsefutsal
+[Tercera División - Grupo 12]
+AD Costa Tenerife
+Adeje 78
+Bohemios FS
+CD Tijartava Tazacorte
+CFS Costa Sur
+China Igueste FS
+FS La Victoria
+Las Cuevecitas B
+Matanza Tenerife B FS
+Maxola Laguna
+Mensajero FS
+Ronda Puerto Cruz
+Sala Gomera
+Sprinters FS
+UD Norte
+[Tercera División - Grupo 13]
+AD Albatros Yecla
+AD Alhama FS
+Águilas FC
+CD Archivel FS
+CD Campos
+CD El Palmar FS
+CFS Capuchinos
+Cieza FS
+El Niño de Mula
+El Puntarrón FS
+FS Librilla
+FS Sangonera La Verde
+Futsal Mazarrón
+PR7 Murcia FS
+Patrulla Águila San Javier
+Torre Pacheco FS
+[Tercera División - Grupo 14]
+Albereda de Castellón FS
+Alboraya FS
+Bisontes Castellón FS
+CD Corbera FS
+CD Santa Ana
+CFS Atl. Moncadense
+CFS Navarti
+CFS Riba-Roja
+Castillo de Requena
+L'Olleria Club d'Albaida
+Maristas Cullera
+Maristas Valencia
+Mislata FS
+Peñíscola FS B
+Puçol
+Segorbe
+Tavernes Blanques
+[Tercera División - Grupo 15]
+Busot
+CFS Horadada
+Calpe FS
+Castalla
+Club Cerramientos Abatibles
+Elche 2012
+FS Callosa
+L'Alfàs del Pi FS
+Novelda CF
+Nueva Elda
+Orihuela FS
+Petrer
+RC Dinamita-Albatera
+San Vicente-Hércules FS
+Serelles Alcoy
+[Tercera División - Grupo 16]
+CD Horche FS
+CD Toledo FS
+CFS Minaya
+Ciudad de Guadalajara
+Daimiel FS
+EMD Sacedón
+Euroarmavi Villacañas
+FS Menasalbas
+FS Olías del Rey
+FS Santa Cruz
+FS Vivocuenca
+Futsal Villarrobledo
+Infantes
+La Celestina
+UDAF Albacete
+Viña Albali Valdepeñas B
+[Tercera División - Grupo 17]
+Alcalá de Guadaira FS
+Apaga Y Vámonos
+CD Benalup FS
+CD Deporte y Ocio
+CD Olímpic de Triana FS
+CD Villalba FS
+Circ. Mercantil e Industria
+Cádiz Futsal
+Córdoba Patrimonio B
+Decorseneca CD
+Hamar CD
+Isleño
+La Palma FS
+Santaella 2010 FS
+UD Alchoyano FS
+UD Los Amigos
+[Tercera División - Grupo 18]
+AV El Torcal FS
+Albolote
+Algarinejo 2012 FS
+At. Torre del Mar FS
+Avanza Jaén FS B
+Boca Juniors FS Priego
+CD Vícar
+Chirivel FS
+Dama de Baza BM
+Futsal Archidona
+Gamarra FS
+Granada FS B
+Mancha Real FS
+Poli Ejido
+Torremolinos FS
+UD Coineña FS
+[Tercera División - Grupo 19]
+AE Manacor B
+Alaró FS
+Alcúdia Futsal
+CFS Joves d'Inca
+CFS Montesión
+CSE Juan de Ávila
+ETB Calvià
+Ibiza FS
+Inter Campos FS
+Muro FS
+Racing Andratx FS
+Sant Joan CE
+Son Ferrer Futsal
+Son Oliva FS
+Urbanitzacions Grupo Osa
+[Tercera División - Grupo 20]
+AD Baños Futsal
+AD Quel
+Aldea FS
+Camino Cienta
+Cosmos FS
+FS Albelda
+Graccurris
+Nalda
+Rapid de Murillo
+Sorzano
+Soto Sala
+Villa de Entrena
+Villa de Ribafrecha
+Villamediana
+Yagüe FS
+[Tercera División - Grupo 21]
+AD Muriedas-Urrutia
+AD San Miguel Cobo-Lely
+Aislamientos San Felices
+Castro Urdiales
+El Minchón
+FS Sámano
+Herrera Moderno
+La Folia
+Montecio FS
+[Tercera División - Grupo 23]
+AD Casar de Cáceres
+AD El Cruce Torrecillas FS
+AD Granja FS
+AD Madroñera
+Albroksa FS
+Arroyo FS
+Burguillos del Cerro
+CD Alfar Salvatierra
+Cáceres Universidad
+Ciudad Villanueva Fresno
+Ciudad de Almendralejo
+Colegio San José
+EF Jarandilla
+EF Tarayuela
+Jerez Futsal
+Navalmoral FS
+[Tercera División - Grupo 24]
+Atlético Melilla FS
+Boomerang
+Club Atlético Mediterráneo
+Hermandad Melillense
+Imperio Melilla FS
+Melistar Futsal B
+Nueva Era Melilla FS B
+"""
+
+# logos reales de los clubes (nombre exacto del club -> URL)
+DIV_LOGOS = {
+ 'Alzira FS': 'https://cdn.resfu.com/img_data/equipos/108903.png?size=120x&lossy=1',
+ 'Barça Atlétic': 'https://cdn.resfu.com/img_data/equipos/5172.png?size=120x&lossy=1',
+ 'Burela FS': 'https://cdn.resfu.com/img_data/equipos/3094.png?size=120x&lossy=1',
+ 'CD Avanza Jaén': 'https://cdn.resfu.com/img_data/equipos/153125.png?size=120x&lossy=1',
+ 'CD Leganés FS': 'https://cdn.resfu.com/img_data/equipos/5196.png?size=120x&lossy=1',
+ 'Ciudad de Móstoles FS': 'https://cdn.resfu.com/img_data/equipos/8038.png?size=120x&lossy=1',
+ 'ElPozo Ciudad de Murcia': 'https://cdn.resfu.com/img_data/equipos/3105.png?size=120x&lossy=1',
+ 'Entrerríos Zaragoza': 'https://cdn.resfu.com/img_data/equipos/8008.png?size=120x&lossy=1',
+ 'Gasifred Atlético': 'https://cdn.resfu.com/img_data/equipos/4160.png?size=120x&lossy=1',
+ 'Mataró Futsal': 'https://cdn.resfu.com/img_data/equipos/69596.png?size=120x&lossy=1',
+ 'Melistar Futsal': 'https://cdn.resfu.com/img_data/equipos/8369.png?size=120x&lossy=1',
+ 'Sala 5 Martorell': 'https://cdn.resfu.com/img_data/equipos/107592.png?size=120x&lossy=1',
+ 'Union África Ceutí': 'https://cdn.resfu.com/img_data/equipos/11126.png?size=120x&lossy=1',
+ 'Xerez Toyota Nimauto': 'https://cdn.resfu.com/img_data/equipos/41261.png?size=120x&lossy=1',
+ 'Zambu Pinatar': 'https://cdn.resfu.com/img_data/equipos/8222.png?size=120x&lossy=1',
+ 'C.F.S Ribera Navarra': 'https://cdn-clientes.besoccerapps.com/lnfs/shields_futsal/png/17.png?size=120',
+ 'River Zamora FS': 'https://cdn.resfu.com/img_data/equipos/142450.png?size=120x&lossy=1',
+ 'Jimbee Cartagena B': 'https://cdn.resfu.com/img_data/equipos/173103.png?size=120x&lossy=1',
+ '5 Coruña FS': 'https://cdn.resfu.com/img_data/equipos/142488.png?size=120x&lossy=1',
+ 'Albense': 'https://cdn.resfu.com/img_data/equipos/4187.png?size=120x&lossy=1',
+ 'Atlético Benavente FS': 'https://cdn.resfu.com/img_data/equipos/8172.png?size=120x&lossy=1',
+ 'CD Composala': 'https://cdn.resfu.com/img_data/equipos/173095.png?size=120x&lossy=1',
+ 'CD Lugo Sala': 'https://cdn.resfu.com/img_data/equipos/142489.png?size=120x&lossy=1',
+ 'CD Tierno Galván': 'https://cdn.resfu.com/img_data/equipos/54732.png?size=120x&lossy=1',
+ 'FS Salamanca': 'https://cdn.resfu.com/img_data/equipos/54731.png?size=120x&lossy=1',
+ 'Guardo': 'https://cdn.resfu.com/img_data/equipos/22237.png?size=120x&lossy=1',
+ 'Leis Pontevedra': 'https://cdn.resfu.com/img_data/equipos/8443.png?size=120x&lossy=1',
+ 'Noia Portus B': 'https://cdn.resfu.com/img_data/equipos/142504.png?size=120x&lossy=1',
+ 'O Esteo': 'https://cdn.resfu.com/img_data/equipos/8337.png?size=120x&lossy=1',
+ 'Racing de Mieres': 'https://cdn.resfu.com/img_data/equipos/58222.png?size=120x&lossy=1',
+ 'Ribeira de Piquín': 'https://cdn.resfu.com/img_data/equipos/8342.png?size=120x&lossy=1',
+ 'SD Xove': 'https://cdn.resfu.com/img_data/equipos/8344.png?size=120x&lossy=1',
+ 'Vilalba FS': 'https://cdn.resfu.com/img_data/equipos/69625.png?size=120x&lossy=1',
+ 'AD San Juan FS': 'https://cdn.resfu.com/img_data/equipos/112526.png?size=120x&lossy=1',
+ 'AD San Juan FS B': 'https://cdn.resfu.com/img_data/equipos/112526.png?size=120x&lossy=1',
+ 'Antiguoko KE': 'https://cdn.resfu.com/img_data/equipos/7662.png?size=120x&lossy=1',
+ 'CD Pinseque': 'https://cdn.resfu.com/img_data/equipos/8014.png?size=120x&lossy=1',
+ 'CD Tafa FS': 'https://cdn.resfu.com/img_data/equipos/8158.png?size=120x&lossy=1',
+ 'Coras FS': 'https://cdn.resfu.com/img_data/equipos/173096.png?size=120x&lossy=1',
+ 'EMD Cadrete Forjas Casado': 'https://cdn.resfu.com/img_data/equipos/108714.png?size=120x&lossy=1',
+ 'Entrerríos Automatización': 'https://cdn.resfu.com/img_data/equipos/30767.png?size=120x&lossy=1',
+ 'Ibararte FS': 'https://cdn.resfu.com/img_data/equipos/22239.png?size=120x&lossy=1',
+ 'Juv. del Círculo Católico': 'https://cdn.resfu.com/img_data/equipos/103873.png?size=120x&lossy=1',
+ 'Lauburu KE Ibarra': 'https://cdn.resfu.com/img_data/equipos/3185.png?size=120x&lossy=1',
+ 'Mondrate CD': 'https://cdn.resfu.com/img_data/equipos/143428.png?size=120x&lossy=1',
+ 'Otxartabe CD': 'https://cdn.resfu.com/img_data/equipos/112053.png?size=120x&lossy=1',
+ 'Rioja Sala': 'https://cdn.resfu.com/img_data/equipos/41239.png?size=120x&lossy=1',
+ 'Sala Quinto CD Futsal': 'https://cdn.resfu.com/img_data/equipos/8184.png?size=120x&lossy=1',
+ 'Tauste FS': 'https://cdn.resfu.com/img_data/equipos/8192.png?size=120x&lossy=1',
+ 'Zierbena CDF': 'https://cdn.resfu.com/img_data/equipos/8016.png?size=120x&lossy=1',
+ 'AE Les Corts FS': 'https://cdn.resfu.com/img_data/equipos/69615.png?size=120x&lossy=1',
+ 'CCR Castelldefels': 'https://cdn.resfu.com/img_data/equipos/30819.png?size=120x&lossy=1',
+ 'CFS Ibi': 'https://cdn.resfu.com/img_data/equipos/108209.png?size=120x&lossy=1',
+ 'Canet FS': 'https://cdn.resfu.com/img_data/equipos/3132.png?size=120x&lossy=1',
+ 'Club Manresa FS': 'https://cdn.resfu.com/img_data/equipos/8031.png?size=120x&lossy=1',
+ 'Colegio El Pilar Valencia': 'https://cdn.resfu.com/img_data/equipos/144063.png?size=120x&lossy=1',
+ 'Hospitalet Bellsport': 'https://cdn.resfu.com/img_data/equipos/3142.png?size=120x&lossy=1',
+ 'Industrias Santa Coloma B': 'https://cdn.resfu.com/img_data/equipos/112057.png?size=120x&lossy=1',
+ 'La Nucía': 'https://cdn.resfu.com/img_data/equipos/108866.png?size=120x&lossy=1',
+ 'Llevant de Manacor FS': 'https://cdn.resfu.com/img_data/equipos/173100.png?size=120x&lossy=1',
+ 'Natació Sabadell': 'https://cdn.resfu.com/img_data/equipos/69616.png?size=120x&lossy=1',
+ 'Palma Futsal B': 'https://cdn.resfu.com/img_data/equipos/164425.png?size=120x&lossy=1',
+ 'Picassent': 'https://cdn.resfu.com/img_data/equipos/52795.png?size=120x&lossy=1',
+ 'Ripollet': 'https://cdn.resfu.com/img_data/equipos/3128.png?size=120x&lossy=1',
+ 'Sant Joan Despí CFS': 'https://cdn.resfu.com/img_data/equipos/173101.png?size=120x&lossy=1',
+ 'Ye Faky': 'https://cdn.resfu.com/img_data/equipos/8259.png?size=120x&lossy=1',
+ 'AD Alcorcón FS': 'https://cdn.resfu.com/img_data/equipos/8095.png?size=120x&lossy=1',
+ 'Athletic Móstoles': 'https://cdn.resfu.com/img_data/equipos/142430.png?size=120x&lossy=1',
+ 'Bambatán Rena FS': 'https://cdn.resfu.com/img_data/equipos/144628.png?size=120x&lossy=1',
+ 'Bargas CD': 'https://cdn.resfu.com/img_data/equipos/30742.png?size=120x&lossy=1',
+ 'CD Albacete FS': 'https://cdn.resfu.com/img_data/equipos/108202.png?size=120x&lossy=1',
+ 'CD El Valle': 'https://cdn.resfu.com/img_data/equipos/112058.png?size=120x&lossy=1',
+ 'CD San Cristóbal Nuñez': 'https://cdn.resfu.com/img_data/equipos/151878.png?size=120x&lossy=1',
+ 'CDU Loeches FS': 'https://cdn.resfu.com/img_data/equipos/1577.png?size=120x&lossy=1',
+ 'Ciudad de Torrejón': 'https://cdn.resfu.com/img_data/equipos/142440.png?size=120x&lossy=1',
+ 'Cobisa FS': 'https://cdn.resfu.com/img_data/equipos/30617.png?size=120x&lossy=1',
+ 'FS El Álamo': 'https://cdn.resfu.com/img_data/equipos/8108.png?size=120x&lossy=1',
+ 'FS Talavera': 'https://cdn.resfu.com/img_data/equipos/11122.png?size=120x&lossy=1',
+ 'Grupo López Bolaños': 'https://cdn.resfu.com/img_data/equipos/30828.png?size=120x&lossy=1',
+ 'Inter JP Financial FS B': 'https://cdn.resfu.com/img_data/equipos/103891.png?size=120x&lossy=1',
+ 'Sierra San Vicente FS': 'https://cdn.resfu.com/img_data/equipos/97505.png?size=120x&lossy=1',
+ 'Unión Tres Cantos': 'https://cdn.resfu.com/img_data/equipos/3174.png?size=120x&lossy=1',
+ 'Atlético Mengíbar FS': 'https://cdn.resfu.com/img_data/equipos/22230.png?size=120x&lossy=1',
+ 'Blanca FS': 'https://cdn.resfu.com/img_data/equipos/8231.png?size=120x&lossy=1',
+ 'Bujalance FS': 'https://cdn.resfu.com/img_data/equipos/4159.png?size=120x&lossy=1',
+ 'CDB Salvatierra': 'https://cdn.resfu.com/img_data/equipos/173104.png?size=120x&lossy=1',
+ 'CFS Pinatar B': 'https://cdn.resfu.com/img_data/equipos/112063.png?size=120x&lossy=1',
+ 'Crevillent FS': 'https://cdn.resfu.com/img_data/equipos/173105.png?size=120x&lossy=1',
+ 'Dos Hermanas FS': 'https://cdn.resfu.com/img_data/equipos/41346.png?size=120x&lossy=1',
+ 'Granada FS': 'https://cdn.resfu.com/img_data/equipos/139554.png?size=120x&lossy=1',
+ 'Imperio Los Rosales FS': 'https://cdn.resfu.com/img_data/equipos/168150.png?size=120x&lossy=1',
+ 'Jumilla FS': 'https://cdn.resfu.com/img_data/equipos/3112.png?size=120x&lossy=1',
+ 'Malacitano Futsal': 'https://cdn.resfu.com/img_data/equipos/153127.png?size=120x&lossy=1',
+ 'Moral FS': 'https://cdn.resfu.com/img_data/equipos/139135.png?size=120x&lossy=1',
+ 'Nueva Era Melilla FS': 'https://cdn.resfu.com/img_data/equipos/145099.png?size=120x&lossy=1',
+ 'Sporting FS Almería': 'https://cdn.resfu.com/img_data/equipos/108909.png?size=120x&lossy=1',
+ 'Virgili de Cádiz': 'https://cdn.resfu.com/img_data/equipos/69690.png?size=120x&lossy=1',
+ 'AD Duggi Futsal': 'https://cdn.resfu.com/img_data/equipos/8058.png?size=120x&lossy=1',
+ 'Aguas de Teror': 'https://cdn.resfu.com/img_data/equipos/5421.png?size=120x&lossy=1',
+ 'Agüimes': 'https://cdn.resfu.com/img_data/equipos/3206.png?size=120x&lossy=1',
+ 'Basilea FS': 'https://cdn.resfu.com/img_data/equipos/153431.png?size=120x&lossy=1',
+ 'CD Salesianos Tenerife': 'https://cdn.resfu.com/img_data/equipos/111245.png?size=120x&lossy=1',
+ 'CFS Chinguaro': 'https://cdn.resfu.com/img_data/equipos/30966.png?size=120x&lossy=1',
+ 'Cisneros': 'https://cdn.resfu.com/img_data/equipos/145286.png?size=120x&lossy=1',
+ 'FS Bugedo': 'https://cdn.resfu.com/img_data/equipos/121825.png?size=120x&lossy=1',
+ 'Gran Canaria FS': 'https://cdn.resfu.com/img_data/equipos/22224.png?size=120x&lossy=1',
+ 'Juv. Los Pinos': 'https://cdn.resfu.com/img_data/equipos/142525.png?size=120x&lossy=1',
+ 'La Salle San Ildefonso': 'https://cdn.resfu.com/img_data/equipos/164449.png?size=120x&lossy=1',
+ 'Las Cuevecitas': 'https://cdn.resfu.com/img_data/equipos/8055.png?size=120x&lossy=1',
+ 'Malta 97': 'https://cdn.resfu.com/img_data/equipos/4251.png?size=120x&lossy=1',
+ 'Matanza Tenerife FS': 'https://cdn.resfu.com/img_data/equipos/8212.png?size=120x&lossy=1',
+ 'Tenerife Iberia Toscal': 'https://cdn.resfu.com/img_data/equipos/89603.png?size=120x&lossy=1',
+ 'Arrels AE FS': 'https://cdn.resfu.com/img_data/equipos/69606.png?size=120x&lossy=1',
+ 'CEFS Manlleu': 'https://cdn.resfu.com/img_data/equipos/92052.png?size=120x&lossy=1',
+ 'CEFS Prosperitat': 'https://cdn.resfu.com/img_data/equipos/106329.png?size=120x&lossy=1',
+ 'CFS Arenys de Munt': 'https://cdn.resfu.com/img_data/equipos/8063.png?size=120x&lossy=1',
+ 'CFS La Unión Futsal': 'https://cdn.resfu.com/img_data/equipos/8246.png?size=120x&lossy=1',
+ 'CN Caldes FS': 'https://cdn.resfu.com/img_data/equipos/69788.png?size=120x&lossy=1',
+ 'Castellar FS': 'https://cdn.resfu.com/img_data/equipos/152574.png?size=120x&lossy=1',
+ 'EFS Palafolls': 'https://cdn.resfu.com/img_data/equipos/107222.png?size=120x&lossy=1',
+ 'Escola Pia Sabadell': 'https://cdn.resfu.com/img_data/equipos/103881.png?size=120x&lossy=1',
+ 'Mataró B': 'https://cdn.resfu.com/img_data/equipos/41146.png?size=120x&lossy=1',
+ 'Montsant FS': 'https://cdn.resfu.com/img_data/equipos/69597.png?size=120x&lossy=1',
+ 'Olímpic Floresta FS': 'https://cdn.resfu.com/img_data/equipos/173221.png?size=120x&lossy=1',
+ 'Racing Pineda': 'https://cdn.resfu.com/img_data/equipos/30784.png?size=120x&lossy=1',
+ 'Rubí FS': 'https://cdn.resfu.com/img_data/equipos/8376.png?size=120x&lossy=1',
+ 'Sant Joan de Vilassar': 'https://cdn.resfu.com/img_data/equipos/107584.png?size=120x&lossy=1',
+ 'Athletic Vilatorrada': 'https://cdn.resfu.com/img_data/equipos/41096.png?size=120x&lossy=1',
+ 'Atlètic La Seu d\'Urgell FS': 'https://cdn.resfu.com/img_data/equipos/173227.png?size=120x&lossy=1',
+ 'CE Barri Riera': 'https://cdn.resfu.com/img_data/equipos/173224.png?size=120x&lossy=1',
+ 'ENFAF': 'https://cdn.resfu.com/img_data/equipos/99535.png?size=120x&lossy=1',
+ 'Eixample Diferoptics': 'https://cdn.resfu.com/img_data/equipos/41029.png?size=120x&lossy=1',
+ 'Esparreguera CFS': 'https://cdn.resfu.com/img_data/equipos/8082.png?size=120x&lossy=1',
+ 'Atlètic La Seu d\'Urgell FS': 'https://cdn.resfu.com/img_data/equipos/173227.png?size=120x&lossy=1',
+ 'FS Castelldefels': 'https://cdn.resfu.com/img_data/equipos/173226.png?size=120x&lossy=1',
+ 'FS Montbui': 'https://cdn.resfu.com/img_data/equipos/173225.png?size=120x&lossy=1',
+ 'Frederic Mistral': 'https://cdn.resfu.com/img_data/equipos/21999.png?size=120x&lossy=1',
+ 'Futsal Lleida': 'https://cdn.resfu.com/img_data/equipos/107589.png?size=120x&lossy=1',
+ 'Guixes Fibra FS Solsona': 'https://cdn.resfu.com/img_data/equipos/139147.png?size=120x&lossy=1',
+ 'Salou FS': 'https://cdn.resfu.com/img_data/equipos/8028.png?size=120x&lossy=1',
+ 'Sant Sadurní': 'https://cdn.resfu.com/img_data/equipos/74935.png?size=120x&lossy=1',
+ 'Tecnovit Alforja': 'https://cdn.resfu.com/img_data/equipos/22013.png?size=120x&lossy=1',
+ 'Vilomara FS': 'https://cdn.resfu.com/img_data/equipos/41205.png?size=120x&lossy=1',
+ 'AD Obispo Perelló': 'https://cdn.resfu.com/img_data/equipos/139226.png?size=120x&lossy=1',
+ 'Aranjuez FS': 'https://cdn.resfu.com/img_data/equipos/172704.png?size=120x&lossy=1',
+ 'Arganda Futsal': 'https://cdn.resfu.com/img_data/equipos/172699.png?size=120x&lossy=1',
+ 'Atl. Trabenco Zarzaquemada': 'https://cdn.resfu.com/img_data/equipos/172700.png?size=120x&lossy=1',
+ 'CDE Andrés Segovia': 'https://cdn.resfu.com/img_data/equipos/172698.png?size=120x&lossy=1',
+ 'CDE Casco Antiguo': 'https://cdn.resfu.com/img_data/equipos/8113.png?size=120x&lossy=1',
+ 'Ciudad Villa de Vallecas': 'https://cdn.resfu.com/img_data/equipos/142443.png?size=120x&lossy=1',
+ 'Eurosisis': 'https://cdn.resfu.com/img_data/equipos/172709.png?size=120x&lossy=1',
+ 'FS Diagonal': 'https://cdn.resfu.com/img_data/equipos/143458.png?size=120x&lossy=1',
+ 'Futsala Villaverde': 'https://cdn.resfu.com/img_data/equipos/142431.png?size=120x&lossy=1',
+ 'La Villa Móstoles': 'https://cdn.resfu.com/img_data/equipos/172705.png?size=120x&lossy=1',
+ 'Pinar Alcorcón': 'https://cdn.resfu.com/img_data/equipos/172701.png?size=120x&lossy=1',
+ 'Rivas Futsal': 'https://cdn.resfu.com/img_data/equipos/8099.png?size=120x&lossy=1',
+ 'Simancas FS': 'https://cdn.resfu.com/img_data/equipos/3173.png?size=120x&lossy=1',
+ 'Sporting Las Águilas': 'https://cdn.resfu.com/img_data/equipos/172707.png?size=120x&lossy=1',
+ 'Sporting Morata': 'https://cdn.resfu.com/img_data/equipos/172702.png?size=120x&lossy=1',
+ 'AA Pilaristas Flex Futsal': 'https://cdn.resfu.com/img_data/equipos/8045.png?size=120x&lossy=1',
+ 'AD Collado-Villalba': 'https://cdn.resfu.com/img_data/equipos/173002.png?size=120x&lossy=1',
+ 'AD Escurialense': 'https://cdn.resfu.com/img_data/equipos/8110.png?size=120x&lossy=1',
+ 'Agustiniano': 'https://cdn.resfu.com/img_data/equipos/152500.png?size=120x&lossy=1',
+ 'CD El Valle B': 'https://cdn.resfu.com/img_data/equipos/173001.png?size=120x&lossy=1',
+ 'Ciudad de Torrejón B': 'https://cdn.resfu.com/img_data/equipos/173005.png?size=120x&lossy=1',
+ 'Educa & Play': 'https://cdn.resfu.com/img_data/equipos/173003.png?size=120x&lossy=1',
+ 'FS Chamberí': 'https://cdn.resfu.com/img_data/equipos/173000.png?size=120x&lossy=1',
+ 'FS San Fernando': 'https://cdn.resfu.com/img_data/equipos/173004.png?size=120x&lossy=1',
+ 'Futsal Sanse': 'https://cdn.resfu.com/img_data/equipos/164924.png?size=120x&lossy=1',
+ 'Lope de Vega': 'https://cdn.resfu.com/img_data/equipos/142445.png?size=120x&lossy=1',
+ 'Parque Norte FS': 'https://cdn.resfu.com/img_data/equipos/172999.png?size=120x&lossy=1',
+ 'San Lorenzo Abantos': 'https://cdn.resfu.com/img_data/equipos/152501.png?size=120x&lossy=1',
+ 'Spínola Chamartín': 'https://cdn.resfu.com/img_data/equipos/142441.png?size=120x&lossy=1',
+ 'Torrejón Sala Five-Play': 'https://cdn.resfu.com/img_data/equipos/22227.png?size=120x&lossy=1',
+ 'Alto Aller FS': 'https://cdn.resfu.com/img_data/equipos/173206.png?size=120x&lossy=1',
+ 'Amigos Soto Barco': 'https://cdn.resfu.com/img_data/equipos/58190.png?size=120x&lossy=1',
+ 'Arenas de Manzaneda': 'https://cdn.resfu.com/img_data/equipos/69925.png?size=120x&lossy=1',
+ 'Avilés Sport': 'https://cdn.resfu.com/img_data/equipos/58194.png?size=120x&lossy=1',
+ 'Concejo Valdés FS': 'https://cdn.resfu.com/img_data/equipos/58234.png?size=120x&lossy=1',
+ 'Deportivo Laviana': 'https://cdn.resfu.com/img_data/equipos/58214.png?size=120x&lossy=1',
+ 'Gijón Playas': 'https://cdn.resfu.com/img_data/equipos/58198.png?size=120x&lossy=1',
+ 'Infiesto FS Futsal': 'https://cdn.resfu.com/img_data/equipos/8136.png?size=120x&lossy=1',
+ 'La Isla de Siero FS': 'https://cdn.resfu.com/img_data/equipos/58237.png?size=120x&lossy=1',
+ 'Lugones Rangers': 'https://cdn.resfu.com/img_data/equipos/58266.png?size=120x&lossy=1',
+ 'Rodiles FS': 'https://cdn.resfu.com/img_data/equipos/153255.png?size=120x&lossy=1',
+ 'Rompiente FS': 'https://cdn.resfu.com/img_data/equipos/58204.png?size=120x&lossy=1',
+ 'Salinas': 'https://cdn.resfu.com/img_data/equipos/58294.png?size=120x&lossy=1',
+ 'San Cucao FS': 'https://cdn.resfu.com/img_data/equipos/138575.png?size=120x&lossy=1',
+ 'Santa Cruz': 'https://cdn.resfu.com/img_data/equipos/173213.png?size=120x&lossy=1',
+ 'Txamón Oviedo': 'https://cdn.resfu.com/img_data/equipos/58210.png?size=120x&lossy=1',
+ 'AF Antxo': 'https://cdn.resfu.com/img_data/equipos/140993.png?size=120x&lossy=1',
+ 'Aguraingo Oriamendi': 'https://cdn.resfu.com/img_data/equipos/172597.png?size=120x&lossy=1',
+ 'Atlètic La Seu d\'Urgell FS': 'https://cdn.resfu.com/img_data/equipos/173227.png?size=120x&lossy=1',
+ 'Balaguer Comtat d\'Urgell': 'https://cdn.resfu.com/img_data/equipos/41107.png?size=120x&lossy=1',
+ 'Albardero Rivabellosa': 'https://cdn.resfu.com/img_data/equipos/172602.png?size=120x&lossy=1',
+ 'Aurrera de Vitoria FS': 'https://cdn.resfu.com/img_data/equipos/22240.png?size=120x&lossy=1',
+ 'Beti Araba D13 Futsal': 'https://cdn.resfu.com/img_data/equipos/172596.png?size=120x&lossy=1',
+ 'Donipari KE': 'https://cdn.resfu.com/img_data/equipos/172599.png?size=120x&lossy=1',
+ 'Eskoriatza': 'https://cdn.resfu.com/img_data/equipos/139150.png?size=120x&lossy=1',
+ 'Gernikako Lagunak': 'https://cdn.resfu.com/img_data/equipos/143430.png?size=120x&lossy=1',
+ 'Jarrilleros': 'https://cdn.resfu.com/img_data/equipos/143429.png?size=120x&lossy=1',
+ 'Kukuyaga': 'https://cdn.resfu.com/img_data/equipos/121539.png?size=120x&lossy=1',
+ 'Mamarigako FS': 'https://cdn.resfu.com/img_data/equipos/172600.png?size=120x&lossy=1',
+ 'Oiartzun KE': 'https://cdn.resfu.com/img_data/equipos/172601.png?size=120x&lossy=1',
+ 'Santurtzi FS': 'https://cdn.resfu.com/img_data/equipos/8145.png?size=120x&lossy=1',
+ 'Tolosala AFKE': 'https://cdn.resfu.com/img_data/equipos/140995.png?size=120x&lossy=1',
+ 'UFS Usansolo': 'https://cdn.resfu.com/img_data/equipos/172598.png?size=120x&lossy=1',
+ 'Aralar Mendi': 'https://cdn.resfu.com/img_data/equipos/142428.png?size=120x&lossy=1',
+ 'Ardoi FS': 'https://cdn.resfu.com/img_data/equipos/173646.png?size=120x&lossy=1',
+ 'BF Taldea': 'https://cdn.resfu.com/img_data/equipos/173643.png?size=120x&lossy=1',
+ 'CD Anaitasuna': 'https://cdn.resfu.com/img_data/equipos/142426.png?size=120x&lossy=1',
+ 'Cintruénigo FS': 'https://cdn.resfu.com/img_data/equipos/142424.png?size=120x&lossy=1',
+ 'Gazte Berriak Ansoain': 'https://cdn.resfu.com/img_data/equipos/8161.png?size=120x&lossy=1',
+ 'Ibararte B FS': 'https://cdn.resfu.com/img_data/equipos/142427.png?size=120x&lossy=1',
+ 'Mendialdea KE': 'https://cdn.resfu.com/img_data/equipos/173644.png?size=120x&lossy=1',
+ 'SD Alsasua': 'https://cdn.resfu.com/img_data/equipos/173645.png?size=120x&lossy=1',
+ 'Universidad de Navarra FS': 'https://cdn.resfu.com/img_data/equipos/8160.png?size=120x&lossy=1',
+ 'AD FS Bueu': 'https://cdn.resfu.com/img_data/equipos/8397.png?size=120x&lossy=1',
+ 'Alto do Vento FS': 'https://cdn.resfu.com/img_data/equipos/173212.png?size=120x&lossy=1',
+ 'Cidade de Narón': 'https://cdn.resfu.com/img_data/equipos/7981.png?size=120x&lossy=1',
+ 'Concello de Begonte FS': 'https://cdn.resfu.com/img_data/equipos/142490.png?size=120x&lossy=1',
+ 'Gri Carballiño FS': 'https://cdn.resfu.com/img_data/equipos/108235.png?size=120x&lossy=1',
+ 'IES Coruxo': 'https://cdn.resfu.com/img_data/equipos/142500.png?size=120x&lossy=1',
+ 'Lugo Sala B': 'https://cdn.resfu.com/img_data/equipos/173210.png?size=120x&lossy=1',
+ 'Marín Futsal': 'https://cdn.resfu.com/img_data/equipos/173207.png?size=120x&lossy=1',
+ 'Os Meigallos FS': 'https://cdn.resfu.com/img_data/equipos/173211.png?size=120x&lossy=1',
+ 'Outeiro de Rei': 'https://cdn.resfu.com/img_data/equipos/142492.png?size=120x&lossy=1',
+ 'Pazos de Borbén FS': 'https://cdn.resfu.com/img_data/equipos/8396.png?size=120x&lossy=1',
+ 'Pecheches FS': 'https://cdn.resfu.com/img_data/equipos/173209.png?size=120x&lossy=1',
+ 'Poio FS': 'https://cdn.resfu.com/img_data/equipos/173208.png?size=120x&lossy=1',
+ 'Redondela FS': 'https://cdn.resfu.com/img_data/equipos/153259.png?size=120x&lossy=1',
+ 'Sala Ourense 2014': 'https://cdn.resfu.com/img_data/equipos/66496.png?size=120x&lossy=1',
+ 'Sport Sala Culleredo FS': 'https://cdn.resfu.com/img_data/equipos/108229.png?size=120x&lossy=1',
+ 'Arcos de la Llana FS': 'https://cdn.resfu.com/img_data/equipos/168202.png?size=120x&lossy=1',
+ 'CD Inter Sala': 'https://cdn.resfu.com/img_data/equipos/172603.png?size=120x&lossy=1',
+ 'CD Ponfesala': 'https://cdn.resfu.com/img_data/equipos/172604.png?size=120x&lossy=1',
+ 'CD Tres Columnas': 'https://cdn.resfu.com/img_data/equipos/8177.png?size=120x&lossy=1',
+ 'FS Cuéllar Cojalba Futsal': 'https://cdn.resfu.com/img_data/equipos/8179.png?size=120x&lossy=1',
+ 'FS Salamanca B': 'https://cdn.resfu.com/img_data/equipos/151879.png?size=120x&lossy=1',
+ 'FS Valverde': 'https://cdn.resfu.com/img_data/equipos/172606.png?size=120x&lossy=1',
+ 'Racing Cuéllar': 'https://cdn.resfu.com/img_data/equipos/55213.png?size=120x&lossy=1',
+ 'River Zamora FS B': 'https://cdn.resfu.com/img_data/equipos/172605.png?size=120x&lossy=1',
+ 'Tierra Castellana': 'https://cdn.resfu.com/img_data/equipos/108885.png?size=120x&lossy=1',
+ 'Trepalio León Sala': 'https://cdn.resfu.com/img_data/equipos/172607.png?size=120x&lossy=1',
+ 'Unión Arroyo FS': 'https://cdn.resfu.com/img_data/equipos/8178.png?size=120x&lossy=1',
+ 'Valladolid Sport Sala': 'https://cdn.resfu.com/img_data/equipos/172609.png?size=120x&lossy=1',
+ 'Villaquilambre FS': 'https://cdn.resfu.com/img_data/equipos/172608.png?size=120x&lossy=1',
+ 'Zarzuela del Pinar': 'https://cdn.resfu.com/img_data/equipos/55204.png?size=120x&lossy=1',
+ 'AFS Alcañiz': 'https://cdn.resfu.com/img_data/equipos/173253.png?size=120x&lossy=1',
+ 'Ainzón': 'https://cdn.resfu.com/img_data/equipos/29579.png?size=120x&lossy=1',
+ 'Boca Híjar': 'https://cdn.resfu.com/img_data/equipos/97501.png?size=120x&lossy=1',
+ 'Borja FS': 'https://cdn.resfu.com/img_data/equipos/139139.png?size=120x&lossy=1',
+ 'CD Muel FS': 'https://cdn.resfu.com/img_data/equipos/173254.png?size=120x&lossy=1',
+ 'CD Paniza FS': 'https://cdn.resfu.com/img_data/equipos/153260.png?size=120x&lossy=1',
+ 'Daroca': 'https://cdn.resfu.com/img_data/equipos/40926.png?size=120x&lossy=1',
+ 'El Burgo': 'https://cdn.resfu.com/img_data/equipos/40944.png?size=120x&lossy=1',
+ 'Exea': 'https://cdn.resfu.com/img_data/equipos/69644.png?size=120x&lossy=1',
+ 'FS Caspe': 'https://cdn.resfu.com/img_data/equipos/69643.png?size=120x&lossy=1',
+ 'La Unión Calatayud': 'https://cdn.resfu.com/img_data/equipos/30772.png?size=120x&lossy=1',
+ 'Mancomunidad Altiplano': 'https://cdn.resfu.com/img_data/equipos/139136.png?size=120x&lossy=1',
+ 'Pirineos Sagrado Corazón': 'https://cdn.resfu.com/img_data/equipos/97528.png?size=120x&lossy=1',
+ 'Utebo FS': 'https://cdn.resfu.com/img_data/equipos/139138.png?size=120x&lossy=1',
+ 'Wanapix Sala 10 B': 'https://cdn.resfu.com/img_data/equipos/173252.png?size=120x&lossy=1',
+ 'Zafán': 'https://cdn.resfu.com/img_data/equipos/40966.png?size=120x&lossy=1',
+ 'CFS Gotiagua': 'https://cdn.resfu.com/img_data/equipos/8201.png?size=120x&lossy=1',
+ 'Cruce de Arinaga': 'https://cdn.resfu.com/img_data/equipos/22249.png?size=120x&lossy=1',
+ 'Gran Canaria B': 'https://cdn.resfu.com/img_data/equipos/144591.png?size=120x&lossy=1',
+ 'Interisleta GC': 'https://cdn.resfu.com/img_data/equipos/173432.png?size=120x&lossy=1',
+ 'Los Alares FS': 'https://cdn.resfu.com/img_data/equipos/173431.png?size=120x&lossy=1',
+ 'MaspaSala': 'https://cdn.resfu.com/img_data/equipos/142516.png?size=120x&lossy=1',
+ 'Santidad Banot': 'https://cdn.resfu.com/img_data/equipos/142522.png?size=120x&lossy=1',
+ 'Tiñosa ADCR': 'https://cdn.resfu.com/img_data/equipos/138581.png?size=120x&lossy=1',
+ 'UD San Nicolás FS': 'https://cdn.resfu.com/img_data/equipos/173430.png?size=120x&lossy=1',
+ 'Valsefutsal': 'https://cdn.resfu.com/img_data/equipos/142517.png?size=120x&lossy=1',
+ 'AD Costa Tenerife': 'https://cdn.resfu.com/img_data/equipos/173729.png?size=120x&lossy=1',
+ 'Adeje 78': 'https://cdn.resfu.com/img_data/equipos/26929.png?size=120x&lossy=1',
+ 'Bohemios FS': 'https://cdn.resfu.com/img_data/equipos/8219.png?size=120x&lossy=1',
+ 'CD Tijartava Tazacorte': 'https://cdn.resfu.com/img_data/equipos/173732.png?size=120x&lossy=1',
+ 'CFS Costa Sur': 'https://cdn.resfu.com/img_data/equipos/8215.png?size=120x&lossy=1',
+ 'China Igueste FS': 'https://cdn.resfu.com/img_data/equipos/22245.png?size=120x&lossy=1',
+ 'FS La Victoria': 'https://cdn.resfu.com/img_data/equipos/27469.png?size=120x&lossy=1',
+ 'Las Cuevecitas B': 'https://cdn.resfu.com/img_data/equipos/173728.png?size=120x&lossy=1',
+ 'Matanza Tenerife B FS': 'https://cdn.resfu.com/img_data/equipos/173735.png?size=120x&lossy=1',
+ 'Maxola Laguna': 'https://cdn.resfu.com/img_data/equipos/173734.png?size=120x&lossy=1',
+ 'Mensajero FS': 'https://cdn.resfu.com/img_data/equipos/173733.png?size=120x&lossy=1',
+ 'Sala Gomera': 'https://cdn.resfu.com/img_data/equipos/173730.png?size=120x&lossy=1',
+ 'Sprinters FS': 'https://cdn.resfu.com/img_data/equipos/173731.png?size=120x&lossy=1',
+ 'UD Norte': 'https://cdn.resfu.com/img_data/equipos/173727.png?size=120x&lossy=1',
+ 'AD Albatros Yecla': 'https://cdn.resfu.com/img_data/equipos/8225.png?size=120x&lossy=1',
+ 'AD Alhama FS': 'https://cdn.resfu.com/img_data/equipos/108710.png?size=120x&lossy=1',
+ 'Águilas FC': 'https://cdn.resfu.com/img_data/equipos/144058.png?size=120x&lossy=1',
+ 'CD Archivel FS': 'https://cdn.resfu.com/img_data/equipos/172949.png?size=120x&lossy=1',
+ 'CD Campos': 'https://cdn.resfu.com/img_data/equipos/144059.png?size=120x&lossy=1',
+ 'CD El Palmar FS': 'https://cdn.resfu.com/img_data/equipos/8232.png?size=120x&lossy=1',
+ 'CFS Capuchinos': 'https://cdn.resfu.com/img_data/equipos/5218.png?size=120x&lossy=1',
+ 'Cieza FS': 'https://cdn.resfu.com/img_data/equipos/108222.png?size=120x&lossy=1',
+ 'El Niño de Mula': 'https://cdn.resfu.com/img_data/equipos/153263.png?size=120x&lossy=1',
+ 'El Puntarrón FS': 'https://cdn.resfu.com/img_data/equipos/112064.png?size=120x&lossy=1',
+ 'FS Librilla': 'https://cdn.resfu.com/img_data/equipos/8223.png?size=120x&lossy=1',
+ 'FS Sangonera La Verde': 'https://cdn.resfu.com/img_data/equipos/153261.png?size=120x&lossy=1',
+ 'Futsal Mazarrón': 'https://cdn.resfu.com/img_data/equipos/172948.png?size=120x&lossy=1',
+ 'PR7 Murcia FS': 'https://cdn.resfu.com/img_data/equipos/172952.png?size=120x&lossy=1',
+ 'Patrulla Águila San Javier': 'https://cdn.resfu.com/img_data/equipos/144060.png?size=120x&lossy=1',
+ 'Torre Pacheco FS': 'https://cdn.resfu.com/img_data/equipos/97514.png?size=120x&lossy=1',
+ 'Albereda de Castellón FS': 'https://cdn.resfu.com/img_data/equipos/173288.png?size=120x&lossy=1',
+ 'Alboraya FS': 'https://cdn.resfu.com/img_data/equipos/8243.png?size=120x&lossy=1',
+ 'Bisontes Castellón FS': 'https://cdn.resfu.com/img_data/equipos/96993.png?size=120x&lossy=1',
+ 'CD Corbera FS': 'https://cdn.resfu.com/img_data/equipos/173289.png?size=120x&lossy=1',
+ 'CD Santa Ana': 'https://cdn.resfu.com/img_data/equipos/118896.png?size=120x&lossy=1',
+ 'CFS Atl. Moncadense': 'https://cdn.resfu.com/img_data/equipos/173286.png?size=120x&lossy=1',
+ 'CFS Navarti': 'https://cdn.resfu.com/img_data/equipos/83500.png?size=120x&lossy=1',
+ 'CFS Riba-Roja': 'https://cdn.resfu.com/img_data/equipos/69949.png?size=120x&lossy=1',
+ 'Castillo de Requena': 'https://cdn.resfu.com/img_data/equipos/116276.png?size=120x&lossy=1',
+ 'Maristas Cullera': 'https://cdn.resfu.com/img_data/equipos/69965.png?size=120x&lossy=1',
+ 'Maristas Valencia': 'https://cdn.resfu.com/img_data/equipos/69653.png?size=120x&lossy=1',
+ 'Mislata FS': 'https://cdn.resfu.com/img_data/equipos/8242.png?size=120x&lossy=1',
+ 'Peñíscola FS B': 'https://cdn.resfu.com/img_data/equipos/173287.png?size=120x&lossy=1',
+ 'Puçol': 'https://cdn.resfu.com/img_data/equipos/52814.png?size=120x&lossy=1',
+ 'Segorbe': 'https://cdn.resfu.com/img_data/equipos/103876.png?size=120x&lossy=1',
+ 'Tavernes Blanques': 'https://cdn.resfu.com/img_data/equipos/69964.png?size=120x&lossy=1',
+ 'Busot': 'https://cdn.resfu.com/img_data/equipos/52853.png?size=120x&lossy=1',
+ 'CFS Horadada': 'https://cdn.resfu.com/img_data/equipos/69663.png?size=120x&lossy=1',
+ 'Calpe FS': 'https://cdn.resfu.com/img_data/equipos/69666.png?size=120x&lossy=1',
+ 'Castalla': 'https://cdn.resfu.com/img_data/equipos/52821.png?size=120x&lossy=1',
+ 'Club Cerramientos Abatibles': 'https://cdn.resfu.com/img_data/equipos/173290.png?size=120x&lossy=1',
+ 'Elche 2012': 'https://cdn.resfu.com/img_data/equipos/173292.png?size=120x&lossy=1',
+ 'FS Callosa': 'https://cdn.resfu.com/img_data/equipos/8250.png?size=120x&lossy=1',
+ 'L\'Alfàs del Pi FS': 'https://cdn.resfu.com/img_data/equipos/8253.png?size=120x&lossy=1',
+ 'Novelda CF': 'https://cdn.resfu.com/img_data/equipos/173293.png?size=120x&lossy=1',
+ 'Nueva Elda': 'https://cdn.resfu.com/img_data/equipos/69665.png?size=120x&lossy=1',
+ 'Orihuela FS': 'https://cdn.resfu.com/img_data/equipos/173291.png?size=120x&lossy=1',
+ 'Petrer': 'https://cdn.resfu.com/img_data/equipos/52852.png?size=120x&lossy=1',
+ 'RC Dinamita-Albatera': 'https://cdn.resfu.com/img_data/equipos/69662.png?size=120x&lossy=1',
+ 'San Vicente-Hércules FS': 'https://cdn.resfu.com/img_data/equipos/52826.png?size=120x&lossy=1',
+ 'Serelles Alcoy': 'https://cdn.resfu.com/img_data/equipos/69664.png?size=120x&lossy=1',
+ 'CD Horche FS': 'https://cdn.resfu.com/img_data/equipos/173215.png?size=120x&lossy=1',
+ 'CD Toledo FS': 'https://cdn.resfu.com/img_data/equipos/173219.png?size=120x&lossy=1',
+ 'CFS Minaya': 'https://cdn.resfu.com/img_data/equipos/30738.png?size=120x&lossy=1',
+ 'Ciudad de Guadalajara': 'https://cdn.resfu.com/img_data/equipos/103874.png?size=120x&lossy=1',
+ 'Daimiel FS': 'https://cdn.resfu.com/img_data/equipos/173214.png?size=120x&lossy=1',
+ 'EMD Sacedón': 'https://cdn.resfu.com/img_data/equipos/69678.png?size=120x&lossy=1',
+ 'Euroarmavi Villacañas': 'https://cdn.resfu.com/img_data/equipos/30631.png?size=120x&lossy=1',
+ 'FS Menasalbas': 'https://cdn.resfu.com/img_data/equipos/3161.png?size=120x&lossy=1',
+ 'FS Olías del Rey': 'https://cdn.resfu.com/img_data/equipos/108208.png?size=120x&lossy=1',
+ 'FS Santa Cruz': 'https://cdn.resfu.com/img_data/equipos/173213.png?size=120x&lossy=1',
+ 'FS Vivocuenca': 'https://cdn.resfu.com/img_data/equipos/139130.png?size=120x&lossy=1',
+ 'Futsal Villarrobledo': 'https://cdn.resfu.com/img_data/equipos/69872.png?size=120x&lossy=1',
+ 'Infantes': 'https://cdn.resfu.com/img_data/equipos/69672.png?size=120x&lossy=1',
+ 'La Celestina': 'https://cdn.resfu.com/img_data/equipos/30618.png?size=120x&lossy=1',
+ 'UDAF Albacete': 'https://cdn.resfu.com/img_data/equipos/139131.png?size=120x&lossy=1',
+ 'Viña Albali Valdepeñas B': 'https://cdn.resfu.com/img_data/equipos/139133.png?size=120x&lossy=1',
+ 'Alcalá de Guadaira FS': 'https://cdn.resfu.com/img_data/equipos/4239.png?size=120x&lossy=1',
+ 'Apaga Y Vámonos': 'https://cdn.resfu.com/img_data/equipos/41311.png?size=120x&lossy=1',
+ 'CD Benalup FS': 'https://cdn.resfu.com/img_data/equipos/77574.png?size=120x&lossy=1',
+ 'CD Deporte y Ocio': 'https://cdn.resfu.com/img_data/equipos/144584.png?size=120x&lossy=1',
+ 'CD Villalba FS': 'https://cdn.resfu.com/img_data/equipos/8281.png?size=120x&lossy=1',
+ 'Circ. Mercantil e Industria': 'https://cdn.resfu.com/img_data/equipos/41353.png?size=120x&lossy=1',
+ 'Cádiz Futsal': 'https://cdn.resfu.com/img_data/equipos/172956.png?size=120x&lossy=1',
+ 'Córdoba Patrimonio B': 'https://cdn.resfu.com/img_data/equipos/144585.png?size=120x&lossy=1',
+ 'Decorseneca CD': 'https://cdn.resfu.com/img_data/equipos/139951.png?size=120x&lossy=1',
+ 'Hamar CD': 'https://cdn.resfu.com/img_data/equipos/172955.png?size=120x&lossy=1',
+ 'Isleño': 'https://cdn.resfu.com/img_data/equipos/30848.png?size=120x&lossy=1',
+ 'La Palma FS': 'https://cdn.resfu.com/img_data/equipos/69691.png?size=120x&lossy=1',
+ 'Santaella 2010 FS': 'https://cdn.resfu.com/img_data/equipos/22231.png?size=120x&lossy=1',
+ 'UD Alchoyano FS': 'https://cdn.resfu.com/img_data/equipos/8287.png?size=120x&lossy=1',
+ 'UD Los Amigos': 'https://cdn.resfu.com/img_data/equipos/172954.png?size=120x&lossy=1',
+ 'AV El Torcal FS': 'https://cdn.resfu.com/img_data/equipos/112999.png?size=120x&lossy=1',
+ 'Albolote': 'https://cdn.resfu.com/img_data/equipos/160205.png?size=120x&lossy=1',
+ 'Algarinejo 2012 FS': 'https://cdn.resfu.com/img_data/equipos/8002.png?size=120x&lossy=1',
+ 'At. Torre del Mar FS': 'https://cdn.resfu.com/img_data/equipos/172961.png?size=120x&lossy=1',
+ 'Avanza Jaén FS B': 'https://cdn.resfu.com/img_data/equipos/172962.png?size=120x&lossy=1',
+ 'Boca Juniors FS Priego': 'https://cdn.resfu.com/img_data/equipos/95433.png?size=120x&lossy=1',
+ 'CD Vícar': 'https://cdn.resfu.com/img_data/equipos/7998.png?size=120x&lossy=1',
+ 'Chirivel FS': 'https://cdn.resfu.com/img_data/equipos/172964.png?size=120x&lossy=1',
+ 'Dama de Baza BM': 'https://cdn.resfu.com/img_data/equipos/77559.png?size=120x&lossy=1',
+ 'Futsal Archidona': 'https://cdn.resfu.com/img_data/equipos/172963.png?size=120x&lossy=1',
+ 'Gamarra FS': 'https://cdn.resfu.com/img_data/equipos/172960.png?size=120x&lossy=1',
+ 'Granada FS B': 'https://cdn.resfu.com/img_data/equipos/172959.png?size=120x&lossy=1',
+ 'Mancha Real FS': 'https://cdn.resfu.com/img_data/equipos/8294.png?size=120x&lossy=1',
+ 'Poli Ejido': 'https://cdn.resfu.com/img_data/equipos/144586.png?size=120x&lossy=1',
+ 'Torremolinos FS': 'https://cdn.resfu.com/img_data/equipos/8306.png?size=120x&lossy=1',
+ 'UD Coineña FS': 'https://cdn.resfu.com/img_data/equipos/5221.png?size=120x&lossy=1',
+ 'AE Manacor B': 'https://cdn.resfu.com/img_data/equipos/172613.png?size=120x&lossy=1',
+ 'Alaró FS': 'https://cdn.resfu.com/img_data/equipos/8312.png?size=120x&lossy=1',
+ 'Alcúdia Futsal': 'https://cdn.resfu.com/img_data/equipos/172611.png?size=120x&lossy=1',
+ 'CFS Joves d\'Inca': 'https://cdn.resfu.com/img_data/equipos/105916.png?size=120x&lossy=1',
+ 'CFS Montesión': 'https://cdn.resfu.com/img_data/equipos/8319.png?size=120x&lossy=1',
+ 'CSE Juan de Ávila': 'https://cdn.resfu.com/img_data/equipos/153267.png?size=120x&lossy=1',
+ 'ETB Calvià': 'https://cdn.resfu.com/img_data/equipos/108200.png?size=120x&lossy=1',
+ 'Ibiza FS': 'https://cdn.resfu.com/img_data/equipos/139123.png?size=120x&lossy=1',
+ 'Inter Campos FS': 'https://cdn.resfu.com/img_data/equipos/172612.png?size=120x&lossy=1',
+ 'Muro FS': 'https://cdn.resfu.com/img_data/equipos/108197.png?size=120x&lossy=1',
+ 'Racing Andratx FS': 'https://cdn.resfu.com/img_data/equipos/69911.png?size=120x&lossy=1',
+ 'Sant Joan CE': 'https://cdn.resfu.com/img_data/equipos/172614.png?size=120x&lossy=1',
+ 'Son Ferrer Futsal': 'https://cdn.resfu.com/img_data/equipos/30813.png?size=120x&lossy=1',
+ 'Son Oliva FS': 'https://cdn.resfu.com/img_data/equipos/30025.png?size=120x&lossy=1',
+ 'AD Quel': 'https://cdn.resfu.com/img_data/equipos/41244.png?size=120x&lossy=1',
+ 'Aldea FS': 'https://cdn.resfu.com/img_data/equipos/108196.png?size=120x&lossy=1',
+ 'Camino Cienta': 'https://cdn.resfu.com/img_data/equipos/41245.png?size=120x&lossy=1',
+ 'Cosmos FS': 'https://cdn.resfu.com/img_data/equipos/41240.png?size=120x&lossy=1',
+ 'FS Albelda': 'https://cdn.resfu.com/img_data/equipos/30797.png?size=120x&lossy=1',
+ 'Graccurris': 'https://cdn.resfu.com/img_data/equipos/8323.png?size=120x&lossy=1',
+ 'Nalda': 'https://cdn.resfu.com/img_data/equipos/8334.png?size=120x&lossy=1',
+ 'Rapid de Murillo': 'https://cdn.resfu.com/img_data/equipos/173627.png?size=120x&lossy=1',
+ 'Sorzano': 'https://cdn.resfu.com/img_data/equipos/41241.png?size=120x&lossy=1',
+ 'Soto Sala': 'https://cdn.resfu.com/img_data/equipos/142452.png?size=120x&lossy=1',
+ 'Villa de Entrena': 'https://cdn.resfu.com/img_data/equipos/29618.png?size=120x&lossy=1',
+ 'Villa de Ribafrecha': 'https://cdn.resfu.com/img_data/equipos/142451.png?size=120x&lossy=1',
+ 'Villamediana': 'https://cdn.resfu.com/img_data/equipos/173626.png?size=120x&lossy=1',
+ 'Yagüe FS': 'https://cdn.resfu.com/img_data/equipos/173625.png?size=120x&lossy=1',
+ 'AD Muriedas-Urrutia': 'https://cdn.resfu.com/img_data/equipos/8389.png?size=120x&lossy=1',
+ 'AD San Miguel Cobo-Lely': 'https://cdn.resfu.com/img_data/equipos/28951.png?size=120x&lossy=1',
+ 'Aislamientos San Felices': 'https://cdn.resfu.com/img_data/equipos/40985.png?size=120x&lossy=1',
+ 'Castro Urdiales': 'https://cdn.resfu.com/img_data/equipos/4182.png?size=120x&lossy=1',
+ 'El Minchón': 'https://cdn.resfu.com/img_data/equipos/69724.png?size=120x&lossy=1',
+ 'FS Sámano': 'https://cdn.resfu.com/img_data/equipos/78542.png?size=120x&lossy=1',
+ 'Herrera Moderno': 'https://cdn.resfu.com/img_data/equipos/142454.png?size=120x&lossy=1',
+ 'La Folia': 'https://cdn.resfu.com/img_data/equipos/40986.png?size=120x&lossy=1',
+ 'Montecio FS': 'https://cdn.resfu.com/img_data/equipos/173623.png?size=120x&lossy=1',
+ 'AD Casar de Cáceres': 'https://cdn.resfu.com/img_data/equipos/69583.png?size=120x&lossy=1',
+ 'AD El Cruce Torrecillas FS': 'https://cdn.resfu.com/img_data/equipos/8361.png?size=120x&lossy=1',
+ 'AD Granja FS': 'https://cdn.resfu.com/img_data/equipos/99441.png?size=120x&lossy=1',
+ 'AD Madroñera': 'https://cdn.resfu.com/img_data/equipos/8360.png?size=120x&lossy=1',
+ 'Albroksa FS': 'https://cdn.resfu.com/img_data/equipos/173007.png?size=120x&lossy=1',
+ 'Arroyo FS': 'https://cdn.resfu.com/img_data/equipos/173006.png?size=120x&lossy=1',
+ 'Burguillos del Cerro': 'https://cdn.resfu.com/img_data/equipos/99442.png?size=120x&lossy=1',
+ 'CD Alfar Salvatierra': 'https://cdn.resfu.com/img_data/equipos/153268.png?size=120x&lossy=1',
+ 'Cáceres Universidad': 'https://cdn.resfu.com/img_data/equipos/103889.png?size=120x&lossy=1',
+ 'Ciudad Villanueva Fresno': 'https://cdn.resfu.com/img_data/equipos/41234.png?size=120x&lossy=1',
+ 'Ciudad de Almendralejo': 'https://cdn.resfu.com/img_data/equipos/69579.png?size=120x&lossy=1',
+ 'Colegio San José': 'https://cdn.resfu.com/img_data/equipos/80399.png?size=120x&lossy=1',
+ 'EF Jarandilla': 'https://cdn.resfu.com/img_data/equipos/108689.png?size=120x&lossy=1',
+ 'EF Tarayuela': 'https://cdn.resfu.com/img_data/equipos/30829.png?size=120x&lossy=1',
+ 'Jerez Futsal': 'https://cdn.resfu.com/img_data/equipos/41229.png?size=120x&lossy=1',
+ 'Navalmoral FS': 'https://cdn.resfu.com/img_data/equipos/5204.png?size=120x&lossy=1',
+ 'Boomerang': 'https://cdn.resfu.com/img_data/equipos/142633.png?size=120x&lossy=1',
+ 'Melistar Futsal B': 'https://cdn.resfu.com/img_data/equipos/142635.png?size=120x&lossy=1',
+ 'Sant Quirze Vallès FS': 'https://admin.asturfutsal.es/clubes/logos/40x40/bl1664189135284.png',
+ 'Dehesa Villalba': 'https://cdn.resfu.com/img_data/equipos/142432.png?size=120x&lossy=1',
+ 'Lauburu KE Ibarra B': 'https://cdn.resfu.com/img_data/equipos/3185.png?size=120x&lossy=1',
+ 'CD Xota FS': 'https://cdn.resfu.com/img_data/escudos/medium/8159.jpg?size=120x&lossy=1',
+ 'La Bañeza FS': 'https://cdn.resfu.com/img_data/equipos/112014.png?size=120x&lossy=1',
+ 'Tricán Lanzarote FS': 'https://cdn.resfu.com/img_data/equipos/22248.png?size=120x&lossy=1',
+ 'Ronda Puerto Cruz': 'https://cdn.resfu.com/img_data/equipos/142526.png?size=120x&lossy=1',
+ 'L\'Olleria Club d\'Albaida': 'https://cdn.resfu.com/img_data/equipos/69654.png?size=120x&lossy=1',
+ 'CD Olímpic de Triana FS': 'https://cdn.resfu.com/img_data/equipos/8286.png?size=120x&lossy=1',
+ 'Urbanitzacions Grupo Osa': 'https://cdn.resfu.com/img_data/equipos/139124.png?size=120x&lossy=1',
+ 'AD Baños Futsal': 'https://cdn.resfu.com/img_data/equipos/8331.png?size=120x&lossy=1',
+ 'Atlético Melilla FS': 'https://cdn.resfu.com/img_data/escudos/medium/175770.jpg?size=120x&lossy=1',
+ 'Club Atlético Mediterráneo': 'https://cdn.resfu.com/img_data/escudos/medium/175769.jpg?size=120x&lossy=1',
+ 'Hermandad Melillense': 'https://cdn.resfu.com/img_data/escudos/medium/175768.jpg?size=120x&lossy=1',
+ 'Imperio Melilla FS': 'https://cdn.resfu.com/img_data/escudos/medium/175767.jpg?size=120x&lossy=1',
+ 'Nueva Era Melilla FS B': 'https://cdn.resfu.com/img_data/escudos/medium/175766.jpg?size=120x&lossy=1',
+}
+
+def leer_divisiones():
+    out, actual = [], None
+    for linea in DIV_TEXTO.strip().splitlines():
+        t = linea.strip()
+        if not t:
+            continue
+        if t.startswith('[') and t.endswith(']'):
+            actual = [t[1:-1], []]
+            out.append(actual)
+        elif actual is not None and t not in actual[1]:
+            actual[1].append(t)
+    return [(n, c) for n, c in out]
 def _slug(t):
     import unicodedata, re
     t = unicodedata.normalize('NFD', t).encode('ascii', 'ignore').decode().lower()
@@ -631,7 +1585,7 @@ SEGUNDA = {
  'Zambu Pinatar': ('Pabellón Príncipe de Asturias', 'San Pedro del Pinatar', 500, '#004b87', '#ffcd00', .22, .3),
  'C.F.S Ribera Navarra': ('Pabellón Ciudad de Tudela', 'Tudela', 1200, '#ff6600', '#101820', .38, .48),
 }
-# Segunda División B, en el orden de divisiones.py: comienzo del nombre|pista|ciudad|color1|color2
+# Segunda División B, en el orden de la lista de clubes (DIV_TEXTO): comienzo del nombre|pista|ciudad|color1|color2
 SEGUNDA_B = iter('''5 Coruña|Polideportivo Barrio de las Flores|A Coruña|00529F|FFFFFF
 Albense|Pabellón Municipal de Alba de Tormes|Alba de Tormes|00843D|FFFFFF
 Atlético Benavente|Pabellón Municipal La Rosaleda|Benavente|004C97|FFFFFF
@@ -728,7 +1682,7 @@ Malta|Pabellón Félix Santana|Las Palmas|D50032|101820
 Matanza|Pabellón Municipal de La Matanza|La Matanza|00843D|FFFFFF
 Tenerife Iberia|Pabellón Quico Cabrera|Santa Cruz de Tenerife|00529F|FFFFFF'''.splitlines())
 # aforo y presupuesto (millones) de Segunda B: [nombre, aforo, presupuesto], en el mismo orden
-CATEGORIAS = json.loads((D/'categorias.json').read_text(encoding='utf-8'))
+CATEGORIAS = json.loads(r'''{"segunda_b":[["5 Coruña FS",1000,0.065],["Albense FS",600,0.075],["Atlético Benavente FS",1100,0.125],["CD Composala",700,0.06],["CD Lugo Sala",3500,0.135],["CD Tierno Galván",800,0.065],["FS Salamanca",600,0.08],["Guardo FS",700,0.085],["Leis Pontevedra",3500,0.075],["Noia Portus B (Filial)",770,0.08],["O Esteo FS",650,0.07],["Racing de Mieres",800,0.055],["Ribeira de Piquín",400,0.05],["River Zamora FS",1500,0.075],["SD Xove",500,0.065],["Vilalba FS",600,0.06],["AD San Juan FS",650,0.085],["Antiguoko KE",500,0.065],["CD Pinseque",500,0.075],["CD Tafa FS",750,0.095],["Coras FS",400,0.055],["EMD Cadrete Forjas Casado",450,0.055],["Entrerríos Automatización (B)",430,0.07],["Ibararte FS",400,0.06],["Juv. del Círculo Católico",600,0.085],["Lauburu KE Ibarra",600,0.11],["Mondrate CD",550,0.06],["Otxartabe CD",700,0.085],["Rioja Sala",3800,0.075],["Sala Quinto CD Futsal",450,0.065],["Tauste FS",550,0.07],["Zierbena CDF",500,0.085],["AE Les Corts FS",600,0.085],["CCR Castelldefels",600,0.07],["CFS Ibi",800,0.075],["Canet FS",500,0.06],["Club Manresa FS",800,0.085],["Colegio El Pilar Valencia",500,0.075],["Hospitalet Bellsport",800,0.1],["Industrias Santa Coloma B (Filial)",1500,0.095],["La Nucía FS",1000,0.075],["Llevant de Manacor FS",800,0.075],["Natació Sabadell",700,0.105],["Palma Futsal B (Filial)",3800,0.1],["Picassent FS",600,0.065],["Ripollet FS",700,0.08],["Sant Joan Despí CFS",500,0.065],["Ye Faky FS",650,0.075],["AD Alcorcón FS",1500,0.09],["Athletic Móstoles",400,0.06],["Bambatan Rena FS",400,0.055],["Bargas CD",500,0.07],["CD Albacete FS",800,0.095],["CD El Valle",400,0.075],["CD San Cristóbal Núñez",500,0.075],["CDU Loeches FS",450,0.06],["Ciudad de Torrejón",500,0.07],["Cobisa FS",500,0.075],["FS El Álamo",450,0.06],["FS Talavera",3000,0.13],["Grupo López Bolaños",550,0.08],["Inter JP Financial FS B (Filial)",800,0.1],["Sierra San Vicente FS",400,0.055],["Unión Tres Cantos",600,0.075],["Atlético Mengíbar FS",1000,0.135],["Blanca FS",500,0.06],["Bujalance FS",700,0.085],["CDB Salvatierra",400,0.06],["CFS Pinatar B (Filial)",500,0.065],["Crevillent FS",650,0.065],["Dos Hermanas FS",800,0.07],["Granada FS",700,0.085],["Imperio Los Rosales FS",500,0.07],["Jimbee Cartagena B (Filial)",4815,0.095],["Jumilla FS",800,0.08],["Malacitano Futsal",1200,0.09],["Moral FS (Filial/Vinc.)",500,0.085],["Nueva Era Melilla FS",600,0.095],["Sporting FS Almería",1000,0.075],["Virgili de Cádiz",1500,0.09],["AD Duggi Futsal",1500,0.065],["Aguas de Teror",600,0.065],["Agüimes FS",650,0.065],["Basilea FS",500,0.055],["CD Salesianos Tenerife",600,0.07],["CFS Chinguaro",600,0.065],["Cisneros Alter",600,0.065],["FS Bugedo",500,0.055],["Gran Canaria FS",5000,0.12],["Juv. Los Pinos",500,0.055],["La Salle San Ildefonso",500,0.06],["Las Cuevecitas FS",500,0.06],["Malta 97",600,0.075],["Matanza Tenerife FS",600,0.075],["Tenerife Iberia Toscal",1500,0.115]],"tercera":{"1":[["Arrels AE FS","Pavelló Municipal Congrés-Indians (Barcelona)",350,"#004c97","#ffffff",0.014],["CEFS Manlleu","Pavelló Municipal d'Esports de Manlleu",600,"#d50032","#ffffff",0.016],["CEFS Prosperitat","Poliesportiu Municipal La Prosperitat (Barcelona)",300,"#ffcd00","#101820",0.012],["CFS Arenys de Munt","Pavelló Municipal d'Arenys de Munt",500,"#00529f","#ffffff",0.015],["CFS La Unión Futsal","Poliesportiu Municipal Santa Coloma",400,"#d50032","#101820",0.014],["CN Caldes FS","Pavelló Bugarai (Caldes de Montbui)",500,"#0055a5","#ffffff",0.018],["Castellar FS","Pavelló Puigvert (Castellar del Vallès)",450,"#d50032","#ffffff",0.015],["EFS Palafolls","Palauet Municipal de Palafolls",600,"#00843d","#ffffff",0.014],["Escola Pia Sabadell","Pavelló Escola Pia Sabadell",500,"#ff6600","#101820",0.028],["Mataró B (Filial)","Pavelló Teresa Maria Roca (Mataró)",1000,"#d50032","#ffffff",0.025],["Montsant FS","Poliesportiu Municipal Montsant (Barcelona)",300,"#00843d","#ffffff",0.012],["Olímpic Floresta FS","Pavelló Municipal La Floresta (Sant Cugat)",400,"#d50032","#0033a0",0.016],["Racing Pineda","Pavelló Nino Buscató (Pineda de Mar)",600,"#d50032","#ffffff",0.015],["Rubí FS","Pavelló Municipal La Llana (Rubí)",500,"#d50032","#ffffff",0.018],["Sant Joan de Vilassar","Pavelló Paco Martín (Vilassar de Mar)",500,"#d50032","#ffffff",0.015],["Sant Quirze Vallès FS","Pavelló Municipal de Sant Quirze",450,"#00843d","#ffffff",0.015]],"2":[["Athletic Vilatorrada","Pavelló Municipal Sant Joan de Vilatorrada",450,"#004c97","#ffffff",0.014],["Atlètic La Seu d'Urgell","Palau d'Esports de La Seu d'Urgell",800,"#004c97","#ffffff",0.016],["Balaguer Comtat d'Urgell","Pavelló Poliesportiu Molí de l'Esquerrà",650,"#d50032","#ffffff",0.016],["CE Barri Riera","Poliesportiu Municipal Barri Riera (Cornellà)",350,"#004c97","#ffcd00",0.013],["ENFAF (Andorra)","Poliesportiu d'Andorra / Prat Gran",500,"#0033a0","#ffcd00",0.022],["Eixample Diferoptics","Poliesportiu Municipal Estació del Nord (BCN)",400,"#00529f","#ffffff",0.015],["Esparreguera CFS","Pavelló El Castell (Esparreguera)",500,"#d50032","#ffffff",0.015],["FS Castelldefels","Poliesportiu Can Roca (Castelldefels)",500,"#ffcd00","#0033a0",0.016],["FS Montbui","Pavelló Can Passanals (Santa Margarida)",400,"#00843d","#ffffff",0.013],["Frederic Mistral","Pavelló Escola Frederic Mistral (Barcelona)",300,"#004c97","#ffffff",0.012],["Futsal Lleida","Pavelló Municipal Juanjo Garra (Lleida)",600,"#004c97","#ffffff",0.02],["Guixes Fibra FS Solsona","Pavelló Municipal de Solsona",450,"#004c97","#ffffff",0.014],["Salou FS","Pavelló Municipal d'Esports de Salou",700,"#ffcd00","#0033a0",0.018],["Sant Sadurní","Pavelló Olímpic de l'Ateneu (Sant Sadurní)",800,"#d50032","#101820",0.016],["Tecnovit Alforja","Pavelló Poliesportiu d'Alforja",350,"#d50032","#ffffff",0.013],["Vilomara FS","Pavelló Municipal El Pont de Vilomara",350,"#00843d","#ffffff",0.012]],"3":[["AD Obispo Perelló","Polideportivo Colegio Obispo Perelló (Madrid)",400,"#004c97","#ffffff",0.015],["Aranjuez FS","Pabellón Agustín Marañón (Aranjuez)",600,"#d50032","#ffffff",0.016],["Arganda Futsal","Pabellón Virgen del Carmen (Arganda del Rey)",600,"#d50032","#101820",0.018],["Atl. Trabenco Zarzaquemada","Pabellón Olimpia (Leganés)",500,"#004c97","#ffffff",0.014],["CDE Andrés Segovia","Pabellón Carlos Ruiz (Leganés)",450,"#00843d","#ffffff",0.014],["CDE Casco Antiguo","CDM La Elipa (Madrid)",400,"#d50032","#ffffff",0.013],["Ciudad Villa de Vallecas","CDM Miguel Guillén Prim (Vallecas)",600,"#d50032","#ffffff",0.016],["Eurosiris","CDM Margot Moles (Vicálvaro, Madrid)",450,"#004c97","#ffcd00",0.014],["FS Diagonal","Polideportivo Municipal Dehesa Boyal (Sanse)",400,"#00529f","#ffffff",0.013],["Futsala Villaverde","CDM Plata y Castañar (Villaverde)",500,"#00843d","#ffffff",0.014],["La Villa Móstoles","Pabellón Municipal Villafontana (Móstoles)",400,"#004c97","#ffffff",0.014],["Pinar Alcorcón","Polideportivo Santo Domingo (Alcorcón)",500,"#ffcd00","#0033a0",0.015],["Rivas Futsal","Pabellón Cerro del Telégrafo (Rivas-Vaciamadrid)",850,"#d50032","#101820",0.03],["Simancas FS","CDM San Blas (Madrid)",450,"#004c97","#ffffff",0.014],["Sporting Las Águilas","CDM Aluche (Madrid)",600,"#00843d","#ffffff",0.014],["Sporting Morata","Pabellón Municipal de Morata de Tajuña",400,"#d50032","#ffffff",0.013]],"4":[["AA Pilaristas Flex Futsal","Polideportivo Colegio El Pilar (Madrid)",400,"#004c97","#ffffff",0.016],["AD Collado-Villalba","Pabellón Quique Blas (Collado Villalba)",700,"#ffcd00","#0033a0",0.018],["AD Escurialense","Polideportivo Navaarmado (El Escorial)",500,"#d50032","#ffffff",0.015],["Agustiniano","Polideportivo Colegio Agustiniano (Madrid)",400,"#d50032","#0033a0",0.015],["CD El Valle B (Filial)","Pabellón Colegio El Valle Sanchinarro (Madrid)",400,"#004b87","#ffcd00",0.024],["Ciudad de Torrejón B (Filial)","Pabellón Nuria Fernández (Torrejón de Ardoz)",500,"#004c97","#ffffff",0.022],["Dehesa Villalba","Pabellón Enrique Blas (Collado Villalba)",500,"#00843d","#ffffff",0.014],["Educa & Play","Polideportivo Municipal Dehesa Boyal (Sanse)",400,"#ff6600","#101820",0.013],["FS Chamberí","CDM Vallehermoso / Antonio Díaz Miguel (Madrid)",450,"#004c97","#ffffff",0.014],["FS San Fernando","Polideportivo Justo Gómez Salto (San Fernando)",550,"#ffffff","#101820",0.016],["Futsal Sanse","Pabellón Valvanera (San Sebastián de los Reyes)",500,"#d50032","#ffffff",0.016],["Lope de Vega","Polideportivo Lope de Vega (Alcalá de Henares)",400,"#004c97","#ffffff",0.014],["Parque Norte FS","CDM La Masó / Barrio del Pilar (Madrid)",400,"#00843d","#ffffff",0.013],["San Lorenzo Abantos","Polideportivo El Zaburdón (San Lorenzo Escorial)",500,"#004c97","#ffffff",0.014],["Spínola Chamartín","Polideportivo Colegio Sagrado Corazón (Madrid)",350,"#004c97","#ffffff",0.014],["Torrejón Sala Five-Play","Pabellón Jorge Garbajosa (Torrejón de Ardoz)",3136,"#004c97","#ffcd00",0.025]],"5":[["Alto Aller FS","Polideportivo Municipal de Caborana (Aller)",400,"#004c97","#ffffff",0.014],["Amigos Soto Barco","Polideportivo Municipal de Soto del Barco",400,"#d50032","#ffffff",0.013],["Arenas de Manzaneda","Polideportivo Municipal de Manzaneda (Oviedo)",350,"#00843d","#ffffff",0.013],["Avilés Sport","Complejo Deportivo Avilés / El Quirinal",800,"#00529f","#ffffff",0.018],["Concejo Valdés FS","Polideportivo Pedro Llera Losada (Luarca)",500,"#004c97","#ffffff",0.015],["Deportivo Laviana","Polideportivo Municipal de Pola de Laviana",500,"#d50032","#ffffff",0.015],["Gijón Playas","Pabellón de Deportes La Arena (Gijón)",700,"#d50032","#ffffff",0.02],["Infiesto FS Futsal","Polideportivo Municipal de Infiesto (Piloña)",400,"#00843d","#ffffff",0.013],["La Isla de Siero FS","Polideportivo Nuevo de Pola de Siero",600,"#ffcd00","#0033a0",0.016],["Lugones Rangers","Polideportivo Municipal de Lugones",450,"#004c97","#ffffff",0.014],["Rodiles FS","Polideportivo Manuel Busto (Villaviciosa)",500,"#d50032","#101820",0.02],["Rompiente FS","Polideportivo Municipal de Ribadesella",450,"#5bc2e7","#ffffff",0.014],["Salinas FS","Polideportivo Municipal de Salinas (Castrillón)",450,"#004c97","#ffffff",0.014],["San Cucao FS","Polideportivo Municipal de Llanera",450,"#00843d","#ffffff",0.014],["Santa Cruz FS","Polideportivo Municipal de Mieres",500,"#d50032","#ffffff",0.014],["Txamón Oviedo","Polideportivo Municipal Vallobín (Oviedo)",500,"#004c97","#ffffff",0.016]],"6":[["AF Antxo","Polideportivo Pasai Antxo (Pasaia)",400,"#d50032","#ffffff",0.014],["Aguraingo Oriamendi","Polideportivo Municipal de Agurain (Salvatierra)",450,"#00843d","#ffffff",0.014],["Albardero Rivabellosa","Polideportivo Municipal de Ribera Baja",350,"#d50032","#ffffff",0.013],["Aurrera de Vitoria FS","Polideportivo Olaranbe (Vitoria-Gasteiz)",450,"#d50032","#ffffff",0.016],["Beti Araba D13 Futsal","Polideportivo Ariznabarra (Vitoria-Gasteiz)",400,"#00843d","#d22630",0.014],["Donipari KE","Polideportivo Bidebieta (San Sebastián)",500,"#004c97","#ffffff",0.015],["Eskoriatza KE","Polideportivo Manuel Muñoz (Eskoriatza)",450,"#00843d","#ffffff",0.015],["Gernikako Lagunak","Polideportivo Santanape (Gernika)",500,"#ffffff","#101820",0.016],["Jarrilleros FS","Polideportivo Pando Aisia (Portugalete)",550,"#ffcd00","#101820",0.018],["Kukuyaga FS","Polideportivo Etxebarri (Etxebarri)",450,"#004c97","#ffffff",0.015],["Lauburu KE Ibarra B (Filial)","Polideportivo Belabieta (Ibarra)",600,"#662d91","#ffffff",0.022],["Mamarigako FS","Polideportivo Mikel Trueba (Santurtzi)",600,"#00843d","#ffffff",0.014],["Oiartzun KE","Polideportivo Elorsoro (Oiartzun)",500,"#004c97","#ffffff",0.015],["Santurtzi FS","Polideportivo Mikel Trueba (Santurtzi)",600,"#662d91","#ffffff",0.018],["Tolosala AFKE","Polideportivo Usabal (Tolosa)",650,"#004c97","#ffffff",0.018],["UFS Usansolo","Polideportivo Unkina (Usansolo / Galdakao)",450,"#d50032","#ffffff",0.014]],"7":[["AD San Juan FS B (Filial)","Polideportivo A.D. San Juan (Pamplona)",650,"#00843d","#ffffff",0.022],["Aralar Mendi","Polideportivo Municipal de Uharte Arakil",400,"#00843d","#ffffff",0.014],["Ardoi FS","Polideportivo Municipal de Zizur Mayor",550,"#004c97","#ffffff",0.016],["BF Taldea","Polideportivo Municipal de Barañáin",500,"#ffcd00","#101820",0.014],["CD Anaitasuna","Pabellón Anaitasuna (Pamplona)",2500,"#00843d","#ffffff",0.022],["CD Xota FS (Filial Osasuna Magna)","Pabellón Municipal Atakondoa (Irurtzun)",600,"#00843d","#d22630",0.028],["Cintruénigo FS","Pabellón Polideportivo de Cintruénigo",450,"#004c97","#ffffff",0.014],["Gazte Berriak Ansoáin","Polideportivo Idaki (Ansoáin)",500,"#00843d","#ffffff",0.015],["Ibararte B FS (Filial)","Polideportivo Zubiri (Esteribar)",400,"#00843d","#d22630",0.018],["Mendialdea KE","Polideportivo Municipal de Berriozar",500,"#00843d","#ffffff",0.014],["SD Alsasua","Polideportivo Zelandi (Alsasua)",500,"#d50032","#ffffff",0.015],["Universidad de Navarra FS","Polideportivo Universidad de Navarra (Pamplona)",600,"#d50032","#ffffff",0.018]],"8":[["AD FS Bueu","Pabellón Municipal Pablo Herbello (Bueu)",500,"#004c97","#ffffff",0.015],["Alto do Vento FS","Pabellón Municipal de Cambre",450,"#00843d","#ffffff",0.014],["Cidade de Narón","Pabellón Municipal A Gándara (Narón)",1000,"#004c97","#ffffff",0.028],["Concello de Begonte FS","Pabellón Municipal de Baamonde (Begonte)",400,"#004c97","#ffffff",0.015],["Gri Carballiño FS","Pabellón Paco Chao (O Carballiño)",600,"#00843d","#ffffff",0.016],["IES Coruxo","Pabellón Municipal de Coruxo (Vigo)",450,"#00843d","#ffffff",0.016],["Lugo Sala B (Filial)","Palacio Municipal de los Deportes (Lugo)",3500,"#d50032","#ffffff",0.024],["Marín Futsal","Pabellón Municipal A Raña (Marín)",800,"#004c97","#ffffff",0.02],["Os Meigallos FS","Pabellón Municipal de Sarria",550,"#d50032","#ffffff",0.015],["Outeiro de Rei","Pabellón Municipal de Outeiro de Rei",450,"#00843d","#ffffff",0.014],["Pazos de Borbén FS","Pabellón Municipal de Pazos de Borbén",450,"#d50032","#ffffff",0.018],["Pecheches FS","Pabellón Municipal de Poio / Pontevedra",400,"#ffcd00","#101820",0.013],["Poio FS","Pabellón Municipal A Seca (Poio)",600,"#d50032","#ffffff",0.016],["Redondela FS","Pabellón Municipal A Marisma (Redondela)",550,"#d50032","#ffffff",0.016],["Sala Ourense 2014","Pazo dos Deportes Paco Paz (Ourense)",5000,"#004c97","#ffffff",0.025],["Sport Sala Culleredo FS","Pabellón Municipal Tarrío (Culleredo)",500,"#d50032","#ffffff",0.015]],"9":[["Arcos de La Llana FS","Polideportivo Municipal de Arcos de la Llana",350,"#004c97","#ffffff",0.013],["CD Inter Sala","Pabellón Municipal de La Alamedilla (Salamanca)",600,"#004c97","#101820",0.018],["CD Ponfesala","Pabellón Municipal Lydia Valentín (Ponferrada)",1500,"#00529f","#ffffff",0.018],["CD Tres Columnas","Pabellón Municipal Conde de Foxá (Ciudad Rodrigo)",600,"#d50032","#ffffff",0.016],["FS Cuéllar Cojalba Futsal","Pabellón Municipal Santa Clara (Cuéllar)",650,"#00843d","#ffffff",0.02],["FS Salamanca B (Filial)","Pabellón Municipal de La Alamedilla (Salamanca)",600,"#d50032","#101820",0.022],["FS Valverde","Pabellón Municipal de Valverde del Majano",450,"#004c97","#ffffff",0.015],["La Bañeza FS","Pabellón Municipal de La Bañeza",600,"#662d91","#ffffff",0.016],["Racing Cuéllar","Pabellón Municipal Santa Clara (Cuéllar)",650,"#d50032","#101820",0.015],["River Zamora FS B (Filial)","Pabellón Municipal Ángel Nieto (Zamora)",1500,"#d50032","#ffffff",0.022],["Tierra Castellana","Pabellón Municipal de Arévalo (Ávila)",550,"#662d91","#ffffff",0.016],["Trepalio León Sala","Pabellón Municipal Camino de Santiago (Trobajo)",500,"#662d91","#ffffff",0.018],["Unión Arroyo FS","Polideportivo Antonio Garnacho (Arroyo Encomienda)",700,"#d50032","#ffffff",0.02],["Valladolid Sport Sala","Pabellón Lalo García (Valladolid)",800,"#662d91","#ffffff",0.02],["Villaquilambre FS","Polideportivo Municipal de Navatejera",450,"#00843d","#ffffff",0.014],["Zarzuela del Pinar","Pabellón Municipal de Zarzuela del Pinar",350,"#004c97","#ffffff",0.013]],"10":[["AFS Alcañiz","Polideportivo Municipal de Alcañiz",650,"#004c97","#ffffff",0.016],["Ainzón FS","Pabellón Polideportivo de Ainzón",350,"#d50032","#ffffff",0.012],["Boca Híjar","Pabellón Municipal de Híjar",400,"#004c97","#ffcd00",0.014],["Borja FS","Pabellón Polideportivo de Borja",450,"#004c97","#ffffff",0.014],["CD Muel FS","Pabellón Municipal de Muel",350,"#00843d","#ffffff",0.013],["CD Paniza FS","Pabellón Municipal de Paniza",350,"#d50032","#ffffff",0.012],["Daroca FS","Pabellón Polideportivo de Daroca",400,"#d50032","#ffcd00",0.013],["El Burgo FS","Pabellón Municipal de El Burgo de Ebro",400,"#004c97","#ffffff",0.014],["Exea FS","Polideportivo Municipal de Ejea de los Caballeros",650,"#004c97","#ffffff",0.016],["FS Caspe","Pabellón Polideportivo Municipal de Caspe",500,"#ffcd00","#0033a0",0.015],["La Unión Calatayud","Pabellón Polideportivo de Calatayud",650,"#d50032","#ffffff",0.016],["Mancomunidad Altiplano","Pabellón Municipal de Alfamén / Cariñena",400,"#00843d","#ffffff",0.013],["Pirineos Sagrado Corazón","Pabellón Colegio Sagrado Corazón (Zaragoza)",400,"#004c97","#ffffff",0.015],["Utebo FS","Palacio de los Deportes de Utebo",800,"#004c97","#ffffff",0.018],["Wanapix Sala 10 B (Filial)","Pabellón Siglo XXI (Zaragoza)",2780,"#ffffff","#0033a0",0.03],["Zafán FS","Pabellón Municipal de La Puebla de Híjar",400,"#d50032","#101820",0.014]],"11":[["CFS Gotiagua","Pabellón Municipal de Arucas",500,"#004c97","#ffffff",0.015],["Cruce de Arinaga","Pabellón Municipal Cruce de Arinaga (Agüimes)",550,"#00843d","#ffffff",0.016],["Gran Canaria B (Filial)","Centro Insular de Deportes (Las Palmas)",5000,"#ffcd00","#0033a0",0.026],["Interisleta GC","Pabellón La Isleta / Pepe Armas (Las Palmas)",500,"#004c97","#ffcd00",0.015],["Los Alares FS","Pabellón Municipal de Telde / Paco Artiles",800,"#d50032","#ffffff",0.015],["MaspaSala","Pabellón Municipal de San Fernando (Maspalomas)",650,"#00529f","#ffffff",0.018],["Santidad Banot","Pabellón Municipal de Santidad (Arucas)",450,"#d50032","#ffffff",0.014],["Tiñosa ADCR","Pabellón Municipal de Tías (Lanzarote)",600,"#004c97","#ffffff",0.018],["Trican Lanzarote FS","Pabellón Ciudad Deportiva Lanzarote (Arrecife)",800,"#d50032","#0033a0",0.018],["UD San Nicolás FS","Pabellón Municipal de La Aldea de San Nicolás",450,"#004c97","#ffffff",0.015],["Valsefutsal","Pabellón Municipal de Valsequillo",450,"#00843d","#ffffff",0.014]],"12":[["AD Costa Tenerife","Pabellón Municipal de Arona / Los Cristianos",600,"#00529f","#ffffff",0.016],["Adeje 78","Pabellón Las Torres (Adeje)",650,"#d50032","#ffffff",0.016],["Bohemios FS","Pabellón Municipal Paco Álvarez (S/C Tenerife)",500,"#ffffff","#101820",0.015],["CD Tijartava Tazacorte","Pabellón Municipal de Tazacorte (La Palma)",450,"#004c97","#ffffff",0.016],["CFS Costa Sur","Pabellón Municipal de Granadilla de Abona",550,"#004c97","#ffcd00",0.016],["China Igueste FS","Pabellón Municipal de Igueste de Candelaria",400,"#d50032","#ffffff",0.014],["FS La Victoria","Pabellón Municipal de La Victoria de Acentejo",500,"#00843d","#ffffff",0.015],["Las Cuevecitas B (Filial)","Pabellón Municipal de Candelaria",500,"#d50032","#ffffff",0.02],["Matanza Tenerife B FS (Filial)","Pabellón Municipal de La Matanza",500,"#00843d","#ffffff",0.02],["Maxola Laguna","Pabellón Juan Ríos Tejera (La Laguna)",1500,"#662d91","#ffffff",0.018],["Mensajero FS","Pabellón Roberto Rodríguez Estrello (S/C La Palma)",800,"#d50032","#101820",0.018],["Ronda Puerto Cruz","Pabellón Miguel Ángel Díaz Molina (Puerto Cruz)",650,"#004c97","#ffffff",0.016],["Sala Gomera","Pabellón Audillón (San Sebastián de La Gomera)",550,"#004c97","#ffffff",0.016],["Sprinters FS","Pabellón Municipal de El Rosario / Esperanza",450,"#ff6600","#101820",0.014],["UD Norte","Pabellón Municipal de Barlovento (La Palma)",400,"#00843d","#ffffff",0.015]],"13":[["AD Albatros Yecla","Pabellón José Ortega Chumilla (Yecla)",800,"#004c97","#ffffff",0.016],["AD Alhama FS","Pabellón Adolfo Suárez (Alhama de Murcia)",600,"#004c97","#ffffff",0.016],["Águilas FC","Pabellón Agustín Muñoz (Águilas)",650,"#004c97","#ffffff",0.018],["CD Archivel FS","Pabellón Municipal de Archivel (Caravaca)",350,"#d50032","#ffffff",0.013],["CD Campos","Pabellón Municipal de Campos del Río",400,"#00843d","#ffffff",0.014],["CD El Palmar FS","Pabellón Municipal de El Palmar (Murcia)",500,"#00843d","#ffffff",0.016],["CFS Capuchinos","Pabellón Municipal de Totana / Manolo Ibáñez",600,"#8b4513","#ffffff",0.016],["Cieza FS","Pabellón Juan José Angosto (Cieza)",700,"#d50032","#ffffff",0.018],["El Niño de Mula","Pabellón Municipal Javi López (Mula)",500,"#004c97","#ffffff",0.015],["El Puntarrón FS","Pabellón Municipal de Mula / El Puntarrón",400,"#ffcd00","#101820",0.014],["FS Librilla","Pabellón Municipal de Librilla",450,"#d50032","#ffffff",0.014],["FS Sangonera La Verde","Pabellón Municipal de Sangonera la Verde",450,"#00843d","#ffffff",0.015],["Futsal Mazarrón","Pabellón Municipal La Aceña (Mazarrón)",650,"#d50032","#0033a0",0.018],["PR7 Murcia FS","Pabellón Príncipe de Asturias (Murcia)",3000,"#d50032","#101820",0.018],["Patrulla Águila San Javier","Pabellón Príncipe Felipe (San Javier)",700,"#004c97","#ffcd00",0.018],["Torre Pacheco FS","Pabellón Virgen del Pasico (Torre-Pacheco)",700,"#004c97","#ffffff",0.016]],"14":[["Albereda de Castellón FS","Pabellón Ciutat de Castelló / Chencho",600,"#00843d","#ffffff",0.015],["Alboraya FS","Pabellón Municipal Ciutat de l'Esport (Alboraya)",600,"#d50032","#ffffff",0.016],["Bisontes Castellón FS","Pabellón Ciutat de Castelló (Castellón)",4500,"#004c97","#ffffff",0.03],["CD Corbera FS","Pabellón Municipal de Corbera",400,"#d50032","#ffffff",0.014],["CD Santa Ana","Polideportivo Municipal Nazaret (Valencia)",450,"#004c97","#ffffff",0.014],["CFS Atl. Moncadense","Pabellón Municipal Sara Moreno (Moncada)",550,"#d50032","#ffffff",0.016],["CFS Navarti","Pabellón Municipal de Onda / Víctor Cabedo",700,"#004c97","#ffcd00",0.016],["CFS Riba-Roja","Pabellón Municipal de Riba-roja de Túria",600,"#d50032","#ffffff",0.016],["Castillo de Requena","Pabellón Municipal de Requena",550,"#d50032","#ffffff",0.015],["L'Olleria Club d'Albaida","Pabellón Municipal La Solana (L'Olleria)",500,"#d50032","#0033a0",0.015],["Maristas Cullera","Pabellón Municipal de Cullera",600,"#004c97","#ffffff",0.015],["Maristas Valencia","Polideportivo Colegio Maristas (Valencia)",450,"#004c97","#ffffff",0.016],["Mislata FS","Pabellón El Quint (Mislata)",650,"#d50032","#ffffff",0.016],["Peñíscola FS B (Filial)","Pabellón Municipal Juan Vizcarro (Peñíscola)",1050,"#002d72","#ffffff",0.028],["Puçol FS","Palacio Municipal de Deportes de Puçol",600,"#d50032","#ffffff",0.015],["Segorbe FS","Pabellón Polideportivo Municipal de Segorbe",650,"#ffcd00","#0033a0",0.018],["Tavernes Blanques","Pabellón Municipal de Tavernes Blanques",450,"#00843d","#ffffff",0.014]],"15":[["Busot FS","Pabellón Municipal de Busot",350,"#004c97","#ffffff",0.013],["CFS Horadada","Pabellón Municipal Pilar de la Horadada",600,"#004c97","#ffffff",0.016],["Calpe FS","Pabellón Municipal Domingo Crespo (Calpe)",650,"#004c97","#ffffff",0.016],["Castalla FS","Pabellón Municipal de Castalla",500,"#d50032","#ffffff",0.015],["Club Cerramientos Abatibles","Pabellón Municipal de Elche / Toscar",500,"#00843d","#ffffff",0.016],["Elche 2012","Pabellón Esperanza Lag (Elche)",2000,"#00843d","#ffffff",0.022],["FS Callosa","Pabellón Municipal de Callosa de Segura",500,"#d50032","#ffffff",0.015],["L'Alfàs del Pi FS","Pabellón Pau Gasol (L'Alfàs del Pi)",700,"#004c97","#ffffff",0.016],["Novelda CF","Pabellón Municipal La Magdalena (Novelda)",600,"#00843d","#ffffff",0.015],["Nueva Elda FS","Pabellón Ciudad de Elda / Florentino Ibáñez",1500,"#004c97","#ffffff",0.022],["Orihuela FS","Pabellón Bernardo Ruiz (Orihuela)",700,"#ffcd00","#0033a0",0.016],["Petrer FS","Pabellón Gedeón e Isaías Guardiola (Petrer)",700,"#d50032","#ffffff",0.016],["RC Dinamita-Albatera","Pabellón Santiago Sanz (Albatera)",500,"#d50032","#101820",0.015],["San Vicente-Hércules FS","Pabellón Ginés Alenda (San Vicente Raspeig)",800,"#004c97","#ffffff",0.02],["Serelles Alcoy","Polideportivo Francisco Laporta (Alcoy)",800,"#004c97","#ffffff",0.016]],"16":[["CD Horche FS","Pabellón Municipal de Horche (Guadalajara)",400,"#004c97","#ffffff",0.014],["CD Toledo FS","Pabellón Javier Lozano Cid (Toledo)",1200,"#00843d","#ffffff",0.022],["CFS Minaya","Pabellón Municipal de Minaya (Albacete)",400,"#d50032","#ffffff",0.014],["Ciudad de Guadalajara","Palacio Multiusos de Guadalajara",5800,"#662d91","#ffffff",0.022],["Daimiel FS","Pabellón Municipal de Daimiel (Ciudad Real)",650,"#ffffff","#101820",0.016],["EMD Sacedón","Pabellón Municipal de Sacedón (Guadalajara)",400,"#004c97","#ffffff",0.014],["Euroarmavi Villacañas","Pabellón Las Pirámides (Villacañas)",550,"#d50032","#ffffff",0.016],["FS Menasalbas","Pabellón Municipal de Menasalbas (Toledo)",400,"#00843d","#ffffff",0.014],["FS Olías del Rey","Pabellón Municipal de Olías del Rey (Toledo)",450,"#004c97","#ffffff",0.015],["FS Santa Cruz","Pabellón Municipal de Santa Cruz de Mudela",450,"#d50032","#ffffff",0.015],["FS Vivocuenca","Polideportivo El Sargal (Cuenca)",1500,"#d50032","#101820",0.022],["Futsal Villarrobledo","Pabellón Pintores (Villarrobledo)",700,"#d50032","#ffffff",0.018],["Infantes FS","Pabellón Municipal de Villanueva de los Infantes",500,"#004c97","#ffffff",0.015],["La Celestina","Pabellón Municipal de La Puebla de Montalbán",450,"#004c97","#ffffff",0.014],["UDAF Albacete","Pabellón Lepanto (Albacete)",600,"#ffffff","#101820",0.018],["Viña Albali Valdepeñas B (Filial)","Pabellón Virgen de la Cabeza (Valdepeñas)",2000,"#004b87","#ffffff",0.03]],"17":[["Alcalá de Guadaíra FS","Pabellón Plácido Fernández Viagas (Alcalá)",600,"#004c97","#ffffff",0.018],["Apaga y Vámonos","Pabellón Municipal de Doña Mencía (Córdoba)",450,"#d50032","#ffffff",0.015],["CD Benalup FS","Pabellón Municipal Joselito (Benalup-Casas Viejas)",450,"#00843d","#ffffff",0.014],["CD Deporte y Ocio","Pabellón Municipal de San Juan de Aznalfarache",450,"#004c97","#ffffff",0.014],["CD Olímpic de Triana FS","Centro Deportivo Paraguas (Sevilla)",400,"#00843d","#ffffff",0.015],["CD Villalba FS","Pabellón Municipal de Villalba del Alcor (Huelva)",400,"#d50032","#ffffff",0.014],["Círc. Mercantil e Industria","Instalaciones Círculo Mercantil (Sevilla)",400,"#004c97","#ffffff",0.016],["Cádiz Futsal","Complejo Deportivo Ciudad de Cádiz",1500,"#ffcd00","#0033a0",0.018],["Córdoba Patrimonio B (Filial)","Palacio Municipal Vista Alegre (Córdoba)",3500,"#ffffff","#008b45",0.026],["Decorséneca CD","IDM Valdeolleros / Fátima (Córdoba)",450,"#00843d","#ffffff",0.016],["Hamar CD","Pabellón Municipal de Chiclana / Ciudad Chiclana",600,"#004c97","#ffffff",0.015],["Isleño FS","Pabellón Municipal Bahía Sur (San Fernando)",1200,"#004c97","#ffffff",0.018],["La Palma FS","Pabellón Municipal de La Palma del Condado",550,"#d50032","#ffffff",0.016],["Santaella 2010 FS","Pabellón Municipal Felipe Reyes (Santaella)",450,"#004c97","#ffffff",0.014],["UD Alchoyano FS","Pabellón Pico del Campo (Alcalá de los Gazules)",400,"#00843d","#ffffff",0.014],["UD Los Amigos","Pabellón Municipal de Los Barrios / Algeciras",500,"#d50032","#ffffff",0.014]],"18":[["AV El Torcal FS","Pabellón El Torcal (Málaga)",400,"#5bc2e7","#ffffff",0.014],["Albolote FS","Pabellón Municipal de Albolote (Granada)",550,"#d50032","#ffffff",0.016],["Algarinejo 2012 FS","Pabellón Municipal de Algarinejo (Granada)",350,"#004c97","#ffffff",0.013],["At. Torre del Mar FS","Pabellón Maestro Salvador Sánchez (Torre del Mar)",500,"#004c97","#ffffff",0.015],["Avanza Jaén FS B (Filial)","Pabellón Municipal de La Salobreja (Jaén)",1400,"#ffcd00","#0033a0",0.024],["Boca Juniors FS Priego","Pabellón Rafa López (Priego de Córdoba)",550,"#0033a0","#ffcd00",0.015],["CD Vícar","Pabellón Municipal José Cano (Vícar, Almería)",650,"#d50032","#ffffff",0.016],["Chirivel FS","Pabellón Municipal de Chirivel (Almería)",350,"#00843d","#ffffff",0.013],["Dama de Baza BM","Pabellón Municipal de Baza (Granada)",600,"#d50032","#ffffff",0.015],["Futsal Archidona","Pabellón Fernando Rodríguez (Archidona, Málaga)",500,"#d50032","#ffffff",0.015],["Gamarra FS","Pabellón Colegio Gamarra (Málaga)",400,"#004c97","#ffffff",0.015],["Granada FS B (Filial)","Complejo Deportivo Núñez Blanca (Granada)",700,"#d50032","#ffffff",0.022],["Mancha Real FS","Pabellón Municipal de Mancha Real (Jaén)",500,"#00843d","#ffffff",0.015],["Poli Ejido FS","Pabellón Municipal de El Ejido (Almería)",2000,"#5bc2e7","#ffffff",0.018],["Torremolinos FS","Palacio San Miguel (Torremolinos)",1200,"#00843d","#ffffff",0.016],["UD Coineña FS","Polideportivo Municipal del Rodeo (Coín, Málaga)",650,"#d50032","#ffffff",0.02]],"19":[["AE Manacor B (Filial)","Pavelló Miquel Àngel Nadal (Manacor)",800,"#d50032","#ffffff",0.022],["Alaró FS","Poliesportiu Municipal d'Alaró",400,"#004c97","#ffffff",0.014],["Alcúdia Futsal","Pavelló Municipal d'Alcúdia",550,"#00843d","#ffffff",0.016],["CFS Joves d'Inca","Palau Municipal d'Esports d'Inca",800,"#d50032","#101820",0.016],["CFS Montesión","Pavelló Col·legi Montesión (Palma)",450,"#004c97","#ffffff",0.016],["CSE Juan de Ávila","Poliesportiu Son Moix / Palmanova (Palma)",400,"#004c97","#ffcd00",0.014],["ETB Calvià","Pavelló Galatzó (Calvià)",700,"#ff6600","#101820",0.02],["Ibiza FS","Polideportivo Es Pratet (Ibiza)",600,"#5bc2e7","#ffffff",0.018],["Inter Campos FS","Pavelló Municipal de Campos",450,"#d50032","#ffffff",0.014],["Muro FS","Poliesportiu Municipal de Muro",450,"#004c97","#ffffff",0.014],["Racing Andratx FS","Palau Municipal d'Esports d'Andratx",500,"#004c97","#ffffff",0.015],["Sant Joan CE","Poliesportiu Municipal de Sant Joan",350,"#d50032","#ffffff",0.013],["Son Ferrer Futsal","Pavelló Son Ferrer (Calvià)",450,"#00843d","#ffffff",0.015],["Son Oliva FS","Poliesportiu Son Oliva (Palma)",400,"#004c97","#ffffff",0.014],["Urbanitzacions Grupo Osa","Pavelló Municipal de Llucmajor",500,"#ffcd00","#101820",0.016]],"20":[["AD Baños Futsal","Polideportivo Municipal de Baños de Río Tobía",400,"#d50032","#ffffff",0.014],["AD Quel","Polideportivo Municipal de Quel",350,"#004c97","#ffffff",0.013],["Aldea FS","Polideportivo Municipal de Aldeanueva de Ebro",400,"#00843d","#ffffff",0.014],["Camino Cienta","Polideportivo Lobete (Logroño)",600,"#d50032","#ffffff",0.015],["Cosmos FS","Polideportivo Gonzalo de Berceo (Logroño)",450,"#004c97","#ffffff",0.014],["FS Albelda","Polideportivo Albaida (Albelda de Iregua)",450,"#d50032","#ffffff",0.015],["Graccurris FS","Polideportivo La Molineta (Alfaro)",600,"#d50032","#ffffff",0.016],["Nalda FS","Polideportivo Municipal de Nalda",350,"#00843d","#ffffff",0.013],["Rápid de Murillo","Polideportivo Municipal de Murillo de Río Leza",400,"#d50032","#ffffff",0.014],["Sorzano FS","Polideportivo Municipal de Sorzano",300,"#004c97","#ffffff",0.012],["Soto Sala","Polideportivo Municipal de Soto en Cameros",300,"#00843d","#ffffff",0.012],["Villa de Entrena","Polideportivo Municipal de Entrena",400,"#004c97","#ffffff",0.014],["Villa de Ribafrecha","Polideportivo Municipal de Ribafrecha",400,"#d50032","#ffffff",0.014],["Villamediana FS","Polideportivo Municipal de Villamediana",450,"#004c97","#ffffff",0.015],["Yagüe FS","Polideportivo Yagüe (Logroño)",400,"#ffcd00","#101820",0.014]],"21":[["AD Muriedas-Urrutia","Pabellón Municipal Pedro Velarde (Muriedas)",600,"#004c97","#ffffff",0.016],["AD San Miguel Cobo-Lely","Pabellón Municipal de Meruelo",450,"#00843d","#ffffff",0.015],["Aislamientos San Felices","Pabellón Municipal de San Felices de Buelna",400,"#d50032","#ffffff",0.014],["Castro Urdiales FS","Pabellón Peru Zaballa (Castro-Urdiales)",800,"#d50032","#ffffff",0.018],["El Minchón","Pabellón Municipal de Guarnizo / Astillero",500,"#00843d","#ffffff",0.014],["FS Sámano","Polideportivo Municipal de Sámano (Castro)",400,"#ffcd00","#101820",0.014],["Herrera Moderno","Pabellón La Cantábrica (El Astillero)",600,"#004c97","#ffffff",0.015],["La Folía FS","Pabellón Municipal de San Vicente de la Barquera",450,"#004c97","#ffffff",0.014],["Montecio FS","Pabellón Municipal de Monte (Santander)",400,"#00843d","#ffffff",0.014]],"23":[["AD Casar de Cáceres","Pabellón Municipal de Casar de Cáceres",450,"#00843d","#ffffff",0.014],["AD El Cruce Torrecillas FS","Pabellón Municipal de Torrecillas de la Tiesa",350,"#d50032","#ffffff",0.013],["AD Granja FS","Pabellón Municipal de Granja de Torrehermosa",400,"#004c97","#ffffff",0.014],["AD Madroñera","Pabellón Municipal de Madroñera",400,"#00843d","#ffffff",0.014],["Albroksa FS","Pabellón Teodoro Casado (Cáceres)",500,"#004c97","#ffcd00",0.016],["Arroyo FS","Pabellón Municipal de Arroyo de la Luz",500,"#004c97","#ffffff",0.015],["Burguillos del Cerro","Pabellón Municipal de Burguillos del Cerro",400,"#d50032","#ffffff",0.014],["CD Alfar Salvatierra","Pabellón Municipal de Salvatierra de los Barros",400,"#00843d","#ffffff",0.015],["Cáceres Universidad","Pabellón V Centenario / Universidad (Cáceres)",600,"#00843d","#101820",0.018],["Ciudad Villanueva Fresno","Pabellón Municipal de Villanueva del Fresno",400,"#d50032","#ffffff",0.014],["Ciudad de Almendralejo","Pabellón San Roque (Almendralejo)",650,"#004c97","#ffffff",0.016],["Colegio San José","Pabellón Colegio San José (Villafranca Barros)",500,"#004c97","#ffffff",0.016],["EF Jarandilla","Pabellón Municipal de Jarandilla de la Vera",400,"#00843d","#ffffff",0.014],["EF Talayuela","Pabellón Municipal de Talayuela",500,"#00843d","#ffffff",0.015],["Jerez Futsal","Pabellón Francisco José Rivera (Jerez Caballeros)",600,"#00843d","#101820",0.018],["Navalmoral FS","Pabellón Municipal Antonio Jara (Navalmoral)",650,"#00843d","#ffffff",0.018]],"24":[["Atlético Melilla FS","Pabellón Lázaro Fernández (Melilla)",500,"#d50032","#ffffff",0.016],["Boomerang Melilla","Pabellón Guillermo García Pezzi (Melilla)",600,"#004c97","#ffffff",0.015],["Club Atlético Mediterráneo","Pabellón Lázaro Fernández (Melilla)",500,"#004c97","#ffcd00",0.015],["Hermandad Melillense","Pabellón Guillermo García Pezzi (Melilla)",600,"#00843d","#ffffff",0.015],["Imperio Melilla FS","Pabellón Lázaro Fernández (Melilla)",500,"#d50032","#101820",0.015],["Melistar Futsal B (Filial)","Pabellón Javier Imbroda Ortiz (Melilla)",2900,"#00529f","#ffcd00",0.024],["Nueva Era Melilla FS B (Filial)","Pabellón Guillermo García Pezzi (Melilla)",600,"#004c97","#ffcd00",0.02]]}}''')
 AFORO_B = iter(CATEGORIAS['segunda_b'])
 # Tercera División: grupo -> [nombre, pista, aforo, color1, color2, presupuesto en millones]
 def _clave(s):
@@ -737,7 +1691,7 @@ def _clave(s):
     return re.sub(r'[^a-z0-9]', '', s).replace('eurosiris', 'eurosisis').replace('talayuela', 'tarayuela')
 TERCERA = {(int(g), _clave(r[0])): r for g, filas_g in CATEGORIAS['tercera'].items() for r in filas_g}
 bajas = []
-for nombre_div, lista in _DIV.divisiones():
+for nombre_div, lista in leer_divisiones():
     base = 'Segunda División B' if nombre_div.startswith('Segunda División B') else nombre_div.split(' - ')[0]
     lo, hi = NIVEL.get(base, (50, 57))
     filas = []
@@ -748,7 +1702,7 @@ for nombre_div, lista in _DIV.divisiones():
         fila={'id': _slug(nombre), 'nombre': nombre, 'nombre_corto': nombre,
                       'corto': ''.join(w[0] for w in nombre.replace('-', ' ').split()[:3]).upper(),
                       'c1': c1, 'c2': c2, 'valoracion': val, 'puntos': 0,
-                      'logo': _DIV.LOGOS.get(nombre),
+                      'logo': DIV_LOGOS.get(nombre),
                       'jugadores': [], 'palmares': {}}
         if nombre == 'Sant Quirze Vallès FS':
             _jug = reales(PLANTILLAS['sant-quirze'])
