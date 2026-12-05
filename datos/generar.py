@@ -521,7 +521,7 @@ NIVEL = {'Segunda División': (64, 72), 'Segunda División B': (57, 64), 'Tercer
 LOGO_DIV = {
  'Segunda División': 'https://cdn.resfu.com/media/img/league_logos/segunda-division-futsal.png?size=120x&lossy=1',
  'Segunda División B': 'https://cdn.resfu.com/media/img/league_logos/segunda-division-b-futsal.png?size=120x&lossy=1',
- 'Tercera División': 'https://cdn.resfu.com/media/img/league_logos/tercera-futsal.png?size=120x&lossy=1'}
+ 'Tercera División': 'https://admin.asturfutsal.es/clubes/log-competicion/tercera-8.jpg'}
 bajas = []
 for nombre_div, lista in _DIV.divisiones():
     base = 'Segunda División B' if nombre_div.startswith('Segunda División B') else nombre_div.split(' - ')[0]

@@ -8489,7 +8489,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
             'Copa de España':'https://cdn.resfu.com/media/img/league_logos/copa-espana-futsal.png?size=120x&lossy=1',
             'Supercopa de España':'https://cdn.resfu.com/media/img/league_logos/rfef-super-copa-espa%C3%B1a-futbol-.png?size=120x&lossy=1'};
     var lu=FB[nm]||compLogo(t)||compLogoFor(t&&t.ci!=null?t.ci:null,nm,t?t.d:null);
-    var li=lu?'<img src="'+esc(lu)+'" referrerpolicy="no-referrer" onerror="this.remove()" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:6px;box-sizing:border-box">':'';
+    var li=lu?'<img src="'+esc(lu)+'" onerror="this.remove()" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:6px;box-sizing:border-box">':'';
     $('tmHead').innerHTML='<div class="cr"><div style="position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff">'+flag(t.flag,t.name,true)+li+'</div></div><div class="nm">'+esc(nm)+'</div>';
   }
   function hubLiga(t){
@@ -8748,10 +8748,10 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(!W.view)W.view=cy?'tabla':'paises';
     $('tacTab').style.display=W.view==='paises'?'none':'';
     $('cdv').style.display='none';
-    function hd(code,name,sub,logo){$('tmHead').innerHTML='<div class="cr"><div style="position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff">'+flag(code,name,true)+(logo?'<img src="'+esc(logo)+'" referrerpolicy="no-referrer" onerror="this.remove()" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:6px;box-sizing:border-box">':'')+'</div></div><div class="nm">'+esc(name)+'</div>';}
+    function hd(code,name,sub,logo){$('tmHead').innerHTML='<div class="cr"><div style="position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff">'+flag(code,name,true)+(logo?'<img src="'+esc(logo)+'" onerror="this.remove()" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:6px;box-sizing:border-box">':'')+'</div></div><div class="nm">'+esc(name)+'</div>';}
     function wst(n){return '<span style="position:absolute;right:12px;top:0;height:40px;display:flex;align-items:center">'+stars(n,16)+'</span>';}
     function rw(attr,val,code,name,extra,logo){
-      var ic=logo?'<img src="'+esc(logo)+'" referrerpolicy="no-referrer" onerror="this.remove()" style="width:100%;height:100%;object-fit:contain;background:#fff;padding:3px;box-sizing:border-box;border-radius:50%">':(code?flag(code,name,true):'');
+      var ic=logo?'<img src="'+esc(logo)+'" onerror="this.remove()" style="width:100%;height:100%;object-fit:contain;background:#fff;padding:3px;box-sizing:border-box;border-radius:50%">':(code?flag(code,name,true):'');
       return '<div class="zr" '+attr+'="'+val+'" style="cursor:pointer"><i class="zn" style="background:#8686d0"></i><div class="zb"></div>'+(ic?'<span class="zk" style="top:6px;height:26px;width:38px;margin-left:-19px">'+ic+'</span>':'')+'<span class="zt" style="left:132px">'+esc(name)+'</span>'+(extra||'')+'</div>';}
     if(W.view==='paises'){
       $('tmHead').innerHTML='<div class="cr"></div><div class="nm">Ligas del mundo<small>Elige país</small></div>';
@@ -10057,7 +10057,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
             'Copa de España':'https://cdn.resfu.com/media/img/league_logos/copa-espana-futsal.png?size=120x&lossy=1',
             'Supercopa de España':'https://cdn.resfu.com/media/img/league_logos/rfef-super-copa-espa%C3%B1a-futbol-.png?size=120x&lossy=1'};
     var lu=FB[nm]||compLogo(t)||compLogoFor(t&&t.ci!=null?t.ci:null,nm,t?t.d:null);
-    var li=lu?'<img src="'+esc(lu)+'" referrerpolicy="no-referrer" onerror="this.remove()" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:6px;box-sizing:border-box">':'';
+    var li=lu?'<img src="'+esc(lu)+'" onerror="this.remove()" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:6px;box-sizing:border-box">':'';
     $('tmHead').innerHTML='<div class="cr"><div style="position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff">'+flag(t.flag,t.name,true)+li+'</div></div><div class="nm">'+esc(nm)+'</div>';
   }
   function hubLiga(t){
@@ -10690,10 +10690,10 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(!W.view)W.view=cy?'tabla':'paises';
     $('tacTab').style.display=W.view==='paises'?'none':'';
     $('cdv').style.display='none';
-    function hd(code,name,sub,logo){$('tmHead').innerHTML='<div class="cr"><div style="position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff">'+flag(code,name,true)+(logo?'<img src="'+esc(logo)+'" referrerpolicy="no-referrer" onerror="this.remove()" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:6px;box-sizing:border-box">':'')+'</div></div><div class="nm">'+esc(name)+'</div>';}
+    function hd(code,name,sub,logo){$('tmHead').innerHTML='<div class="cr"><div style="position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff">'+flag(code,name,true)+(logo?'<img src="'+esc(logo)+'" onerror="this.remove()" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:6px;box-sizing:border-box">':'')+'</div></div><div class="nm">'+esc(name)+'</div>';}
     function wst(n){return '<span style="position:absolute;right:12px;top:0;height:40px;display:flex;align-items:center">'+stars(n,16)+'</span>';}
     function rw(attr,val,code,name,extra,logo){
-      var ic=logo?'<img src="'+esc(logo)+'" referrerpolicy="no-referrer" onerror="this.remove()" style="width:100%;height:100%;object-fit:contain;background:#fff;padding:3px;box-sizing:border-box;border-radius:50%">':(code?flag(code,name,true):'');
+      var ic=logo?'<img src="'+esc(logo)+'" onerror="this.remove()" style="width:100%;height:100%;object-fit:contain;background:#fff;padding:3px;box-sizing:border-box;border-radius:50%">':(code?flag(code,name,true):'');
       return '<div class="zr" '+attr+'="'+val+'" style="cursor:pointer"><i class="zn" style="background:#8686d0"></i><div class="zb"></div>'+(ic?'<span class="zk" style="top:6px;height:26px;width:38px;margin-left:-19px">'+ic+'</span>':'')+'<span class="zt" style="left:132px">'+esc(name)+'</span>'+(extra||'')+'</div>';}
     if(W.view==='paises'){
       $('tmHead').innerHTML='<div class="cr"></div><div class="nm">Ligas del mundo<small>Elige país</small></div>';

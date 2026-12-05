@@ -923,6 +923,22 @@ LOGOS = {
  'Navalmoral FS': 'https://cdn.resfu.com/img_data/equipos/5204.png?size=120x&lossy=1',
  'Boomerang': 'https://cdn.resfu.com/img_data/equipos/142633.png?size=120x&lossy=1',
  'Melistar Futsal B': 'https://cdn.resfu.com/img_data/equipos/142635.png?size=120x&lossy=1',
+ 'Sant Quirze Vallès FS': 'https://cdn.resfu.com/img_data/equipos/152573.png?size=120x&lossy=1',
+ 'Dehesa Villalba': 'https://cdn.resfu.com/img_data/equipos/142432.png?size=120x&lossy=1',
+ 'Lauburu KE Ibarra B': 'https://cdn.resfu.com/img_data/equipos/3185.png?size=120x&lossy=1',
+ 'CD Xota FS': 'https://cdn.resfu.com/img_data/escudos/medium/8159.jpg?size=120x&lossy=1',
+ 'La Bañeza FS': 'https://cdn.resfu.com/img_data/equipos/112014.png?size=120x&lossy=1',
+ 'Tricán Lanzarote FS': 'https://cdn.resfu.com/img_data/equipos/22248.png?size=120x&lossy=1',
+ 'Ronda Puerto Cruz': 'https://cdn.resfu.com/img_data/equipos/142526.png?size=120x&lossy=1',
+ 'L\'Olleria Club d\'Albaida': 'https://cdn.resfu.com/img_data/equipos/69654.png?size=120x&lossy=1',
+ 'CD Olímpic de Triana FS': 'https://cdn.resfu.com/img_data/equipos/8286.png?size=120x&lossy=1',
+ 'Urbanitzacions Grupo Osa': 'https://cdn.resfu.com/img_data/equipos/139124.png?size=120x&lossy=1',
+ 'AD Baños Futsal': 'https://cdn.resfu.com/img_data/equipos/8331.png?size=120x&lossy=1',
+ 'Atlético Melilla FS': 'https://cdn.resfu.com/img_data/escudos/medium/175770.jpg?size=120x&lossy=1',
+ 'Club Atlético Mediterráneo': 'https://cdn.resfu.com/img_data/escudos/medium/175769.jpg?size=120x&lossy=1',
+ 'Hermandad Melillense': 'https://cdn.resfu.com/img_data/escudos/medium/175768.jpg?size=120x&lossy=1',
+ 'Imperio Melilla FS': 'https://cdn.resfu.com/img_data/escudos/medium/175767.jpg?size=120x&lossy=1',
+ 'Nueva Era Melilla FS B': 'https://cdn.resfu.com/img_data/escudos/medium/175766.jpg?size=120x&lossy=1',
 }
 
 def divisiones():
