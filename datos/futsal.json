@@ -175,7 +175,7 @@
        "estadio": "Palau Municipal d'Esports Son Moix",
        "ciudad": "Palma de Mallorca",
        "aforo": 3860,
-       "presupuesto": 2.0,
+       "presupuesto": 2,
        "presupuesto_rango": [
         1.8,
         2.2
@@ -221,7 +221,7 @@
          "gr": 83,
          "potencial": 83,
          "valor": 0.025,
-         "sueldo": 70.0,
+         "sueldo": 70,
          "atributos": {
           "REF": 85,
           "COL": 87,
@@ -259,7 +259,7 @@
          "gr": 86,
          "potencial": 87,
          "valor": 0.145,
-         "sueldo": 115.0,
+         "sueldo": 115,
          "atributos": {
           "REF": 89,
           "COL": 86,
@@ -297,7 +297,7 @@
          "gr": 86,
          "potencial": 86,
          "valor": 0.095,
-         "sueldo": 120.0,
+         "sueldo": 120,
          "atributos": {
           "REF": 87,
           "COL": 85,
@@ -336,7 +336,7 @@
          "gr": 82,
          "potencial": 86,
          "valor": 0.095,
-         "sueldo": 75.0,
+         "sueldo": 75,
          "atributos": {
           "RIT": 83,
           "TIR": 77,
@@ -374,7 +374,7 @@
          "gr": 82,
          "potencial": 82,
          "valor": 0.065,
-         "sueldo": 75.0,
+         "sueldo": 75,
          "atributos": {
           "RIT": 79,
           "TIR": 78,
@@ -412,7 +412,7 @@
          "gr": 84,
          "potencial": 84,
          "valor": 0.105,
-         "sueldo": 90.0,
+         "sueldo": 90,
          "atributos": {
           "RIT": 81,
           "TIR": 82,
@@ -451,7 +451,7 @@
          "gr": 83,
          "potencial": 85,
          "valor": 0.1,
-         "sueldo": 80.0,
+         "sueldo": 80,
          "atributos": {
           "RIT": 86,
           "TIR": 79,
@@ -490,7 +490,7 @@
          "gr": 83,
          "potencial": 83,
          "valor": 0.075,
-         "sueldo": 80.0,
+         "sueldo": 80,
          "atributos": {
           "RIT": 83,
           "TIR": 80,
@@ -529,7 +529,7 @@
          "gr": 87,
          "potencial": 87,
          "valor": 0.135,
-         "sueldo": 135.0,
+         "sueldo": 135,
          "atributos": {
           "RIT": 89,
           "TIR": 87,
@@ -567,7 +567,7 @@
          "gr": 80,
          "potencial": 84,
          "valor": 0.07,
-         "sueldo": 60.0,
+         "sueldo": 60,
          "atributos": {
           "RIT": 84,
           "TIR": 77,
@@ -605,7 +605,7 @@
          "gr": 85,
          "potencial": 85,
          "valor": 0.08,
-         "sueldo": 110.0,
+         "sueldo": 110,
          "atributos": {
           "RIT": 88,
           "TIR": 84,
@@ -644,7 +644,7 @@
          "gr": 84,
          "potencial": 86,
          "valor": 0.115,
-         "sueldo": 90.0,
+         "sueldo": 90,
          "atributos": {
           "RIT": 87,
           "TIR": 85,
@@ -682,7 +682,7 @@
          "gr": 85,
          "potencial": 85,
          "valor": 0.075,
-         "sueldo": 110.0,
+         "sueldo": 110,
          "atributos": {
           "RIT": 77,
           "TIR": 88,
@@ -721,7 +721,7 @@
          "gr": 88,
          "potencial": 91,
          "valor": 0.22,
-         "sueldo": 145.0,
+         "sueldo": 145,
          "atributos": {
           "RIT": 90,
           "TIR": 90,
@@ -760,7 +760,7 @@
          "gr": 81,
          "potencial": 85,
          "valor": 0.085,
-         "sueldo": 65.0,
+         "sueldo": 65,
          "atributos": {
           "RIT": 81,
           "TIR": 82,
@@ -798,7 +798,7 @@
          "gr": 82,
          "potencial": 84,
          "valor": 0.085,
-         "sueldo": 75.0,
+         "sueldo": 75,
          "atributos": {
           "RIT": 76,
           "TIR": 84,
@@ -882,7 +882,7 @@
          "gr": 88,
          "potencial": 88,
          "valor": 0.085,
-         "sueldo": 150.0,
+         "sueldo": 150,
          "atributos": {
           "REF": 91,
           "COL": 90,
@@ -920,7 +920,7 @@
          "gr": 84,
          "potencial": 84,
          "valor": 0.11,
-         "sueldo": 105.0,
+         "sueldo": 105,
          "atributos": {
           "REF": 88,
           "COL": 85,
@@ -959,7 +959,7 @@
          "gr": 88,
          "potencial": 90,
          "valor": 0.21,
-         "sueldo": 145.0,
+         "sueldo": 145,
          "atributos": {
           "RIT": 87,
           "TIR": 80,
@@ -998,7 +998,7 @@
          "gr": 86,
          "potencial": 88,
          "valor": 0.165,
-         "sueldo": 130.0,
+         "sueldo": 130,
          "atributos": {
           "RIT": 84,
           "TIR": 79,
@@ -1037,7 +1037,7 @@
          "gr": 86,
          "potencial": 86,
          "valor": 0.115,
-         "sueldo": 135.0,
+         "sueldo": 135,
          "atributos": {
           "RIT": 85,
           "TIR": 78,
@@ -1076,7 +1076,7 @@
          "gr": 87,
          "potencial": 87,
          "valor": 0.13,
-         "sueldo": 140.0,
+         "sueldo": 140,
          "atributos": {
           "RIT": 86,
           "TIR": 88,
@@ -1115,7 +1115,7 @@
          "gr": 89,
          "potencial": 89,
          "valor": 0.12,
-         "sueldo": 175.0,
+         "sueldo": 175,
          "atributos": {
           "RIT": 91,
           "TIR": 89,
@@ -1154,7 +1154,7 @@
          "gr": 85,
          "potencial": 88,
          "valor": 0.15,
-         "sueldo": 115.0,
+         "sueldo": 115,
          "atributos": {
           "RIT": 92,
           "TIR": 77,
@@ -1192,7 +1192,7 @@
          "gr": 89,
          "potencial": 89,
          "valor": 0.16,
-         "sueldo": 175.0,
+         "sueldo": 175,
          "atributos": {
           "RIT": 90,
           "TIR": 91,
@@ -1231,7 +1231,7 @@
          "gr": 84,
          "potencial": 84,
          "valor": 0.065,
-         "sueldo": 110.0,
+         "sueldo": 110,
          "atributos": {
           "RIT": 82,
           "TIR": 85,
@@ -1269,7 +1269,7 @@
          "gr": 85,
          "potencial": 85,
          "valor": 0.125,
-         "sueldo": 120.0,
+         "sueldo": 120,
          "atributos": {
           "RIT": 88,
           "TIR": 85,
@@ -1307,7 +1307,7 @@
          "gr": 84,
          "potencial": 87,
          "valor": 0.135,
-         "sueldo": 110.0,
+         "sueldo": 110,
          "atributos": {
           "RIT": 88,
           "TIR": 82,
@@ -1345,7 +1345,7 @@
          "gr": 86,
          "potencial": 87,
          "valor": 0.16,
-         "sueldo": 135.0,
+         "sueldo": 135,
          "atributos": {
           "RIT": 80,
           "TIR": 89,
@@ -1384,7 +1384,7 @@
          "gr": 92,
          "potencial": 92,
          "valor": 0.18,
-         "sueldo": 230.0,
+         "sueldo": 230,
          "atributos": {
           "RIT": 89,
           "TIR": 94,
@@ -1471,7 +1471,7 @@
          "gr": 85,
          "potencial": 85,
          "valor": 0.075,
-         "sueldo": 105.0,
+         "sueldo": 105,
          "atributos": {
           "REF": 87,
           "COL": 85,
@@ -1506,7 +1506,7 @@
          "gr": 79,
          "potencial": 83,
          "valor": 0.065,
-         "sueldo": 50.0,
+         "sueldo": 50,
          "atributos": {
           "REF": 82,
           "COL": 79,
@@ -1541,7 +1541,7 @@
          "gr": 72,
          "potencial": 81,
          "valor": 0.025,
-         "sueldo": 24.0,
+         "sueldo": 24,
          "atributos": {
           "REF": 75,
           "COL": 72,
@@ -1577,7 +1577,7 @@
          "gr": 82,
          "potencial": 84,
          "valor": 0.095,
-         "sueldo": 75.0,
+         "sueldo": 75,
          "atributos": {
           "RIT": 83,
           "TIR": 77,
@@ -1613,7 +1613,7 @@
          "gr": 83,
          "potencial": 83,
          "valor": 0.09,
-         "sueldo": 80.0,
+         "sueldo": 80,
          "atributos": {
           "RIT": 82,
           "TIR": 83,
@@ -1648,7 +1648,7 @@
          "gr": 84,
          "potencial": 84,
          "valor": 0.045,
-         "sueldo": 95.0,
+         "sueldo": 95,
          "atributos": {
           "RIT": 76,
           "TIR": 81,
@@ -1683,7 +1683,7 @@
          "gr": 86,
          "potencial": 88,
          "valor": 0.16,
-         "sueldo": 120.0,
+         "sueldo": 120,
          "atributos": {
           "RIT": 89,
           "TIR": 85,
@@ -1719,7 +1719,7 @@
          "gr": 82,
          "potencial": 82,
          "valor": 0.075,
-         "sueldo": 70.0,
+         "sueldo": 70,
          "atributos": {
           "RIT": 83,
           "TIR": 81,
@@ -1755,7 +1755,7 @@
          "gr": 84,
          "potencial": 84,
          "valor": 0.08,
-         "sueldo": 95.0,
+         "sueldo": 95,
          "atributos": {
           "RIT": 83,
           "TIR": 86,
@@ -1790,7 +1790,7 @@
          "gr": 79,
          "potencial": 84,
          "valor": 0.07,
-         "sueldo": 52.0,
+         "sueldo": 52,
          "atributos": {
           "RIT": 83,
           "TIR": 77,
@@ -1825,7 +1825,7 @@
          "gr": 83,
          "potencial": 83,
          "valor": 0.05,
-         "sueldo": 85.0,
+         "sueldo": 85,
          "atributos": {
           "RIT": 85,
           "TIR": 82,
@@ -1861,7 +1861,7 @@
          "gr": 83,
          "potencial": 83,
          "valor": 0.05,
-         "sueldo": 85.0,
+         "sueldo": 85,
          "atributos": {
           "RIT": 82,
           "TIR": 81,
@@ -1897,7 +1897,7 @@
          "gr": 84,
          "potencial": 84,
          "valor": 0.1,
-         "sueldo": 90.0,
+         "sueldo": 90,
          "atributos": {
           "RIT": 87,
           "TIR": 84,
@@ -1932,7 +1932,7 @@
          "gr": 83,
          "potencial": 83,
          "valor": 0.075,
-         "sueldo": 85.0,
+         "sueldo": 85,
          "atributos": {
           "RIT": 77,
           "TIR": 85,
@@ -1968,7 +1968,7 @@
          "gr": 86,
          "potencial": 86,
          "valor": 0.045,
-         "sueldo": 120.0,
+         "sueldo": 120,
          "atributos": {
           "RIT": 79,
           "TIR": 88,
@@ -2003,7 +2003,7 @@
          "gr": 86,
          "potencial": 86,
          "valor": 0.115,
-         "sueldo": 125.0,
+         "sueldo": 125,
          "atributos": {
           "RIT": 81,
           "TIR": 89,
@@ -2083,7 +2083,7 @@
          "gr": 72,
          "potencial": 81,
          "valor": 0.025,
-         "sueldo": 22.0,
+         "sueldo": 22,
          "atributos": {
           "REF": 75,
           "COL": 72,
@@ -2121,7 +2121,7 @@
          "gr": 80,
          "potencial": 83,
          "valor": 0.075,
-         "sueldo": 55.0,
+         "sueldo": 55,
          "atributos": {
           "REF": 83,
           "COL": 80,
@@ -2159,7 +2159,7 @@
          "gr": 77,
          "potencial": 83,
          "valor": 0.05,
-         "sueldo": 38.0,
+         "sueldo": 38,
          "atributos": {
           "REF": 80,
           "COL": 77,
@@ -2198,7 +2198,7 @@
          "gr": 76,
          "potencial": 82,
          "valor": 0.045,
-         "sueldo": 36.0,
+         "sueldo": 36,
          "atributos": {
           "RIT": 77,
           "TIR": 72,
@@ -2237,7 +2237,7 @@
          "gr": 80,
          "potencial": 85,
          "valor": 0.085,
-         "sueldo": 52.0,
+         "sueldo": 52,
          "atributos": {
           "RIT": 81,
           "TIR": 77,
@@ -2275,7 +2275,7 @@
          "gr": 70,
          "potencial": 80,
          "valor": 0.018,
-         "sueldo": 18.0,
+         "sueldo": 18,
          "atributos": {
           "RIT": 71,
           "TIR": 65,
@@ -2314,7 +2314,7 @@
          "gr": 79,
          "potencial": 79,
          "valor": 0.032,
-         "sueldo": 52.0,
+         "sueldo": 52,
          "atributos": {
           "RIT": 76,
           "TIR": 78,
@@ -2352,7 +2352,7 @@
          "gr": 71,
          "potencial": 82,
          "valor": 0.025,
-         "sueldo": 20.0,
+         "sueldo": 20,
          "atributos": {
           "RIT": 75,
           "TIR": 69,
@@ -2391,7 +2391,7 @@
          "gr": 81,
          "potencial": 85,
          "valor": 0.09,
-         "sueldo": 58.0,
+         "sueldo": 58,
          "atributos": {
           "RIT": 85,
           "TIR": 80,
@@ -2429,7 +2429,7 @@
          "gr": 77,
          "potencial": 82,
          "valor": 0.052,
-         "sueldo": 42.0,
+         "sueldo": 42,
          "atributos": {
           "RIT": 81,
           "TIR": 75,
@@ -2468,7 +2468,7 @@
          "gr": 79,
          "potencial": 79,
          "valor": 0.042,
-         "sueldo": 52.0,
+         "sueldo": 52,
          "atributos": {
           "RIT": 81,
           "TIR": 80,
@@ -2506,7 +2506,7 @@
          "gr": 78,
          "potencial": 78,
          "valor": 0.038,
-         "sueldo": 48.0,
+         "sueldo": 48,
          "atributos": {
           "RIT": 80,
           "TIR": 77,
@@ -2545,7 +2545,7 @@
          "gr": 78,
          "potencial": 81,
          "valor": 0.055,
-         "sueldo": 46.0,
+         "sueldo": 46,
          "atributos": {
           "RIT": 81,
           "TIR": 76,
@@ -2583,7 +2583,7 @@
          "gr": 72,
          "potencial": 80,
          "valor": 0.022,
-         "sueldo": 22.0,
+         "sueldo": 22,
          "atributos": {
           "RIT": 76,
           "TIR": 70,
@@ -2621,7 +2621,7 @@
          "gr": 69,
          "potencial": 80,
          "valor": 0.018,
-         "sueldo": 18.0,
+         "sueldo": 18,
          "atributos": {
           "RIT": 70,
           "TIR": 71,
@@ -2660,7 +2660,7 @@
          "gr": 75,
          "potencial": 81,
          "valor": 0.04,
-         "sueldo": 34.0,
+         "sueldo": 34,
          "atributos": {
           "RIT": 74,
           "TIR": 77,
@@ -2698,7 +2698,7 @@
          "gr": 78,
          "potencial": 84,
          "valor": 0.065,
-         "sueldo": 46.0,
+         "sueldo": 46,
          "atributos": {
           "RIT": 77,
           "TIR": 80,
@@ -2737,7 +2737,7 @@
          "gr": 79,
          "potencial": 79,
          "valor": 0.045,
-         "sueldo": 52.0,
+         "sueldo": 52,
          "atributos": {
           "RIT": 75,
           "TIR": 81,
@@ -2781,7 +2781,7 @@
        "estadio": "Pabellón Municipal Jorge Garbajosa",
        "ciudad": "Torrejón de Ardoz",
        "aforo": 3136,
-       "presupuesto": 3.0,
+       "presupuesto": 3,
        "presupuesto_rango": [
         2.8,
         3.2
@@ -2820,7 +2820,7 @@
          "gr": 87,
          "potencial": 87,
          "valor": 0.04,
-         "sueldo": 140.0,
+         "sueldo": 140,
          "atributos": {
           "REF": 90,
           "COL": 89,
@@ -2855,7 +2855,7 @@
          "gr": 73,
          "potencial": 82,
          "valor": 0.03,
-         "sueldo": 26.0,
+         "sueldo": 26,
          "atributos": {
           "REF": 76,
           "COL": 73,
@@ -2890,7 +2890,7 @@
          "gr": 84,
          "potencial": 87,
          "valor": 0.125,
-         "sueldo": 90.0,
+         "sueldo": 90,
          "atributos": {
           "REF": 87,
           "COL": 84,
@@ -2925,7 +2925,7 @@
          "gr": 70,
          "potencial": 80,
          "valor": 0.02,
-         "sueldo": 20.0,
+         "sueldo": 20,
          "atributos": {
           "REF": 73,
           "COL": 70,
@@ -2960,7 +2960,7 @@
          "gr": 69,
          "potencial": 79,
          "valor": 0.018,
-         "sueldo": 18.0,
+         "sueldo": 18,
          "atributos": {
           "REF": 72,
           "COL": 69,
@@ -2996,7 +2996,7 @@
          "gr": 83,
          "potencial": 85,
          "valor": 0.105,
-         "sueldo": 80.0,
+         "sueldo": 80,
          "atributos": {
           "RIT": 82,
           "TIR": 77,
@@ -3032,7 +3032,7 @@
          "gr": 87,
          "potencial": 87,
          "valor": 0.155,
-         "sueldo": 135.0,
+         "sueldo": 135,
          "atributos": {
           "RIT": 84,
           "TIR": 83,
@@ -3068,7 +3068,7 @@
          "gr": 87,
          "potencial": 87,
          "valor": 0.085,
-         "sueldo": 140.0,
+         "sueldo": 140,
          "atributos": {
           "RIT": 89,
           "TIR": 86,
@@ -3104,7 +3104,7 @@
          "gr": 83,
          "potencial": 83,
          "valor": 0.035,
-         "sueldo": 95.0,
+         "sueldo": 95,
          "atributos": {
           "RIT": 81,
           "TIR": 78,
@@ -3140,7 +3140,7 @@
          "gr": 87,
          "potencial": 87,
          "valor": 0.12,
-         "sueldo": 135.0,
+         "sueldo": 135,
          "atributos": {
           "RIT": 88,
           "TIR": 88,
@@ -3175,7 +3175,7 @@
          "gr": 83,
          "potencial": 86,
          "valor": 0.11,
-         "sueldo": 80.0,
+         "sueldo": 80,
          "atributos": {
           "RIT": 87,
           "TIR": 80,
@@ -3211,7 +3211,7 @@
          "gr": 87,
          "potencial": 87,
          "valor": 0.135,
-         "sueldo": 135.0,
+         "sueldo": 135,
          "atributos": {
           "RIT": 90,
           "TIR": 85,
@@ -3246,7 +3246,7 @@
          "gr": 87,
          "potencial": 88,
          "valor": 0.175,
-         "sueldo": 140.0,
+         "sueldo": 140,
          "atributos": {
           "RIT": 88,
           "TIR": 90,
@@ -3282,7 +3282,7 @@
          "gr": 81,
          "potencial": 83,
          "valor": 0.075,
-         "sueldo": 65.0,
+         "sueldo": 65,
          "atributos": {
           "RIT": 85,
           "TIR": 79,
@@ -3318,7 +3318,7 @@
          "gr": 86,
          "potencial": 86,
          "valor": 0.065,
-         "sueldo": 130.0,
+         "sueldo": 130,
          "atributos": {
           "RIT": 81,
           "TIR": 89,
@@ -3353,7 +3353,7 @@
          "gr": 75,
          "potencial": 83,
          "valor": 0.038,
-         "sueldo": 30.0,
+         "sueldo": 30,
          "atributos": {
           "RIT": 79,
           "TIR": 73,
@@ -3388,7 +3388,7 @@
          "gr": 72,
          "potencial": 81,
          "valor": 0.025,
-         "sueldo": 24.0,
+         "sueldo": 24,
          "atributos": {
           "RIT": 76,
           "TIR": 70,
@@ -3424,7 +3424,7 @@
          "gr": 82,
          "potencial": 84,
          "valor": 0.09,
-         "sueldo": 75.0,
+         "sueldo": 75,
          "atributos": {
           "RIT": 83,
           "TIR": 82,
@@ -3460,7 +3460,7 @@
          "gr": 83,
          "potencial": 85,
          "valor": 0.105,
-         "sueldo": 85.0,
+         "sueldo": 85,
          "atributos": {
           "RIT": 80,
           "TIR": 85,
@@ -3495,7 +3495,7 @@
          "gr": 87,
          "potencial": 90,
          "valor": 0.195,
-         "sueldo": 135.0,
+         "sueldo": 135,
          "atributos": {
           "RIT": 82,
           "TIR": 89,
@@ -3579,7 +3579,7 @@
          "gr": 80,
          "potencial": 84,
          "valor": 0.075,
-         "sueldo": 48.0,
+         "sueldo": 48,
          "atributos": {
           "REF": 83,
           "COL": 80,
@@ -3617,7 +3617,7 @@
          "gr": 76,
          "potencial": 82,
          "valor": 0.045,
-         "sueldo": 34.0,
+         "sueldo": 34,
          "atributos": {
           "REF": 79,
           "COL": 76,
@@ -3656,7 +3656,7 @@
          "gr": 77,
          "potencial": 78,
          "valor": 0.045,
-         "sueldo": 38.0,
+         "sueldo": 38,
          "atributos": {
           "RIT": 77,
           "TIR": 74,
@@ -3694,7 +3694,7 @@
          "gr": 77,
          "potencial": 80,
          "valor": 0.05,
-         "sueldo": 38.0,
+         "sueldo": 38,
          "atributos": {
           "RIT": 76,
           "TIR": 73,
@@ -3733,7 +3733,7 @@
          "gr": 82,
          "potencial": 83,
          "valor": 0.095,
-         "sueldo": 62.0,
+         "sueldo": 62,
          "atributos": {
           "RIT": 85,
           "TIR": 83,
@@ -3772,7 +3772,7 @@
          "gr": 81,
          "potencial": 81,
          "valor": 0.075,
-         "sueldo": 58.0,
+         "sueldo": 58,
          "atributos": {
           "RIT": 82,
           "TIR": 82,
@@ -3810,7 +3810,7 @@
          "gr": 75,
          "potencial": 82,
          "valor": 0.042,
-         "sueldo": 32.0,
+         "sueldo": 32,
          "atributos": {
           "RIT": 79,
           "TIR": 73,
@@ -3848,7 +3848,7 @@
          "gr": 79,
          "potencial": 84,
          "valor": 0.07,
-         "sueldo": 46.0,
+         "sueldo": 46,
          "atributos": {
           "RIT": 83,
           "TIR": 79,
@@ -3887,7 +3887,7 @@
          "gr": 79,
          "potencial": 83,
          "valor": 0.065,
-         "sueldo": 46.0,
+         "sueldo": 46,
          "atributos": {
           "RIT": 81,
           "TIR": 77,
@@ -3926,7 +3926,7 @@
          "gr": 79,
          "potencial": 83,
          "valor": 0.068,
-         "sueldo": 46.0,
+         "sueldo": 46,
          "atributos": {
           "RIT": 82,
           "TIR": 79,
@@ -3964,7 +3964,7 @@
          "gr": 80,
          "potencial": 81,
          "valor": 0.07,
-         "sueldo": 52.0,
+         "sueldo": 52,
          "atributos": {
           "RIT": 84,
           "TIR": 80,
@@ -4002,7 +4002,7 @@
          "gr": 75,
          "potencial": 82,
          "valor": 0.04,
-         "sueldo": 32.0,
+         "sueldo": 32,
          "atributos": {
           "RIT": 78,
           "TIR": 73,
@@ -4041,7 +4041,7 @@
          "gr": 81,
          "potencial": 85,
          "valor": 0.09,
-         "sueldo": 55.0,
+         "sueldo": 55,
          "atributos": {
           "RIT": 79,
           "TIR": 84,
@@ -4080,7 +4080,7 @@
          "gr": 80,
          "potencial": 84,
          "valor": 0.08,
-         "sueldo": 50.0,
+         "sueldo": 50,
          "atributos": {
           "RIT": 78,
           "TIR": 82,
@@ -4118,7 +4118,7 @@
          "gr": 76,
          "potencial": 79,
          "valor": 0.042,
-         "sueldo": 36.0,
+         "sueldo": 36,
          "atributos": {
           "RIT": 72,
           "TIR": 78,
@@ -4157,7 +4157,7 @@
          "gr": 76,
          "potencial": 82,
          "valor": 0.045,
-         "sueldo": 36.0,
+         "sueldo": 36,
          "atributos": {
           "RIT": 75,
           "TIR": 78,
@@ -4238,7 +4238,7 @@
          "gr": 72,
          "potencial": 81,
          "valor": 0.025,
-         "sueldo": 22.0,
+         "sueldo": 22,
          "atributos": {
           "REF": 75,
           "COL": 72,
@@ -4276,7 +4276,7 @@
          "gr": 79,
          "potencial": 82,
          "valor": 0.065,
-         "sueldo": 48.0,
+         "sueldo": 48,
          "atributos": {
           "REF": 82,
           "COL": 79,
@@ -4314,7 +4314,7 @@
          "gr": 80,
          "potencial": 82,
          "valor": 0.075,
-         "sueldo": 55.0,
+         "sueldo": 55,
          "atributos": {
           "REF": 83,
           "COL": 80,
@@ -4353,7 +4353,7 @@
          "gr": 75,
          "potencial": 82,
          "valor": 0.042,
-         "sueldo": 34.0,
+         "sueldo": 34,
          "atributos": {
           "RIT": 76,
           "TIR": 71,
@@ -4392,7 +4392,7 @@
          "gr": 80,
          "potencial": 81,
          "valor": 0.07,
-         "sueldo": 55.0,
+         "sueldo": 55,
          "atributos": {
           "RIT": 79,
           "TIR": 77,
@@ -4430,7 +4430,7 @@
          "gr": 74,
          "potencial": 81,
          "valor": 0.035,
-         "sueldo": 30.0,
+         "sueldo": 30,
          "atributos": {
           "RIT": 75,
           "TIR": 70,
@@ -4469,7 +4469,7 @@
          "gr": 82,
          "potencial": 85,
          "valor": 0.1,
-         "sueldo": 68.0,
+         "sueldo": 68,
          "atributos": {
           "RIT": 85,
           "TIR": 81,
@@ -4508,7 +4508,7 @@
          "gr": 82,
          "potencial": 82,
          "valor": 0.045,
-         "sueldo": 70.0,
+         "sueldo": 70,
          "atributos": {
           "RIT": 81,
           "TIR": 84,
@@ -4546,7 +4546,7 @@
          "gr": 78,
          "potencial": 83,
          "valor": 0.06,
-         "sueldo": 46.0,
+         "sueldo": 46,
          "atributos": {
           "RIT": 81,
           "TIR": 77,
@@ -4584,7 +4584,7 @@
          "gr": 80,
          "potencial": 80,
          "valor": 0.03,
-         "sueldo": 58.0,
+         "sueldo": 58,
          "atributos": {
           "RIT": 77,
           "TIR": 81,
@@ -4623,7 +4623,7 @@
          "gr": 79,
          "potencial": 80,
          "valor": 0.06,
-         "sueldo": 52.0,
+         "sueldo": 52,
          "atributos": {
           "RIT": 80,
           "TIR": 77,
@@ -4661,7 +4661,7 @@
          "gr": 71,
          "potencial": 80,
          "valor": 0.022,
-         "sueldo": 20.0,
+         "sueldo": 20,
          "atributos": {
           "RIT": 75,
           "TIR": 69,
@@ -4700,7 +4700,7 @@
          "gr": 81,
          "potencial": 82,
          "valor": 0.08,
-         "sueldo": 62.0,
+         "sueldo": 62,
          "atributos": {
           "RIT": 84,
           "TIR": 80,
@@ -4739,7 +4739,7 @@
          "gr": 81,
          "potencial": 81,
          "valor": 0.03,
-         "sueldo": 65.0,
+         "sueldo": 65,
          "atributos": {
           "RIT": 76,
           "TIR": 83,
@@ -4778,7 +4778,7 @@
          "gr": 78,
          "potencial": 83,
          "valor": 0.06,
-         "sueldo": 46.0,
+         "sueldo": 46,
          "atributos": {
           "RIT": 80,
           "TIR": 76,
@@ -4816,7 +4816,7 @@
          "gr": 83,
          "potencial": 83,
          "valor": 0.065,
-         "sueldo": 78.0,
+         "sueldo": 78,
          "atributos": {
           "RIT": 78,
           "TIR": 86,
@@ -4854,7 +4854,7 @@
          "gr": 75,
          "potencial": 82,
          "valor": 0.042,
-         "sueldo": 34.0,
+         "sueldo": 34,
          "atributos": {
           "RIT": 74,
           "TIR": 77,
@@ -4893,7 +4893,7 @@
          "gr": 80,
          "potencial": 82,
          "valor": 0.075,
-         "sueldo": 58.0,
+         "sueldo": 58,
          "atributos": {
           "RIT": 78,
           "TIR": 82,
@@ -4931,7 +4931,7 @@
          "gr": 72,
          "potencial": 81,
          "valor": 0.025,
-         "sueldo": 22.0,
+         "sueldo": 22,
          "atributos": {
           "RIT": 71,
           "TIR": 74,
@@ -5012,7 +5012,7 @@
          "gr": 83,
          "potencial": 87,
          "valor": 0.115,
-         "sueldo": 80.0,
+         "sueldo": 80,
          "atributos": {
           "REF": 86,
           "COL": 83,
@@ -5047,7 +5047,7 @@
          "gr": 88,
          "potencial": 88,
          "valor": 0.145,
-         "sueldo": 145.0,
+         "sueldo": 145,
          "atributos": {
           "REF": 91,
           "COL": 89,
@@ -5082,7 +5082,7 @@
          "gr": 73,
          "potencial": 82,
          "valor": 0.03,
-         "sueldo": 26.0,
+         "sueldo": 26,
          "atributos": {
           "REF": 76,
           "COL": 73,
@@ -5118,7 +5118,7 @@
          "gr": 85,
          "potencial": 87,
          "valor": 0.145,
-         "sueldo": 110.0,
+         "sueldo": 110,
          "atributos": {
           "RIT": 84,
           "TIR": 80,
@@ -5153,7 +5153,7 @@
          "gr": 72,
          "potencial": 81,
          "valor": 0.025,
-         "sueldo": 24.0,
+         "sueldo": 24,
          "atributos": {
           "RIT": 73,
           "TIR": 67,
@@ -5188,7 +5188,7 @@
          "gr": 83,
          "potencial": 83,
          "valor": 0.04,
-         "sueldo": 90.0,
+         "sueldo": 90,
          "atributos": {
           "RIT": 74,
           "TIR": 83,
@@ -5223,7 +5223,7 @@
          "gr": 72,
          "potencial": 80,
          "valor": 0.024,
-         "sueldo": 24.0,
+         "sueldo": 24,
          "atributos": {
           "RIT": 76,
           "TIR": 70,
@@ -5259,7 +5259,7 @@
          "gr": 84,
          "potencial": 87,
          "valor": 0.13,
-         "sueldo": 95.0,
+         "sueldo": 95,
          "atributos": {
           "RIT": 87,
           "TIR": 81,
@@ -5294,7 +5294,7 @@
          "gr": 85,
          "potencial": 87,
          "valor": 0.145,
-         "sueldo": 115.0,
+         "sueldo": 115,
          "atributos": {
           "RIT": 89,
           "TIR": 84,
@@ -5330,7 +5330,7 @@
          "gr": 90,
          "potencial": 90,
          "valor": 0.2,
-         "sueldo": 190.0,
+         "sueldo": 190,
          "atributos": {
           "RIT": 92,
           "TIR": 91,
@@ -5366,7 +5366,7 @@
          "gr": 81,
          "potencial": 85,
          "valor": 0.085,
-         "sueldo": 68.0,
+         "sueldo": 68,
          "atributos": {
           "RIT": 83,
           "TIR": 78,
@@ -5402,7 +5402,7 @@
          "gr": 85,
          "potencial": 86,
          "valor": 0.135,
-         "sueldo": 110.0,
+         "sueldo": 110,
          "atributos": {
           "RIT": 87,
           "TIR": 86,
@@ -5438,7 +5438,7 @@
          "gr": 86,
          "potencial": 86,
          "valor": 0.055,
-         "sueldo": 130.0,
+         "sueldo": 130,
          "atributos": {
           "RIT": 81,
           "TIR": 90,
@@ -5473,7 +5473,7 @@
          "gr": 79,
          "potencial": 84,
          "valor": 0.07,
-         "sueldo": 55.0,
+         "sueldo": 55,
          "atributos": {
           "RIT": 84,
           "TIR": 77,
@@ -5508,7 +5508,7 @@
          "gr": 74,
          "potencial": 82,
          "valor": 0.032,
-         "sueldo": 28.0,
+         "sueldo": 28,
          "atributos": {
           "RIT": 78,
           "TIR": 72,
@@ -5543,7 +5543,7 @@
          "gr": 70,
          "potencial": 80,
          "valor": 0.02,
-         "sueldo": 20.0,
+         "sueldo": 20,
          "atributos": {
           "RIT": 74,
           "TIR": 68,
@@ -5578,7 +5578,7 @@
          "gr": 86,
          "potencial": 86,
          "valor": 0.115,
-         "sueldo": 125.0,
+         "sueldo": 125,
          "atributos": {
           "RIT": 78,
           "TIR": 89,
@@ -5614,7 +5614,7 @@
          "gr": 81,
          "potencial": 85,
          "valor": 0.085,
-         "sueldo": 68.0,
+         "sueldo": 68,
          "atributos": {
           "RIT": 79,
           "TIR": 83,
@@ -5650,7 +5650,7 @@
          "gr": 85,
          "potencial": 85,
          "valor": 0.075,
-         "sueldo": 110.0,
+         "sueldo": 110,
          "atributos": {
           "RIT": 80,
           "TIR": 88,
@@ -5734,7 +5734,7 @@
          "gr": 80,
          "potencial": 80,
          "valor": 0.05,
-         "sueldo": 55.0,
+         "sueldo": 55,
          "atributos": {
           "REF": 83,
           "COL": 81,
@@ -5772,7 +5772,7 @@
          "gr": 73,
          "potencial": 82,
          "valor": 0.028,
-         "sueldo": 24.0,
+         "sueldo": 24,
          "atributos": {
           "REF": 76,
           "COL": 73,
@@ -5811,7 +5811,7 @@
          "gr": 80,
          "potencial": 80,
          "valor": 0.055,
-         "sueldo": 58.0,
+         "sueldo": 58,
          "atributos": {
           "RIT": 79,
           "TIR": 77,
@@ -5850,7 +5850,7 @@
          "gr": 80,
          "potencial": 80,
          "valor": 0.04,
-         "sueldo": 58.0,
+         "sueldo": 58,
          "atributos": {
           "RIT": 77,
           "TIR": 78,
@@ -5889,7 +5889,7 @@
          "gr": 81,
          "potencial": 84,
          "valor": 0.085,
-         "sueldo": 62.0,
+         "sueldo": 62,
          "atributos": {
           "RIT": 84,
           "TIR": 81,
@@ -5927,7 +5927,7 @@
          "gr": 79,
          "potencial": 82,
          "valor": 0.065,
-         "sueldo": 48.0,
+         "sueldo": 48,
          "atributos": {
           "RIT": 82,
           "TIR": 77,
@@ -5966,7 +5966,7 @@
          "gr": 78,
          "potencial": 81,
          "valor": 0.055,
-         "sueldo": 45.0,
+         "sueldo": 45,
          "atributos": {
           "RIT": 80,
           "TIR": 76,
@@ -6004,7 +6004,7 @@
          "gr": 72,
          "potencial": 81,
          "valor": 0.025,
-         "sueldo": 22.0,
+         "sueldo": 22,
          "atributos": {
           "RIT": 76,
           "TIR": 70,
@@ -6043,7 +6043,7 @@
          "gr": 81,
          "potencial": 81,
          "valor": 0.045,
-         "sueldo": 65.0,
+         "sueldo": 65,
          "atributos": {
           "RIT": 79,
           "TIR": 80,
@@ -6082,7 +6082,7 @@
          "gr": 82,
          "potencial": 82,
          "valor": 0.04,
-         "sueldo": 72.0,
+         "sueldo": 72,
          "atributos": {
           "RIT": 78,
           "TIR": 85,
@@ -6120,7 +6120,7 @@
          "gr": 77,
          "potencial": 83,
          "valor": 0.055,
-         "sueldo": 42.0,
+         "sueldo": 42,
          "atributos": {
           "RIT": 81,
           "TIR": 75,
@@ -6158,7 +6158,7 @@
          "gr": 71,
          "potencial": 80,
          "valor": 0.022,
-         "sueldo": 20.0,
+         "sueldo": 20,
          "atributos": {
           "RIT": 72,
           "TIR": 73,
@@ -6196,7 +6196,7 @@
          "gr": 80,
          "potencial": 83,
          "valor": 0.075,
-         "sueldo": 58.0,
+         "sueldo": 58,
          "atributos": {
           "RIT": 76,
           "TIR": 82,
@@ -6235,7 +6235,7 @@
          "gr": 81,
          "potencial": 83,
          "valor": 0.085,
-         "sueldo": 62.0,
+         "sueldo": 62,
          "atributos": {
           "RIT": 78,
           "TIR": 83,
@@ -6319,7 +6319,7 @@
          "gr": 83,
          "potencial": 86,
          "valor": 0.11,
-         "sueldo": 78.0,
+         "sueldo": 78,
          "atributos": {
           "REF": 87,
           "COL": 84,
@@ -6354,7 +6354,7 @@
          "gr": 80,
          "potencial": 85,
          "valor": 0.085,
-         "sueldo": 55.0,
+         "sueldo": 55,
          "atributos": {
           "REF": 83,
           "COL": 80,
@@ -6389,7 +6389,7 @@
          "gr": 71,
          "potencial": 80,
          "valor": 0.022,
-         "sueldo": 20.0,
+         "sueldo": 20,
          "atributos": {
           "REF": 74,
           "COL": 71,
@@ -6425,7 +6425,7 @@
          "gr": 79,
          "potencial": 80,
          "valor": 0.055,
-         "sueldo": 50.0,
+         "sueldo": 50,
          "atributos": {
           "RIT": 78,
           "TIR": 75,
@@ -6460,7 +6460,7 @@
          "gr": 82,
          "potencial": 85,
          "valor": 0.095,
-         "sueldo": 75.0,
+         "sueldo": 75,
          "atributos": {
           "RIT": 81,
           "TIR": 80,
@@ -6496,7 +6496,7 @@
          "gr": 77,
          "potencial": 83,
          "valor": 0.055,
-         "sueldo": 45.0,
+         "sueldo": 45,
          "atributos": {
           "RIT": 78,
           "TIR": 72,
@@ -6532,7 +6532,7 @@
          "gr": 80,
          "potencial": 81,
          "valor": 0.065,
-         "sueldo": 58.0,
+         "sueldo": 58,
          "atributos": {
           "RIT": 82,
           "TIR": 77,
@@ -6567,7 +6567,7 @@
          "gr": 81,
          "potencial": 83,
          "valor": 0.08,
-         "sueldo": 65.0,
+         "sueldo": 65,
          "atributos": {
           "RIT": 84,
           "TIR": 81,
@@ -6602,7 +6602,7 @@
          "gr": 77,
          "potencial": 83,
          "valor": 0.055,
-         "sueldo": 45.0,
+         "sueldo": 45,
          "atributos": {
           "RIT": 80,
           "TIR": 75,
@@ -6638,7 +6638,7 @@
          "gr": 80,
          "potencial": 83,
          "valor": 0.075,
-         "sueldo": 60.0,
+         "sueldo": 60,
          "atributos": {
           "RIT": 83,
           "TIR": 80,
@@ -6673,7 +6673,7 @@
          "gr": 78,
          "potencial": 84,
          "valor": 0.065,
-         "sueldo": 48.0,
+         "sueldo": 48,
          "atributos": {
           "RIT": 82,
           "TIR": 76,
@@ -6709,7 +6709,7 @@
          "gr": 81,
          "potencial": 82,
          "valor": 0.075,
-         "sueldo": 65.0,
+         "sueldo": 65,
          "atributos": {
           "RIT": 83,
           "TIR": 79,
@@ -6744,7 +6744,7 @@
          "gr": 76,
          "potencial": 83,
          "valor": 0.048,
-         "sueldo": 40.0,
+         "sueldo": 40,
          "atributos": {
           "RIT": 79,
           "TIR": 74,
@@ -6780,7 +6780,7 @@
          "gr": 82,
          "potencial": 85,
          "valor": 0.095,
-         "sueldo": 75.0,
+         "sueldo": 75,
          "atributos": {
           "RIT": 85,
           "TIR": 83,
@@ -6815,7 +6815,7 @@
          "gr": 82,
          "potencial": 86,
          "valor": 0.1,
-         "sueldo": 72.0,
+         "sueldo": 72,
          "atributos": {
           "RIT": 79,
           "TIR": 84,
@@ -6851,7 +6851,7 @@
          "gr": 78,
          "potencial": 83,
          "valor": 0.06,
-         "sueldo": 48.0,
+         "sueldo": 48,
          "atributos": {
           "RIT": 76,
           "TIR": 80,
@@ -6886,7 +6886,7 @@
          "gr": 79,
          "potencial": 79,
          "valor": 0.04,
-         "sueldo": 55.0,
+         "sueldo": 55,
          "atributos": {
           "RIT": 73,
           "TIR": 81,
@@ -6966,7 +6966,7 @@
          "gr": 87,
          "potencial": 87,
          "valor": 0.125,
-         "sueldo": 135.0,
+         "sueldo": 135,
          "atributos": {
           "REF": 90,
           "COL": 88,
@@ -7001,7 +7001,7 @@
          "gr": 77,
          "potencial": 84,
          "valor": 0.05,
-         "sueldo": 42.0,
+         "sueldo": 42,
          "atributos": {
           "REF": 80,
           "COL": 77,
@@ -7036,7 +7036,7 @@
          "gr": 81,
          "potencial": 82,
          "valor": 0.07,
-         "sueldo": 65.0,
+         "sueldo": 65,
          "atributos": {
           "REF": 84,
           "COL": 81,
@@ -7072,7 +7072,7 @@
          "gr": 84,
          "potencial": 85,
          "valor": 0.115,
-         "sueldo": 95.0,
+         "sueldo": 95,
          "atributos": {
           "RIT": 84,
           "TIR": 81,
@@ -7108,7 +7108,7 @@
          "gr": 81,
          "potencial": 85,
          "valor": 0.085,
-         "sueldo": 68.0,
+         "sueldo": 68,
          "atributos": {
           "RIT": 81,
           "TIR": 76,
@@ -7143,7 +7143,7 @@
          "gr": 85,
          "potencial": 85,
          "valor": 0.065,
-         "sueldo": 115.0,
+         "sueldo": 115,
          "atributos": {
           "RIT": 79,
           "TIR": 83,
@@ -7179,7 +7179,7 @@
          "gr": 84,
          "potencial": 84,
          "valor": 0.105,
-         "sueldo": 90.0,
+         "sueldo": 90,
          "atributos": {
           "RIT": 83,
           "TIR": 80,
@@ -7214,7 +7214,7 @@
          "gr": 72,
          "potencial": 81,
          "valor": 0.025,
-         "sueldo": 24.0,
+         "sueldo": 24,
          "atributos": {
           "RIT": 76,
           "TIR": 70,
@@ -7250,7 +7250,7 @@
          "gr": 83,
          "potencial": 84,
          "valor": 0.095,
-         "sueldo": 80.0,
+         "sueldo": 80,
          "atributos": {
           "RIT": 85,
           "TIR": 81,
@@ -7285,7 +7285,7 @@
          "gr": 85,
          "potencial": 85,
          "valor": 0.12,
-         "sueldo": 105.0,
+         "sueldo": 105,
          "atributos": {
           "RIT": 88,
           "TIR": 84,
@@ -7321,7 +7321,7 @@
          "gr": 85,
          "potencial": 86,
          "valor": 0.13,
-         "sueldo": 105.0,
+         "sueldo": 105,
          "atributos": {
           "RIT": 87,
           "TIR": 86,
@@ -7357,7 +7357,7 @@
          "gr": 89,
          "potencial": 90,
          "valor": 0.23,
-         "sueldo": 165.0,
+         "sueldo": 165,
          "atributos": {
           "RIT": 90,
           "TIR": 88,
@@ -7393,7 +7393,7 @@
          "gr": 87,
          "potencial": 88,
          "valor": 0.175,
-         "sueldo": 140.0,
+         "sueldo": 140,
          "atributos": {
           "RIT": 88,
           "TIR": 91,
@@ -7428,7 +7428,7 @@
          "gr": 73,
          "potencial": 81,
          "valor": 0.028,
-         "sueldo": 26.0,
+         "sueldo": 26,
          "atributos": {
           "RIT": 76,
           "TIR": 70,
@@ -7464,7 +7464,7 @@
          "gr": 87,
          "potencial": 89,
          "valor": 0.185,
-         "sueldo": 135.0,
+         "sueldo": 135,
          "atributos": {
           "RIT": 86,
           "TIR": 89,
@@ -7499,7 +7499,7 @@
          "gr": 85,
          "potencial": 85,
          "valor": 0.065,
-         "sueldo": 115.0,
+         "sueldo": 115,
          "atributos": {
           "RIT": 77,
           "TIR": 88,
@@ -7534,7 +7534,7 @@
          "gr": 71,
          "potencial": 81,
          "valor": 0.022,
-         "sueldo": 22.0,
+         "sueldo": 22,
          "atributos": {
           "RIT": 72,
           "TIR": 73,
@@ -7569,7 +7569,7 @@
          "gr": 85,
          "potencial": 86,
          "valor": 0.135,
-         "sueldo": 105.0,
+         "sueldo": 105,
          "atributos": {
           "RIT": 84,
           "TIR": 87,
@@ -7651,7 +7651,7 @@
          "gr": 80,
          "potencial": 83,
          "valor": 0.075,
-         "sueldo": 55.0,
+         "sueldo": 55,
          "atributos": {
           "REF": 83,
           "COL": 80,
@@ -7689,7 +7689,7 @@
          "gr": 81,
          "potencial": 81,
          "valor": 0.03,
-         "sueldo": 65.0,
+         "sueldo": 65,
          "atributos": {
           "REF": 84,
           "COL": 83,
@@ -7727,7 +7727,7 @@
          "gr": 71,
          "potencial": 80,
          "valor": 0.022,
-         "sueldo": 20.0,
+         "sueldo": 20,
          "atributos": {
           "REF": 74,
           "COL": 71,
@@ -7766,7 +7766,7 @@
          "gr": 77,
          "potencial": 83,
          "valor": 0.052,
-         "sueldo": 42.0,
+         "sueldo": 42,
          "atributos": {
           "RIT": 78,
           "TIR": 73,
@@ -7805,7 +7805,7 @@
          "gr": 80,
          "potencial": 81,
          "valor": 0.07,
-         "sueldo": 58.0,
+         "sueldo": 58,
          "atributos": {
           "RIT": 79,
           "TIR": 77,
@@ -7843,7 +7843,7 @@
          "gr": 72,
          "potencial": 81,
          "valor": 0.025,
-         "sueldo": 22.0,
+         "sueldo": 22,
          "atributos": {
           "RIT": 76,
           "TIR": 70,
@@ -7882,7 +7882,7 @@
          "gr": 81,
          "potencial": 86,
          "valor": 0.095,
-         "sueldo": 62.0,
+         "sueldo": 62,
          "atributos": {
           "RIT": 85,
           "TIR": 81,
@@ -7920,7 +7920,7 @@
          "gr": 81,
          "potencial": 81,
          "valor": 0.04,
-         "sueldo": 62.0,
+         "sueldo": 62,
          "atributos": {
           "RIT": 80,
           "TIR": 82,
@@ -7958,7 +7958,7 @@
          "gr": 71,
          "potencial": 80,
          "valor": 0.022,
-         "sueldo": 20.0,
+         "sueldo": 20,
          "atributos": {
           "RIT": 75,
           "TIR": 69,
@@ -7997,7 +7997,7 @@
          "gr": 82,
          "potencial": 82,
          "valor": 0.085,
-         "sueldo": 68.0,
+         "sueldo": 68,
          "atributos": {
           "RIT": 84,
           "TIR": 83,
@@ -8035,7 +8035,7 @@
          "gr": 80,
          "potencial": 83,
          "valor": 0.075,
-         "sueldo": 55.0,
+         "sueldo": 55,
          "atributos": {
           "RIT": 83,
           "TIR": 80,
@@ -8074,7 +8074,7 @@
          "gr": 77,
          "potencial": 81,
          "valor": 0.05,
-         "sueldo": 42.0,
+         "sueldo": 42,
          "atributos": {
           "RIT": 79,
           "TIR": 75,
@@ -8112,7 +8112,7 @@
          "gr": 73,
          "potencial": 81,
          "valor": 0.028,
-         "sueldo": 24.0,
+         "sueldo": 24,
          "atributos": {
           "RIT": 77,
           "TIR": 71,
@@ -8151,7 +8151,7 @@
          "gr": 75,
          "potencial": 82,
          "valor": 0.042,
-         "sueldo": 32.0,
+         "sueldo": 32,
          "atributos": {
           "RIT": 78,
           "TIR": 73,
@@ -8189,7 +8189,7 @@
          "gr": 77,
          "potencial": 83,
          "valor": 0.055,
-         "sueldo": 42.0,
+         "sueldo": 42,
          "atributos": {
           "RIT": 81,
           "TIR": 75,
@@ -8227,7 +8227,7 @@
          "gr": 74,
          "potencial": 82,
          "valor": 0.035,
-         "sueldo": 28.0,
+         "sueldo": 28,
          "atributos": {
           "RIT": 78,
           "TIR": 72,
@@ -8265,7 +8265,7 @@
          "gr": 80,
          "potencial": 83,
          "valor": 0.075,
-         "sueldo": 55.0,
+         "sueldo": 55,
          "atributos": {
           "RIT": 76,
           "TIR": 82,
@@ -8304,7 +8304,7 @@
          "gr": 78,
          "potencial": 82,
          "valor": 0.06,
-         "sueldo": 46.0,
+         "sueldo": 46,
          "atributos": {
           "RIT": 77,
           "TIR": 80,
@@ -8385,7 +8385,7 @@
          "gr": 81,
          "potencial": 81,
          "valor": 0.03,
-         "sueldo": 62.0,
+         "sueldo": 62,
          "atributos": {
           "REF": 84,
           "COL": 83,
@@ -8423,7 +8423,7 @@
          "gr": 80,
          "potencial": 81,
          "valor": 0.07,
-         "sueldo": 55.0,
+         "sueldo": 55,
          "atributos": {
           "REF": 83,
           "COL": 80,
@@ -8461,7 +8461,7 @@
          "gr": 70,
          "potencial": 80,
          "valor": 0.02,
-         "sueldo": 18.0,
+         "sueldo": 18,
          "atributos": {
           "REF": 73,
           "COL": 70,
@@ -8499,7 +8499,7 @@
          "gr": 71,
          "potencial": 80,
          "valor": 0.022,
-         "sueldo": 20.0,
+         "sueldo": 20,
          "atributos": {
           "REF": 74,
           "COL": 71,
@@ -8538,7 +8538,7 @@
          "gr": 78,
          "potencial": 83,
          "valor": 0.06,
-         "sueldo": 46.0,
+         "sueldo": 46,
          "atributos": {
           "RIT": 79,
           "TIR": 74,
@@ -8577,7 +8577,7 @@
          "gr": 82,
          "potencial": 82,
          "valor": 0.085,
-         "sueldo": 68.0,
+         "sueldo": 68,
          "atributos": {
           "RIT": 80,
           "TIR": 81,
@@ -8616,7 +8616,7 @@
          "gr": 81,
          "potencial": 81,
          "valor": 0.075,
-         "sueldo": 62.0,
+         "sueldo": 62,
          "atributos": {
           "RIT": 79,
           "TIR": 78,
@@ -8655,7 +8655,7 @@
          "gr": 81,
          "potencial": 83,
          "valor": 0.085,
-         "sueldo": 62.0,
+         "sueldo": 62,
          "atributos": {
           "RIT": 84,
           "TIR": 81,
@@ -8693,7 +8693,7 @@
          "gr": 78,
          "potencial": 85,
          "valor": 0.068,
-         "sueldo": 48.0,
+         "sueldo": 48,
          "atributos": {
           "RIT": 82,
           "TIR": 76,
@@ -8732,7 +8732,7 @@
          "gr": 78,
          "potencial": 83,
          "valor": 0.06,
-         "sueldo": 46.0,
+         "sueldo": 46,
          "atributos": {
           "RIT": 81,
           "TIR": 77,
@@ -8770,7 +8770,7 @@
          "gr": 71,
          "potencial": 82,
          "valor": 0.025,
-         "sueldo": 20.0,
+         "sueldo": 20,
          "atributos": {
           "RIT": 75,
           "TIR": 69,
@@ -8808,7 +8808,7 @@
          "gr": 71,
          "potencial": 80,
          "valor": 0.022,
-         "sueldo": 20.0,
+         "sueldo": 20,
          "atributos": {
           "RIT": 75,
           "TIR": 69,
@@ -8847,7 +8847,7 @@
          "gr": 82,
          "potencial": 82,
          "valor": 0.045,
-         "sueldo": 70.0,
+         "sueldo": 70,
          "atributos": {
           "RIT": 79,
           "TIR": 84,
@@ -8885,7 +8885,7 @@
          "gr": 77,
          "potencial": 84,
          "valor": 0.06,
-         "sueldo": 42.0,
+         "sueldo": 42,
          "atributos": {
           "RIT": 81,
           "TIR": 75,
@@ -8923,7 +8923,7 @@
          "gr": 71,
          "potencial": 80,
          "valor": 0.022,
-         "sueldo": 20.0,
+         "sueldo": 20,
          "atributos": {
           "RIT": 75,
           "TIR": 69,
@@ -8961,7 +8961,7 @@
          "gr": 78,
          "potencial": 78,
          "valor": 0.02,
-         "sueldo": 50.0,
+         "sueldo": 50,
          "atributos": {
           "RIT": 74,
           "TIR": 80,
@@ -8999,7 +8999,7 @@
          "gr": 79,
          "potencial": 84,
          "valor": 0.07,
-         "sueldo": 50.0,
+         "sueldo": 50,
          "atributos": {
           "RIT": 78,
           "TIR": 81,
@@ -9038,7 +9038,7 @@
          "gr": 80,
          "potencial": 80,
          "valor": 0.06,
-         "sueldo": 58.0,
+         "sueldo": 58,
          "atributos": {
           "RIT": 77,
           "TIR": 82,
@@ -9076,7 +9076,7 @@
          "gr": 77,
          "potencial": 83,
          "valor": 0.055,
-         "sueldo": 42.0,
+         "sueldo": 42,
          "atributos": {
           "RIT": 75,
           "TIR": 79,
@@ -9115,7 +9115,7 @@
          "gr": 79,
          "potencial": 81,
          "valor": 0.065,
-         "sueldo": 52.0,
+         "sueldo": 52,
          "atributos": {
           "RIT": 76,
           "TIR": 81,
@@ -9159,7 +9159,7 @@
        "estadio": "Pabellón Anaitasuna",
        "ciudad": "Pamplona",
        "aforo": 2500,
-       "presupuesto": 1.0,
+       "presupuesto": 1,
        "presupuesto_rango": [
         0.9,
         1.1
@@ -9198,7 +9198,7 @@
          "gr": 81,
          "potencial": 81,
          "valor": 0.038,
-         "sueldo": 55.0,
+         "sueldo": 55,
          "atributos": {
           "REF": 83,
           "COL": 82,
@@ -9236,7 +9236,7 @@
          "gr": 72,
          "potencial": 79,
          "valor": 0.018,
-         "sueldo": 22.0,
+         "sueldo": 22,
          "atributos": {
           "REF": 75,
           "COL": 72,
@@ -9275,7 +9275,7 @@
          "gr": 79,
          "potencial": 79,
          "valor": 0.05,
-         "sueldo": 48.0,
+         "sueldo": 48,
          "atributos": {
           "RIT": 77,
           "TIR": 76,
@@ -9314,7 +9314,7 @@
          "gr": 78,
          "potencial": 83,
          "valor": 0.052,
-         "sueldo": 44.0,
+         "sueldo": 44,
          "atributos": {
           "RIT": 78,
           "TIR": 75,
@@ -9352,7 +9352,7 @@
          "gr": 67,
          "potencial": 78,
          "valor": 0.006,
-         "sueldo": 12.0,
+         "sueldo": 12,
          "atributos": {
           "RIT": 68,
           "TIR": 63,
@@ -9391,7 +9391,7 @@
          "gr": 79,
          "potencial": 84,
          "valor": 0.06,
-         "sueldo": 46.0,
+         "sueldo": 46,
          "atributos": {
           "RIT": 82,
           "TIR": 77,
@@ -9429,7 +9429,7 @@
          "gr": 77,
          "potencial": 79,
          "valor": 0.04,
-         "sueldo": 40.0,
+         "sueldo": 40,
          "atributos": {
           "RIT": 80,
           "TIR": 76,
@@ -9468,7 +9468,7 @@
          "gr": 77,
          "potencial": 80,
          "valor": 0.042,
-         "sueldo": 40.0,
+         "sueldo": 40,
          "atributos": {
           "RIT": 79,
           "TIR": 78,
@@ -9507,7 +9507,7 @@
          "gr": 78,
          "potencial": 78,
          "valor": 0.045,
-         "sueldo": 44.0,
+         "sueldo": 44,
          "atributos": {
           "RIT": 81,
           "TIR": 76,
@@ -9545,7 +9545,7 @@
          "gr": 76,
          "potencial": 82,
          "valor": 0.04,
-         "sueldo": 35.0,
+         "sueldo": 35,
          "atributos": {
           "RIT": 80,
           "TIR": 75,
@@ -9584,7 +9584,7 @@
          "gr": 77,
          "potencial": 80,
          "valor": 0.042,
-         "sueldo": 38.0,
+         "sueldo": 38,
          "atributos": {
           "RIT": 79,
           "TIR": 77,
@@ -9622,7 +9622,7 @@
          "gr": 69,
          "potencial": 79,
          "valor": 0.008,
-         "sueldo": 14.0,
+         "sueldo": 14,
          "atributos": {
           "RIT": 73,
           "TIR": 67,
@@ -9661,7 +9661,7 @@
          "gr": 68,
          "potencial": 78,
          "valor": 0.007,
-         "sueldo": 14.0,
+         "sueldo": 14,
          "atributos": {
           "RIT": 71,
           "TIR": 66,
@@ -9699,7 +9699,7 @@
          "gr": 78,
          "potencial": 78,
          "valor": 0.02,
-         "sueldo": 48.0,
+         "sueldo": 48,
          "atributos": {
           "RIT": 70,
           "TIR": 82,
@@ -9738,7 +9738,7 @@
          "gr": 75,
          "potencial": 78,
          "valor": 0.032,
-         "sueldo": 32.0,
+         "sueldo": 32,
          "atributos": {
           "RIT": 75,
           "TIR": 77,
@@ -9819,7 +9819,7 @@
          "gr": 77,
          "potencial": 84,
          "valor": 0.055,
-         "sueldo": 42.0,
+         "sueldo": 42,
          "atributos": {
           "REF": 80,
           "COL": 77,
@@ -9857,7 +9857,7 @@
          "gr": 80,
          "potencial": 84,
          "valor": 0.075,
-         "sueldo": 55.0,
+         "sueldo": 55,
          "atributos": {
           "REF": 83,
           "COL": 81,
@@ -9896,7 +9896,7 @@
          "gr": 81,
          "potencial": 81,
          "valor": 0.03,
-         "sueldo": 65.0,
+         "sueldo": 65,
          "atributos": {
           "RIT": 74,
           "TIR": 79,
@@ -9935,7 +9935,7 @@
          "gr": 82,
          "potencial": 82,
          "valor": 0.04,
-         "sueldo": 70.0,
+         "sueldo": 70,
          "atributos": {
           "RIT": 79,
           "TIR": 77,
@@ -9974,7 +9974,7 @@
          "gr": 76,
          "potencial": 83,
          "valor": 0.048,
-         "sueldo": 38.0,
+         "sueldo": 38,
          "atributos": {
           "RIT": 78,
           "TIR": 71,
@@ -10012,7 +10012,7 @@
          "gr": 79,
          "potencial": 79,
          "valor": 0.05,
-         "sueldo": 50.0,
+         "sueldo": 50,
          "atributos": {
           "RIT": 82,
           "TIR": 78,
@@ -10051,7 +10051,7 @@
          "gr": 79,
          "potencial": 82,
          "valor": 0.06,
-         "sueldo": 48.0,
+         "sueldo": 48,
          "atributos": {
           "RIT": 81,
           "TIR": 76,
@@ -10090,7 +10090,7 @@
          "gr": 83,
          "potencial": 83,
          "valor": 0.06,
-         "sueldo": 80.0,
+         "sueldo": 80,
          "atributos": {
           "RIT": 84,
           "TIR": 86,
@@ -10128,7 +10128,7 @@
          "gr": 78,
          "potencial": 81,
          "valor": 0.05,
-         "sueldo": 45.0,
+         "sueldo": 45,
          "atributos": {
           "RIT": 81,
           "TIR": 76,
@@ -10166,7 +10166,7 @@
          "gr": 73,
          "potencial": 81,
          "valor": 0.028,
-         "sueldo": 26.0,
+         "sueldo": 26,
          "atributos": {
           "RIT": 77,
           "TIR": 71,
@@ -10204,7 +10204,7 @@
          "gr": 72,
          "potencial": 80,
          "valor": 0.024,
-         "sueldo": 24.0,
+         "sueldo": 24,
          "atributos": {
           "RIT": 76,
           "TIR": 70,
@@ -10242,7 +10242,7 @@
          "gr": 78,
          "potencial": 80,
          "valor": 0.048,
-         "sueldo": 46.0,
+         "sueldo": 46,
          "atributos": {
           "RIT": 82,
           "TIR": 77,
@@ -10280,7 +10280,7 @@
          "gr": 78,
          "potencial": 83,
          "valor": 0.055,
-         "sueldo": 46.0,
+         "sueldo": 46,
          "atributos": {
           "RIT": 75,
           "TIR": 80,
@@ -10319,7 +10319,7 @@
          "gr": 78,
          "potencial": 81,
          "valor": 0.052,
-         "sueldo": 48.0,
+         "sueldo": 48,
          "atributos": {
           "RIT": 77,
           "TIR": 79,
@@ -10400,7 +10400,7 @@
          "gr": 71,
          "potencial": 80,
          "valor": 0.022,
-         "sueldo": 20.0,
+         "sueldo": 20,
          "atributos": {
           "REF": 74,
           "COL": 71,
@@ -10438,7 +10438,7 @@
          "gr": 79,
          "potencial": 80,
          "valor": 0.065,
-         "sueldo": 50.0,
+         "sueldo": 50,
          "atributos": {
           "REF": 82,
           "COL": 79,
@@ -10476,7 +10476,7 @@
          "gr": 70,
          "potencial": 80,
          "valor": 0.02,
-         "sueldo": 18.0,
+         "sueldo": 18,
          "atributos": {
           "REF": 73,
           "COL": 70,
@@ -10514,7 +10514,7 @@
          "gr": 69,
          "potencial": 79,
          "valor": 0.018,
-         "sueldo": 18.0,
+         "sueldo": 18,
          "atributos": {
           "REF": 72,
           "COL": 69,
@@ -10552,7 +10552,7 @@
          "gr": 80,
          "potencial": 80,
          "valor": 0.045,
-         "sueldo": 55.0,
+         "sueldo": 55,
          "atributos": {
           "REF": 83,
           "COL": 81,
@@ -10591,7 +10591,7 @@
          "gr": 78,
          "potencial": 80,
          "valor": 0.055,
-         "sueldo": 45.0,
+         "sueldo": 45,
          "atributos": {
           "RIT": 78,
           "TIR": 74,
@@ -10630,7 +10630,7 @@
          "gr": 79,
          "potencial": 80,
          "valor": 0.065,
-         "sueldo": 50.0,
+         "sueldo": 50,
          "atributos": {
           "RIT": 78,
           "TIR": 76,
@@ -10668,7 +10668,7 @@
          "gr": 72,
          "potencial": 81,
          "valor": 0.025,
-         "sueldo": 22.0,
+         "sueldo": 22,
          "atributos": {
           "RIT": 73,
           "TIR": 67,
@@ -10707,7 +10707,7 @@
          "gr": 81,
          "potencial": 81,
          "valor": 0.04,
-         "sueldo": 62.0,
+         "sueldo": 62,
          "atributos": {
           "RIT": 77,
           "TIR": 80,
@@ -10745,7 +10745,7 @@
          "gr": 70,
          "potencial": 80,
          "valor": 0.02,
-         "sueldo": 18.0,
+         "sueldo": 18,
          "atributos": {
           "RIT": 74,
           "TIR": 68,
@@ -10783,7 +10783,7 @@
          "gr": 76,
          "potencial": 81,
          "valor": 0.045,
-         "sueldo": 36.0,
+         "sueldo": 36,
          "atributos": {
           "RIT": 79,
           "TIR": 74,
@@ -10822,7 +10822,7 @@
          "gr": 79,
          "potencial": 82,
          "valor": 0.068,
-         "sueldo": 48.0,
+         "sueldo": 48,
          "atributos": {
           "RIT": 81,
           "TIR": 77,
@@ -10860,7 +10860,7 @@
          "gr": 72,
          "potencial": 81,
          "valor": 0.025,
-         "sueldo": 22.0,
+         "sueldo": 22,
          "atributos": {
           "RIT": 76,
           "TIR": 70,
@@ -10899,7 +10899,7 @@
          "gr": 79,
          "potencial": 82,
          "valor": 0.068,
-         "sueldo": 48.0,
+         "sueldo": 48,
          "atributos": {
           "RIT": 82,
           "TIR": 79,
@@ -10937,7 +10937,7 @@
          "gr": 72,
          "potencial": 81,
          "valor": 0.025,
-         "sueldo": 22.0,
+         "sueldo": 22,
          "atributos": {
           "RIT": 76,
           "TIR": 70,
@@ -10976,7 +10976,7 @@
          "gr": 74,
          "potencial": 82,
          "valor": 0.035,
-         "sueldo": 28.0,
+         "sueldo": 28,
          "atributos": {
           "RIT": 77,
           "TIR": 72,
@@ -11014,7 +11014,7 @@
          "gr": 76,
          "potencial": 84,
          "valor": 0.05,
-         "sueldo": 36.0,
+         "sueldo": 36,
          "atributos": {
           "RIT": 80,
           "TIR": 74,
@@ -11052,7 +11052,7 @@
          "gr": 74,
          "potencial": 82,
          "valor": 0.035,
-         "sueldo": 28.0,
+         "sueldo": 28,
          "atributos": {
           "RIT": 78,
           "TIR": 72,
@@ -11090,7 +11090,7 @@
          "gr": 80,
          "potencial": 83,
          "valor": 0.075,
-         "sueldo": 55.0,
+         "sueldo": 55,
          "atributos": {
           "RIT": 84,
           "TIR": 80,
@@ -11129,7 +11129,7 @@
          "gr": 79,
          "potencial": 79,
          "valor": 0.03,
-         "sueldo": 52.0,
+         "sueldo": 52,
          "atributos": {
           "RIT": 73,
           "TIR": 81,
@@ -11168,7 +11168,7 @@
          "gr": 78,
          "potencial": 81,
          "valor": 0.06,
-         "sueldo": 46.0,
+         "sueldo": 46,
          "atributos": {
           "RIT": 76,
           "TIR": 80,
@@ -11206,7 +11206,7 @@
          "gr": 78,
          "potencial": 83,
          "valor": 0.065,
-         "sueldo": 46.0,
+         "sueldo": 46,
          "atributos": {
           "RIT": 76,
           "TIR": 80,
@@ -13789,7 +13789,7 @@
          "gr": 58,
          "potencial": 60,
          "valor": 0.009,
-         "sueldo": 14.0,
+         "sueldo": 14,
          "atributos": {
           "REF": 58,
           "COL": 56,
@@ -13823,7 +13823,7 @@
          "gr": 60,
          "potencial": 63,
          "valor": 0.012,
-         "sueldo": 16.0,
+         "sueldo": 16,
          "atributos": {
           "REF": 60,
           "COL": 58,
@@ -13859,7 +13859,7 @@
          "gr": 60,
          "potencial": 62,
          "valor": 0.015,
-         "sueldo": 18.0,
+         "sueldo": 18,
          "atributos": {
           "RIT": 62,
           "TIR": 58,
@@ -13893,7 +13893,7 @@
          "gr": 61,
          "potencial": 61,
          "valor": 0.014,
-         "sueldo": 19.0,
+         "sueldo": 19,
          "atributos": {
           "RIT": 55,
           "TIR": 52,
@@ -13927,7 +13927,7 @@
          "gr": 58,
          "potencial": 61,
          "valor": 0.011,
-         "sueldo": 16.0,
+         "sueldo": 16,
          "atributos": {
           "RIT": 58,
           "TIR": 50,
@@ -13961,7 +13961,7 @@
          "gr": 60,
          "potencial": 63,
          "valor": 0.015,
-         "sueldo": 18.0,
+         "sueldo": 18,
          "atributos": {
           "RIT": 63,
           "TIR": 56,
@@ -13995,7 +13995,7 @@
          "gr": 58,
          "potencial": 63,
          "valor": 0.012,
-         "sueldo": 15.0,
+         "sueldo": 15,
          "atributos": {
           "RIT": 64,
           "TIR": 55,
@@ -14029,7 +14029,7 @@
          "gr": 62,
          "potencial": 62,
          "valor": 0.014,
-         "sueldo": 20.0,
+         "sueldo": 20,
          "atributos": {
           "RIT": 55,
           "TIR": 63,
@@ -14063,7 +14063,7 @@
          "gr": 59,
          "potencial": 63,
          "valor": 0.013,
-         "sueldo": 17.0,
+         "sueldo": 17,
          "atributos": {
           "RIT": 56,
           "TIR": 60,
@@ -14097,7 +14097,7 @@
          "gr": 56,
          "potencial": 61,
          "valor": 0.009,
-         "sueldo": 12.0,
+         "sueldo": 12,
          "atributos": {
           "RIT": 62,
           "TIR": 54,
@@ -14131,7 +14131,7 @@
          "gr": 55,
          "potencial": 61,
          "valor": 0.008,
-         "sueldo": 11.0,
+         "sueldo": 11,
          "atributos": {
           "RIT": 61,
           "TIR": 53,
@@ -14165,7 +14165,7 @@
          "gr": 59,
          "potencial": 60,
          "valor": 0.011,
-         "sueldo": 16.0,
+         "sueldo": 16,
          "atributos": {
           "RIT": 60,
           "TIR": 57,
@@ -14200,7 +14200,7 @@
          "gr": 58,
          "potencial": 61,
          "valor": 0.012,
-         "sueldo": 16.0,
+         "sueldo": 16,
          "atributos": {
           "RIT": 57,
           "TIR": 58,
@@ -20226,7 +20226,7 @@
        "aforo": 2400,
        "c1": "#D50032",
        "c2": "#FFFFFF",
-       "presupuesto": 3.0,
+       "presupuesto": 3,
        "valoracion": 88,
        "logo": "https://img.sofascore.com/api/v1/team/26259/image",
        "palmares": {
@@ -20384,9 +20384,4298 @@
        "jugadores": []
       }
      ]
+    },
+    {
+     "nombre": "II Divisão - Série A",
+     "logo": null,
+     "reglas": {
+      "zones": [
+       [
+        1,
+        4,
+        "Playoff Ascenso",
+        "#8686d0"
+       ],
+       [
+        11,
+        12,
+        "Descenso",
+        "#c26060"
+       ]
+      ]
+     },
+     "clubes": [
+      {
+       "id": "pt2-adcr-caxinas",
+       "nombre": "ADCR Caxinas",
+       "nombre_corto": "Caxinas",
+       "ciudad": "Caxinas",
+       "estadio": "Pavilhão de Caxinas",
+       "aforo": 800,
+       "c1": "#7a1f3d",
+       "c2": "#ffffff",
+       "valoracion": 72,
+       "logo": "https://img.sofascore.com/api/v1/team/363238/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt2-lusitania-de-lourosa",
+       "nombre": "Lusitânia de Lourosa",
+       "nombre_corto": "Lusitânia de Lourosa",
+       "ciudad": "Lusitânia de Lourosa",
+       "estadio": "Pavilhão de Lusitânia de Lourosa",
+       "aforo": 700,
+       "c1": "#111111",
+       "c2": "#ffffff",
+       "valoracion": 71,
+       "logo": "https://img.sofascore.com/api/v1/team/515461/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt2-valpacos-fc",
+       "nombre": "Valpaços FC",
+       "nombre_corto": "Valpaços",
+       "ciudad": "Valpaços",
+       "estadio": "Pavilhão de Valpaços",
+       "aforo": 600,
+       "c1": "#1a7a3c",
+       "c2": "#ffffff",
+       "valoracion": 70,
+       "logo": "https://img.sofascore.com/api/v1/team/392279/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt2-arsenal-maia",
+       "nombre": "Arsenal Maia",
+       "nombre_corto": "Arsenal Maia",
+       "ciudad": "Arsenal Maia",
+       "estadio": "Pavilhão de Arsenal Maia",
+       "aforo": 500,
+       "c1": "#0b3a8c",
+       "c2": "#ffffff",
+       "valoracion": 70,
+       "logo": "https://img.sofascore.com/api/v1/team/394866/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt2-gcr-nun-alvares",
+       "nombre": "GCR Nun'Álvares",
+       "nombre_corto": "Nun'Álvares",
+       "ciudad": "Nun'Álvares",
+       "estadio": "Pavilhão de Nun'Álvares",
+       "aforo": 400,
+       "c1": "#b3202a",
+       "c2": "#ffffff",
+       "valoracion": 69,
+       "logo": "https://img.sofascore.com/api/v1/team/394053/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt2-modicus-sandim",
+       "nombre": "Modicus Sandim",
+       "nombre_corto": "Modicus",
+       "ciudad": "Modicus",
+       "estadio": "Pavilhão de Modicus",
+       "aforo": 1500,
+       "c1": "#e0792b",
+       "c2": "#ffffff",
+       "valoracion": 68,
+       "logo": "https://img.sofascore.com/api/v1/team/26265/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt2-fc-pacos-de-ferreira",
+       "nombre": "FC Paços de Ferreira",
+       "nombre_corto": "Paços de Ferreira",
+       "ciudad": "Paços de Ferreira",
+       "estadio": "Pavilhão de Paços de Ferreira",
+       "aforo": 1400,
+       "c1": "#7a1f3d",
+       "c2": "#ffffff",
+       "valoracion": 67,
+       "logo": "https://img.sofascore.com/api/v1/team/401036/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt2-amigos-cerva-adrc",
+       "nombre": "Amigos Cerva ADRC",
+       "nombre_corto": "Amigos Cerva",
+       "ciudad": "Amigos Cerva",
+       "estadio": "Pavilhão de Amigos Cerva",
+       "aforo": 1300,
+       "c1": "#111111",
+       "c2": "#ffffff",
+       "valoracion": 66,
+       "logo": "https://img.sofascore.com/api/v1/team/407924/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt2-dinamo-sanjoanense",
+       "nombre": "Dinamo Sanjoanense",
+       "nombre_corto": "Dinamo Sanjoanense",
+       "ciudad": "Dinamo Sanjoanense",
+       "estadio": "Pavilhão de Dinamo Sanjoanense",
+       "aforo": 1200,
+       "c1": "#1a7a3c",
+       "c2": "#ffffff",
+       "valoracion": 65,
+       "logo": "https://img.sofascore.com/api/v1/team/363237/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt2-ad-jorge-antunes",
+       "nombre": "AD Jorge Antunes",
+       "nombre_corto": "Jorge Antunes",
+       "ciudad": "Jorge Antunes",
+       "estadio": "Pavilhão de Jorge Antunes",
+       "aforo": 1100,
+       "c1": "#0b3a8c",
+       "c2": "#ffffff",
+       "valoracion": 64,
+       "logo": "https://img.sofascore.com/api/v1/team/490655/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt2-cs-maritimo",
+       "nombre": "CS Marítimo",
+       "nombre_corto": "Marítimo",
+       "ciudad": "Marítimo",
+       "estadio": "Pavilhão de Marítimo",
+       "aforo": 900,
+       "c1": "#e0792b",
+       "c2": "#ffffff",
+       "valoracion": 63,
+       "logo": "https://img.sofascore.com/api/v1/team/401038/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt2-adc-nogueiro-e-tenoes",
+       "nombre": "ADC Nogueiró e Tenões",
+       "nombre_corto": "Nogueiró e Tenões",
+       "ciudad": "Nogueiró e Tenões",
+       "estadio": "Pavilhão de Nogueiró e Tenões",
+       "aforo": 800,
+       "c1": "#7a1f3d",
+       "c2": "#ffffff",
+       "valoracion": 62,
+       "logo": "https://img.sofascore.com/api/v1/team/420860/image",
+       "palmares": {},
+       "jugadores": []
+      }
+     ]
+    },
+    {
+     "nombre": "II Divisão - Série B",
+     "logo": null,
+     "reglas": {
+      "zones": [
+       [
+        1,
+        4,
+        "Playoff Ascenso",
+        "#8686d0"
+       ],
+       [
+        11,
+        12,
+        "Descenso",
+        "#c26060"
+       ]
+      ]
+     },
+     "clubes": [
+      {
+       "id": "pt2-reguilas-de-tires",
+       "nombre": "Reguilas de Tires",
+       "nombre_corto": "Reguilas de Tires",
+       "ciudad": "Reguilas de Tires",
+       "estadio": "Pavilhão de Reguilas de Tires",
+       "aforo": 1300,
+       "c1": "#111111",
+       "c2": "#ffffff",
+       "valoracion": 72,
+       "logo": "https://img.sofascore.com/api/v1/team/490659/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt2-sc-barbarense",
+       "nombre": "SC Barbarense",
+       "nombre_corto": "Barbarense",
+       "ciudad": "Barbarense",
+       "estadio": "Pavilhão de Barbarense",
+       "aforo": 1200,
+       "c1": "#1a7a3c",
+       "c2": "#ffffff",
+       "valoracion": 71,
+       "logo": "https://img.sofascore.com/api/v1/team/383352/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt2-cs-sao-joao",
+       "nombre": "CS São João",
+       "nombre_corto": "CS São João",
+       "ciudad": "CS São João",
+       "estadio": "Pavilhão de CS São João",
+       "aforo": 1100,
+       "c1": "#0b3a8c",
+       "c2": "#ffffff",
+       "valoracion": 70,
+       "logo": "https://img.sofascore.com/api/v1/team/205215/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt2-ccrd-burinhosa",
+       "nombre": "CCRD Burinhosa",
+       "nombre_corto": "Burinhosa",
+       "ciudad": "Burinhosa",
+       "estadio": "Pavilhão de Burinhosa",
+       "aforo": 1000,
+       "c1": "#b3202a",
+       "c2": "#ffffff",
+       "valoracion": 70,
+       "logo": "https://img.sofascore.com/api/v1/team/170494/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt2-amsac",
+       "nombre": "AMSAC",
+       "nombre_corto": "AMSAC",
+       "ciudad": "AMSAC",
+       "estadio": "Pavilhão de AMSAC",
+       "aforo": 900,
+       "c1": "#e0792b",
+       "c2": "#ffffff",
+       "valoracion": 69,
+       "logo": "https://img.sofascore.com/api/v1/team/44124/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt2-cf-os-belenenses",
+       "nombre": "CF Os Belenenses",
+       "nombre_corto": "Belenenses",
+       "ciudad": "Belenenses",
+       "estadio": "Pavilhão de Belenenses",
+       "aforo": 800,
+       "c1": "#7a1f3d",
+       "c2": "#ffffff",
+       "valoracion": 68,
+       "logo": "https://img.sofascore.com/api/v1/team/26258/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt2-acd-ladoeiro",
+       "nombre": "ACD Ladoeiro",
+       "nombre_corto": "Ladoeiro",
+       "ciudad": "Ladoeiro",
+       "estadio": "Pavilhão de Ladoeiro",
+       "aforo": 700,
+       "c1": "#111111",
+       "c2": "#ffffff",
+       "valoracion": 67,
+       "logo": "https://img.sofascore.com/api/v1/team/343156/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt2-viseu-2001",
+       "nombre": "Viseu 2001",
+       "nombre_corto": "Viseu 2001",
+       "ciudad": "Viseu 2001",
+       "estadio": "Pavilhão de Viseu 2001",
+       "aforo": 600,
+       "c1": "#1a7a3c",
+       "c2": "#ffffff",
+       "valoracion": 66,
+       "logo": "https://img.sofascore.com/api/v1/team/298131/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt2-crc-quinta-dos-lombos",
+       "nombre": "CRC Quinta dos Lombos",
+       "nombre_corto": "Quinta dos Lombos",
+       "ciudad": "Quinta dos Lombos",
+       "estadio": "Pavilhão de Quinta dos Lombos",
+       "aforo": 500,
+       "c1": "#0b3a8c",
+       "c2": "#ffffff",
+       "valoracion": 65,
+       "logo": "https://img.sofascore.com/api/v1/team/371386/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt2-ar-b-boa-esperanca",
+       "nombre": "AR B. Boa Esperança",
+       "nombre_corto": "Boa Esperança",
+       "ciudad": "Boa Esperança",
+       "estadio": "Pavilhão de Boa Esperança",
+       "aforo": 400,
+       "c1": "#b3202a",
+       "c2": "#ffffff",
+       "valoracion": 64,
+       "logo": "https://img.sofascore.com/api/v1/team/468372/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt2-cf-sassoeiros",
+       "nombre": "CF Sassoeiros",
+       "nombre_corto": "Sassoeiros",
+       "ciudad": "Sassoeiros",
+       "estadio": "Pavilhão de Sassoeiros",
+       "aforo": 800,
+       "c1": "#7a1f3d",
+       "c2": "#ffffff",
+       "valoracion": 63,
+       "logo": "https://img.sofascore.com/api/v1/team/26268/image",
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "pt2-ar-amarense",
+       "nombre": "AR Amarense",
+       "nombre_corto": "Amarense",
+       "ciudad": "Amarense",
+       "estadio": "Pavilhão de Amarense",
+       "aforo": 700,
+       "c1": "#111111",
+       "c2": "#ffffff",
+       "valoracion": 62,
+       "logo": "https://img.sofascore.com/api/v1/team/401032/image",
+       "palmares": {},
+       "jugadores": []
+      }
+     ]
     }
    ]
+  },
+  {
+   "nombre": "Kazajistán",
+   "codigo": "KZ",
+   "historicos": [],
+   "competiciones": [
+    {
+     "clave": "league",
+     "nombre": "Superliga"
+    },
+    {
+     "clave": "cup",
+     "nombre": "Copa de Kazajistán"
+    },
+    {
+     "clave": "sc",
+     "nombre": "Supercopa de Kazajistán"
+    }
+   ],
+   "divisiones": [
+    {
+     "nombre": "Superliga",
+     "logo": null,
+     "reglas": null,
+     "clubes": [
+      {
+       "id": "kz-kairat-almaty",
+       "nombre": "Kairat Almaty",
+       "ciudad": "Almaty",
+       "estadio": "Pabellón de Almaty",
+       "aforo": 3000,
+       "c1": "#ffd100",
+       "c2": "#111111",
+       "valoracion": 72,
+       "logo": "https://img.uefa.com/imgml/TP/teams/logos/240x240/87652.png",
+       "palmares": {
+        "ucl": 2,
+        "league": 20,
+        "cup": 18,
+        "sc": 9
+       },
+       "jugadores": [
+        {
+         "nombre": "Joao Paulo",
+         "pos": "GK",
+         "posiciones": [
+          "POR"
+         ],
+         "nac": "BR",
+         "nacido": 1995,
+         "gr": 73,
+         "potencial": 73,
+         "valor": 0.17,
+         "sueldo": 104,
+         "dorsal": 27,
+         "pie": "D",
+         "atributos": {
+          "REF": 86,
+          "COL": 69,
+          "MAN": 70,
+          "SAL": 74,
+          "SAQ": 69,
+          "PIE": 67
+         }
+        },
+        {
+         "nombre": "Bruno Tomaselli",
+         "pos": "GK",
+         "posiciones": [
+          "POR"
+         ],
+         "nac": "BR",
+         "nacido": 2001,
+         "gr": 68,
+         "potencial": 72,
+         "valor": 0.1,
+         "sueldo": 67.6,
+         "dorsal": 33,
+         "pie": "D",
+         "atributos": {
+          "REF": 70,
+          "COL": 69,
+          "MAN": 65,
+          "SAL": 71,
+          "SAQ": 64,
+          "PIE": 65
+         }
+        },
+        {
+         "nombre": "Joao Pedro Nogueira Goncalves",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "BR",
+         "nacido": 2002,
+         "gr": 71,
+         "potencial": 74,
+         "valor": 0.15,
+         "sueldo": 88.4,
+         "dorsal": 5,
+         "pie": "D",
+         "atributos": {
+          "RIT": 71,
+          "TIR": 61,
+          "PAS": 77,
+          "REG": 69,
+          "DEF": 77,
+          "FÍS": 66
+         }
+        },
+        {
+         "nombre": "Zhakhangir Rashit",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2000,
+         "gr": 72,
+         "potencial": 73,
+         "valor": 0.14,
+         "sueldo": 88.4,
+         "dorsal": 7,
+         "pie": "D",
+         "atributos": {
+          "RIT": 69,
+          "TIR": 63,
+          "PAS": 78,
+          "REG": 71,
+          "DEF": 75,
+          "FÍS": 68
+         }
+        },
+        {
+         "nombre": "Almas Imanbekov",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2004,
+         "gr": 68,
+         "potencial": 74,
+         "valor": 0.1,
+         "sueldo": 62.4,
+         "dorsal": 8,
+         "pie": "D",
+         "atributos": {
+          "RIT": 76,
+          "TIR": 59,
+          "PAS": 65,
+          "REG": 64,
+          "DEF": 74,
+          "FÍS": 66
+         }
+        },
+        {
+         "nombre": "Pavel Karpov",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "RU",
+         "nacido": 2000,
+         "gr": 71,
+         "potencial": 72,
+         "valor": 0.13,
+         "sueldo": 83.2,
+         "dorsal": 17,
+         "pie": "D",
+         "atributos": {
+          "RIT": 63,
+          "TIR": 58,
+          "PAS": 70,
+          "REG": 67,
+          "DEF": 84,
+          "FÍS": 76
+         }
+        },
+        {
+         "nombre": "Akzhol Daribay",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 1999,
+         "gr": 69,
+         "potencial": 70,
+         "valor": 0.11,
+         "sueldo": 67.6,
+         "dorsal": 6,
+         "pie": "D",
+         "atributos": {
+          "RIT": 73,
+          "TIR": 70,
+          "PAS": 70,
+          "REG": 69,
+          "DEF": 63,
+          "FÍS": 60
+         }
+        },
+        {
+         "nombre": "Kamil Gereykhanov",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "RU",
+         "nacido": 2000,
+         "gr": 72,
+         "potencial": 73,
+         "valor": 0.15,
+         "sueldo": 88.4,
+         "dorsal": 10,
+         "pie": "D",
+         "atributos": {
+          "RIT": 74,
+          "TIR": 72,
+          "PAS": 80,
+          "REG": 74,
+          "DEF": 60,
+          "FÍS": 59
+         }
+        },
+        {
+         "nombre": "Azat Valiullin",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1992,
+         "gr": 70,
+         "potencial": 70,
+         "valor": 0.07,
+         "sueldo": 72.8,
+         "dorsal": 11,
+         "pie": "D",
+         "atributos": {
+          "RIT": 57,
+          "TIR": 86,
+          "PAS": 62,
+          "REG": 72,
+          "DEF": 61,
+          "FÍS": 69
+         }
+        },
+        {
+         "nombre": "Zhomart Tokayev",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 2000,
+         "gr": 70,
+         "potencial": 71,
+         "valor": 0.11,
+         "sueldo": 72.8,
+         "dorsal": 18,
+         "pie": "D",
+         "atributos": {
+          "RIT": 72,
+          "TIR": 69,
+          "PAS": 74,
+          "REG": 72,
+          "DEF": 62,
+          "FÍS": 61
+         }
+        },
+        {
+         "nombre": "Caio Ruiz",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "BR",
+         "nacido": 1997,
+         "gr": 73,
+         "potencial": 73,
+         "valor": 0.16,
+         "sueldo": 93.6,
+         "dorsal": 19,
+         "pie": "D",
+         "atributos": {
+          "RIT": 72,
+          "TIR": 69,
+          "PAS": 74,
+          "REG": 76,
+          "DEF": 68,
+          "FÍS": 65
+         }
+        },
+        {
+         "nombre": "Athirson Silva",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "BR",
+         "nacido": 2003,
+         "gr": 74,
+         "potencial": 78,
+         "valor": 0.2,
+         "sueldo": 98.8,
+         "dorsal": 20,
+         "pie": "D",
+         "atributos": {
+          "RIT": 77,
+          "TIR": 77,
+          "PAS": 72,
+          "REG": 71,
+          "DEF": 68,
+          "FÍS": 64
+         }
+        },
+        {
+         "nombre": "Camilo",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "BR",
+         "nacido": 2004,
+         "gr": 69,
+         "potencial": 75,
+         "valor": 0.11,
+         "sueldo": 67.6,
+         "dorsal": 45,
+         "pie": "D",
+         "atributos": {
+          "RIT": 73,
+          "TIR": 65,
+          "PAS": 72,
+          "REG": 75,
+          "DEF": 59,
+          "FÍS": 60
+         }
+        },
+        {
+         "nombre": "Rafão",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "BR",
+         "nacido": 2002,
+         "gr": 72,
+         "potencial": 75,
+         "valor": 0.15,
+         "sueldo": 88.4,
+         "dorsal": 80,
+         "pie": "D",
+         "atributos": {
+          "RIT": 69,
+          "TIR": 73,
+          "PAS": 73,
+          "REG": 72,
+          "DEF": 58,
+          "FÍS": 72
+         }
+        }
+       ]
+      },
+      {
+       "id": "kz-fc-semey",
+       "nombre": "FC Semey",
+       "ciudad": "Semey",
+       "estadio": "Pabellón de Semey",
+       "aforo": 3000,
+       "c1": "#005bbb",
+       "c2": "#ffffff",
+       "valoracion": 71,
+       "logo": "https://img.uefa.com/imgml/TP/teams/logos/240x240/2613272.png",
+       "palmares": {
+        "league": 1,
+        "cup": 1
+       },
+       "jugadores": [
+        {
+         "nombre": "Jaime Kniess",
+         "pos": "GK",
+         "posiciones": [
+          "POR"
+         ],
+         "nac": "BR",
+         "nacido": 1994,
+         "gr": 72,
+         "potencial": 72,
+         "valor": 0.16,
+         "sueldo": 98.8,
+         "dorsal": 2,
+         "pie": "D",
+         "atributos": {
+          "REF": 72,
+          "COL": 70,
+          "MAN": 73,
+          "SAL": 66,
+          "SAQ": 72,
+          "PIE": 75
+         }
+        },
+        {
+         "nombre": "Higuita",
+         "pos": "GK",
+         "posiciones": [
+          "POR"
+         ],
+         "nac": "KZ",
+         "nacido": 1986,
+         "gr": 66,
+         "potencial": 66,
+         "valor": 0.04,
+         "sueldo": 62.4,
+         "dorsal": 22,
+         "pie": "D",
+         "atributos": {
+          "REF": 67,
+          "COL": 70,
+          "MAN": 60,
+          "SAL": 68,
+          "SAQ": 64,
+          "PIE": 62
+         }
+        },
+        {
+         "nombre": "Birzhan Orazov",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1994,
+         "gr": 71,
+         "potencial": 71,
+         "valor": 0.11,
+         "sueldo": 78,
+         "dorsal": 11,
+         "pie": "D",
+         "atributos": {
+          "RIT": 68,
+          "TIR": 63,
+          "PAS": 80,
+          "REG": 70,
+          "DEF": 74,
+          "FÍS": 63
+         }
+        },
+        {
+         "nombre": "Rassul Karbayev",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1997,
+         "gr": 66,
+         "potencial": 67,
+         "valor": 0.07,
+         "sueldo": 52,
+         "dorsal": 13,
+         "pie": "D",
+         "atributos": {
+          "RIT": 64,
+          "TIR": 59,
+          "PAS": 69,
+          "REG": 57,
+          "DEF": 74,
+          "FÍS": 70
+         }
+        },
+        {
+         "nombre": "Abdirassil Abdumanapuly",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2001,
+         "gr": 70,
+         "potencial": 72,
+         "valor": 0.1,
+         "sueldo": 67.6,
+         "dorsal": 14,
+         "pie": "D",
+         "atributos": {
+          "RIT": 67,
+          "TIR": 61,
+          "PAS": 78,
+          "REG": 70,
+          "DEF": 75,
+          "FÍS": 63
+         }
+        },
+        {
+         "nombre": "Caio Torres",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "BR",
+         "nacido": 2001,
+         "gr": 71,
+         "potencial": 73,
+         "valor": 0.13,
+         "sueldo": 78,
+         "dorsal": 88,
+         "pie": "D",
+         "atributos": {
+          "RIT": 69,
+          "TIR": 66,
+          "PAS": 76,
+          "REG": 69,
+          "DEF": 74,
+          "FÍS": 64
+         }
+        },
+        {
+         "nombre": "Dedezinho",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "BR",
+         "nacido": 1999,
+         "gr": 73,
+         "potencial": 74,
+         "valor": 0.16,
+         "sueldo": 93.6,
+         "dorsal": 7,
+         "pie": "D",
+         "atributos": {
+          "RIT": 74,
+          "TIR": 71,
+          "PAS": 80,
+          "REG": 76,
+          "DEF": 63,
+          "FÍS": 59
+         }
+        },
+        {
+         "nombre": "Nursultan Piyaly",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 1997,
+         "gr": 70,
+         "potencial": 70,
+         "valor": 0.1,
+         "sueldo": 72.8,
+         "dorsal": 8,
+         "pie": "D",
+         "atributos": {
+          "RIT": 79,
+          "TIR": 71,
+          "PAS": 65,
+          "REG": 78,
+          "DEF": 58,
+          "FÍS": 58
+         }
+        },
+        {
+         "nombre": "Chingiz Yesenamanov",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 1989,
+         "gr": 69,
+         "potencial": 69,
+         "valor": 0.06,
+         "sueldo": 67.6,
+         "dorsal": 10,
+         "pie": "D",
+         "atributos": {
+          "RIT": 63,
+          "TIR": 76,
+          "PAS": 69,
+          "REG": 69,
+          "DEF": 60,
+          "FÍS": 62
+         }
+        },
+        {
+         "nombre": "Pedrinho",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "BR",
+         "nacido": 2004,
+         "gr": 72,
+         "potencial": 77,
+         "valor": 0.15,
+         "sueldo": 78,
+         "dorsal": 17,
+         "pie": "D",
+         "atributos": {
+          "RIT": 79,
+          "TIR": 79,
+          "PAS": 63,
+          "REG": 72,
+          "DEF": 60,
+          "FÍS": 63
+         }
+        },
+        {
+         "nombre": "Fernan",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "ES",
+         "nacido": 1995,
+         "gr": 71,
+         "potencial": 71,
+         "valor": 0.11,
+         "sueldo": 78,
+         "dorsal": 18,
+         "pie": "D",
+         "atributos": {
+          "RIT": 66,
+          "TIR": 75,
+          "PAS": 65,
+          "REG": 66,
+          "DEF": 60,
+          "FÍS": 77
+         }
+        },
+        {
+         "nombre": "Gabriel Candido",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "BR",
+         "nacido": 2002,
+         "gr": 71,
+         "potencial": 74,
+         "valor": 0.12,
+         "sueldo": 72.8,
+         "dorsal": 20,
+         "pie": "D",
+         "atributos": {
+          "RIT": 75,
+          "TIR": 77,
+          "PAS": 63,
+          "REG": 73,
+          "DEF": 60,
+          "FÍS": 62
+         }
+        },
+        {
+         "nombre": "Dauren Tursagulov",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 1996,
+         "gr": 68,
+         "potencial": 68,
+         "valor": 0.08,
+         "sueldo": 62.4,
+         "dorsal": 21,
+         "pie": "D",
+         "atributos": {
+          "RIT": 71,
+          "TIR": 68,
+          "PAS": 73,
+          "REG": 70,
+          "DEF": 56,
+          "FÍS": 57
+         }
+        },
+        {
+         "nombre": "Nardinho",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "BR",
+         "nacido": 1997,
+         "gr": 70,
+         "potencial": 71,
+         "valor": 0.1,
+         "sueldo": 72.8,
+         "dorsal": 70,
+         "pie": "D",
+         "atributos": {
+          "RIT": 62,
+          "TIR": 75,
+          "PAS": 65,
+          "REG": 65,
+          "DEF": 59,
+          "FÍS": 79
+         }
+        }
+       ]
+      },
+      {
+       "id": "kz-ayat",
+       "nombre": "Ayat",
+       "ciudad": "Rudny",
+       "estadio": "Pabellón de Rudny",
+       "aforo": 3000,
+       "c1": "#1c3f94",
+       "c2": "#ffffff",
+       "valoracion": 68,
+       "logo": null,
+       "palmares": {},
+       "jugadores": [
+        {
+         "nombre": "Artur Galikhanov",
+         "pos": "GK",
+         "posiciones": [
+          "POR"
+         ],
+         "nac": "KZ",
+         "nacido": 2007,
+         "gr": 59,
+         "potencial": 67,
+         "valor": 0.041,
+         "sueldo": 16.4,
+         "dorsal": 25,
+         "pie": "I",
+         "atributos": {
+          "REF": 69,
+          "COL": 57,
+          "MAN": 59,
+          "SAL": 61,
+          "SAQ": 52,
+          "PIE": 50
+         }
+        },
+        {
+         "nombre": "Yersultan Sagyndykov",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1995,
+         "gr": 69,
+         "potencial": 69,
+         "valor": 0.197,
+         "sueldo": 23.7,
+         "dorsal": 7,
+         "pie": "D",
+         "atributos": {
+          "RIT": 74,
+          "TIR": 58,
+          "PAS": 69,
+          "REG": 65,
+          "DEF": 77,
+          "FÍS": 66
+         }
+        },
+        {
+         "nombre": "Anton Ryndin",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1995,
+         "gr": 63,
+         "potencial": 63,
+         "valor": 0.076,
+         "sueldo": 19.3,
+         "dorsal": 88,
+         "pie": "D",
+         "atributos": {
+          "RIT": 55,
+          "TIR": 50,
+          "PAS": 63,
+          "REG": 56,
+          "DEF": 76,
+          "FÍS": 73
+         }
+        },
+        {
+         "nombre": "Kaldybek Orynbayev",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 2009,
+         "gr": 54,
+         "potencial": 65,
+         "valor": 0.018,
+         "sueldo": 12.8,
+         "dorsal": 17,
+         "pie": "D",
+         "atributos": {
+          "RIT": 59,
+          "TIR": 56,
+          "PAS": 51,
+          "REG": 60,
+          "DEF": 41,
+          "FÍS": 45
+         }
+        },
+        {
+         "nombre": "Asanali Munbayev",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 2008,
+         "gr": 54,
+         "potencial": 63,
+         "valor": 0.018,
+         "sueldo": 12.8,
+         "dorsal": 20,
+         "pie": "D",
+         "atributos": {
+          "RIT": 59,
+          "TIR": 58,
+          "PAS": 52,
+          "REG": 56,
+          "DEF": 46,
+          "FÍS": 41
+         }
+        },
+        {
+         "nombre": "Arlan Tasbulat",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2007,
+         "gr": 57,
+         "potencial": 65,
+         "valor": 0.03,
+         "sueldo": 15,
+         "dorsal": 24,
+         "pie": "D",
+         "atributos": {
+          "RIT": 55,
+          "TIR": 60,
+          "PAS": 59,
+          "REG": 60,
+          "DEF": 46,
+          "FÍS": 52
+         }
+        },
+        {
+         "nombre": "Jefferson Dos Santos Jeje",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "BR",
+         "nacido": 1999,
+         "gr": 74,
+         "potencial": 74,
+         "valor": 0.432,
+         "sueldo": 27.4,
+         "dorsal": 10,
+         "pie": "I",
+         "atributos": {
+          "RIT": 68,
+          "TIR": 80,
+          "PAS": 69,
+          "REG": 75,
+          "DEF": 64,
+          "FÍS": 78
+         }
+        },
+        {
+         "nombre": "Zaur Gaidarzhi",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2008,
+         "gr": 56,
+         "potencial": 65,
+         "valor": 0.025,
+         "sueldo": 14.2,
+         "dorsal": 77,
+         "pie": "D",
+         "atributos": {
+          "RIT": 53,
+          "TIR": 58,
+          "PAS": 60,
+          "REG": 56,
+          "DEF": 44,
+          "FÍS": 55
+         }
+        },
+        {
+         "nombre": "Ivan Marakhov",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2004,
+         "gr": 63,
+         "potencial": 66,
+         "valor": 0.076,
+         "sueldo": 19.3,
+         "dorsal": 18,
+         "pie": "D",
+         "atributos": {
+          "RIT": 60,
+          "TIR": 74,
+          "PAS": 59,
+          "REG": 62,
+          "DEF": 52,
+          "FÍS": 61
+         }
+        },
+        {
+         "nombre": "Nurmukhammed Ismailov",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2007,
+         "gr": 60,
+         "potencial": 68,
+         "valor": 0.048,
+         "sueldo": 17.2,
+         "dorsal": 30,
+         "pie": "D",
+         "atributos": {
+          "RIT": 53,
+          "TIR": 69,
+          "PAS": 52,
+          "REG": 60,
+          "DEF": 51,
+          "FÍS": 65
+         }
+        },
+        {
+         "nombre": "Jackson Sant Anna",
+         "pos": "GK",
+         "posiciones": [
+          "POR"
+         ],
+         "nac": "BR",
+         "nacido": 2003,
+         "gr": 64,
+         "potencial": 65,
+         "valor": 0.09,
+         "sueldo": 20.1,
+         "dorsal": 2,
+         "pie": "D",
+         "atributos": {
+          "REF": 68,
+          "COL": 64,
+          "MAN": 61,
+          "SAL": 66,
+          "SAQ": 59,
+          "PIE": 60
+         }
+        },
+        {
+         "nombre": "Rauan Sisengaliyev",
+         "pos": "GK",
+         "posiciones": [
+          "POR"
+         ],
+         "nac": "KZ",
+         "nacido": 2004,
+         "gr": 62,
+         "potencial": 65,
+         "valor": 0.065,
+         "sueldo": 18.6,
+         "dorsal": 23,
+         "pie": "D",
+         "atributos": {
+          "REF": 63,
+          "COL": 58,
+          "MAN": 63,
+          "SAL": 56,
+          "SAQ": 63,
+          "PIE": 63
+         }
+        },
+        {
+         "nombre": "Semyon Tarasenko",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2006,
+         "gr": 58,
+         "potencial": 64,
+         "valor": 0.035,
+         "sueldo": 15.7,
+         "dorsal": 21,
+         "pie": "D",
+         "atributos": {
+          "RIT": 58,
+          "TIR": 51,
+          "PAS": 59,
+          "REG": 57,
+          "DEF": 63,
+          "FÍS": 55
+         }
+        },
+        {
+         "nombre": "Azat Valiulin",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 1992,
+         "gr": 67,
+         "potencial": 67,
+         "valor": 0.144,
+         "sueldo": 22.3,
+         "dorsal": 9,
+         "pie": "D",
+         "atributos": {
+          "RIT": 68,
+          "TIR": 62,
+          "PAS": 73,
+          "REG": 71,
+          "DEF": 58,
+          "FÍS": 58
+         }
+        },
+        {
+         "nombre": "Timofey Morozov",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 2008,
+         "gr": 58,
+         "potencial": 67,
+         "valor": 0.035,
+         "sueldo": 15.7,
+         "dorsal": 15,
+         "pie": "D",
+         "atributos": {
+          "RIT": 61,
+          "TIR": 62,
+          "PAS": 56,
+          "REG": 59,
+          "DEF": 55,
+          "FÍS": 43
+         }
+        },
+        {
+         "nombre": "Andrey Grafsky",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "RU",
+         "nacido": 1998,
+         "gr": 71,
+         "potencial": 71,
+         "valor": 0.27,
+         "sueldo": 25.2,
+         "dorsal": 11,
+         "pie": "D",
+         "atributos": {
+          "RIT": 75,
+          "TIR": 79,
+          "PAS": 61,
+          "REG": 75,
+          "DEF": 54,
+          "FÍS": 72
+         }
+        },
+        {
+         "nombre": "Yegor Mityushev",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "RU",
+         "nacido": 2006,
+         "gr": 59,
+         "potencial": 65,
+         "valor": 0.041,
+         "sueldo": 16.4,
+         "dorsal": 52,
+         "pie": "D",
+         "atributos": {
+          "RIT": 52,
+          "TIR": 59,
+          "PAS": 65,
+          "REG": 66,
+          "DEF": 48,
+          "FÍS": 54
+         }
+        },
+        {
+         "nombre": "Deo",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "BR",
+         "nacido": 1982,
+         "gr": 71,
+         "potencial": 71,
+         "valor": 0.27,
+         "sueldo": 25.2,
+         "dorsal": 13,
+         "pie": "D",
+         "atributos": {
+          "RIT": 67,
+          "TIR": 75,
+          "PAS": 64,
+          "REG": 71,
+          "DEF": 64,
+          "FÍS": 75
+         }
+        },
+        {
+         "nombre": "Zakhar Degtyaryov",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "RU",
+         "nacido": 2006,
+         "gr": 60,
+         "potencial": 66,
+         "valor": 0.048,
+         "sueldo": 17.2,
+         "dorsal": 72,
+         "pie": "D",
+         "atributos": {
+          "RIT": 56,
+          "TIR": 64,
+          "PAS": 59,
+          "REG": 63,
+          "DEF": 50,
+          "FÍS": 58
+         }
+        }
+       ]
+      },
+      {
+       "id": "kz-aktobe",
+       "nombre": "Aktobe",
+       "ciudad": "Aktobe",
+       "estadio": "Pabellón de Aktobe",
+       "aforo": 3000,
+       "c1": "#1b6e3a",
+       "c2": "#ffffff",
+       "valoracion": 64,
+       "logo": null,
+       "palmares": {},
+       "jugadores": [
+        {
+         "nombre": "Dmitry Yudakov",
+         "pos": "GK",
+         "posiciones": [
+          "POR"
+         ],
+         "nac": "RU",
+         "nacido": 2006,
+         "gr": 58,
+         "potencial": 64,
+         "valor": 0.035,
+         "sueldo": 15.7,
+         "dorsal": 87,
+         "pie": "I",
+         "atributos": {
+          "REF": 59,
+          "COL": 61,
+          "MAN": 55,
+          "SAL": 59,
+          "SAQ": 57,
+          "PIE": 51
+         }
+        },
+        {
+         "nombre": "Kanat Zhetkirbayev",
+         "pos": "GK",
+         "posiciones": [
+          "POR"
+         ],
+         "nac": "KZ",
+         "nacido": 1999,
+         "gr": 61,
+         "potencial": 61,
+         "valor": 0.056,
+         "sueldo": 17.9,
+         "dorsal": 1,
+         "pie": "D",
+         "atributos": {
+          "REF": 61,
+          "COL": 62,
+          "MAN": 65,
+          "SAL": 58,
+          "SAQ": 60,
+          "PIE": 54
+         }
+        },
+        {
+         "nombre": "Nurkanat Baktiyarov",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1999,
+         "gr": 62,
+         "potencial": 62,
+         "valor": 0.065,
+         "sueldo": 18.6,
+         "dorsal": 69,
+         "pie": "D",
+         "atributos": {
+          "RIT": 55,
+          "TIR": 52,
+          "PAS": 56,
+          "REG": 58,
+          "DEF": 73,
+          "FÍS": 73
+         }
+        },
+        {
+         "nombre": "Kairat Imanalin",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1988,
+         "gr": 58,
+         "potencial": 58,
+         "valor": 0.035,
+         "sueldo": 15.7,
+         "dorsal": 2,
+         "pie": "I",
+         "atributos": {
+          "RIT": 52,
+          "TIR": 51,
+          "PAS": 62,
+          "REG": 52,
+          "DEF": 63,
+          "FÍS": 63
+         }
+        },
+        {
+         "nombre": "Nurkhan Baizakov",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 1994,
+         "gr": 62,
+         "potencial": 62,
+         "valor": 0.065,
+         "sueldo": 18.6,
+         "dorsal": 19,
+         "pie": "D",
+         "atributos": {
+          "RIT": 65,
+          "TIR": 62,
+          "PAS": 66,
+          "REG": 63,
+          "DEF": 52,
+          "FÍS": 52
+         }
+        },
+        {
+         "nombre": "Askhat Kulbayev",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1994,
+         "gr": 61,
+         "potencial": 61,
+         "valor": 0.056,
+         "sueldo": 17.9,
+         "dorsal": 7,
+         "pie": "D",
+         "atributos": {
+          "RIT": 59,
+          "TIR": 62,
+          "PAS": 64,
+          "REG": 61,
+          "DEF": 51,
+          "FÍS": 59
+         }
+        },
+        {
+         "nombre": "Nurybek Kabylbayev",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1996,
+         "gr": 62,
+         "potencial": 62,
+         "valor": 0.065,
+         "sueldo": 18.6,
+         "dorsal": 77,
+         "pie": "D",
+         "atributos": {
+          "RIT": 57,
+          "TIR": 70,
+          "PAS": 54,
+          "REG": 61,
+          "DEF": 55,
+          "FÍS": 65
+         }
+        },
+        {
+         "nombre": "Yegor Nulet",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1997,
+         "gr": 67,
+         "potencial": 67,
+         "valor": 0.144,
+         "sueldo": 22.3,
+         "dorsal": 22,
+         "pie": "D",
+         "atributos": {
+          "RIT": 63,
+          "TIR": 70,
+          "PAS": 71,
+          "REG": 70,
+          "DEF": 56,
+          "FÍS": 62
+         }
+        },
+        {
+         "nombre": "Alisher Sarsenbayev",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2000,
+         "gr": 66,
+         "potencial": 66,
+         "valor": 0.123,
+         "sueldo": 21.5,
+         "dorsal": 23,
+         "pie": "D",
+         "atributos": {
+          "RIT": 69,
+          "TIR": 77,
+          "PAS": 57,
+          "REG": 67,
+          "DEF": 52,
+          "FÍS": 64
+         }
+        },
+        {
+         "nombre": "Alikhan Khasen",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2006,
+         "gr": 61,
+         "potencial": 67,
+         "valor": 0.056,
+         "sueldo": 17.9,
+         "dorsal": 18,
+         "pie": "D",
+         "atributos": {
+          "RIT": 62,
+          "TIR": 71,
+          "PAS": 54,
+          "REG": 64,
+          "DEF": 46,
+          "FÍS": 59
+         }
+        },
+        {
+         "nombre": "Alaziz Kamalov",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2007,
+         "gr": 54,
+         "potencial": 62,
+         "valor": 0.018,
+         "sueldo": 12.8,
+         "dorsal": 27,
+         "pie": "I",
+         "atributos": {
+          "RIT": 48,
+          "TIR": 55,
+          "PAS": 58,
+          "REG": 59,
+          "DEF": 41,
+          "FÍS": 53
+         }
+        },
+        {
+         "nombre": "Nurbek Karagulov",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1992,
+         "gr": 59,
+         "potencial": 59,
+         "valor": 0.041,
+         "sueldo": 16.4,
+         "dorsal": 10,
+         "pie": "D",
+         "atributos": {
+          "RIT": 53,
+          "TIR": 63,
+          "PAS": 60,
+          "REG": 63,
+          "DEF": 48,
+          "FÍS": 57
+         }
+        },
+        {
+         "nombre": "Narun Serikov",
+         "pos": "GK",
+         "posiciones": [
+          "POR"
+         ],
+         "nac": "KZ",
+         "nacido": 2001,
+         "gr": 66,
+         "potencial": 66,
+         "valor": 0.123,
+         "sueldo": 21.5,
+         "dorsal": 3,
+         "pie": "D",
+         "atributos": {
+          "REF": 72,
+          "COL": 63,
+          "MAN": 63,
+          "SAL": 66,
+          "SAQ": 65,
+          "PIE": 61
+         }
+        },
+        {
+         "nombre": "Yerlan Kuzhamuratov",
+         "pos": "GK",
+         "posiciones": [
+          "POR"
+         ],
+         "nac": "KZ",
+         "nacido": 1991,
+         "gr": 58,
+         "potencial": 58,
+         "valor": 0.035,
+         "sueldo": 15.7,
+         "dorsal": 16,
+         "pie": "D",
+         "atributos": {
+          "REF": 55,
+          "COL": 54,
+          "MAN": 58,
+          "SAL": 56,
+          "SAQ": 59,
+          "PIE": 60
+         }
+        },
+        {
+         "nombre": "Arsen Aliyev",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2001,
+         "gr": 60,
+         "potencial": 60,
+         "valor": 0.048,
+         "sueldo": 17.2,
+         "dorsal": 8,
+         "pie": "D",
+         "atributos": {
+          "RIT": 61,
+          "TIR": 52,
+          "PAS": 60,
+          "REG": 57,
+          "DEF": 68,
+          "FÍS": 57
+         }
+        },
+        {
+         "nombre": "Arsen Yelibayev",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2008,
+         "gr": 56,
+         "potencial": 65,
+         "valor": 0.025,
+         "sueldo": 14.2,
+         "dorsal": 11,
+         "pie": "D",
+         "atributos": {
+          "RIT": 52,
+          "TIR": 48,
+          "PAS": 55,
+          "REG": 51,
+          "DEF": 64,
+          "FÍS": 61
+         }
+        },
+        {
+         "nombre": "Albert Akbalikov",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 1995,
+         "gr": 64,
+         "potencial": 64,
+         "valor": 0.09,
+         "sueldo": 20.1,
+         "dorsal": 9,
+         "pie": "D",
+         "atributos": {
+          "RIT": 67,
+          "TIR": 75,
+          "PAS": 57,
+          "REG": 65,
+          "DEF": 51,
+          "FÍS": 57
+         }
+        },
+        {
+         "nombre": "Turekhan Dosov",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1996,
+         "gr": 63,
+         "potencial": 63,
+         "valor": 0.076,
+         "sueldo": 19.3,
+         "dorsal": 20,
+         "pie": "D",
+         "atributos": {
+          "RIT": 56,
+          "TIR": 71,
+          "PAS": 57,
+          "REG": 60,
+          "DEF": 55,
+          "FÍS": 69
+         }
+        },
+        {
+         "nombre": "Bagytbek Demeshov",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1993,
+         "gr": 64,
+         "potencial": 64,
+         "valor": 0.09,
+         "sueldo": 20.1,
+         "dorsal": 14,
+         "pie": "D",
+         "atributos": {
+          "RIT": 61,
+          "TIR": 78,
+          "PAS": 56,
+          "REG": 65,
+          "DEF": 49,
+          "FÍS": 65
+         }
+        },
+        {
+         "nombre": "Rasul Bergen",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2009,
+         "gr": 54,
+         "potencial": 65,
+         "valor": 0.018,
+         "sueldo": 12.8,
+         "dorsal": 4,
+         "pie": "D",
+         "atributos": {
+          "RIT": 53,
+          "TIR": 67,
+          "PAS": 46,
+          "REG": 57,
+          "DEF": 38,
+          "FÍS": 53
+         }
+        },
+        {
+         "nombre": "Arsen Mukanbetkazy",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2009,
+         "gr": 50,
+         "potencial": 61,
+         "valor": 0.01,
+         "sueldo": 9.9,
+         "dorsal": 5,
+         "pie": "D",
+         "atributos": {
+          "RIT": 47,
+          "TIR": 62,
+          "PAS": 41,
+          "REG": 48,
+          "DEF": 39,
+          "FÍS": 53
+         }
+        }
+       ]
+      },
+      {
+       "id": "kz-atyrau",
+       "nombre": "Atyrau",
+       "ciudad": "Atyrau",
+       "estadio": "Pabellón de Atyrau",
+       "aforo": 3000,
+       "c1": "#f2c230",
+       "c2": "#111111",
+       "valoracion": 65,
+       "logo": null,
+       "palmares": {},
+       "jugadores": [
+        {
+         "nombre": "Talgat Utepbergenov",
+         "pos": "GK",
+         "posiciones": [
+          "POR"
+         ],
+         "nac": "KZ",
+         "nacido": 2003,
+         "gr": 59,
+         "potencial": 60,
+         "valor": 0.041,
+         "sueldo": 16.4,
+         "dorsal": 24,
+         "pie": "D",
+         "atributos": {
+          "REF": 66,
+          "COL": 61,
+          "MAN": 54,
+          "SAL": 59,
+          "SAQ": 56,
+          "PIE": 52
+         }
+        },
+        {
+         "nombre": "Nauryzbek Amandykov",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2005,
+         "gr": 59,
+         "potencial": 63,
+         "valor": 0.041,
+         "sueldo": 16.4,
+         "dorsal": 11,
+         "pie": "D",
+         "atributos": {
+          "RIT": 56,
+          "TIR": 49,
+          "PAS": 69,
+          "REG": 59,
+          "DEF": 66,
+          "FÍS": 50
+         }
+        },
+        {
+         "nombre": "Alisson Tailan Santos",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "BR",
+         "nacido": 1997,
+         "gr": 64,
+         "potencial": 64,
+         "valor": 0.09,
+         "sueldo": 20.1,
+         "dorsal": 8,
+         "pie": "D",
+         "atributos": {
+          "RIT": 66,
+          "TIR": 52,
+          "PAS": 65,
+          "REG": 60,
+          "DEF": 72,
+          "FÍS": 64
+         }
+        },
+        {
+         "nombre": "Talap Yesenyazov",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1990,
+         "gr": 58,
+         "potencial": 58,
+         "valor": 0.035,
+         "sueldo": 15.7,
+         "dorsal": 10,
+         "pie": "D",
+         "atributos": {
+          "RIT": 54,
+          "TIR": 49,
+          "PAS": 59,
+          "REG": 50,
+          "DEF": 69,
+          "FÍS": 62
+         }
+        },
+        {
+         "nombre": "Azat Kairzhanov",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2004,
+         "gr": 60,
+         "potencial": 63,
+         "valor": 0.048,
+         "sueldo": 17.2,
+         "dorsal": 21,
+         "pie": "D",
+         "atributos": {
+          "RIT": 62,
+          "TIR": 49,
+          "PAS": 61,
+          "REG": 55,
+          "DEF": 67,
+          "FÍS": 61
+         }
+        },
+        {
+         "nombre": "Daniyar Salimzhanov",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 2005,
+         "gr": 56,
+         "potencial": 60,
+         "valor": 0.025,
+         "sueldo": 14.2,
+         "dorsal": 17,
+         "pie": "D",
+         "atributos": {
+          "RIT": 65,
+          "TIR": 59,
+          "PAS": 50,
+          "REG": 65,
+          "DEF": 43,
+          "FÍS": 42
+         }
+        },
+        {
+         "nombre": "Nurbolat Batyrkhanov",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 1998,
+         "gr": 62,
+         "potencial": 62,
+         "valor": 0.065,
+         "sueldo": 18.6,
+         "dorsal": 20,
+         "pie": "D",
+         "atributos": {
+          "RIT": 64,
+          "TIR": 61,
+          "PAS": 65,
+          "REG": 68,
+          "DEF": 52,
+          "FÍS": 50
+         }
+        },
+        {
+         "nombre": "Ramazan Bisembayuly",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 1999,
+         "gr": 61,
+         "potencial": 61,
+         "valor": 0.056,
+         "sueldo": 17.9,
+         "dorsal": 9,
+         "pie": "I",
+         "atributos": {
+          "RIT": 62,
+          "TIR": 62,
+          "PAS": 60,
+          "REG": 63,
+          "DEF": 53,
+          "FÍS": 54
+         }
+        },
+        {
+         "nombre": "Nurali Kelbatyr",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 2010,
+         "gr": 51,
+         "potencial": 63,
+         "valor": 0.011,
+         "sueldo": 10.6,
+         "dorsal": 77,
+         "pie": "I",
+         "atributos": {
+          "RIT": 51,
+          "TIR": 51,
+          "PAS": 55,
+          "REG": 51,
+          "DEF": 44,
+          "FÍS": 42
+         }
+        },
+        {
+         "nombre": "Zhanmurat Amandos",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 2008,
+         "gr": 53,
+         "potencial": 62,
+         "valor": 0.016,
+         "sueldo": 12.1,
+         "dorsal": 12,
+         "pie": "D",
+         "atributos": {
+          "RIT": 55,
+          "TIR": 54,
+          "PAS": 53,
+          "REG": 52,
+          "DEF": 48,
+          "FÍS": 44
+         }
+        },
+        {
+         "nombre": "Rasul Yerbolauly",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2008,
+         "gr": 50,
+         "potencial": 59,
+         "valor": 0.01,
+         "sueldo": 9.9,
+         "dorsal": 7,
+         "pie": "D",
+         "atributos": {
+          "RIT": 54,
+          "TIR": 60,
+          "PAS": 40,
+          "REG": 51,
+          "DEF": 35,
+          "FÍS": 50
+         }
+        },
+        {
+         "nombre": "Leonardo Leal",
+         "pos": "GK",
+         "posiciones": [
+          "POR"
+         ],
+         "nac": "BR",
+         "nacido": 2002,
+         "gr": 72,
+         "potencial": 72,
+         "valor": 0.316,
+         "sueldo": 25.9,
+         "dorsal": 2,
+         "pie": "D",
+         "atributos": {
+          "REF": 78,
+          "COL": 75,
+          "MAN": 65,
+          "SAL": 75,
+          "SAQ": 69,
+          "PIE": 64
+         }
+        },
+        {
+         "nombre": "Anuar Kaldybayev",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1998,
+         "gr": 62,
+         "potencial": 62,
+         "valor": 0.065,
+         "sueldo": 18.6,
+         "dorsal": 14,
+         "pie": "D",
+         "atributos": {
+          "RIT": 55,
+          "TIR": 52,
+          "PAS": 63,
+          "REG": 57,
+          "DEF": 72,
+          "FÍS": 68
+         }
+        },
+        {
+         "nombre": "Alimzhan Seitnur",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 2006,
+         "gr": 61,
+         "potencial": 67,
+         "valor": 0.056,
+         "sueldo": 17.9,
+         "dorsal": 19,
+         "pie": "I",
+         "atributos": {
+          "RIT": 59,
+          "TIR": 61,
+          "PAS": 65,
+          "REG": 61,
+          "DEF": 57,
+          "FÍS": 51
+         }
+        },
+        {
+         "nombre": "Jonathan Nicolau Da Silva",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "BR",
+         "nacido": 1998,
+         "gr": 66,
+         "potencial": 66,
+         "valor": 0.123,
+         "sueldo": 21.5,
+         "dorsal": 33,
+         "pie": "D",
+         "atributos": {
+          "RIT": 68,
+          "TIR": 73,
+          "PAS": 61,
+          "REG": 66,
+          "DEF": 58,
+          "FÍS": 58
+         }
+        },
+        {
+         "nombre": "Gabriel Augusto",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "BR",
+         "nacido": 1997,
+         "gr": 71,
+         "potencial": 71,
+         "valor": 0.27,
+         "sueldo": 25.2,
+         "dorsal": 97,
+         "pie": "D",
+         "atributos": {
+          "RIT": 70,
+          "TIR": 80,
+          "PAS": 64,
+          "REG": 74,
+          "DEF": 61,
+          "FÍS": 65
+         }
+        },
+        {
+         "nombre": "Abat Zhakau",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 2005,
+         "gr": 56,
+         "potencial": 60,
+         "valor": 0.025,
+         "sueldo": 14.2,
+         "dorsal": 23,
+         "pie": "D",
+         "atributos": {
+          "RIT": 57,
+          "TIR": 64,
+          "PAS": 53,
+          "REG": 61,
+          "DEF": 43,
+          "FÍS": 46
+         }
+        },
+        {
+         "nombre": "Sauran Sagytzhanov",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 2005,
+         "gr": 58,
+         "potencial": 62,
+         "valor": 0.035,
+         "sueldo": 15.7,
+         "dorsal": 15,
+         "pie": "D",
+         "atributos": {
+          "RIT": 59,
+          "TIR": 61,
+          "PAS": 59,
+          "REG": 55,
+          "DEF": 52,
+          "FÍS": 50
+         }
+        }
+       ]
+      },
+      {
+       "id": "kz-baiterek",
+       "nombre": "Baiterek",
+       "ciudad": "Oral",
+       "estadio": "Pabellón de Oral",
+       "aforo": 3000,
+       "c1": "#e8734a",
+       "c2": "#1b1b1b",
+       "valoracion": 61,
+       "logo": null,
+       "palmares": {},
+       "jugadores": [
+        {
+         "nombre": "Asker Naurzbayev",
+         "pos": "GK",
+         "posiciones": [
+          "POR"
+         ],
+         "nac": "KZ",
+         "nacido": 2006,
+         "gr": 51,
+         "potencial": 57,
+         "valor": 0.011,
+         "sueldo": 10.6,
+         "dorsal": 2,
+         "pie": "D",
+         "atributos": {
+          "REF": 53,
+          "COL": 55,
+          "MAN": 47,
+          "SAL": 54,
+          "SAQ": 47,
+          "PIE": 44
+         }
+        },
+        {
+         "nombre": "Aibyn Aidyn",
+         "pos": "GK",
+         "posiciones": [
+          "POR"
+         ],
+         "nac": "KZ",
+         "nacido": 2008,
+         "gr": 47,
+         "potencial": 56,
+         "valor": 0.006,
+         "sueldo": 7.7,
+         "dorsal": 3,
+         "pie": "I",
+         "atributos": {
+          "REF": 52,
+          "COL": 48,
+          "MAN": 41,
+          "SAL": 49,
+          "SAQ": 45,
+          "PIE": 41
+         }
+        },
+        {
+         "nombre": "Arshat Satzhan",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1998,
+         "gr": 58,
+         "potencial": 58,
+         "valor": 0.035,
+         "sueldo": 15.7,
+         "dorsal": 10,
+         "pie": "D",
+         "atributos": {
+          "RIT": 57,
+          "TIR": 47,
+          "PAS": 66,
+          "REG": 56,
+          "DEF": 63,
+          "FÍS": 54
+         }
+        },
+        {
+         "nombre": "Arman Murat",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1998,
+         "gr": 56,
+         "potencial": 56,
+         "valor": 0.025,
+         "sueldo": 14.2,
+         "dorsal": 7,
+         "pie": "D",
+         "atributos": {
+          "RIT": 56,
+          "TIR": 46,
+          "PAS": 60,
+          "REG": 58,
+          "DEF": 60,
+          "FÍS": 51
+         }
+        },
+        {
+         "nombre": "Almaz Maksutov",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2005,
+         "gr": 51,
+         "potencial": 55,
+         "valor": 0.011,
+         "sueldo": 10.6,
+         "dorsal": 22,
+         "pie": "D",
+         "atributos": {
+          "RIT": 46,
+          "TIR": 43,
+          "PAS": 57,
+          "REG": 48,
+          "DEF": 59,
+          "FÍS": 48
+         }
+        },
+        {
+         "nombre": "Alisher Nurin",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 2004,
+         "gr": 55,
+         "potencial": 58,
+         "valor": 0.021,
+         "sueldo": 13.5,
+         "dorsal": 63,
+         "pie": "D",
+         "atributos": {
+          "RIT": 65,
+          "TIR": 53,
+          "PAS": 52,
+          "REG": 63,
+          "DEF": 39,
+          "FÍS": 46
+         }
+        },
+        {
+         "nombre": "Ilyas Bolekbayev",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 2005,
+         "gr": 52,
+         "potencial": 56,
+         "valor": 0.013,
+         "sueldo": 11.3,
+         "dorsal": 9,
+         "pie": "I",
+         "atributos": {
+          "RIT": 61,
+          "TIR": 52,
+          "PAS": 49,
+          "REG": 62,
+          "DEF": 34,
+          "FÍS": 42
+         }
+        },
+        {
+         "nombre": "Zhandos Zhumabekov",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 2002,
+         "gr": 63,
+         "potencial": 63,
+         "valor": 0.076,
+         "sueldo": 19.3,
+         "dorsal": 23,
+         "pie": "D",
+         "atributos": {
+          "RIT": 69,
+          "TIR": 62,
+          "PAS": 60,
+          "REG": 72,
+          "DEF": 49,
+          "FÍS": 54
+         }
+        },
+        {
+         "nombre": "Rakhat Bibulatov",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 2007,
+         "gr": 49,
+         "potencial": 57,
+         "valor": 0.008,
+         "sueldo": 9.2,
+         "dorsal": 6,
+         "pie": "D",
+         "atributos": {
+          "RIT": 55,
+          "TIR": 51,
+          "PAS": 49,
+          "REG": 47,
+          "DEF": 42,
+          "FÍS": 38
+         }
+        },
+        {
+         "nombre": "Zhandos Atagulov",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2001,
+         "gr": 63,
+         "potencial": 63,
+         "valor": 0.076,
+         "sueldo": 19.3,
+         "dorsal": 12,
+         "pie": "D",
+         "atributos": {
+          "RIT": 61,
+          "TIR": 66,
+          "PAS": 64,
+          "REG": 67,
+          "DEF": 51,
+          "FÍS": 59
+         }
+        },
+        {
+         "nombre": "Sayaush Askar",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2006,
+         "gr": 53,
+         "potencial": 59,
+         "valor": 0.016,
+         "sueldo": 12.1,
+         "dorsal": 77,
+         "pie": "I",
+         "atributos": {
+          "RIT": 50,
+          "TIR": 55,
+          "PAS": 58,
+          "REG": 54,
+          "DEF": 41,
+          "FÍS": 50
+         }
+        },
+        {
+         "nombre": "Abzal Maratov",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2006,
+         "gr": 56,
+         "potencial": 62,
+         "valor": 0.025,
+         "sueldo": 14.2,
+         "dorsal": 17,
+         "pie": "D",
+         "atributos": {
+          "RIT": 50,
+          "TIR": 64,
+          "PAS": 51,
+          "REG": 56,
+          "DEF": 45,
+          "FÍS": 60
+         }
+        },
+        {
+         "nombre": "Andrey Golubnichiy",
+         "pos": "GK",
+         "posiciones": [
+          "POR"
+         ],
+         "nac": "KZ",
+         "nacido": 2002,
+         "gr": 60,
+         "potencial": 60,
+         "valor": 0.048,
+         "sueldo": 17.2,
+         "dorsal": 30,
+         "pie": "D",
+         "atributos": {
+          "REF": 66,
+          "COL": 60,
+          "MAN": 59,
+          "SAL": 61,
+          "SAQ": 57,
+          "PIE": 51
+         }
+        },
+        {
+         "nombre": "Agedil Madiyarov",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1995,
+         "gr": 62,
+         "potencial": 62,
+         "valor": 0.065,
+         "sueldo": 18.6,
+         "dorsal": 95,
+         "pie": "I",
+         "atributos": {
+          "RIT": 54,
+          "TIR": 55,
+          "PAS": 61,
+          "REG": 57,
+          "DEF": 74,
+          "FÍS": 66
+         }
+        },
+        {
+         "nombre": "Bekhnur Kumarov",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2004,
+         "gr": 59,
+         "potencial": 62,
+         "valor": 0.041,
+         "sueldo": 16.4,
+         "dorsal": 5,
+         "pie": "D",
+         "atributos": {
+          "RIT": 50,
+          "TIR": 48,
+          "PAS": 58,
+          "REG": 54,
+          "DEF": 74,
+          "FÍS": 65
+         }
+        },
+        {
+         "nombre": "Adilet Bulatov",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 1998,
+         "gr": 62,
+         "potencial": 62,
+         "valor": 0.065,
+         "sueldo": 18.6,
+         "dorsal": 16,
+         "pie": "D",
+         "atributos": {
+          "RIT": 63,
+          "TIR": 68,
+          "PAS": 57,
+          "REG": 66,
+          "DEF": 52,
+          "FÍS": 54
+         }
+        },
+        {
+         "nombre": "Mady Samatuly",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 2001,
+         "gr": 58,
+         "potencial": 58,
+         "valor": 0.035,
+         "sueldo": 15.7,
+         "dorsal": 19,
+         "pie": "D",
+         "atributos": {
+          "RIT": 60,
+          "TIR": 55,
+          "PAS": 65,
+          "REG": 63,
+          "DEF": 48,
+          "FÍS": 45
+         }
+        },
+        {
+         "nombre": "Nurgeldi Abdulla",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 2007,
+         "gr": 47,
+         "potencial": 55,
+         "valor": 0.006,
+         "sueldo": 7.7,
+         "dorsal": 79,
+         "pie": "D",
+         "atributos": {
+          "RIT": 50,
+          "TIR": 53,
+          "PAS": 43,
+          "REG": 51,
+          "DEF": 35,
+          "FÍS": 38
+         }
+        }
+       ]
+      },
+      {
+       "id": "kz-tulpar",
+       "nombre": "Tulpar",
+       "ciudad": "Karaganda",
+       "estadio": "Pabellón de Karaganda",
+       "aforo": 3000,
+       "c1": "#0b3a8c",
+       "c2": "#f2c230",
+       "valoracion": 59,
+       "logo": null,
+       "palmares": {},
+       "jugadores": [
+        {
+         "nombre": "Ruslan Bikbayev",
+         "pos": "GK",
+         "posiciones": [
+          "POR"
+         ],
+         "nac": "KZ",
+         "nacido": 2005,
+         "gr": 49,
+         "potencial": 53,
+         "valor": 0.008,
+         "sueldo": 9.2,
+         "dorsal": 1,
+         "pie": "D",
+         "atributos": {
+          "REF": 54,
+          "COL": 47,
+          "MAN": 49,
+          "SAL": 46,
+          "SAQ": 46,
+          "PIE": 46
+         }
+        },
+        {
+         "nombre": "Amir Rymzhanov",
+         "pos": "GK",
+         "posiciones": [
+          "POR"
+         ],
+         "nac": "KZ",
+         "nacido": 2009,
+         "gr": 46,
+         "potencial": 57,
+         "valor": 0.005,
+         "sueldo": 7,
+         "dorsal": 88,
+         "pie": "D",
+         "atributos": {
+          "REF": 47,
+          "COL": 49,
+          "MAN": 40,
+          "SAL": 49,
+          "SAQ": 42,
+          "PIE": 43
+         }
+        },
+        {
+         "nombre": "Vladimir Volman",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2009,
+         "gr": 45,
+         "potencial": 56,
+         "valor": 0.005,
+         "sueldo": 6.2,
+         "dorsal": 14,
+         "pie": "D",
+         "atributos": {
+          "RIT": 40,
+          "TIR": 38,
+          "PAS": 46,
+          "REG": 40,
+          "DEF": 51,
+          "FÍS": 50
+         }
+        },
+        {
+         "nombre": "Artem Zhang",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2006,
+         "gr": 50,
+         "potencial": 56,
+         "valor": 0.01,
+         "sueldo": 9.9,
+         "dorsal": 4,
+         "pie": "D",
+         "atributos": {
+          "RIT": 47,
+          "TIR": 42,
+          "PAS": 57,
+          "REG": 47,
+          "DEF": 56,
+          "FÍS": 46
+         }
+        },
+        {
+         "nombre": "Timur Malibekov",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 2004,
+         "gr": 57,
+         "potencial": 60,
+         "valor": 0.03,
+         "sueldo": 15,
+         "dorsal": 10,
+         "pie": "D",
+         "atributos": {
+          "RIT": 63,
+          "TIR": 58,
+          "PAS": 54,
+          "REG": 58,
+          "DEF": 49,
+          "FÍS": 48
+         }
+        },
+        {
+         "nombre": "Vladislav Chernomordov",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 1995,
+         "gr": 61,
+         "potencial": 61,
+         "valor": 0.056,
+         "sueldo": 17.9,
+         "dorsal": 13,
+         "pie": "I",
+         "atributos": {
+          "RIT": 66,
+          "TIR": 63,
+          "PAS": 57,
+          "REG": 58,
+          "DEF": 56,
+          "FÍS": 54
+         }
+        },
+        {
+         "nombre": "Olzhas Kalguzhinov",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 2005,
+         "gr": 52,
+         "potencial": 56,
+         "valor": 0.013,
+         "sueldo": 11.3,
+         "dorsal": 17,
+         "pie": "I",
+         "atributos": {
+          "RIT": 54,
+          "TIR": 52,
+          "PAS": 58,
+          "REG": 54,
+          "DEF": 42,
+          "FÍS": 40
+         }
+        },
+        {
+         "nombre": "Dinmukhammed Kuanysh",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 2007,
+         "gr": 49,
+         "potencial": 57,
+         "valor": 0.008,
+         "sueldo": 9.2,
+         "dorsal": 9,
+         "pie": "D",
+         "atributos": {
+          "RIT": 52,
+          "TIR": 50,
+          "PAS": 55,
+          "REG": 51,
+          "DEF": 35,
+          "FÍS": 39
+         }
+        },
+        {
+         "nombre": "Kirill Durov",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2005,
+         "gr": 51,
+         "potencial": 55,
+         "valor": 0.011,
+         "sueldo": 10.6,
+         "dorsal": 12,
+         "pie": "D",
+         "atributos": {
+          "RIT": 49,
+          "TIR": 60,
+          "PAS": 46,
+          "REG": 54,
+          "DEF": 37,
+          "FÍS": 50
+         }
+        },
+        {
+         "nombre": "Dias Yerkegulov",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2005,
+         "gr": 53,
+         "potencial": 57,
+         "valor": 0.016,
+         "sueldo": 12.1,
+         "dorsal": 8,
+         "pie": "D",
+         "atributos": {
+          "RIT": 49,
+          "TIR": 68,
+          "PAS": 47,
+          "REG": 54,
+          "DEF": 40,
+          "FÍS": 50
+         }
+        },
+        {
+         "nombre": "Georgiy Kalachev",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2006,
+         "gr": 51,
+         "potencial": 57,
+         "valor": 0.011,
+         "sueldo": 10.6,
+         "dorsal": 5,
+         "pie": "D",
+         "atributos": {
+          "RIT": 47,
+          "TIR": 55,
+          "PAS": 57,
+          "REG": 51,
+          "DEF": 38,
+          "FÍS": 48
+         }
+        },
+        {
+         "nombre": "Adilet Duisembi",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2001,
+         "gr": 60,
+         "potencial": 60,
+         "valor": 0.048,
+         "sueldo": 17.2,
+         "dorsal": 7,
+         "pie": "D",
+         "atributos": {
+          "RIT": 54,
+          "TIR": 65,
+          "PAS": 63,
+          "REG": 64,
+          "DEF": 46,
+          "FÍS": 58
+         }
+        },
+        {
+         "nombre": "Nurzhol Sharibekov",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2005,
+         "gr": 52,
+         "potencial": 56,
+         "valor": 0.013,
+         "sueldo": 11.3,
+         "dorsal": 23,
+         "pie": "D",
+         "atributos": {
+          "RIT": 45,
+          "TIR": 57,
+          "PAS": 54,
+          "REG": 55,
+          "DEF": 40,
+          "FÍS": 51
+         }
+        },
+        {
+         "nombre": "Ansar Akhmetkarimov",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2005,
+         "gr": 48,
+         "potencial": 52,
+         "valor": 0.007,
+         "sueldo": 8.4,
+         "dorsal": 11,
+         "pie": "D",
+         "atributos": {
+          "RIT": 40,
+          "TIR": 56,
+          "PAS": 43,
+          "REG": 43,
+          "DEF": 43,
+          "FÍS": 53
+         }
+        },
+        {
+         "nombre": "Stepan Tumanov",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2007,
+         "gr": 45,
+         "potencial": 53,
+         "valor": 0.005,
+         "sueldo": 6.2,
+         "dorsal": 21,
+         "pie": "D",
+         "atributos": {
+          "RIT": 42,
+          "TIR": 49,
+          "PAS": 48,
+          "REG": 48,
+          "DEF": 33,
+          "FÍS": 40
+         }
+        },
+        {
+         "nombre": "Daulet Zatybekov",
+         "pos": "GK",
+         "posiciones": [
+          "POR"
+         ],
+         "nac": "KZ",
+         "nacido": 2002,
+         "gr": 61,
+         "potencial": 61,
+         "valor": 0.056,
+         "sueldo": 17.9,
+         "dorsal": 3,
+         "pie": "D",
+         "atributos": {
+          "REF": 63,
+          "COL": 62,
+          "MAN": 56,
+          "SAL": 60,
+          "SAQ": 60,
+          "PIE": 59
+         }
+        },
+        {
+         "nombre": "Bekezhan Apsalyamov",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1999,
+         "gr": 60,
+         "potencial": 60,
+         "valor": 0.048,
+         "sueldo": 17.2,
+         "dorsal": 15,
+         "pie": "D",
+         "atributos": {
+          "RIT": 56,
+          "TIR": 53,
+          "PAS": 70,
+          "REG": 56,
+          "DEF": 65,
+          "FÍS": 55
+         }
+        },
+        {
+         "nombre": "Baurzhan Kukumbayev",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1995,
+         "gr": 58,
+         "potencial": 58,
+         "valor": 0.035,
+         "sueldo": 15.7,
+         "dorsal": 18,
+         "pie": "D",
+         "atributos": {
+          "RIT": 51,
+          "TIR": 53,
+          "PAS": 61,
+          "REG": 56,
+          "DEF": 65,
+          "FÍS": 57
+         }
+        },
+        {
+         "nombre": "Artem Anshakov",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1998,
+         "gr": 57,
+         "potencial": 57,
+         "valor": 0.03,
+         "sueldo": 15,
+         "dorsal": 16,
+         "pie": "D",
+         "atributos": {
+          "RIT": 54,
+          "TIR": 52,
+          "PAS": 56,
+          "REG": 50,
+          "DEF": 62,
+          "FÍS": 63
+         }
+        },
+        {
+         "nombre": "Viktor Klinov",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1993,
+         "gr": 60,
+         "potencial": 60,
+         "valor": 0.048,
+         "sueldo": 17.2,
+         "dorsal": 19,
+         "pie": "D",
+         "atributos": {
+          "RIT": 55,
+          "TIR": 52,
+          "PAS": 58,
+          "REG": 53,
+          "DEF": 71,
+          "FÍS": 66
+         }
+        },
+        {
+         "nombre": "Akzhol Daribay",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1999,
+         "gr": 58,
+         "potencial": 58,
+         "valor": 0.035,
+         "sueldo": 15.7,
+         "dorsal": 2,
+         "pie": "D",
+         "atributos": {
+          "RIT": 53,
+          "TIR": 66,
+          "PAS": 53,
+          "REG": 57,
+          "DEF": 47,
+          "FÍS": 62
+         }
+        }
+       ]
+      },
+      {
+       "id": "kz-okzhetpes",
+       "nombre": "Okzhetpes",
+       "ciudad": "Kokshetau",
+       "estadio": "Pabellón de Kokshetau",
+       "aforo": 3000,
+       "c1": "#d4202c",
+       "c2": "#ffffff",
+       "valoracion": 60,
+       "logo": null,
+       "palmares": {},
+       "jugadores": [
+        {
+         "nombre": "Meiirzhan Aralbay",
+         "pos": "GK",
+         "posiciones": [
+          "POR"
+         ],
+         "nac": "KZ",
+         "nacido": 2001,
+         "gr": 61,
+         "potencial": 61,
+         "valor": 0.056,
+         "sueldo": 17.9,
+         "dorsal": 13,
+         "pie": "I",
+         "atributos": {
+          "REF": 65,
+          "COL": 63,
+          "MAN": 58,
+          "SAL": 59,
+          "SAQ": 58,
+          "PIE": 57
+         }
+        },
+        {
+         "nombre": "Mukhamadiya Akhmadeyev",
+         "pos": "GK",
+         "posiciones": [
+          "POR"
+         ],
+         "nac": "KZ",
+         "nacido": 1991,
+         "gr": 58,
+         "potencial": 58,
+         "valor": 0.035,
+         "sueldo": 15.7,
+         "dorsal": 91,
+         "pie": "D",
+         "atributos": {
+          "REF": 57,
+          "COL": 58,
+          "MAN": 58,
+          "SAL": 55,
+          "SAQ": 58,
+          "PIE": 56
+         }
+        },
+        {
+         "nombre": "Miras Kuandykov",
+         "pos": "GK",
+         "posiciones": [
+          "POR"
+         ],
+         "nac": "KZ",
+         "nacido": 2010,
+         "gr": 45,
+         "potencial": 57,
+         "valor": 0.005,
+         "sueldo": 6.2,
+         "dorsal": 2,
+         "pie": "D",
+         "atributos": {
+          "REF": 43,
+          "COL": 44,
+          "MAN": 41,
+          "SAL": 40,
+          "SAQ": 46,
+          "PIE": 50
+         }
+        },
+        {
+         "nombre": "Arman Karazhanov",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1993,
+         "gr": 59,
+         "potencial": 59,
+         "valor": 0.041,
+         "sueldo": 16.4,
+         "dorsal": 5,
+         "pie": "D",
+         "atributos": {
+          "RIT": 59,
+          "TIR": 51,
+          "PAS": 58,
+          "REG": 55,
+          "DEF": 66,
+          "FÍS": 60
+         }
+        },
+        {
+         "nombre": "Oralkhan Salyk",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1998,
+         "gr": 63,
+         "potencial": 63,
+         "valor": 0.076,
+         "sueldo": 19.3,
+         "dorsal": 10,
+         "pie": "D",
+         "atributos": {
+          "RIT": 67,
+          "TIR": 54,
+          "PAS": 62,
+          "REG": 61,
+          "DEF": 69,
+          "FÍS": 60
+         }
+        },
+        {
+         "nombre": "Serikzhan Taikenov",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 1992,
+         "gr": 58,
+         "potencial": 58,
+         "valor": 0.035,
+         "sueldo": 15.7,
+         "dorsal": 92,
+         "pie": "D",
+         "atributos": {
+          "RIT": 65,
+          "TIR": 59,
+          "PAS": 55,
+          "REG": 68,
+          "DEF": 45,
+          "FÍS": 44
+         }
+        },
+        {
+         "nombre": "Serik Mazhitov",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 1996,
+         "gr": 61,
+         "potencial": 61,
+         "valor": 0.056,
+         "sueldo": 17.9,
+         "dorsal": 19,
+         "pie": "I",
+         "atributos": {
+          "RIT": 63,
+          "TIR": 62,
+          "PAS": 61,
+          "REG": 64,
+          "DEF": 55,
+          "FÍS": 49
+         }
+        },
+        {
+         "nombre": "Dmitry Dvirny",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 1992,
+         "gr": 58,
+         "potencial": 58,
+         "valor": 0.035,
+         "sueldo": 15.7,
+         "dorsal": 9,
+         "pie": "D",
+         "atributos": {
+          "RIT": 58,
+          "TIR": 67,
+          "PAS": 52,
+          "REG": 59,
+          "DEF": 48,
+          "FÍS": 52
+         }
+        },
+        {
+         "nombre": "Yersultan Zhanybayev",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2003,
+         "gr": 61,
+         "potencial": 62,
+         "valor": 0.056,
+         "sueldo": 17.9,
+         "dorsal": 99,
+         "pie": "D",
+         "atributos": {
+          "RIT": 65,
+          "TIR": 67,
+          "PAS": 52,
+          "REG": 66,
+          "DEF": 44,
+          "FÍS": 62
+         }
+        },
+        {
+         "nombre": "Damir Atabayev",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2007,
+         "gr": 48,
+         "potencial": 56,
+         "valor": 0.007,
+         "sueldo": 8.4,
+         "dorsal": 20,
+         "pie": "D",
+         "atributos": {
+          "RIT": 50,
+          "TIR": 56,
+          "PAS": 42,
+          "REG": 50,
+          "DEF": 34,
+          "FÍS": 46
+         }
+        },
+        {
+         "nombre": "Ilyas Amrayev",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2004,
+         "gr": 56,
+         "potencial": 59,
+         "valor": 0.025,
+         "sueldo": 14.2,
+         "dorsal": 22,
+         "pie": "D",
+         "atributos": {
+          "RIT": 51,
+          "TIR": 71,
+          "PAS": 52,
+          "REG": 57,
+          "DEF": 40,
+          "FÍS": 55
+         }
+        },
+        {
+         "nombre": "Talgat Kenesov",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2000,
+         "gr": 59,
+         "potencial": 59,
+         "valor": 0.041,
+         "sueldo": 16.4,
+         "dorsal": 7,
+         "pie": "D",
+         "atributos": {
+          "RIT": 58,
+          "TIR": 68,
+          "PAS": 53,
+          "REG": 61,
+          "DEF": 44,
+          "FÍS": 60
+         }
+        }
+       ]
+      },
+      {
+       "id": "kz-shymkent",
+       "nombre": "Shymkent",
+       "ciudad": "Shymkent",
+       "estadio": "Pabellón de Shymkent",
+       "aforo": 3000,
+       "c1": "#0b6e4f",
+       "c2": "#ffffff",
+       "valoracion": 63,
+       "logo": null,
+       "palmares": {},
+       "jugadores": [
+        {
+         "nombre": "Nurdaulet Boribayuly",
+         "pos": "GK",
+         "posiciones": [
+          "POR"
+         ],
+         "nac": "KZ",
+         "nacido": 1996,
+         "gr": 63,
+         "potencial": 63,
+         "valor": 0.076,
+         "sueldo": 19.3,
+         "dorsal": 12,
+         "pie": "D",
+         "atributos": {
+          "REF": 64,
+          "COL": 67,
+          "MAN": 61,
+          "SAL": 65,
+          "SAQ": 58,
+          "PIE": 57
+         }
+        },
+        {
+         "nombre": "Aidar Zhaksybek",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1995,
+         "gr": 59,
+         "potencial": 59,
+         "valor": 0.041,
+         "sueldo": 16.4,
+         "dorsal": 11,
+         "pie": "D",
+         "atributos": {
+          "RIT": 57,
+          "TIR": 51,
+          "PAS": 59,
+          "REG": 55,
+          "DEF": 63,
+          "FÍS": 64
+         }
+        },
+        {
+         "nombre": "Ulan Zhaksylykov",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1993,
+         "gr": 61,
+         "potencial": 61,
+         "valor": 0.056,
+         "sueldo": 17.9,
+         "dorsal": 8,
+         "pie": "I",
+         "atributos": {
+          "RIT": 58,
+          "TIR": 66,
+          "PAS": 55,
+          "REG": 61,
+          "DEF": 51,
+          "FÍS": 65
+         }
+        },
+        {
+         "nombre": "Nursultan Ormanbek",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2004,
+         "gr": 53,
+         "potencial": 56,
+         "valor": 0.016,
+         "sueldo": 12.1,
+         "dorsal": 7,
+         "pie": "D",
+         "atributos": {
+          "RIT": 50,
+          "TIR": 56,
+          "PAS": 50,
+          "REG": 51,
+          "DEF": 46,
+          "FÍS": 55
+         }
+        },
+        {
+         "nombre": "Mukagali Sagitaly",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2003,
+         "gr": 54,
+         "potencial": 55,
+         "valor": 0.018,
+         "sueldo": 12.8,
+         "dorsal": 30,
+         "pie": "I",
+         "atributos": {
+          "RIT": 48,
+          "TIR": 62,
+          "PAS": 47,
+          "REG": 52,
+          "DEF": 44,
+          "FÍS": 61
+         }
+        },
+        {
+         "nombre": "Medet Kudaibergenov",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1993,
+         "gr": 64,
+         "potencial": 64,
+         "valor": 0.09,
+         "sueldo": 20.1,
+         "dorsal": 13,
+         "pie": "I",
+         "atributos": {
+          "RIT": 62,
+          "TIR": 78,
+          "PAS": 56,
+          "REG": 65,
+          "DEF": 50,
+          "FÍS": 63
+         }
+        },
+        {
+         "nombre": "Orken Koishibay",
+         "pos": "GK",
+         "posiciones": [
+          "POR"
+         ],
+         "nac": "KZ",
+         "nacido": 2005,
+         "gr": 57,
+         "potencial": 61,
+         "valor": 0.03,
+         "sueldo": 15,
+         "dorsal": 2,
+         "pie": "D",
+         "atributos": {
+          "REF": 65,
+          "COL": 56,
+          "MAN": 58,
+          "SAL": 55,
+          "SAQ": 52,
+          "PIE": 50
+         }
+        },
+        {
+         "nombre": "Kiyas Tilek",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2002,
+         "gr": 61,
+         "potencial": 61,
+         "valor": 0.056,
+         "sueldo": 17.9,
+         "dorsal": 19,
+         "pie": "I",
+         "atributos": {
+          "RIT": 56,
+          "TIR": 51,
+          "PAS": 67,
+          "REG": 61,
+          "DEF": 68,
+          "FÍS": 58
+         }
+        },
+        {
+         "nombre": "Kuanysh Turdybek",
+         "pos": "DF",
+         "posiciones": [
+          "CIE",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2004,
+         "gr": 56,
+         "potencial": 59,
+         "valor": 0.025,
+         "sueldo": 14.2,
+         "dorsal": 21,
+         "pie": "D",
+         "atributos": {
+          "RIT": 47,
+          "TIR": 46,
+          "PAS": 57,
+          "REG": 52,
+          "DEF": 65,
+          "FÍS": 64
+         }
+        },
+        {
+         "nombre": "Shapagat Makulbek",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 2003,
+         "gr": 55,
+         "potencial": 56,
+         "valor": 0.021,
+         "sueldo": 13.5,
+         "dorsal": 22,
+         "pie": "D",
+         "atributos": {
+          "RIT": 60,
+          "TIR": 58,
+          "PAS": 53,
+          "REG": 59,
+          "DEF": 43,
+          "FÍS": 45
+         }
+        },
+        {
+         "nombre": "Zhandosbek Nabiyev",
+         "pos": "MF",
+         "posiciones": [
+          "ALA",
+          "PIV"
+         ],
+         "nac": "KZ",
+         "nacido": 1992,
+         "gr": 59,
+         "potencial": 59,
+         "valor": 0.041,
+         "sueldo": 16.4,
+         "dorsal": 92,
+         "pie": "D",
+         "atributos": {
+          "RIT": 63,
+          "TIR": 59,
+          "PAS": 63,
+          "REG": 62,
+          "DEF": 46,
+          "FÍS": 49
+         }
+        },
+        {
+         "nombre": "Bekzat Ordabay",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2002,
+         "gr": 64,
+         "potencial": 64,
+         "valor": 0.09,
+         "sueldo": 20.1,
+         "dorsal": 70,
+         "pie": "D",
+         "atributos": {
+          "RIT": 61,
+          "TIR": 68,
+          "PAS": 59,
+          "REG": 63,
+          "DEF": 56,
+          "FÍS": 67
+         }
+        },
+        {
+         "nombre": "Zhaskanat Turganbek",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2000,
+         "gr": 64,
+         "potencial": 64,
+         "valor": 0.09,
+         "sueldo": 20.1,
+         "dorsal": 10,
+         "pie": "D",
+         "atributos": {
+          "RIT": 63,
+          "TIR": 65,
+          "PAS": 66,
+          "REG": 69,
+          "DEF": 52,
+          "FÍS": 59
+         }
+        },
+        {
+         "nombre": "Zhakhanger Kuantkan",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2004,
+         "gr": 59,
+         "potencial": 62,
+         "valor": 0.041,
+         "sueldo": 16.4,
+         "dorsal": 77,
+         "pie": "D",
+         "atributos": {
+          "RIT": 55,
+          "TIR": 64,
+          "PAS": 55,
+          "REG": 56,
+          "DEF": 50,
+          "FÍS": 64
+         }
+        },
+        {
+         "nombre": "Dias Nyshanov",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2006,
+         "gr": 52,
+         "potencial": 58,
+         "valor": 0.013,
+         "sueldo": 11.3,
+         "dorsal": 17,
+         "pie": "D",
+         "atributos": {
+          "RIT": 50,
+          "TIR": 57,
+          "PAS": 44,
+          "REG": 53,
+          "DEF": 43,
+          "FÍS": 55
+         }
+        },
+        {
+         "nombre": "Meirzhan Nurtaza",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2008,
+         "gr": 48,
+         "potencial": 57,
+         "valor": 0.007,
+         "sueldo": 8.4,
+         "dorsal": 6,
+         "pie": "D",
+         "atributos": {
+          "RIT": 44,
+          "TIR": 64,
+          "PAS": 42,
+          "REG": 48,
+          "DEF": 33,
+          "FÍS": 47
+         }
+        },
+        {
+         "nombre": "Asylbek Amze",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2005,
+         "gr": 54,
+         "potencial": 58,
+         "valor": 0.018,
+         "sueldo": 12.8,
+         "dorsal": 14,
+         "pie": "D",
+         "atributos": {
+          "RIT": 58,
+          "TIR": 64,
+          "PAS": 43,
+          "REG": 56,
+          "DEF": 37,
+          "FÍS": 56
+         }
+        },
+        {
+         "nombre": "Nurali Mamirbayev",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 2000,
+         "gr": 64,
+         "potencial": 64,
+         "valor": 0.09,
+         "sueldo": 20.1,
+         "dorsal": 27,
+         "pie": "D",
+         "atributos": {
+          "RIT": 61,
+          "TIR": 67,
+          "PAS": 67,
+          "REG": 65,
+          "DEF": 51,
+          "FÍS": 63
+         }
+        },
+        {
+         "nombre": "Askhat Baiserkeyev",
+         "pos": "FW",
+         "posiciones": [
+          "PIV",
+          "ALA"
+         ],
+         "nac": "KZ",
+         "nacido": 1990,
+         "gr": 55,
+         "potencial": 55,
+         "valor": 0.021,
+         "sueldo": 13.5,
+         "dorsal": 16,
+         "pie": "I",
+         "atributos": {
+          "RIT": 56,
+          "TIR": 62,
+          "PAS": 48,
+          "REG": 59,
+          "DEF": 42,
+          "FÍS": 53
+         }
+        }
+       ]
+      },
+      {
+       "id": "kz-caspiy",
+       "nombre": "Caspiy",
+       "ciudad": "Aktau",
+       "estadio": "Pabellón de Aktau",
+       "aforo": 3000,
+       "c1": "#2f7fb5",
+       "c2": "#ffffff",
+       "valoracion": 55,
+       "logo": null,
+       "palmares": {},
+       "jugadores": []
+      },
+      {
+       "id": "kz-elorda",
+       "nombre": "ElOrda",
+       "ciudad": "Astana",
+       "estadio": "Pabellón de Astana",
+       "aforo": 3000,
+       "c1": "#7a1f3d",
+       "c2": "#f2c230",
+       "valoracion": 55,
+       "logo": null,
+       "palmares": {},
+       "jugadores": []
+      }
+     ]
+    }
+   ],
+   "coef": 40
   }
  ],
- "version": 1796469529
+ "version": 1796504075
 }

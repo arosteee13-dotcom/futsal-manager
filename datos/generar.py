@@ -1806,6 +1806,11 @@ def jugadores_de(base):
                     yield (c['id'], j['nombre']), j
 if (D/'futsal.json').exists():
     previa = json.loads((D/'futsal.json').read_text(encoding='utf-8'))
+    # países y divisiones que solo viven en futsal.json (Kazajistán, II Divisão): se conservan
+    for p in previa['paises']:
+        nuevo = next((q for q in db['paises'] if q['codigo'] == p['codigo']), None)
+        if nuevo is None: db['paises'].append(p)
+        else: nuevo['divisiones'] += [d for d in p['divisiones'] if d['nombre'] not in [x['nombre'] for x in nuevo['divisiones']] and p['codigo'] != 'ES']
     avatares = {k: j['avatar'] for k, j in jugadores_de(previa) if j.get('avatar')}
     for k, j in jugadores_de(db):
         if k in avatares: j['avatar'] = avatares[k]
