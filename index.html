@@ -8012,6 +8012,14 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     for(i=0;i<CTRY.length;i++){n=compDbName(i,clave,null);if(n)return n;}
     return def;
   }
+  /* logos de competiciones europeas (el resto sigue con el trofeo dibujado) */
+  var COMP_IMG={'UEFA Futsal Champions League':'https://static.flashscore.com/res/image/data/I1ZAzMRp-Mywksgsb.png'};
+  function compImg(nm){
+    var n=String(nm||''),u=COMP_IMG[n]||null;
+    if(!u){var k=Object.keys(COMP_IMG).filter(function(x){return n&&x.toLowerCase().indexOf(n.toLowerCase())>=0||n.toLowerCase().indexOf('champions')>=0;})[0];if(k)u=COMP_IMG[k];}
+    if(!u)return null;
+    return '<img src="'+esc(u)+'" onerror="this.remove()" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:5px;box-sizing:border-box">';
+  }
   function euroNames(){return {cl:euroName('ucl','Champions League'),cc:euroName('uel','Europa League'),ec:euroName('uecl',euroName('ecl','Conference League')),sc:euroName('sce','Supercopa de Europa')};}
   var TRALIAS=null;
   function tdef(nm){
@@ -8955,7 +8963,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(W.view==='ucl'&&W.sub==='pal'){
       var pk=/^(cc|ec|sc)$/.test(W.tab||'')?W.tab:'cl',pn=euroNames()[pk],pl=[];
       $('cdv').style.display='none';
-      $('tmHead').innerHTML='<div class="cr"><div style="position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff">'+trofeo(pn)+'</div></div><div class="nm">'+pn+'</div>';
+      $('tmHead').innerHTML='<div class="cr"><div style="position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff">'+(compImg(pn)||trofeo(pn))+'</div></div><div class="nm">'+pn+'</div>';
       if(IMPON){var rkE=palmDbRows(pk==='cl'?'ucl':pk==='cc'?'uel':pk==='ec'?'uecl':'sce',null);h=rkE.length?palRows(rkE.slice(0,12),S.career||S.team||{name:''}):'<div class="pend">Sin datos de la competición.</div>';$('clasBody').innerHTML=h;$('clasBody').scrollTop=top;return;}
       Object.keys(PAL).forEach(function(n){(PAL[n].t||[]).forEach(function(e){if(e.c===pn)pl.push({a:e.a,n:n});});});
       pl.sort(function(x,y){return x.a<y.a?1:-1;});
@@ -8969,7 +8977,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
         sub=ek==='sc'?'eli':(W.sub||(wk2>18?'eli':'cla'));
       function bt(attr,v,txt,on){return '<button '+attr+'="'+v+'" style="border:0;border-radius:4px;padding:8px 16px;font-size:16px;font-weight:700;color:#fff;cursor:pointer;background:'+(on?'#2b3fa8':'rgba(255,255,255,.16)')+'">'+esc(txt)+'</button>';}
       $('cdv').style.display='none';
-      $('tmHead').innerHTML='<div class="cr"><div style="position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff">'+trofeo(en[ek])+'</div></div><div class="nm">'+en[ek]+'</div>';
+      $('tmHead').innerHTML='<div class="cr"><div style="position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff">'+(compImg(en[ek])||trofeo(en[ek]))+'</div></div><div class="nm">'+en[ek]+'</div>';
       h='<div style="display:flex;gap:8px;margin-bottom:10px;overflow-x:auto;white-space:nowrap">'+['cl','cc','ec','sc'].map(function(k){return bt('data-wlt',k,en[k],k===ek);}).join('')+'</div>';
       if(ek!=='sc'){
         var isC=sub==='cla',ar2=function(to,ch,ok){return '<button data-wls="'+to+'" style="border:0;background:rgba(255,255,255,.16);color:#fff;width:46px;height:40px;border-radius:4px;font-size:24px;font-weight:700;cursor:pointer;opacity:'+(ok?1:.3)+'">'+ch+'</button>';};
@@ -10306,7 +10314,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   }
   function compHead(sub){
     var nm=S.cmpB?S.cmpB.n:'';
-    $('tmHead').innerHTML='<div class="cr">'+trofeo(nm).replace('<svg ','<svg width="46" height="46" ')+'</div><div class="nm">'+esc(nm)+'</div>';
+    var ci2=compImg(nm);
+    $('tmHead').innerHTML='<div class="cr">'+(ci2?'<div style="position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff">'+ci2+'</div>':trofeo(nm).replace('<svg ','<svg width="46" height="46" '))+'</div><div class="nm">'+esc(nm)+'</div>';
   }
   function bigTroSVG(){
     return '<svg class="tro" viewBox="0 0 220 300"><image href="'+TRO_NOFOTO+'" width="220" height="300"/></svg>';
@@ -10897,7 +10906,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(W.view==='ucl'&&W.sub==='pal'){
       var pk=/^(cc|ec|sc)$/.test(W.tab||'')?W.tab:'cl',pn=euroNames()[pk],pl=[];
       $('cdv').style.display='none';
-      $('tmHead').innerHTML='<div class="cr"><div style="position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff">'+trofeo(pn)+'</div></div><div class="nm">'+pn+'</div>';
+      $('tmHead').innerHTML='<div class="cr"><div style="position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff">'+(compImg(pn)||trofeo(pn))+'</div></div><div class="nm">'+pn+'</div>';
       if(IMPON){var rkE=palmDbRows(pk==='cl'?'ucl':pk==='cc'?'uel':pk==='ec'?'uecl':'sce',null);h=rkE.length?palRows(rkE.slice(0,12),S.career||S.team||{name:''}):'<div class="pend">Sin datos de la competición.</div>';$('clasBody').innerHTML=h;$('clasBody').scrollTop=top;return;}
       Object.keys(PAL).forEach(function(n){(PAL[n].t||[]).forEach(function(e){if(e.c===pn)pl.push({a:e.a,n:n});});});
       pl.sort(function(x,y){return x.a<y.a?1:-1;});
@@ -10911,7 +10920,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
         sub=ek==='sc'?'eli':(W.sub||(wk2>18?'eli':'cla'));
       function bt(attr,v,txt,on){return '<button '+attr+'="'+v+'" style="border:0;border-radius:4px;padding:8px 16px;font-size:16px;font-weight:700;color:#fff;cursor:pointer;background:'+(on?'#2b3fa8':'rgba(255,255,255,.16)')+'">'+esc(txt)+'</button>';}
       $('cdv').style.display='none';
-      $('tmHead').innerHTML='<div class="cr"><div style="position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff">'+trofeo(en[ek])+'</div></div><div class="nm">'+en[ek]+'</div>';
+      $('tmHead').innerHTML='<div class="cr"><div style="position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff">'+(compImg(en[ek])||trofeo(en[ek]))+'</div></div><div class="nm">'+en[ek]+'</div>';
       h='<div style="display:flex;gap:8px;margin-bottom:10px;overflow-x:auto;white-space:nowrap">'+['cl','cc','ec','sc'].map(function(k){return bt('data-wlt',k,en[k],k===ek);}).join('')+'</div>';
       if(ek!=='sc'){
         var isC=sub==='cla',ar2=function(to,ch,ok){return '<button data-wls="'+to+'" style="border:0;background:rgba(255,255,255,.16);color:#fff;width:46px;height:40px;border-radius:4px;font-size:24px;font-weight:700;cursor:pointer;opacity:'+(ok?1:.3)+'">'+ch+'</button>';};
