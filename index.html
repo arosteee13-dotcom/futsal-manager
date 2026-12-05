@@ -8301,7 +8301,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(!CTRY.length)lw=[];
     else if(uclOn()){var e0=coefNow(0);lw=UEFA_LIGAS.slice(0,4).map(function(x,r){return {n:x[0],f:x[1],coef:(r===0?e0+2.5:r===1?e0:e0-2.5-(r-2)*3)};});}
     else lw=CTRY.map(function(c,i){return {n:c.n,f:c.f,coef:coefNow(i)};}).sort(function(a,b){return b.coef-a.coef;}).slice(0,4);
-    var lg=['ENG','IT','ES','DE','FR'].filter(function(k){return CTRY.some(function(c){return c.f===k;});}).map(function(k){var wi=CTRY.findIndex(function(c){return c.f===k;});return '<div class="ln" data-wl="'+wi+'" style="cursor:pointer"><span class="fl2">'+flag(k,k,true)+'</span><span class="nm2">'+esc(CTRY[wi].n)+'</span></div>';}).join('');
+    var lg=CTRY.slice(0,5).map(function(c,wi){var k=c.f;return '<div class="ln" data-wl="'+wi+'" style="cursor:pointer"><span class="fl2">'+flag(k,k,true)+'</span><span class="nm2">'+esc(CTRY[wi].n)+'</span></div>';}).join('');
     h+=hcard('Ligas del mundo','<div class="tight" style="margin-top:0">'+lg+'</div>',{st:'grid-column:9;grid-row:1',sm:1});
     var cf=lw.map(function(c,i){return '<div class="ln" style="'+(c.f===code?'color:#6fb0ff':'')+'"><i>'+(i+1)+'</i><span class="fl2">'+flag(c.f,c.n,true)+'</span><span class="nm2">'+esc(c.n)+'</span></div>';}).join('');
     h+=hcard('Coeficientes','<div style="margin-top:2px">'+cf+'</div>',{st:'grid-column:9;grid-row:2'});
@@ -10099,7 +10099,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(!CTRY.length)lw=[];
     else if(uclOn()){var e0=coefNow(0);lw=UEFA_LIGAS.slice(0,4).map(function(x,r){return {n:x[0],f:x[1],coef:(r===0?e0+2.5:r===1?e0:e0-2.5-(r-2)*3)};});}
     else lw=CTRY.map(function(c,i){return {n:c.n,f:c.f,coef:coefNow(i)};}).sort(function(a,b){return b.coef-a.coef;}).slice(0,4);
-    var lg=['ENG','IT','ES','DE','FR'].filter(function(k){return CTRY.some(function(c){return c.f===k;});}).map(function(k){var wi=CTRY.findIndex(function(c){return c.f===k;});return '<div class="ln" data-wl="'+wi+'" style="cursor:pointer"><span class="fl2">'+flag(k,k,true)+'</span><span class="nm2">'+esc(CTRY[wi].n)+'</span></div>';}).join('');
+    var lg=CTRY.slice(0,5).map(function(c,wi){var k=c.f;return '<div class="ln" data-wl="'+wi+'" style="cursor:pointer"><span class="fl2">'+flag(k,k,true)+'</span><span class="nm2">'+esc(CTRY[wi].n)+'</span></div>';}).join('');
     h+=hcard('Ligas del mundo','<div class="tight" style="margin-top:0">'+lg+'</div>',{st:'grid-column:9;grid-row:1',sm:1});
     var cf=lw.map(function(c,i){return '<div class="ln" style="'+(c.f===code?'color:#6fb0ff':'')+'"><i>'+(i+1)+'</i><span class="fl2">'+flag(c.f,c.n,true)+'</span><span class="nm2">'+esc(c.n)+'</span></div>';}).join('');
     h+=hcard('Coeficientes','<div style="margin-top:2px">'+cf+'</div>',{st:'grid-column:9;grid-row:2'});
