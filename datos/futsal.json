@@ -23838,7 +23838,23 @@
           "mood": "normal"
          }
         }
-       ]
+       ],
+       "equipaciones": {
+        "primera": {
+         "s": "#ffffff",
+         "t": "#0f9247",
+         "sh": "#ffffff",
+         "so": "#ffffff",
+         "pat": "stripes"
+        },
+        "segunda": {
+         "s": "#1a2456",
+         "t": "#7fb6e0",
+         "sh": "#1a2456",
+         "so": "#1a2456",
+         "pat": "mangas"
+        }
+       }
       },
       {
        "id": "pt-vendanova",
@@ -24234,7 +24250,24 @@
           "mood": "contento"
          }
         }
-       ]
+       ],
+       "equipaciones": {
+        "primera": {
+         "s": "#f5b81c",
+         "t": "#f5b81c",
+         "sh": "#ecdf1f",
+         "so": "#f5b81c",
+         "pat": "plain"
+        },
+        "segunda": {
+         "s": "#161616",
+         "t": "#ecdf1f",
+         "sh": "#161616",
+         "so": "#161616",
+         "pat": "plain",
+         "d": "#ecdf1f"
+        }
+       }
       },
       {
        "id": "pt-famalicao",
@@ -24535,7 +24568,25 @@
           "mood": "normal"
          }
         }
-       ]
+       ],
+       "equipaciones": {
+        "primera": {
+         "s": "#ffffff",
+         "t": "#f2cb1d",
+         "sh": "#ffffff",
+         "so": "#ffffff",
+         "pat": "plain",
+         "d": "#f2cb1d"
+        },
+        "segunda": {
+         "s": "#101a30",
+         "t": "#f2cb1d",
+         "sh": "#101a30",
+         "so": "#101a30",
+         "pat": "plain",
+         "d": "#f2cb1d"
+        }
+       }
       },
       {
        "id": "pt-torreense",
@@ -24874,7 +24925,24 @@
           "mood": "normal"
          }
         }
-       ]
+       ],
+       "equipaciones": {
+        "primera": {
+         "s": "#8c1b36",
+         "t": "#252a63",
+         "sh": "#252a63",
+         "so": "#8c1b36",
+         "pat": "fundido"
+        },
+        "segunda": {
+         "s": "#ffffff",
+         "t": "#252a63",
+         "sh": "#ffffff",
+         "so": "#ffffff",
+         "pat": "plain",
+         "d": "#252a63"
+        }
+       }
       }
      ]
     },
@@ -29174,5 +29242,5 @@
    "coef": 40
   }
  ],
- "version": 1796509776
+ "version": 1796510067
 }
