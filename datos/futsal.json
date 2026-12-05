@@ -20788,7 +20788,7 @@
    "divisiones": [
     {
      "nombre": "Superliga",
-     "logo": null,
+     "logo": "https://static.flashscore.com/res/image/data/nXToDlfU-zwWxiHua.png",
      "reglas": null,
      "clubes": [
       {
@@ -21504,7 +21504,7 @@
        "c1": "#1c3f94",
        "c2": "#ffffff",
        "valoracion": 68,
-       "logo": null,
+       "logo": "https://static.flashscore.com/res/image/data/YNUWjndM-Ofzz94Lh.png",
        "palmares": {},
        "jugadores": [
         {
@@ -21971,7 +21971,7 @@
        "c1": "#1b6e3a",
        "c2": "#ffffff",
        "valoracion": 64,
-       "logo": null,
+       "logo": "https://static.flashscore.com/res/image/data/tl6rhNCr-S4IPd049.png",
        "palmares": {},
        "jugadores": [
         {
@@ -22485,7 +22485,7 @@
        "c1": "#f2c230",
        "c2": "#111111",
        "valoracion": 65,
-       "logo": null,
+       "logo": "https://static.flashscore.com/res/image/data/Ct4Ffsjl-AqG6GFl7.png",
        "palmares": {},
        "jugadores": [
         {
@@ -22929,7 +22929,7 @@
        "c1": "#e8734a",
        "c2": "#1b1b1b",
        "valoracion": 61,
-       "logo": null,
+       "logo": "https://static.flashscore.com/res/image/data/OjQL0kyS-lO05LYwl.png",
        "palmares": {},
        "jugadores": [
         {
@@ -23372,7 +23372,7 @@
        "c1": "#0b3a8c",
        "c2": "#f2c230",
        "valoracion": 59,
-       "logo": null,
+       "logo": "https://static.flashscore.com/res/image/data/UNYDVKXg-ANS3VDCt.png",
        "palmares": {},
        "jugadores": [
         {
@@ -23887,7 +23887,7 @@
        "c1": "#d4202c",
        "c2": "#ffffff",
        "valoracion": 60,
-       "logo": null,
+       "logo": "https://static.flashscore.com/res/image/data/p8PL7MDa-ne4vtken.png",
        "palmares": {},
        "jugadores": [
         {
@@ -24186,7 +24186,7 @@
        "c1": "#0b6e4f",
        "c2": "#ffffff",
        "valoracion": 63,
-       "logo": null,
+       "logo": "https://static.flashscore.com/res/image/data/QRxhoRCr-AJreKmiG.png",
        "palmares": {},
        "jugadores": [
         {
@@ -24654,7 +24654,7 @@
        "c1": "#2f7fb5",
        "c2": "#ffffff",
        "valoracion": 55,
-       "logo": null,
+       "logo": "https://static.flashscore.com/res/image/data/xSRGVwBr-8QMz1nTs.png",
        "palmares": {},
        "jugadores": []
       },
@@ -24667,7 +24667,7 @@
        "c1": "#7a1f3d",
        "c2": "#f2c230",
        "valoracion": 55,
-       "logo": null,
+       "logo": "https://static.flashscore.com/res/image/data/EPvkgZg5-xj2C8tBo.png",
        "palmares": {},
        "jugadores": []
       }
@@ -24677,5 +24677,5 @@
    "coef": 40
   }
  ],
- "version": 1796504075
+ "version": 1796504444
 }
