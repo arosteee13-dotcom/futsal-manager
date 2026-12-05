@@ -3774,9 +3774,9 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
   }
   var LINEAS = [
     {k:'POR', nom:'Porteros', col:'#f0b429', pos:['POR']},
-    {k:'DEF', nom:'Cierres', col:'#4f8cff', pos:['LI','DFC','LD']},
-    {k:'MED', nom:'Alas', col:'#22c1c3', pos:['MCD','MC','MCO','MI','MD']},
-    {k:'DEL', nom:'Pívots', col:'#b57bff', pos:['EI','ED','DC']}
+    {k:'DEF', nom:'Cierres', col:'#4f8cff', pos:['DFC']},
+    {k:'MED', nom:'Alas', col:'#22c1c3', pos:['MC']},
+    {k:'DEL', nom:'Pívots', col:'#b57bff', pos:['DC']}
   ];
   function canonPos(c){return ({CIE:'DFC',MCD:'DFC',ALA:'MC',LI:'MC',LD:'MC',MCO:'MC',MI:'MC',MD:'MC',EI:'MC',ED:'MC',PIV:'DC'})[c]||c;}
   function lineaDe(pos){ pos=canonPos(pos); for(var i=0;i<LINEAS.length;i++){ if(LINEAS[i].pos.indexOf(pos)>=0) return LINEAS[i]; } return LINEAS[0]; }
@@ -4783,6 +4783,7 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
     'Primera División turca':{t:'medialuna', c:'#e8b8b8', d:'#7a1a22'},
     'Copa de Turquía':{t:'domo', c:'#e5dcdc', d:'#3a2a2a'},
     /* Alias para partidas antiguas */
+    'Liga Prime Futsal':{t:'liga1', c:'#f5d67c', d:'#8a5f0e'},
     'Primera División':{t:'liga1', c:'#f5d67c', d:'#8a5f0e'},
     'Segunda División':{t:'liga2', c:'#dde4f0', d:'#46587a'},
     'Tercera División':{t:'plato', c:'#cf9155', d:'#5e3413'},
@@ -5638,6 +5639,7 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
       var sub = /supercopa|recopa/.test(n) ? 2 : /copa/.test(n) ? 1 : 0;
       return [0, sub];
     }
+    if(/^liga prime/.test(n)) return [1, 1];
     if(/^primera division/.test(n)) return [1, 1];
     if(/^segunda division/.test(n)) return [1, 2];
     if(/^tercera division/.test(n)) return [1, 3];
@@ -5667,7 +5669,7 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
     'Copa de la Corona':'Copa de España', 'Supercopa de Campeones':'Supercopa de España',
     'Premier League':'Primera División inglesa', 'Serie A':'Primera División italiana',
     'Coppa Italia':'Copa de Italia', 'FA Cup':'Copa de Inglaterra',
-    'Primera División':'Primera División española', 'Segunda División':'Segunda División española', 'Tercera División':'Tercera División española', 'Cuarta División':'Cuarta División española'
+    'Primera División':'Primera División española', 'Liga Prime Futsal':'Primera División española', 'Segunda División':'Segunda División española', 'Tercera División':'Tercera División española', 'Cuarta División':'Cuarta División española'
   };
   function nomComp(n){ return ALIAS_COMP[n] || n; }
 
@@ -7132,8 +7134,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(sq._rows)return sq._rows;
     var ps=sq.pl.map(function(p){var q=Object.assign({},p);q.at=atributosDe(q,true);return q;});
     var ord=function(a,b){return POSORD.indexOf(a.pos)-POSORD.indexOf(b.pos)||b.ovr-a.ovr;};
-    var G={POR:['POR'],DEF:['LI','DFC','LD'],MED:['MCD','MC','MCO','MI','MD'],DEL:['EI','ED','DC']},r={};
-    Object.keys(G).forEach(function(k){r[k]=ps.filter(function(p){return G[k].indexOf(p.pos)>=0;}).sort(ord);});
+    var G={POR:'POR',DEF:'DFC',MED:'MC',DEL:'DC'},r={}; /* manda la posición principal */
+    Object.keys(G).forEach(function(k){r[k]=ps.filter(function(p){return canonPos(p.pos)===G[k];}).sort(ord);});
     return sq._rows=r;
   }
   var POSORD=['POR','LI','DFC','LD','MCD','MC','MCO','MI','MD','EI','ED','DC'];
@@ -8763,7 +8765,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     return (c&&c.dlogo&&c.dlogo[t.d])||null;
   }
   /* logos de las competiciones españolas de futsal (respaldo si la base no los trae) */
-  var ES_COMP_LOGOS={'primera división':'https://cdn.resfu.com/media/img/league_logos/primera-division-futbolsala.png?size=120x&lossy=1',
+  var ES_COMP_LOGOS={'liga prime futsal':'https://cdn.resfu.com/media/img/league_logos/primera-division-futbolsala.png?size=120x&lossy=1',
+    'primera división':'https://cdn.resfu.com/media/img/league_logos/primera-division-futbolsala.png?size=120x&lossy=1',
     'segunda división':'https://cdn.resfu.com/media/img/league_logos/segunda-division-futsal.png?size=120x&lossy=1',
     'segunda división b':'https://cdn.resfu.com/media/img/league_logos/segunda-division-b-futsal.png?size=120x&lossy=1',
     'tercera división':'https://cdn.resfu.com/media/img/league_logos/tercera-futsal.png?size=120x&lossy=1',
@@ -8776,6 +8779,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(/^segunda división b/.test(k))return ES_COMP_LOGOS['segunda división b'];
     if(/^tercera división/.test(k))return ES_COMP_LOGOS['tercera división'];
     if(/^segunda división/.test(k))return ES_COMP_LOGOS['segunda división'];
+    if(/^liga prime/.test(k))return ES_COMP_LOGOS['liga prime futsal'];
     if(/^primera división/.test(k))return ES_COMP_LOGOS['primera división'];
     return null;
   }
@@ -8795,7 +8799,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   function leagueHead(t,sub){
     var nm=wcup()||(t.nat?(t.conf||'Torneo'):(((t.d>0||(S.wl&&S.wl.ci!=null))&&t.div)?t.div:(t.div||LGN[t.flag]||'Liga')));
     /* logo de la competición que se está viendo (liga, copa o supercopa) */
-    var FB={'Primera División':'https://cdn.resfu.com/media/img/league_logos/primera-division-futbolsala.png?size=120x&lossy=1',
+    var FB={'Liga Prime Futsal':'https://cdn.resfu.com/media/img/league_logos/primera-division-futbolsala.png?size=120x&lossy=1',
+            'Primera División':'https://cdn.resfu.com/media/img/league_logos/primera-division-futbolsala.png?size=120x&lossy=1',
             'Copa de España':'https://cdn.resfu.com/media/img/league_logos/copa-espana-futsal.png?size=120x&lossy=1',
             'Supercopa de España':'https://cdn.resfu.com/media/img/league_logos/rfef-super-copa-espa%C3%B1a-futbol-.png?size=120x&lossy=1'};
     var lu=FB[nm]||compLogo(t)||compLogoFor(t&&t.ci!=null?t.ci:null,nm,t?t.d:null);
@@ -10635,6 +10640,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(/champions/i.test(nm))return 'ucl';
     if(/europa league/i.test(nm))return 'uel';
     if(/conference/i.test(nm))return 'uecl';
+    if(/liga prime/i.test(nm))return 'league';
+    if(/^primera divisi[oó]n$/i.test(nm))return 'league';
     if(/copa/i.test(nm))return 'cup';
     return null;
   }

@@ -123,7 +123,7 @@
    "competiciones": [
     {
      "clave": "league",
-     "nombre": "Primera División",
+     "nombre": "Liga Prime Futsal",
      "logo": "https://cdn.resfu.com/media/img/league_logos/primera-division-futbolsala.png?size=120x&lossy=1"
     },
     {
@@ -159,7 +159,7 @@
    ],
    "divisiones": [
     {
-     "nombre": "Primera División",
+     "nombre": "Liga Prime Futsal",
      "clubes": [
       {
        "id": "illes-balears-palma-futsal",
@@ -20361,5 +20361,5 @@
    ]
   }
  ],
- "version": 1796468802
+ "version": 1796468933
 }

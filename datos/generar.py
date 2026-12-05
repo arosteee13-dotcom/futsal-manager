@@ -542,7 +542,7 @@ for cid, nombre, c1, c2, val, puntos in CLUBES:
                    'puntos': puntos, 'zona': ZONA_P.get(nombre, 1), 'logo': escudo(cid) or LOGOS.get(cid), 'estadio': PISTAS[cid][0], 'ciudad': PISTAS[cid][1], 'aforo': PISTAS[cid][2], **presupuesto(cid), **equipaciones(cid), 'jugadores': jug})
 
 # palmarés real (clave: títulos)
-COMPS = [('league','Primera División'),('cup','Copa de España'),('sc','Supercopa de España'),('kingcup','Copa del Rey'),
+COMPS = [('league','Liga Prime Futsal'),('cup','Copa de España'),('sc','Supercopa de España'),('kingcup','Copa del Rey'),
          ('ucl','UEFA Futsal Champions League'),('cwc','Recopa de Europa'),('ic','Copa Intercontinental'),
          ('seg','Segunda División')]
 # logos de competición (los usa la cabecera de la pantalla de competición)
@@ -1790,7 +1790,7 @@ PORTUGAL = {'nombre': 'Portugal', 'codigo': 'PT', 'historicos': [],
 
 db = {'tipo': 'golazo-db', 'paises': [{'nombre': 'España', 'codigo': 'ES', 'historicos': HIST,
       'competiciones': [dict({'clave': k, 'nombre': n}, **({'logo': COMP_LOGOS[k]} if k in COMP_LOGOS else {})) for k, n in COMPS],
-      'divisiones': [{'nombre': 'Primera División', 'clubes': clubes, 'reglas': REGLAS,
+      'divisiones': [{'nombre': 'Liga Prime Futsal', 'clubes': clubes, 'reglas': REGLAS,
       'logo': 'https://cdn.resfu.com/media/img/league_logos/primera-division-futbolsala.png?size=120x&lossy=1'}] + bajas}, PORTUGAL]}
 for dv in db['paises'][0]['divisiones']:
     for c in dv['clubes']:
