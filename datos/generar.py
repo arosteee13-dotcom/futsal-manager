@@ -562,9 +562,9 @@ HIST = [{'nombre': n, 'logo': escudo(i), 'palmares': p} for n, i, p in (
     ('Pinturas Lepanto Zaragoza','hist-lepanto',pal(1,1)), ('Maspalomas Sol de Europa','hist-maspalomas',pal(1,1)))]
 # campeones de Europa de fuera de España (solo Champions)
 UEFA = 'https://img.uefa.com/imgml/TP/teams/logos/240x240/%d.png'
-HIST += [{'nombre': n, 'logo': UEFA % i if i else None, 'palmares': {'ucl': k}} for n, i, k in (
-    ('Sporting CP',78223,2), ('Kairat Almaty',87652,2), ('SL Benfica',83886,1), ('Action 21 Charleroi',0,1),
-    ('Dinamo Moscú',0,1), ('Sinara Ekaterimburgo',0,1), ('Montesilvano',0,1), ('Gazprom-Ugra Yugorsk',0,1))]
+HIST += [{'nombre': n, 'logo': i if isinstance(i, str) else UEFA % i, 'palmares': {'ucl': k}} for n, i, k in (
+    ('Sporting CP',78223,2), ('Kairat Almaty',87652,2), ('SL Benfica',83886,1), ('Action 21 Charleroi','https://upload.wikimedia.org/wikipedia/en/5/54/Action_21_Charleroi.png',1),
+    ('Dinamo Moscú','https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/MFK_Dynamo_Moskva_logo.svg/250px-MFK_Dynamo_Moskva_logo.svg.png',1), ('Sinara Ekaterimburgo','https://static.flashscore.com/res/image/data/2PeJHzjl-2PmY7PLN.png',1), ('Montesilvano','https://static.flashscore.com/res/image/data/AutJQPGG-OlwHzOy7.png',1), ('Gazprom-Ugra Yugorsk','https://img.sofascore.com/api/v1/team/37764/image',1))]
 
 
 # ---- divisiones inferiores (Segunda, Segunda B y Tercera) ----

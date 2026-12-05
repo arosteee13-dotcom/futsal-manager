@@ -78,35 +78,35 @@
     },
     {
      "nombre": "Action 21 Charleroi",
-     "logo": null,
+     "logo": "https://upload.wikimedia.org/wikipedia/en/5/54/Action_21_Charleroi.png",
      "palmares": {
       "ucl": 1
      }
     },
     {
      "nombre": "Dinamo Moscú",
-     "logo": null,
+     "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/MFK_Dynamo_Moskva_logo.svg/250px-MFK_Dynamo_Moskva_logo.svg.png",
      "palmares": {
       "ucl": 1
      }
     },
     {
      "nombre": "Sinara Ekaterimburgo",
-     "logo": null,
+     "logo": "https://static.flashscore.com/res/image/data/2PeJHzjl-2PmY7PLN.png",
      "palmares": {
       "ucl": 1
      }
     },
     {
      "nombre": "Montesilvano",
-     "logo": null,
+     "logo": "https://static.flashscore.com/res/image/data/AutJQPGG-OlwHzOy7.png",
      "palmares": {
       "ucl": 1
      }
     },
     {
      "nombre": "Gazprom-Ugra Yugorsk",
-     "logo": null,
+     "logo": "https://img.sofascore.com/api/v1/team/37764/image",
      "palmares": {
       "ucl": 1
      }
@@ -20112,5 +20112,5 @@
    ]
   }
  ],
- "version": 1796465193
+ "version": 1796465682
 }
