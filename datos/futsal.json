@@ -20601,7 +20601,23 @@
           "mood": "normal"
          }
         }
-       ]
+       ],
+       "equipaciones": {
+        "primera": {
+         "s": "#ffffff",
+         "t": "#00805a",
+         "sh": "#121214",
+         "so": "#00805a",
+         "pat": "hoops"
+        },
+        "segunda": {
+         "s": "#ffffff",
+         "t": "#d81b72",
+         "sh": "#d81b72",
+         "so": "#d81b72",
+         "pat": "fundido"
+        }
+       }
       },
       {
        "id": "pt-benfica",
@@ -20964,7 +20980,25 @@
           "mood": "normal"
          }
         }
-       ]
+       ],
+       "equipaciones": {
+        "primera": {
+         "s": "#d9161f",
+         "t": "#ffffff",
+         "sh": "#ffffff",
+         "so": "#d9161f",
+         "pat": "plain",
+         "d": "#ffffff"
+        },
+        "segunda": {
+         "s": "#ffffff",
+         "t": "#d9161f",
+         "sh": "#d9161f",
+         "so": "#ffffff",
+         "pat": "plain",
+         "d": "#d9161f"
+        }
+       }
       },
       {
        "id": "pt-braga",
@@ -29037,5 +29071,5 @@
    "coef": 40
   }
  ],
- "version": 1796508882
+ "version": 1796509208
 }
