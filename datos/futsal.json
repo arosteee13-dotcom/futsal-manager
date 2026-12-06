@@ -12767,9 +12767,9 @@
       },
       {
        "id": "industrias-santa-coloma-b",
-       "nombre": "Industrias Santa Coloma B",
-       "nombre_corto": "Industrias Santa Coloma B",
-       "corto": "ISC",
+       "nombre": "Catgas B",
+       "nombre_corto": "Catgas B",
+       "corto": "CATB",
        "c1": "#ffffff",
        "c2": "#0055a5",
        "valoracion": 57,
