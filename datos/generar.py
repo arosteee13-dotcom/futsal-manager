@@ -1685,7 +1685,7 @@ def _slug(t):
 PALETA = [('#c8102e','#ffffff'),('#0a4595','#ffffff'),('#00843d','#ffffff'),('#f2c200','#1a1a1a'),
           ('#e35205','#ffffff'),('#5b2d8e','#ffffff'),('#00a3ad','#ffffff'),('#111111','#f2c200'),
           ('#ffffff','#0a4595'),('#8a1538','#ffffff'),('#6cace4','#111111'),('#d50032','#111111')]
-NIVEL = {'Segunda División': (64, 72), 'Segunda División B': (56, 62), 'Tercera División': (36, 46), 'División de Honor Catalana': (30, 38)}
+NIVEL = {'Segunda División': (64, 72), 'Segunda División B': (56, 62), 'Tercera División': (36, 46), 'División de Honor Catalana': (42, 50)}
 # División de Honor Catalana (3 grupos de 14): nombre|pabellón|ciudad|aforo|color1|color2
 DH_CAT = {
  1: '''Holcim CFS Montcada|Pavelló Municipal Miquel Poblet|Montcada i Reixac|700|D32F2F|FFFFFF
@@ -1714,7 +1714,7 @@ Thotsala Futbol Sala Sant Adrià Besòs|Poliesportiu Municipal Marina Besòs|San
 Fundació Terrassa FC 1906|Pavelló Municipal Can Jofresa|Terrassa|850|D32F2F|FFFFFF
 Boscosants FS|Pavelló Col·legi Sant Joan Bosco - Salesians Horta|Barcelona|400|111111|FFFFFF
 Espanyol FS JM|Poliesportiu Municipal de Sant Joan Despí|Sant Joan Despí|500|111111|FFFFFF
-Acció Sant Martí Assoc CC|CEM Sant Martí|Barcelona|550|0055A4|FFFFFF
+Acció Sant Martí Assoc CC|Pavelló CEM Bon Pastor|Barcelona|550|FFD100|111111
 Ribera Digital Futsal Vicentí - Castellbell|Pavelló Municipal de Sant Vicenç de Castellet|Sant Vicenç de Castellet|500|FFD100|111111''',
  3: '''Palau d'Anglesola Futbol Sala|Pavelló Poliesportiu Municipal del Palau d'Anglesola|Palau d'Anglesola|450|111111|FFFFFF
 Maristes Montserrat Lleida CE|Pavelló Col·legi Maristes Montserrat|Lleida|500|004B87|FFFFFF
@@ -1953,6 +1953,7 @@ for nombre_div, lista in leer_divisiones():
             _, pista, ciudad, aforo, c1, c2 = DH_CAT[int(nombre_div.split()[-1])][nombre]
             fila.update({'estadio': pista, 'ciudad': ciudad, 'aforo': int(aforo), 'c1': '#' + c1.lower(), 'c2': '#' + c2.lower(),
                          'presupuesto': round(0.012 + (int(aforo) - 300) * 0.00002, 3), 'region': 'CAT'})
+            if nombre == 'Acció Sant Martí Assoc CC': fila['presupuesto'] = 0.018
         filas.append(fila)
     idx = len(bajas)
     for f in filas:
