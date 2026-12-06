@@ -6584,6 +6584,9 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     return {pot:potOf(pl),valor:v,sueldo:o.sueldo!=null?o.sueldo:Math.round(v*5.4)};}
   function edCc(x){try{return x==='FB'?LINEAS[1].col:lineaDe(x).col;}catch(e){return '#555';}}
   function edAc(v){try{return atC(v);}catch(e){return '#fff';}}
+  var ED_ATJ=['RIT','TIR','PAS','REG','DEF','FÍS'],ED_ATG=['REF','COL','MAN','SAL','SAQ','PIE'];
+  function edIsGk(o){var p=(o.posiciones||[])[0];return p?p==='POR':o.pos==='GK';}
+  function edAtKeys(o){return edIsGk(o)?ED_ATG:ED_ATJ;}
   function edCardHTML(o){
     var r=edRes(o),a=o.atributos||{},ps=o.posiciones||[],p1=ps[0]||'',p2=ps[1]||'';
     function K(f,inner,cls,st){return '<span class="e_k '+(cls||'')+'" data-a="fld" data-f="'+f+'"'+(st?' style="'+st+'"':'')+'>'+inner+'</span>';}
@@ -6599,10 +6602,10 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       +K('pot','<small>POT</small><b style="color:'+edAc(r.pot)+'">'+r.pot+'</b>','e_st')+'</div>'
       +'<div class="e_pr">'+C('edad','EDAD',o.nacido==null?'–':2026-o.nacido)+C('valor','VALOR',(r.valor>0&&r.valor<1?salTx(Math.round(r.valor*10000)/10):val+' M€'))+C('sueldo','SUELDO',salTx(r.sueldo))+C('pie','PIE',pie)+'</div>'
       +'<div class="e_pr">'+C('dorsal','DORSAL',o.dorsal?'#'+edEsc(o.dorsal):'–')+C('altura','ALTURA',o.altura?edEsc(o.altura)+' cm':'–')+C('peso','PESO',o.peso?edEsc(o.peso)+' kg':'–')+C('foto','FOTO',o.foto?'Sí':'–')+'</div>'
-      +'<div class="e_pr at">'+['RIT','TIR','PAS','REG','DEF','FÍS'].map(A).join('')+'</div></div>';
+      +'<div class="e_pr at">'+edAtKeys(o).map(A).join('')+'</div></div>';
   }
   var EDF={nombre:{l:'Nombre',t:'text'},edad:{l:'Edad',min:14,max:50},gr:{l:'General (GRL)',min:1,max:99},pot:{l:'Potencial (POT)',min:1,max:99,auto:1},valor:{l:'Valor (M€)',min:0,auto:1},sueldo:{l:'Sueldo (mil €)',min:0,auto:1},dorsal:{l:'Dorsal',min:1,max:99,auto:1},altura:{l:'Altura (cm)',min:100,max:230,auto:1},peso:{l:'Peso (kg)',min:30,max:150,auto:1},foto:{l:'Enlace de la foto',t:'text',auto:1}};
-  ['RIT','TIR','PAS','REG','DEF','FÍS'].forEach(function(k){EDF['at.'+k]={l:k,min:0,max:100,auto:1};});
+  ED_ATJ.concat(ED_ATG).forEach(function(k){EDF['at.'+k]={l:k,min:0,max:100,auto:1};});
   function edGet(o,f){var r=edRes(o);if(f==='edad')return o.nacido==null?'':2026-o.nacido;if(f==='pot')return r.pot;if(f==='valor')return Math.round(r.valor*10)/10;if(f==='sueldo')return r.sueldo;if(f.indexOf('at.')===0)return (o.atributos||{})[f.slice(3)];return o[f];}
   function edPut(o,f,v){
     if(f==='edad'){o.nacido=2026-Math.round(v);return;}
@@ -6665,7 +6668,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     inp.addEventListener('keydown',function(e){if(e.key==='Enter')ok();else if(e.key==='Escape')edMClose();});
     if(!/iPhone|iPad|Android/.test(navigator.userAgent)){inp.focus();inp.select();}
   }
-  var ED_SEQ=['gr','pot','edad','valor','sueldo','dorsal','altura','peso','at.RIT','at.TIR','at.PAS','at.REG','at.DEF','at.FÍS'];
+  function edSeq(o){return ['gr','pot','edad','valor','sueldo','dorsal','altura','peso'].concat(edAtKeys(o).map(function(k){return 'at.'+k;}));}
   /* edicion en la propia casilla: Enter o Tab guardan y saltan a la siguiente */
   function edInline(f){
     var o=ED.obj,card=$('edPcd');if(!o||!card)return;
@@ -6683,7 +6686,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       }
       if(ED.obj!==o)return;
       edAfter(o);
-      if(step){var i=ED_SEQ.indexOf(f)+step;if(i>=0&&i<ED_SEQ.length)edInline(ED_SEQ[i]);}
+      if(step){var sq=edSeq(o),i=sq.indexOf(f)+step;if(i>=0&&i<sq.length)edInline(sq[i]);}
     }
     inp.addEventListener('click',function(e){e.stopPropagation();});
     inp.addEventListener('input',function(e){e.stopPropagation();});
