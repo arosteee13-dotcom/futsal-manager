@@ -13323,7 +13323,7 @@ var GRACIA_BANDS = [
   function atC(o){return o>=91?'#35e07a':o>=81?'#5ec96b':o>=71?'#3f9d4a':o>=61?'#e9b82e':o>=41?'#e8672c':'#ef4444';}
   /* ===== Contratos y renovaciones: sv.ctr[nombre]=[año de inicio de su última temporada, sueldo en miles] ===== */
   function ctrSv(){return S.slot>=0&&saves[S.slot]&&S.career&&S.career.sq?saves[S.slot]:null;}
-  function ctrAno(sv){return parseInt(sv.season,10)||2026;}
+  function ctrAno(sv){return sv.ctrPend||parseInt(sv.season,10)||2026;}
   /* sueldo anual en miles: el de la base o la curva por media, sin pasar de la curva ni del 25 % del valor */
   function ctrBase(p){var c=interp(SUE_SALA,p.ovr);return ctrRed(Math.min(p.w!=null?p.w:c,c,valorDe(p)*250));}
   /* factor de sueldos del club: si hace falta rebaja para que plantilla + cuerpo tecnico (x1,3) arranquen en el
@@ -13389,9 +13389,33 @@ var GRACIA_BANDS = [
     S.ren={p:p,sal:contratoDe(p)[1],anos:ctrPide(p).anos,int:0};
     ctrModal('Cobra '+salTx(S.ren.sal)+'. Haz tu oferta.');
   }
+  /* fin de temporada: antes de que se vayan los que acaban contrato, al volver al hub sale la tarjeta para renovarlos */
+  function ctrLibres(sv){
+    try{ctrFin(sv);}catch(e){console.error(e);}
+    delete sv.ctrPend;delete sv.ctrCard;persist();
+  }
+  function ctrCierreFin(){
+    var sv=ctrSv();if(!sv)return;
+    sv.ctrCard=1;S.ren=null;persist();smHide();
+    setTimeout(dirCheck,200);
+  }
+  function ctrCierre(){
+    var sv=ctrSv();if(!sv||!sv.ctrPend)return;
+    var y=ctrAno(sv),L=ctrMios().map(function(p){return {p:p,c:contratoDe(p)};}).filter(function(x){return x.c&&x.c[0]<=y;}).sort(function(a,b){return b.p.ovr-a.p.ovr;});
+    if(!L.length){ctrLibres(sv);smHide();setTimeout(dirCheck,200);return;}
+    var bt='display:inline-block;box-sizing:border-box;height:36px;line-height:36px;padding:0 16px;text-align:center;font-weight:700;font-size:17px;border-radius:8px;color:#fff;cursor:pointer;background:linear-gradient(90deg,#1a3a8f,#08134e)';
+    var h='<div class="smc w2 top" style="width:700px"><h2 style="font-size:30px">Fin de contrato</h2><div class="smt" style="font-size:21px;line-height:1.35">Estos jugadores acaban contrato esta temporada. Puedes renovarlos aquí o después en Equipo &gt; Contratos, antes del primer partido de la próxima temporada. Quien no renueves se irá libre.</div><div class="sgl" style="max-height:330px">';
+    L.forEach(function(x){
+      var no=(sv.ctrNo||{})[x.p.nom]===sv.season;
+      h+='<div class="sgr"><span class="sgp"><i>'+posTx(x.p.pos)+'</i><span style="flex:1">'+esc(x.p.nom)+'</span><span>GRL '+x.p.ovr+'</span><span style="min-width:90px;text-align:right">'+salTx(x.c[1])+'</span></span><b data-cc="'+esc(x.p.nom)+'" style="'+bt+(no?';background:#666':'')+'">'+(no?'Roto':'Renovar')+'</b></div>';
+    });
+    h+='</div><div style="margin:14px 0 0;text-align:center"><b data-cc="\u0001fin" style="'+bt+';height:48px;line-height:48px;font-size:21px;padding:0 34px">Continuar</b></div></div>';
+    smShow(h);
+  }
+  $('sm').addEventListener('click',function(e){var b=e.target.closest('[data-cc]');if(!b)return;e.stopPropagation();var v=b.getAttribute('data-cc');if(v==='\u0001fin')ctrCierreFin();else ctrAbrir(v);});
   function ctrClick(k){
     var N=S.ren,sv=ctrSv();if(!N||!sv)return;
-    if(k==='x'){S.ren=null;smHide();renderCtr(true);return;}
+    if(k==='x'){S.ren=null;smHide();renderCtr(true);if(sv.ctrPend&&!sv.ctrCard)ctrCierre();return;}
     if(N.fin)return;
     var paso=N.sal<1||(N.sal===1&&k==='s-')?.1:Math.max(1,Math.round(ctrBase(N.p)*.05));
     if(k==='s+')N.sal=Math.round((N.sal+paso)*10)/10;if(k==='s-')N.sal=Math.max(.1,Math.round((N.sal-paso)*10)/10);
@@ -14095,6 +14119,7 @@ var GRACIA_BANDS = [
   function startMatch(skip){
     /* semana sin partido tuyo (p. ej. Supercopa a la que no vas): avanza una semana y vuelve al inicio */
     if(S.fix&&!S.fix.o){S.week=S.fix.w+1;toast('Semana '+S.fix.w+': no juegas');reset('hub');return;}
+    try{var svC=ctrSv();if(svC&&svC.ctrPend&&svC.ctrCard)ctrLibres(svC);}catch(e){console.error(e);}
     var me=S.career||S.team,op=S.opp||me;
     mvStop();S.m=simGame(me,op,Math.random);S.m.kit=S.kit;S.mm=skip?40:0;S.mode=skip?'final':'live';
     S.lv=null;if(!skip&&me===S.career)lvInit();
@@ -15356,7 +15381,7 @@ var GRACIA_BANDS = [
     var resu=null;try{resu=resPrep(sv);}catch(e){console.error(e);}
     lgSeasonEnd(sv);
     try{recordSeasonPalmares(sv,resu,seasonEnd);}catch(e){console.error(e);}
-    try{ctrFin(sv);}catch(e){console.error(e);}
+    try{var yF=ctrAno(sv);if(ctrMios().some(function(p){var c=contratoDe(p);return c&&c[0]<=yF;}))sv.ctrPend=yF;else ctrFin(sv);}catch(e){console.error(e);}
     try{dirFin(dirA);}catch(e){}
     var a=(parseInt(sv.season,10)||2026)+1;
     sv.season=a+'/'+('0'+((a+1)%100)).slice(-2);
@@ -16167,6 +16192,7 @@ var GRACIA_BANDS = [
   function dirCheck(){
     var sv=S.slot>=0&&saves[S.slot],t=S.career;if(!sv||!t||t.nat||cur!=='hub'||$('dirm').className==='on'||$('mfich').className==='on')return;
     var D=sv.dir=sv.dir||{};
+    if(sv.ctrPend&&!sv.ctrCard&&$('sm').className!=='on'){ctrCierre();return;}
     if(sv.finT){tempShow();return;}
     if(D.fired){dirFired();return;}
     var d=dirInfo(),E=dirExig(t);
