@@ -6451,21 +6451,27 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     rec(nueva,function(k,p){if(A[k])p.avatar=A[k];});
   }
   setTimeout(function(){
-    try{if(localStorage.getItem('golazo_pack')==='ficticios')return;}catch(e){return;}
     fetch(GH_DB,{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(db){
       if(!db||!db.version)return;
-      return idbP('get','db',null).then(function(t){
+      return idbP('get','db:gh',null).then(function(t){
         var vieja=null;try{vieja=t?JSON.parse(t):null;}catch(e){}
-        if(vieja&&(vieja.version||0)>=db.version)return;
+        var enLista=bkList().some(function(x){return x.id==='gh';});
+        if(vieja&&(vieja.version||0)>=db.version&&enLista)return;
         if(vieja)ghAvatares(vieja,db);
         if(window.__AVS&&db.avsv!==window.__AVS.v)window.__avApply(db);
         var o=impConvertDB(db);
-        return (t?idbP('put','db:anterior',t):Promise.resolve()).then(function(){return idbP('put','db',JSON.stringify(db));})
-          .then(function(){return idbP('put','imp',o);}).then(function(ok){
-            if(!ok)return;
-            try{localStorage.setItem('golazo_pack','importada');}catch(e){}
-            if(cur==='menu')location.reload();
-          });
+        return idbP('put','db:gh',JSON.stringify(db)).then(function(){return idbP('put','imp:gh',o);}).then(function(ok){
+          if(!ok)return;
+          var l=bkList().filter(function(x){return x.id!=='gh';});
+          l.unshift({id:'gh',name:'Base oficial (GitHub)',paises:o.meta.paises,clubes:o.meta.clubes});bkSave(l);
+          var a=bkAct(),pack='';try{pack=localStorage.getItem('golazo_pack')||'';}catch(e){}
+          if(a==='gh'){
+            return idbP('put','db',JSON.stringify(db)).then(function(){return idbP('put','imp',o);}).then(function(){if(cur==='menu')location.reload();});
+          }
+          if(!a&&pack!=='ficticios'){
+            return bkActivate('gh').then(function(){try{localStorage.setItem('golazo_pack','importada');}catch(e){}if(cur==='menu')location.reload();});
+          }
+        });
       });
     }).catch(function(e){console.warn('Base de GitHub no disponible',e);});
   },0);
