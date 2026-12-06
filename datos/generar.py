@@ -509,6 +509,20 @@ PLANTILLAS['catgas-b'] = """
 19,Ángel David Hernández,PIV,I,18,57,71,11000,13000,52 59 58 58 44 65
 """
 
+PLANTILLAS['accio-sant-marti'] = """
+1,Óscar Pararols Bueno,POR,D,27,53,53,5000,6000,55 53 54 56 48 50
+21,David Blanco Delgado,POR,D,22,49,56,2000,2000,50 47 48 50 44 44
+3,Gerard Soto Sánchez,CIE,D,25,50,52,2000,2000,46 40 52 45 52 51
+5,Xavier Vidal i Ferreres,CIE,D,26,52,52,4000,5000,50 42 52 50 57 55
+10,Adrià de Castro Gotor,ALA,I,24,53,56,5000,6000,56 50 51 57 43 52
+11,Ricard Daviu,ALA,D,25,50,52,2000,2000,56 47 51 52 41 46
+14,Joan Cots Vintró,ALA,D,23,50,55,3000,3000,53 48 48 53 41 49
+17,Aleix Gutiérrez Garijo,ALA,D,23,52,57,5000,6000,56 48 54 54 43 48
+18,Adrián,ALA,D,21,50,58,3000,3000,55 48 48 54 42 47
+23,Eloi Borregón Llambí,PIV,D,24,52,55,4000,5000,50 57 49 52 38 59
+92,Andrés López Ruiz,PIV,I,25,51,53,3000,3000,45 54 51 49 39 58
+"""
+
 # avatares del Sant Quirze Vallès FS (según las fotos del club)
 AVATARES = {
  'Martí Puig': {'piel':'#e6b183','pelo':'corto','colorPelo':'#3a2418','barba':'barba','colorBarba':'#3a2418','colorOjos':'#3a2a1a'},
@@ -1898,6 +1912,8 @@ for nombre_div, lista in leer_divisiones():
                       'c1': c1, 'c2': c2, 'valoracion': val, 'puntos': 0,
                       'logo': DIV_LOGOS.get(nombre),
                       'jugadores': [], 'palmares': {}}
+        if nombre == 'Acció Sant Martí Assoc CC':
+            fila['jugadores'] = reales(PLANTILLAS['accio-sant-marti'])
         if nombre == 'Catgas B':
             fila['jugadores'] = reales(PLANTILLAS['catgas-b'])
         if nombre == 'Sant Quirze Vallès FS':
