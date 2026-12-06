@@ -13779,7 +13779,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(skip)return 600;
     var M=S.m,n=function(a){return a.filter(golVisto).length;};
     if(S.sec>=39*60&&S.sec<40*60&&Math.abs(n(M.hg)-n(M.ag))<=2)return 3;
-    return S.vel===2?60:30;
+    return S.vel===2?120:50;
   }
   function mvRun(skip){
     mvStop();
@@ -15313,7 +15313,15 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   }
   function grp(L){var o=[];L.forEach(function(g){var x=o.filter(function(q){return q.p.nom===g.p.nom;})[0];if(x)x.m.push(g.min);else o.push({p:g.p,m:[g.min]});});return o;}
   function fin2(mo){return mo==='live'?165:187;}
+  /* los controles del partido se activan al pulsar (no al soltar): la pantalla se redibuja cada minuto y un clic partido por el redibujado se perdía */
+  var mvPd=0;
+  $('mv').addEventListener('pointerdown',function(e){
+    var b=e.target.closest&&e.target.closest('[data-mv="pause"],[data-mv="vel"],[data-mv="hold"]');
+    if(S.mode!=='live'||!S.lv||!b)return;
+    mvPd=Date.now();b.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+  });
   $('mv').addEventListener('click',function(e){
+    if(e.isTrusted&&Date.now()-mvPd<600)return;
     if(S.mode==='live'&&S.lv&&e.target.closest('[data-mv="pause"]')){lvPause();return;}
     if(S.mode==='live'&&S.lv&&e.target.closest('[data-mv="vel"]')){S.vel=S.vel===2?1:2;renderMv();return;}
     if(S.mode==='live'&&S.lv&&e.target.closest('[data-mv="hold"]')){if(S.lv.up){S.lv.up=0;renderMv();mvRun(0);}else{S.lv.up=1;mvStop();renderMv();}return;}
