@@ -14227,7 +14227,8 @@ var GRACIA_BANDS = [
       if(x<pu&&p.ovr<99){p.ovr+=1;var b=bumpAt(p,1);up.push(p);}
       else if(x<pu+pd&&p.ovr>40){p.ovr-=1;bumpAt(p,-1);dn.push(p);}
       if(p.pot==null)p.pot=potOf(p);
-      if(a<=21&&sh>=.6&&nt>=7.2&&p.pot<99&&Math.random()<.05){p.pot+=1;pt++;}
+      if(p.pot<p.ovr)p.pot=p.ovr;
+      if(a<=24&&sh>=.5&&nt>=7&&p.pot<99&&Math.random()<((p.pot-p.ovr<=2?.35:p.pot-p.ovr<=4?.15:.05)*(a>22?.5:1))){p.pot+=1;pt++;}
       else if(a>=26&&p.pot>p.ovr&&sh<.3&&Math.random()<.05){p.pot=Math.max(p.ovr,p.pot-1);pt++;}
     });
     c.sq._rows=null;
