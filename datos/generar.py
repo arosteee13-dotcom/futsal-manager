@@ -69,6 +69,13 @@ EQUIPACIONES = {
  'arrels': (('#ffd200','#004c97','#004c97','#004c97','arrels1','#00843d'), ('#004c97','#ffd200','arrels2','#004c97','#004c97','#00843d'), ('#d7ff2b','#101820')),
  'cfs-la-union': (('#5cb3e8','#101820','#101820','#101820','launion1','#ffffff'), ('#ffd200','#101820','launion2','#101820','#101820','#5cb3e8'), ('#d7ff2b','#101820')),
  'frederic': (('#ffffff','#d50032','#101820','#101820','frederic1','#101820'), ('#d50032','#101820','frederic2','#101820','#101820','#ffffff'), ('#d7ff2b','#101820')),
+ 'accio-sant-marti': (('#f6c500','#121212','#121212','#121212','santmarti1','#ffffff'), ('#ee4d7f','#121212','santmarti2','#121212','#121212','#f6c500'), ('#d7ff2b','#101820')),
+ 'cerdanyola': (('#0b6b3d','#ffffff','#0b6b3d','#0b6b3d','cerdanyola1','#0b6b3d'), ('#f2571f','#121212','cerdanyola2','#121212','#121212','#ffffff'), ('#d7ff2b','#101820')),
+ 'sizen-badalona': (('#c9d84a','#121212','#14213d','#1d4ed8','badalona1','#2f5f38'), ('#7a1f3d','#121212','badalona2','#121212','#1d4ed8','#cd2f6a'), ('#d7ff2b','#101820')),
+ 'boscosants': (('#ffffff','#1d4fa0','#ffffff','#ffffff','boscosants1','#1d4fa0'), ('#741e28','#121212','boscosants2','#121212','#121212','#a3223f'), ('#d7ff2b','#101820')),
+ 'ae-les-corts': (('#0f7a3d','#ffffff','#121212','#0f7a3d','lescorts1','#f2d21f'), ('#c4c4c4','#121212','lescorts2','#121212','#ffffff','#5c5c5c'), ('#d7ff2b','#101820')),
+ 'thotsala': (('#101010','#101010','#101010','#101010','thotsala1','#ffffff'), ('#d81f26','#121212','thotsala2','#121212','#121212','#d81f26'), ('#d7ff2b','#101820')),
+ 'gracia-futbol-sala': (('#f26a1b','#121212','#121212','#121212','gracia1','#1b1b1b'), ('#ffffff','#1c3f7a','gracia2','#121212','#1d4ed8','#1c3f7a'), ('#d7ff2b','#101820')),
 }
 def equipaciones(cid):
     k, (a, b, g) = next((k, v) for k, v in EQUIPACIONES.items() if cid.startswith(k))
