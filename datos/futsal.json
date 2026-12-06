@@ -21514,7 +21514,261 @@
        "valoracion": 32,
        "puntos": 0,
        "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000005012_Accio%202009-2010.png",
-       "jugadores": [],
+       "jugadores": [
+        {
+         "nombre": "Óscar Pararols Bueno",
+         "dorsal": 1,
+         "posiciones": [
+          "POR"
+         ],
+         "pos": "GK",
+         "nac": "ES",
+         "nacido": 1999,
+         "pie": "D",
+         "gr": 53,
+         "potencial": 53,
+         "valor": 0.005,
+         "sueldo": 6.0,
+         "atributos": {
+          "REF": 55,
+          "COL": 53,
+          "MAN": 54,
+          "SAL": 56,
+          "SAQ": 48,
+          "PIE": 50
+         }
+        },
+        {
+         "nombre": "David Blanco Delgado",
+         "dorsal": 21,
+         "posiciones": [
+          "POR"
+         ],
+         "pos": "GK",
+         "nac": "ES",
+         "nacido": 2004,
+         "pie": "D",
+         "gr": 49,
+         "potencial": 56,
+         "valor": 0.002,
+         "sueldo": 2.0,
+         "atributos": {
+          "REF": 50,
+          "COL": 47,
+          "MAN": 48,
+          "SAL": 50,
+          "SAQ": 44,
+          "PIE": 44
+         }
+        },
+        {
+         "nombre": "Gerard Soto Sánchez",
+         "dorsal": 3,
+         "posiciones": [
+          "CIE"
+         ],
+         "pos": "DF",
+         "nac": "ES",
+         "nacido": 2001,
+         "pie": "D",
+         "gr": 50,
+         "potencial": 52,
+         "valor": 0.002,
+         "sueldo": 2.0,
+         "atributos": {
+          "RIT": 46,
+          "TIR": 40,
+          "PAS": 52,
+          "REG": 45,
+          "DEF": 52,
+          "FÍS": 51
+         }
+        },
+        {
+         "nombre": "Xavier Vidal i Ferreres",
+         "dorsal": 5,
+         "posiciones": [
+          "CIE"
+         ],
+         "pos": "DF",
+         "nac": "ES",
+         "nacido": 2000,
+         "pie": "D",
+         "gr": 52,
+         "potencial": 52,
+         "valor": 0.004,
+         "sueldo": 5.0,
+         "atributos": {
+          "RIT": 50,
+          "TIR": 42,
+          "PAS": 52,
+          "REG": 50,
+          "DEF": 57,
+          "FÍS": 55
+         }
+        },
+        {
+         "nombre": "Adrià de Castro Gotor",
+         "dorsal": 10,
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2002,
+         "pie": "I",
+         "gr": 53,
+         "potencial": 56,
+         "valor": 0.005,
+         "sueldo": 6.0,
+         "atributos": {
+          "RIT": 56,
+          "TIR": 50,
+          "PAS": 51,
+          "REG": 57,
+          "DEF": 43,
+          "FÍS": 52
+         }
+        },
+        {
+         "nombre": "Ricard Daviu",
+         "dorsal": 11,
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2001,
+         "pie": "D",
+         "gr": 50,
+         "potencial": 52,
+         "valor": 0.002,
+         "sueldo": 2.0,
+         "atributos": {
+          "RIT": 56,
+          "TIR": 47,
+          "PAS": 51,
+          "REG": 52,
+          "DEF": 41,
+          "FÍS": 46
+         }
+        },
+        {
+         "nombre": "Joan Cots Vintró",
+         "dorsal": 14,
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2003,
+         "pie": "D",
+         "gr": 50,
+         "potencial": 55,
+         "valor": 0.003,
+         "sueldo": 3.0,
+         "atributos": {
+          "RIT": 53,
+          "TIR": 48,
+          "PAS": 48,
+          "REG": 53,
+          "DEF": 41,
+          "FÍS": 49
+         }
+        },
+        {
+         "nombre": "Aleix Gutiérrez Garijo",
+         "dorsal": 17,
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2003,
+         "pie": "D",
+         "gr": 52,
+         "potencial": 57,
+         "valor": 0.005,
+         "sueldo": 6.0,
+         "atributos": {
+          "RIT": 56,
+          "TIR": 48,
+          "PAS": 54,
+          "REG": 54,
+          "DEF": 43,
+          "FÍS": 48
+         }
+        },
+        {
+         "nombre": "Adrián",
+         "dorsal": 18,
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2005,
+         "pie": "D",
+         "gr": 50,
+         "potencial": 58,
+         "valor": 0.003,
+         "sueldo": 3.0,
+         "atributos": {
+          "RIT": 55,
+          "TIR": 48,
+          "PAS": 48,
+          "REG": 54,
+          "DEF": 42,
+          "FÍS": 47
+         }
+        },
+        {
+         "nombre": "Eloi Borregón Llambí",
+         "dorsal": 23,
+         "posiciones": [
+          "PIV"
+         ],
+         "pos": "FW",
+         "nac": "ES",
+         "nacido": 2002,
+         "pie": "D",
+         "gr": 52,
+         "potencial": 55,
+         "valor": 0.004,
+         "sueldo": 5.0,
+         "atributos": {
+          "RIT": 50,
+          "TIR": 57,
+          "PAS": 49,
+          "REG": 52,
+          "DEF": 38,
+          "FÍS": 59
+         }
+        },
+        {
+         "nombre": "Andrés López Ruiz",
+         "dorsal": 92,
+         "posiciones": [
+          "PIV"
+         ],
+         "pos": "FW",
+         "nac": "ES",
+         "nacido": 2001,
+         "pie": "I",
+         "gr": 51,
+         "potencial": 53,
+         "valor": 0.003,
+         "sueldo": 3.0,
+         "atributos": {
+          "RIT": 45,
+          "TIR": 54,
+          "PAS": 51,
+          "REG": 49,
+          "DEF": 39,
+          "FÍS": 58
+         }
+        }
+       ],
        "palmares": {},
        "estadio": "CEM Sant Martí",
        "ciudad": "Barcelona",
