@@ -6145,7 +6145,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(id==='busRes')renderBusRes();
     if(id==='hub'&&S.hubInj&&S.hubInj.length)setTimeout(showInj,450);
     if(id==='hub'&&S.hubSan&&S.hubSan.length)setTimeout(showSan,450);
-    if(id==='hub'&&S.hubMsgs&&S.hubMsgs.length){var hm=S.hubMsgs.join(' \u00b7 ');S.hubMsgs=[];setTimeout(function(){toast(hm);},500);}
+    if(id==='hub'&&S.hubMsgs&&S.hubMsgs.length){var hm=S.hubMsgs.slice();S.hubMsgs=[];setTimeout(function(){showNovedades(hm);},500);}
     if(id==='hub'&&S.oj&&S.oj.pend&&S.oj.pend.length&&$('sm').className!=='on')setTimeout(showReport,400);
     if(id==='busNac')renderBusNac();
     if(id==='tac')renderTac(S.career||S.team);
@@ -14004,7 +14004,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(up.length)m.push('Mejoran: '+lst(up,'a '));
     if(dn.length)m.push('Bajan: '+lst(dn,'a '));
     if(pt)m.push(pt+(pt>1?' potenciales cambian':' potencial cambia'));
-    if(m.length)S.hubMsgs=(S.hubMsgs||[]).concat([m.join(' \u00b7 ')]);
+    if(m.length)S.hubMsgs=(S.hubMsgs||[]).concat(m);
   }
   var EVO_K=['ovr','pot','at','ovrAnt','potAnt','atAnt'];
   function saveEvo(){
@@ -14030,17 +14030,16 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       if(Math.random()<Math.min(1,pr)&&p.ovr<99){p.ovr+=1;bumpAt(p,1);n++;}
     });
     c.sq._rows=null;
-    if(n)S.hubMsgs=(S.hubMsgs||[]).concat([n+' jugadores jóvenes han mejorado esta temporada']);
-    if(d)S.hubMsgs=(S.hubMsgs||[]).concat([d+' jugadores veteranos han perdido GRL esta temporada']);
     try{
       var ch=c.sq.pl.filter(function(p){return p.ovrAnt!=null&&p.ovr!==p.ovrAnt;}).sort(function(a,b){return (b.ovr-b.ovrAnt)-(a.ovr-a.ovrAnt);});
-      if(ch.length&&$('sm').className!=='on'){
+      if(ch.length){
         var row=function(p){var dl=p.ovr-p.ovrAnt,up=dl>0;return '<div style="display:flex;align-items:center;gap:10px;padding:5px 12px;font-size:20px;font-weight:700;border-bottom:1px solid rgba(0,0,0,.1)"><span style="flex:1;text-align:left">'+esc(p.nom)+'</span><span style="color:#555">'+p.ovrAnt+' \u2192 </span><span style="color:'+atC(p.ovr)+'">'+p.ovr+'</span><span style="width:40px;text-align:right;color:'+(up?'#15803d':'#dc2626')+'">'+(up?'+':'\u2212')+Math.abs(dl)+'</span></div>';};
         var gu=ch.filter(function(p){return p.ovr>p.ovrAnt;}),gd=ch.filter(function(p){return p.ovr<p.ovrAnt;});
-        smShow('<div class="smc w2 top" style="width:520px"><div class="smx" data-sm="close">'+IC_X.replace('stroke="#fff"','stroke="#2a3a8f"')+'</div><h2>Evoluci\u00f3n de la plantilla</h2><div style="max-height:380px;overflow:auto;margin:0 4px 16px">'
+        var showEvo=function(){if($('sm').className==='on'){setTimeout(showEvo,600);return;}smShow('<div class="smc w2 top" style="width:520px"><div class="smx" data-sm="close">'+IC_X.replace('stroke="#fff"','stroke="#2a3a8f"')+'</div><h2>Evoluci\u00f3n de la plantilla</h2><div style="max-height:380px;overflow:auto;margin:0 4px 16px">'
           +(gu.length?'<div style="font-size:16px;font-weight:800;color:#15803d;text-align:left;padding:4px 12px">MEJORAN</div>'+gu.map(row).join(''):'')
           +(gd.length?'<div style="font-size:16px;font-weight:800;color:#dc2626;text-align:left;padding:8px 12px 4px">BAJAN</div>'+gd.map(row).join(''):'')
-          +'</div><div class="smb"><b data-sm="close">'+IC_CHK+'</b></div></div>');
+          +'</div><div class="smb"><b data-sm="close">'+IC_CHK+'</b></div></div>');};
+        showEvo();
       }
     }catch(e){console.error(e);}
   }
@@ -14079,6 +14078,11 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if($('sm').className==='on'){setTimeout(showInj,600);return;}
     var r=S.hubInj.shift();
     smShow('<div class="smc w2 top" style="width:560px"><div class="smq" style="background:#fff"><svg width="40" height="40" viewBox="-12 -12 24 24"><circle cx="0" cy="0" r="10" fill="#e0412a"/><path d="M0 -5v10M-5 0h10" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg></div><h2 style="font-size:23px">ALERTA DE LESI\u00d3N DEL JUGADOR</h2><div class="smt">'+esc(r.nom)+' es baja por '+r.w+' '+(r.w===1?'semana':'semanas')+' debido a una lesi\u00f3n.</div><div class="smb"><b data-sm="injok">'+IC_CHK+'</b></div></div>');
+  }
+  function showNovedades(ms){
+    if(!ms||!ms.length)return;
+    if($('sm').className==='on'){setTimeout(function(){showNovedades(ms);},600);return;}
+    smShow('<div class="smc w2 top" style="width:560px"><div class="smq" style="background:#fff"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2a3a8f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg></div><h2>Novedades</h2><div class="smt">'+ms.map(function(m){return '<div style="margin-bottom:8px">'+esc(m)+'</div>';}).join('')+'</div><div class="smb"><b data-sm="close">'+IC_CHK+'</b></div></div>');
   }
   function showSan(){
     if(!S.hubSan||!S.hubSan.length)return;
