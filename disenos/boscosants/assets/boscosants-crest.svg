@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <path d="M120 8l88 25v100c0 54-40 85-88 101-48-16-88-47-88-101V33z" fill="#ffffff"/>
+  <path d="M120 18l78 22v92c0 48-35 76-78 91-43-15-78-43-78-91V40z" fill="#123a7a"/>
+  <path d="M120 26l70 20v86c0 43-31 68-70 82-39-14-70-39-70-82V46z" fill="none" stroke="#ffffff" stroke-width="2" opacity=".8"/>
+
+  <g fill="#ffffff">
+    <rect x="115" y="142" width="10" height="40" rx="3"/>
+    <path d="M120 78c16 0 28 12 28 27 0 15-12 26-28 26s-28-11-28-26c0-15 12-27 28-27z"/>
+    <path d="M92 116c11 0 20 8 20 18s-9 17-20 17-20-7-20-17 9-18 20-18z"/>
+    <path d="M148 116c11 0 20 8 20 18s-9 17-20 17-20-7-20-17 9-18 20-18z"/>
+    <path d="M120 54c9 0 16 7 16 15s-7 15-16 15-16-7-16-15 7-15 16-15z"/>
+  </g>
+
+  <g fill="#ffffff" font-family="Avenir Next Condensed, Helvetica Neue, Arial, sans-serif" font-weight="800">
+    <text x="120" y="203" text-anchor="middle" font-size="24" letter-spacing="2">BS</text>
+  </g>
+</svg>

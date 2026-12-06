@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#13306b"/>
+      <stop offset="1" stop-color="#0a1c42"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M120 8l96 24v92c0 56-42 90-96 108-54-18-96-52-96-108V32z" fill="#e6b13a"/>
+  <path d="M120 16l88 22v86c0 51-38 82-88 99-50-17-88-48-88-99V38z" fill="url(#navy)"/>
+  <path d="M120 24l80 20v80c0 46-35 75-80 90-45-15-80-44-80-90V44z" fill="none" stroke="#e6b13a" stroke-width="2.5"/>
+
+  <g transform="translate(0,6)">
+    <path d="M120 58c-8 18-12 32-12 43 0 12 6 20 12 20s12-8 12-20c0-11-4-25-12-43z" fill="#e6b13a"/>
+    <path d="M120 106c-16-14-31-12-36-1-5 11 4 23 17 21 10-2 16-11 19-20z" fill="#e6b13a"/>
+    <path d="M120 106c16-14 31-12 36-1 5 11-4 23-17 21-10-2-16-11-19-20z" fill="#e6b13a"/>
+    <rect x="113" y="118" width="14" height="10" rx="3" fill="#e6b13a"/>
+    <path d="M114 128h12l-6 18z" fill="#e6b13a"/>
+  </g>
+
+  <g fill="#ffffff" font-family="Avenir Next Condensed, Helvetica Neue, Arial, sans-serif" font-weight="800">
+    <text x="120" y="184" text-anchor="middle" font-size="31" letter-spacing="1">BFI</text>
+  </g>
+  <path d="M88 192h64" stroke="#e6b13a" stroke-width="2"/>
+</svg>

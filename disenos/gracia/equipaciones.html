@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Gràcia FS · Equipaciones 2026/27</title>
+<style>
+  @page { size: 2200px 1500px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 2200px; height: 1500px; overflow: hidden; }
+  body {
+    font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+    color: #f6f7fb;
+    background:
+      radial-gradient(1100px 780px at 84% 6%, rgba(242,106,27,.30), transparent 68%),
+      radial-gradient(900px 720px at 10% 96%, rgba(242,106,27,.08), transparent 72%),
+      linear-gradient(160deg, #140803 0%, #070301 52%, #1a0b04 100%);
+  }
+  .grain {
+    position: fixed; inset: 0; pointer-events: none; opacity: .16;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+    mix-blend-mode: soft-light;
+  }
+  .star-bg {
+    position: fixed; right: -150px; top: 20px; width: 880px; height: 880px; opacity: .05;
+    transform: rotate(-12deg);
+  }
+  .pitch-lines {
+    position: fixed; left: -180px; bottom: -220px; width: 1100px; height: 760px;
+    border: 2px solid rgba(255,255,255,.055); border-radius: 50%; transform: rotate(-18deg);
+  }
+  .pitch-lines:after {
+    content: ""; position: absolute; left: 50%; top: -20%; width: 2px; height: 140%;
+    background: rgba(255,255,255,.05);
+  }
+  header {
+    position: relative; z-index: 2; height: 224px; padding: 58px 82px 0;
+    display: flex; align-items: flex-start; justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,.10);
+  }
+  .brand { display: flex; align-items: center; gap: 28px; }
+  .crest-lockup { width: 126px; height: 126px; position: relative; }
+  .crest-lockup:before {
+    content: ""; position: absolute; inset: -12px; border-radius: 50%;
+    border: 1px solid rgba(242,106,27,.38); box-shadow: 0 0 0 9px rgba(242,106,27,.05);
+  }
+  .crest-lockup img { width: 126px; height: 126px; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(0,0,0,.42)); }
+  h1 {
+    margin: 2px 0 4px; font-family: "Avenir Next Condensed", "Helvetica Neue", sans-serif;
+    font-size: 67px; line-height: .94; letter-spacing: 1.6px; font-weight: 800;
+  }
+  h1 span { color: #f26a1b; }
+  .sub { margin-top: 12px; font-size: 15px; letter-spacing: 4.9px; font-weight: 700; color: #a8b3c8; }
+  .season { text-align: right; padding-top: 4px; }
+  .season small { display: block; font-size: 12px; letter-spacing: 4.4px; color: #8894ab; font-weight: 700; }
+  .season b {
+    display: block; margin-top: 10px; font-family: "Avenir Next Condensed", sans-serif;
+    font-size: 31px; letter-spacing: 2.2px; color: #fff;
+  }
+  .season i { display: block; margin-top: 12px; font-style: normal; font-size: 12px; letter-spacing: 2px; color: #f26a1b; }
+  .layout {
+    position: relative; z-index: 2; display: flex; gap: 38px; padding: 38px 82px 0; height: 1276px;
+  }
+  .panel {
+    position: relative; width: 1010px; height: 1184px; overflow: hidden;
+    background: linear-gradient(155deg, rgba(255,255,255,.070), rgba(255,255,255,.026) 54%, rgba(255,255,255,.045));
+    border: 1px solid rgba(255,255,255,.11); border-radius: 28px;
+    box-shadow: 0 34px 70px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .panel:before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(520px 420px at 25% 25%, rgba(255,255,255,.055), transparent 70%);
+  }
+  .panel.home { background: linear-gradient(155deg, rgba(26,12,4,.98), rgba(12,5,2,.99) 55%, rgba(6,2,1,1)); border-color: rgba(242,106,27,.20); }
+  .panel.home:before { background: radial-gradient(560px 460px at 28% 26%, rgba(242,106,27,.20), transparent 70%); }
+  .panel.away { background: linear-gradient(155deg, rgba(246,246,247,.96), rgba(231,231,234,.94) 54%, rgba(207,208,214,.90)); border-color: rgba(255,255,255,.72); color: #101827; }
+  .panel.away:before { background: radial-gradient(520px 420px at 25% 25%, rgba(255,255,255,.9), transparent 70%); }
+  .panel.away .kicker { color: #1c3f7a; }
+  .panel.away .kicker:before { background: #1c3f7a; }
+  .panel.away .name { color: #101827; }
+  .panel.away .name em { color: #1c3f7a; }
+  .panel.away .badge { border-color: rgba(16,24,39,.18); color: #3d4a60; }
+  .panel.away .badge b { color: #101827; }
+  .panel.away .dot { background: #1c3f7a; box-shadow: 0 0 0 4px rgba(28,63,122,.14); }
+  .panel.away .swatch-card { background: rgba(255,255,255,.48); border-color: rgba(16,24,39,.12); }
+  .panel.away .swatch-card span { color: #5e6a7e; }
+  .panel.away .swatch-card b { color: #101827; }
+  .panel.away .notes li { color: #26324a; }
+  .panel.away .notes li:before { color: #1c3f7a; }
+  .notes-title { position: absolute; left: 616px; top: 606px; font-size: 9px; letter-spacing: 2.2px; font-weight: 800; color: #79869b; z-index: 4; }
+  .panel.away .notes-title { color: #4d5a70; }
+  .panel.away .watermark { color: rgba(16,24,39,.055); }
+  .panel.away .rule { background: rgba(16,24,39,.14); }
+  .panel.away .capt { color: #606c80; }
+  .panel.away .capt b { color: #101827; }
+  .panel.away .divider { background: rgba(16,24,39,.10); }
+  .watermark {
+    position: absolute; right: 34px; top: 4px; font-family: "Avenir Next Condensed", sans-serif;
+    font-size: 245px; line-height: 1; font-weight: 800; letter-spacing: -8px; color: rgba(255,255,255,.045);
+  }
+  .kicker {
+    position: absolute; left: 46px; top: 44px; font-size: 12px; letter-spacing: 4.1px; font-weight: 800; color: #f26a1b;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .kicker:before { content: ""; width: 32px; height: 2px; background: #f26a1b; }
+  .name { margin: 85px 0 0 46px; font-family: "Avenir Next Condensed", sans-serif; font-size: 57px; line-height: .95; font-weight: 800; letter-spacing: 1.5px; color: #fff; }
+  .name em { font-style: normal; color: #f26a1b; }
+  .tagline { margin: 12px 0 0 47px; font-size: 12px; letter-spacing: 3.6px; color: #93a1b9; font-weight: 700; }
+  .panel.away .tagline { color: #657187; }
+  .badge {
+    position: absolute; right: 46px; top: 54px; display: flex; align-items: center; gap: 9px;
+    border: 1px solid rgba(255,255,255,.18); border-radius: 100px; padding: 8px 13px 8px 9px;
+    font-size: 10px; letter-spacing: 1.8px; font-weight: 800; color: #c8d0df;
+  }
+  .badge b { color: #fff; font-size: 11px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #f26a1b; box-shadow: 0 0 0 4px rgba(242,106,27,.16); }
+  .jersey-wrap { position: absolute; left: 55px; top: 196px; width: 548px; height: 482px; }
+  .jersey-wrap.back { left: 606px; top: 248px; width: 374px; height: 329px; opacity: .98; }
+  .jersey { width: 100%; height: 100%; display: block; filter: drop-shadow(0 31px 28px rgba(0,0,0,.33)); }
+  .panel.away .jersey { filter: drop-shadow(0 27px 26px rgba(30,45,70,.22)); }
+  .shadow-floor { position: absolute; left: 135px; top: 690px; width: 390px; height: 30px; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,.45), transparent 68%); filter: blur(9px); }
+  .panel.away .shadow-floor { background: radial-gradient(ellipse, rgba(30,45,70,.24), transparent 68%); }
+  .divider { position: absolute; left: 46px; right: 46px; top: 744px; height: 1px; background: rgba(255,255,255,.13); }
+  .kit-bottom { position: absolute; left: 46px; right: 46px; top: 772px; display: flex; align-items: flex-start; gap: 24px; }
+  .shorts { width: 264px; height: 224px; flex: none; filter: drop-shadow(0 18px 16px rgba(0,0,0,.27)); }
+  .panel.away .shorts { filter: drop-shadow(0 16px 15px rgba(30,45,70,.19)); }
+  .socks { width: 78px; height: 220px; flex: none; margin-top: 4px; filter: drop-shadow(0 15px 13px rgba(0,0,0,.27)); }
+  .panel.away .socks { filter: drop-shadow(0 14px 12px rgba(30,45,70,.18)); }
+  .socks.two { margin-left: -8px; }
+  .kit-caption { display: flex; flex-direction: column; gap: 15px; padding-top: 2px; }
+  .capt { font-size: 10px; letter-spacing: 2.1px; color: #8e9bb1; font-weight: 800; }
+  .capt b { display: block; margin-top: 4px; font-size: 13px; letter-spacing: 1.1px; color: #eef2fa; }
+  .swatches { display: flex; flex-direction: column; gap: 9px; }
+  .swatch-card {
+    width: 266px; display: flex; align-items: center; gap: 11px; padding: 8px 11px;
+    border: 1px solid rgba(255,255,255,.11); border-radius: 11px; background: rgba(255,255,255,.035);
+  }
+  .chip { width: 21px; height: 21px; border-radius: 6px; flex: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
+  .swatch-card span { display: block; font-size: 8px; line-height: 1.2; letter-spacing: 1.4px; color: #8e9bb1; font-weight: 800; }
+  .swatch-card b { display: block; margin-top: 2px; font-size: 10px; line-height: 1.2; letter-spacing: .7px; color: #e9edf5; font-weight: 700; }
+  .notes { position: absolute; left: 616px; top: 628px; width: 350px; margin: 0; padding: 0; list-style: none; z-index: 4; }
+  .notes li { position: relative; padding-left: 18px; margin: 0 0 9px; font-size: 11px; line-height: 1.35; letter-spacing: .25px; color: #aeb8c9; }
+  .notes li:before { content: "—"; position: absolute; left: 0; color: #f26a1b; }
+  .rule { position: absolute; left: 46px; right: 46px; bottom: 40px; height: 1px; background: rgba(255,255,255,.10); }
+  .panel-foot { position: absolute; left: 46px; right: 46px; bottom: 16px; display: flex; justify-content: space-between; font-size: 8px; letter-spacing: 2.3px; color: #6d798d; font-weight: 800; }
+  .panel.away .panel-foot { color: #6f7b8d; }
+  footer {
+    position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 84px 0; font-size: 10px; letter-spacing: 3.1px; color: #6d798d; font-weight: 700;
+  }
+  footer b { color: #b7c2d4; font-weight: 700; }
+  .gold { color: #f26a1b; }
+</style>
+</head>
+<body>
+  <div class="grain"></div>
+  <svg class="star-bg" viewBox="0 0 200 200" aria-hidden="true">
+    <path d="M100 7l22 55 59 4-45 38 16 57-52-31-52 31 16-57-45-38 59-4z" fill="none" stroke="#fff" stroke-width="1.2"/>
+    <path d="M100 34l15 39 42 3-32 27 11 40-36-22-36 22 11-40-32-27 42-3z" fill="none" stroke="#fff" stroke-width=".7"/>
+  </svg>
+  <div class="pitch-lines"></div>
+
+  <header>
+    <div class="brand">
+      <div class="crest-lockup"><img src="assets/gracia-crest.png" alt="Escudo Gràcia FS"></div>
+      <div>
+        <h1>GRÀCIA <span>FS</span></h1>
+        <div class="sub">BARCELONA · GRÀCIA</div>
+      </div>
+    </div>
+    <div class="season">
+      <small>DISEÑO DE EQUIPACIONES</small>
+      <b>TEMPORADA 2026 / 27</b>
+      <i>PRIMERA · SEGUNDA</i>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel home" id="home"></section>
+    <section class="panel away" id="away"></section>
+  </main>
+
+  <footer>
+    <div><b>GRÀCIA FS</b> · PAVELLÓ DE LA GRÀCIA</div>
+    <div>CONCEPTO <span class="gold">TARONJA I NEGRE</span> · 2026</div>
+  </footer>
+
+<script>
+const CREST = "assets/gracia-crest.png";
+
+const BANDS = [
+  "M-113.3 71.6 L-108.2 74.2 L-106.2 78.9 L-106.5 85.1 L-104.4 89.7 L-100.8 93.3 L-98.6 97.8 L-95.3 101.6 L-88.1 102.9 L-80.8 104.1 L-77.5 107.9 L-75.3 112.5 L-71.7 116.1 L-69.6 120.7 L-69.9 126.9 L-68.0 131.6 L-62.8 134.2 L-59.3 137.8 L-58.7 143.5 L-57.4 148.6 L-55.5 153.3 L-56.2 159.7 L-57.7 166.7 L-55.1 170.9 L-49.6 173.3 L-45.7 176.7 L-42.2 180.4 L-36.7 182.8 L-32.0 185.7 L-31.0 191.0 L-29.7 196.2 L-24.7 198.9 L-19.3 201.3 L-16.0 205.2 L-11.9 208.4 L-6.5 210.9 L-4.3 215.5 L-6.0 222.5 L-6.4 228.7 L-4.4 233.4 L-3.3 238.6 L-2.6 244.1 L1.3 247.5 L6.3 250.3 L7.8 255.2 L7.6 261.3 L10.1 265.7 L13.6 269.4 L15.6 274.0 L19.4 277.6 L26.9 278.6 L33.8 280.1 L36.8 284.1 L39.1 288.6 L42.7 292.2 L44.5 297.0 L44.2 303.2 L47.5 301.0 L45.2 296.5 L42.9 292.1 L39.7 288.2 L35.8 284.8 L31.9 281.4 L29.1 277.2 L27.9 272.0 L28.0 266.0 L28.2 259.9 L27.1 254.6 L24.5 250.4 L20.6 247.0 L16.5 243.7 L13.2 239.9 L10.7 235.5 L8.5 231.0 L5.5 227.0 L1.1 223.8 L-4.2 221.3 L-9.3 218.7 L-13.1 215.2 L-15.1 210.5 L-15.8 205.0 L-16.2 199.3 L-17.5 194.2 L-20.0 189.8 L-23.0 185.9 L-25.7 181.7 L-27.5 176.8 L-28.4 171.5 L-29.5 166.2 L-32.0 161.9 L-36.2 158.6 L-41.7 156.2 L-47.2 153.8 L-51.6 150.7 L-54.5 146.7 L-56.4 141.9 L-58.3 137.2 L-61.0 133.0 L-64.5 129.3 L-68.0 125.6 L-70.4 121.2 L-71.3 115.9 L-71.2 109.8 L-71.3 103.9 L-72.7 98.9 L-75.9 95.0 L-80.3 91.9 L-84.8 88.9 L-88.6 85.3 L-91.3 81.1 L-93.7 76.7 L-96.7 72.7 L-100.9 69.5 L-105.9 66.8 Z",
+  "M-83.9 52.5 L-82.0 57.2 L-79.6 61.6 L-75.3 64.8 L-72.4 68.9 L-70.6 73.7 L-65.7 76.4 L-59.0 78.1 L-55.7 81.9 L-55.4 87.6 L-53.9 92.7 L-52.7 97.8 L-54.1 104.7 L-54.8 111.1 L-51.2 114.7 L-46.6 117.7 L-44.6 122.3 L-42.6 127.0 L-38.7 130.5 L-36.4 134.9 L-36.4 140.9 L-33.9 145.2 L-27.4 146.9 L-21.4 149.1 L-17.4 152.4 L-12.1 154.9 L-6.7 157.3 L-5.2 162.3 L-6.0 168.8 L-4.1 173.6 L-0.5 177.2 L1.3 182.0 L2.9 186.9 L7.0 190.2 L9.9 194.3 L8.8 201.0 L7.5 207.8 L9.5 212.4 L12.1 216.7 L13.8 221.5 L18.2 224.7 L25.5 225.9 L30.5 228.6 L32.2 233.4 L34.9 237.7 L39.2 240.8 L41.8 245.1 L43.8 249.8 L49.2 252.2 L55.7 254.0 L58.4 258.2 L58.8 263.9 L60.4 268.8 L61.4 274.1 L59.7 281.2 L59.4 287.3 L63.5 290.7 L72.3 284.9 L69.8 280.6 L67.9 275.8 L65.7 271.3 L62.1 267.7 L57.1 265.0 L51.5 262.7 L46.5 259.9 L43.1 256.2 L41.5 251.3 L40.7 245.8 L39.6 240.6 L37.5 236.0 L34.5 231.9 L31.6 227.9 L29.6 223.2 L28.7 217.8 L28.2 212.2 L27.0 207.0 L24.1 202.9 L19.5 200.0 L14.1 197.5 L9.1 194.8 L5.3 191.3 L2.8 187.0 L0.6 182.4 L-2.1 178.2 L-5.7 174.6 L-9.7 171.2 L-13.1 167.5 L-15.0 162.7 L-15.4 157.0 L-15.1 150.9 L-15.4 145.2 L-17.4 140.4 L-20.8 136.7 L-25.0 133.5 L-28.8 130.0 L-31.7 125.9 L-33.9 121.4 L-36.5 117.1 L-40.2 113.5 L-45.1 110.8 L-50.4 108.3 L-55.0 105.3 L-57.8 101.1 L-58.9 95.9 L-59.2 90.1 L-60.0 84.7 L-61.9 80.0 L-64.8 75.9 L-67.8 71.9 L-70.1 67.4 L-71.3 62.2 L-72.3 56.9 L-74.0 52.1 L-77.5 48.3 Z",
+  "M-64.4 39.8 L-61.9 44.2 L-60.1 49.0 L-60.5 55.2 L-59.1 60.3 L-54.3 63.1 L-50.7 66.7 L-50.5 72.6 L-49.8 78.1 L-47.8 82.7 L-47.6 88.5 L-48.1 94.8 L-44.6 98.5 L-38.0 100.2 L-33.1 102.9 L-29.5 106.6 L-24.4 109.2 L-19.7 112.2 L-18.6 117.4 L-17.6 122.7 L-12.9 125.6 L-7.5 128.1 L-4.6 132.2 L-1.7 136.2 L2.5 139.5 L4.0 144.5 L1.7 151.9 L0.8 158.5 L3.2 162.9 L5.3 167.5 L6.6 172.6 L10.7 175.9 L16.2 178.3 L18.3 182.9 L18.4 188.8 L21.1 193.0 L25.6 196.0 L28.8 199.9 L32.7 203.3 L40.0 204.5 L46.6 206.2 L48.9 210.7 L49.9 216.0 L52.5 220.3 L54.0 225.3 L53.5 231.5 L55.4 236.3 L60.4 239.0 L63.5 242.9 L63.5 248.9 L64.4 254.3 L66.5 258.9 L66.4 264.9 L66.1 271.1 L70.1 274.4 L76.8 276.0 L81.4 279.0 L86.5 275.7 L83.9 271.4 L82.7 266.3 L82.4 260.5 L82.1 254.7 L80.6 249.7 L77.3 245.9 L72.5 243.1 L67.4 240.4 L63.1 237.3 L59.9 233.3 L57.6 228.9 L54.9 224.7 L51.4 221.0 L47.0 217.9 L42.7 214.7 L39.6 210.8 L38.2 205.7 L38.2 199.7 L38.4 193.7 L37.5 188.3 L35.0 183.9 L31.5 180.3 L27.8 176.7 L24.9 172.6 L22.8 168.0 L20.8 163.3 L17.9 159.3 L13.5 156.2 L8.1 153.7 L2.7 151.3 L-1.5 148.0 L-3.9 143.6 L-4.9 138.3 L-5.7 132.9 L-7.2 127.9 L-9.8 123.6 L-12.9 119.7 L-15.4 115.3 L-16.8 110.3 L-17.4 104.7 L-18.2 99.2 L-20.2 94.6 L-24.1 91.2 L-29.4 88.6 L-34.7 86.2 L-39.2 83.1 L-42.2 79.1 L-44.4 74.5 L-46.7 70.0 L-49.8 66.1 L-53.7 62.7 L-57.5 59.2 L-60.1 54.9 L-61.1 49.6 L-61.0 43.6 L-60.9 37.6 Z",
+  "M-46.7 28.3 L-47.5 34.8 L-47.7 40.9 L-43.6 44.2 L-38.0 46.5 L-35.3 50.7 L-33.3 55.4 L-29.3 58.8 L-26.1 62.7 L-25.4 68.1 L-22.5 72.2 L-15.6 73.7 L-9.3 75.6 L-5.7 79.2 L-1.7 82.6 L2.7 85.7 L3.6 91.1 L2.0 98.1 L3.1 103.3 L6.8 106.9 L8.8 111.5 L10.1 116.6 L13.6 120.3 L16.7 124.3 L15.9 130.7 L14.9 137.4 L17.6 141.6 L21.7 144.9 L24.7 148.9 L29.4 151.8 L36.9 152.9 L42.2 155.4 L43.6 160.5 L45.6 165.2 L49.6 168.5 L52.4 172.6 L54.1 177.5 L58.6 180.6 L64.4 182.7 L66.5 187.4 L65.7 193.8 L66.3 199.4 L67.4 204.6 L66.4 211.2 L66.6 217.1 L71.2 220.1 L76.5 222.6 L78.9 226.9 L81.2 231.5 L85.3 234.8 L88.1 238.9 L88.8 244.4 L92.2 248.2 L99.3 249.5 L105.3 251.6 L108.7 255.3 L112.9 258.6 L106.8 262.5 L101.8 259.8 L97.6 256.6 L94.9 252.4 L94.0 247.0 L94.0 241.0 L93.7 235.3 L92.1 230.3 L89.3 226.2 L85.9 222.4 L83.0 218.4 L81.0 213.7 L79.5 208.7 L77.5 204.1 L74.1 200.3 L69.1 197.6 L63.4 195.3 L58.2 192.7 L54.6 189.1 L52.5 184.5 L51.3 179.3 L49.8 174.3 L47.4 169.9 L44.3 166.0 L41.3 162.0 L39.4 157.2 L38.8 151.7 L38.6 145.8 L37.8 140.4 L35.3 136.1 L31.0 132.9 L25.9 130.3 L21.0 127.4 L17.4 123.9 L14.7 119.6 L12.4 115.2 L9.3 111.2 L5.3 107.8 L0.9 104.8 L-2.9 101.2 L-5.0 96.7 L-5.5 91.0 L-5.3 84.9 L-5.6 79.1 L-7.3 74.3 L-10.5 70.4 L-14.3 66.9 L-17.6 63.1 L-20.1 58.8 L-22.0 54.1 L-24.4 49.7 L-28.1 46.1 L-33.2 43.4 L-38.8 41.1 L-43.6 38.3 L-46.8 34.4 L-48.3 29.4 Z",
+  "M-42.8 25.8 L-38.5 29.0 L-31.0 30.1 L-25.4 32.4 L-22.1 36.2 L-17.7 39.3 L-13.4 42.5 L-12.4 47.8 L-12.0 53.5 L-7.8 56.7 L-2.5 59.3 L-0.1 63.7 L1.6 68.5 L4.8 72.4 L5.9 77.7 L3.5 85.1 L2.6 91.7 L5.7 95.7 L9.0 99.5 L11.2 104.0 L15.5 107.2 L21.4 109.3 L24.1 113.5 L24.5 119.2 L27.4 123.3 L32.6 125.9 L36.4 129.4 L40.2 132.9 L46.7 134.6 L52.7 136.7 L54.1 141.8 L53.7 147.9 L55.4 152.8 L56.8 157.8 L56.4 164.1 L58.0 169.0 L62.9 171.8 L66.3 175.5 L66.3 181.5 L67.0 187.0 L69.6 191.3 L70.8 196.5 L71.5 202.0 L76.3 204.8 L83.9 205.9 L89.1 208.4 L92.3 212.3 L96.9 215.3 L100.9 218.6 L101.6 224.2 L102.4 229.6 L106.9 232.6 L112.0 235.3 L114.1 239.9 L116.0 244.6 L119.1 248.5 L119.8 254.1 L129.3 247.9 L125.4 244.5 L120.0 242.0 L114.4 239.7 L109.7 236.8 L106.6 232.9 L104.7 228.1 L103.0 223.3 L100.6 218.8 L97.4 214.9 L94.0 211.2 L91.4 207.0 L90.1 201.8 L90.1 195.9 L90.1 189.9 L88.9 184.7 L85.9 180.7 L81.5 177.6 L76.7 174.7 L72.7 171.4 L69.7 167.4 L67.3 163.0 L64.5 158.8 L60.6 155.4 L55.9 152.5 L51.2 149.6 L47.7 145.9 L46.0 141.0 L45.8 135.2 L45.8 129.2 L44.9 123.8 L42.6 119.4 L39.4 115.5 L36.1 111.7 L33.6 107.3 L31.9 102.5 L30.3 97.6 L27.5 93.4 L23.2 90.2 L17.7 87.8 L12.2 85.5 L7.7 82.4 L5.0 78.2 L3.6 73.2 L2.4 68.0 L0.5 63.3 L-2.3 59.1 L-5.5 55.2 L-8.0 50.9 L-9.2 45.7 L-9.4 39.9 L-9.8 34.2 L-11.5 29.3 L-15.1 25.7 L-20.0 22.9 L-25.1 20.3 L-29.4 17.1 Z",
+  "M-7.1 2.6 L-0.8 4.5 L2.0 8.6 L4.5 12.9 L7.8 16.8 L8.1 22.5 L6.1 29.8 L6.9 35.3 L10.8 38.7 L13.4 43.0 L14.6 48.1 L17.8 52.0 L21.2 55.8 L21.2 61.7 L20.7 68.0 L24.2 71.7 L29.7 74.1 L33.7 77.5 L38.5 80.3 L45.6 81.7 L50.7 84.3 L51.6 89.7 L52.6 95.0 L56.2 98.6 L59.0 102.8 L60.4 107.9 L63.9 111.5 L69.0 114.1 L70.7 119.1 L69.1 126.0 L69.2 131.9 L70.8 136.8 L70.9 142.7 L71.9 148.1 L77.1 150.6 L83.4 152.5 L86.5 156.5 L88.6 161.1 L92.7 164.3 L96.2 168.1 L97.5 173.2 L100.8 177.0 L107.8 178.4 L113.7 180.5 L116.3 184.8 L119.0 189.0 L122.1 193.0 L122.0 199.0 L120.0 206.2 L121.3 211.4 L125.3 214.7 L127.6 219.2 L128.9 224.3 L132.4 228.0 L135.5 232.0 L135.1 238.2 L134.9 244.2 L147.7 236.0 L147.5 230.1 L145.8 225.3 L142.5 221.5 L138.2 218.3 L134.1 215.0 L130.9 211.1 L128.5 206.7 L126.0 202.3 L122.6 198.6 L118.0 195.6 L112.7 193.1 L108.1 190.2 L105.0 186.2 L103.7 181.0 L103.5 175.2 L103.0 169.6 L101.4 164.7 L98.6 160.5 L95.5 156.6 L92.9 152.3 L91.3 147.4 L90.3 142.1 L88.6 137.2 L85.4 133.3 L80.6 130.5 L74.9 128.2 L69.7 125.7 L65.8 122.2 L63.4 117.8 L61.8 112.9 L59.9 108.1 L57.1 104.0 L53.7 100.3 L50.6 96.3 L48.7 91.6 L48.2 85.9 L48.3 79.9 L47.8 74.3 L45.6 69.7 L41.7 66.3 L36.9 63.4 L32.4 60.4 L28.9 56.7 L26.3 52.4 L23.8 48.1 L20.5 44.3 L16.2 41.2 L11.3 38.3 L7.2 35.1 L4.7 30.7 L3.9 25.3 L4.0 19.2 L3.7 13.5 L2.1 8.6 L-0.9 4.5 L-4.3 0.8 Z",
+  "M6.7 -6.4 L7.5 -0.9 L9.8 3.6 L11.0 8.8 L9.1 16.0 L8.6 22.3 L12.5 25.6 L17.3 28.5 L20.3 32.5 L24.8 35.6 L30.8 37.6 L34.0 41.5 L34.5 47.2 L37.2 51.3 L42.7 53.7 L46.9 56.9 L50.2 60.8 L55.7 63.2 L60.7 65.9 L61.2 71.5 L59.7 78.5 L60.6 83.8 L62.4 88.7 L62.4 94.6 L64.1 99.5 L69.1 102.2 L73.0 105.6 L73.3 111.3 L74.1 116.8 L77.3 120.7 L79.8 125.1 L81.5 129.9 L86.7 132.5 L94.7 133.2 L100.2 135.7 L102.7 140.0 L106.2 143.7 L109.6 147.4 L110.1 153.1 L110.2 158.9 L114.2 162.3 L119.1 165.1 L120.9 169.9 L121.8 175.3 L124.1 179.7 L124.9 185.2 L122.9 192.4 L122.9 198.4 L127.2 201.6 L131.7 204.6 L134.8 208.6 L139.5 211.5 L145.5 213.6 L148.2 217.7 L148.7 223.4 L151.8 227.3 L157.4 229.7 L158.0 229.3 L157.0 224.0 L156.4 218.4 L155.2 213.2 L152.8 208.8 L149.8 204.8 L147.1 200.6 L145.3 195.8 L144.5 190.3 L143.7 184.9 L141.8 180.1 L138.2 176.6 L133.0 173.9 L127.5 171.6 L122.8 168.7 L119.5 164.8 L117.3 160.3 L115.3 155.7 L112.5 151.5 L108.9 147.9 L105.1 144.4 L102.3 140.3 L101.0 135.1 L101.0 129.2 L101.1 123.1 L100.2 117.7 L97.6 113.5 L93.6 110.1 L89.2 107.0 L85.5 103.5 L82.8 99.3 L80.4 94.8 L77.6 90.7 L73.5 87.4 L68.4 84.7 L63.4 82.1 L59.5 78.6 L57.5 73.9 L56.9 68.3 L56.7 62.5 L55.7 57.2 L53.5 52.7 L50.4 48.8 L47.4 44.7 L45.3 40.1 L44.1 35.0 L42.8 29.8 L40.4 25.4 L36.3 22.2 L30.8 19.7 L25.2 17.4 L20.6 14.4 L17.6 10.4 L15.9 5.6 L14.2 0.7 L11.9 -3.8 L8.7 -7.7 Z",
+  "M29.2 -21.0 L33.0 -17.5 L33.9 -12.1 L34.1 -6.2 L38.2 -3.0 L44.7 -1.2 L49.4 1.7 L53.9 4.8 L60.2 6.6 L64.7 9.6 L64.9 15.5 L64.9 21.4 L67.9 25.4 L70.8 29.5 L71.9 34.8 L74.7 38.9 L79.2 42.0 L80.7 47.0 L78.9 54.1 L78.9 60.1 L81.3 64.5 L82.8 69.4 L84.7 74.2 L90.6 76.3 L97.6 77.7 L101.1 81.4 L103.0 86.1 L106.8 89.6 L110.6 93.1 L112.2 98.0 L115.2 102.0 L121.7 103.8 L127.2 106.2 L128.9 111.1 L130.0 116.3 L132.2 120.8 L131.9 127.0 L129.9 134.2 L131.2 139.4 L135.7 142.4 L138.8 146.3 L140.4 151.3 L143.8 155.0 L147.4 158.7 L147.9 164.3 L148.4 169.9 L153.0 172.9 L159.4 174.7 L163.9 177.7 L168.6 180.7 L174.9 182.5 L179.0 185.8 L178.8 191.9 L179.2 197.6 L182.4 201.5 L185.0 205.7 L186.1 211.0 L187.3 210.3 L183.2 206.9 L180.5 202.8 L178.2 198.3 L175.5 194.1 L171.8 190.5 L167.5 187.3 L163.7 183.8 L161.3 179.4 L160.6 173.9 L160.8 167.8 L160.7 161.9 L159.3 156.9 L156.2 152.9 L152.4 149.5 L148.7 145.9 L145.8 141.8 L143.7 137.2 L141.4 132.7 L138.0 129.0 L133.2 126.1 L127.7 123.7 L122.7 121.0 L119.3 117.3 L117.7 112.4 L117.0 106.8 L116.3 101.4 L114.5 96.6 L111.7 92.4 L108.7 88.4 L106.4 83.9 L105.2 78.8 L104.5 73.2 L103.2 68.1 L100.4 64.0 L95.8 61.0 L90.3 58.6 L85.0 56.1 L81.1 52.7 L78.5 48.4 L76.5 43.7 L74.2 39.2 L71.0 35.4 L67.2 31.9 L63.8 28.1 L61.8 23.4 L61.3 17.8 L61.6 11.7 L61.3 5.9 L59.4 1.1 L55.9 -2.5 L51.5 -5.7 L47.4 -8.9 L44.2 -12.8 L41.7 -17.2 L39.2 -21.5 L35.8 -25.2 Z",
+  "M47.4 -32.8 L47.7 -27.0 L50.1 -22.6 L55.5 -20.2 L59.8 -17.0 L62.4 -12.7 L66.5 -9.4 L70.6 -6.1 L70.4 -0.0 L68.2 7.4 L68.7 13.0 L71.1 17.4 L72.0 22.8 L74.0 27.4 L79.3 30.0 L83.9 33.0 L84.7 38.4 L85.5 43.8 L89.3 47.3 L93.0 50.9 L95.5 55.2 L100.8 57.7 L108.7 58.6 L113.9 61.2 L115.5 66.1 L117.6 70.7 L120.4 74.9 L120.6 80.7 L120.3 86.8 L123.8 90.5 L128.6 93.4 L130.3 98.2 L130.5 104.0 L132.5 108.7 L133.8 113.8 L132.7 120.5 L133.4 126.0 L138.7 128.5 L144.6 130.7 L148.3 134.2 L152.8 137.2 L158.6 139.4 L161.6 143.5 L161.9 149.3 L164.6 153.4 L170.2 155.8 L174.2 159.1 L176.8 163.4 L181.1 166.6 L184.9 170.1 L184.2 176.5 L182.1 183.8 L183.1 189.1 L185.3 193.6 L186.2 199.0 L188.5 203.5 L194.0 205.9 L205.5 198.4 L202.0 194.7 L199.2 190.6 L197.2 185.9 L195.5 181.1 L193.0 176.8 L188.9 173.4 L183.6 170.9 L178.0 168.6 L173.3 165.7 L170.4 161.6 L168.9 156.6 L167.9 151.3 L166.4 146.3 L163.8 142.0 L160.7 138.1 L158.1 133.8 L156.5 128.9 L156.0 123.2 L155.6 117.5 L154.1 112.6 L150.8 108.7 L146.0 105.9 L140.6 103.4 L136.0 100.5 L132.7 96.6 L130.3 92.2 L128.0 87.8 L124.8 83.9 L120.7 80.6 L116.6 77.3 L113.5 73.4 L112.0 68.3 L112.0 62.4 L112.2 56.3 L111.4 50.8 L109.1 46.4 L105.4 42.8 L101.5 39.4 L98.2 35.6 L95.8 31.2 L93.7 26.6 L90.8 22.5 L86.7 19.2 L81.4 16.7 L76.0 14.2 L71.8 11.0 L69.4 6.6 L68.5 1.2 L68.0 -4.4 L66.8 -9.6 L64.4 -14.0 L61.4 -18.0 L58.6 -22.2 L56.9 -27.0 L56.0 -32.4 L55.1 -37.8 Z",
+  "M70.7 -47.9 L73.2 -43.6 L76.3 -39.6 L77.4 -34.4 L79.7 -29.9 L83.8 -26.6 L85.5 -21.8 L84.0 -14.8 L84.2 -9.0 L87.6 -5.2 L90.7 -1.3 L93.5 2.8 L99.7 4.8 L107.1 6.0 L110.8 9.5 L112.1 14.6 L115.4 18.5 L119.2 22.0 L120.9 26.8 L123.3 31.2 L129.1 33.4 L134.0 36.2 L134.8 41.7 L134.7 47.7 L136.1 52.7 L136.2 58.6 L134.6 65.6 L136.2 70.5 L141.6 73.0 L145.7 76.3 L147.6 81.0 L150.9 84.8 L155.0 88.1 L156.4 93.2 L157.4 98.5 L162.4 101.2 L169.4 102.6 L174.1 105.5 L177.9 109.0 L183.1 111.6 L186.3 115.5 L185.5 122.0 L184.9 128.3 L187.7 132.5 L190.6 136.6 L191.6 141.9 L194.2 146.2 L198.3 149.4 L199.5 154.6 L197.9 161.6 L198.5 167.2 L202.1 170.8 L205.0 174.9 L208.1 178.8 L214.7 180.5 L221.8 181.9 L225.0 185.7 L222.8 187.2 L219.6 183.3 L216.4 179.4 L214.3 174.8 L213.5 169.4 L213.5 163.4 L213.1 157.7 L211.1 153.0 L207.4 149.5 L202.6 146.7 L197.8 143.8 L193.9 140.3 L191.2 136.2 L188.8 131.8 L185.8 127.8 L181.7 124.4 L177.1 121.5 L172.8 118.3 L170.1 114.1 L169.2 108.7 L169.2 102.7 L169.1 96.8 L167.8 91.7 L165.0 87.6 L161.5 83.9 L158.2 80.1 L155.8 75.7 L154.0 70.9 L152.0 66.2 L148.7 62.4 L143.9 59.6 L138.2 57.3 L133.0 54.7 L129.2 51.2 L127.2 46.6 L126.2 41.2 L125.1 36.0 L123.0 31.4 L120.1 27.3 L117.1 23.3 L115.0 18.7 L114.0 13.4 L113.7 7.6 L112.8 2.3 L110.3 -2.1 L106.1 -5.3 L100.8 -7.8 L95.7 -10.5 L91.8 -13.9 L89.0 -18.1 L86.8 -22.6 L84.1 -26.8 L80.5 -30.4 L76.3 -33.6 L72.6 -37.2 L70.4 -41.7 L69.8 -47.3 Z",
+  "M73.8 -49.9 L76.0 -45.4 L78.5 -41.0 L84.0 -38.7 L89.2 -36.1 L90.5 -31.0 L91.5 -25.6 L95.6 -22.3 L100.2 -19.3 L103.2 -15.4 L108.1 -12.6 L115.4 -11.4 L120.0 -8.4 L120.5 -2.7 L121.2 2.8 L123.3 7.3 L123.6 13.1 L123.2 19.3 L126.3 23.3 L131.3 26.0 L133.2 30.8 L133.1 36.7 L135.0 41.5 L137.2 46.1 L137.2 52.0 L138.8 56.9 L145.0 58.9 L151.9 60.4 L155.9 63.7 L159.9 67.0 L165.2 69.6 L168.0 73.7 L167.9 79.7 L170.1 84.3 L175.4 86.8 L179.3 90.3 L181.0 95.1 L184.1 99.0 L187.1 103.1 L186.2 109.6 L183.8 117.1 L184.9 122.4 L188.2 126.2 L190.2 130.8 L193.0 135.0 L198.8 137.2 L203.6 140.0 L204.6 145.3 L205.9 150.5 L210.2 153.6 L214.6 156.7 L217.7 160.7 L223.0 163.2 L230.3 164.5 L234.3 167.8 L234.5 173.6 L235.5 178.9 L239.5 176.3 L235.8 172.8 L230.9 170.0 L225.9 167.3 L221.9 163.9 L219.6 159.4 L219.0 153.9 L218.9 148.0 L218.2 142.5 L216.2 137.8 L213.2 133.8 L210.0 129.9 L207.6 125.5 L206.0 120.6 L204.7 115.5 L202.4 111.0 L198.6 107.5 L193.3 105.0 L187.6 102.7 L182.8 99.9 L179.5 96.0 L177.7 91.3 L176.3 86.2 L174.4 81.5 L171.5 77.4 L168.2 73.6 L165.5 69.4 L164.0 64.4 L163.8 58.6 L163.7 52.7 L162.5 47.5 L159.6 43.4 L155.1 40.4 L150.1 37.7 L145.7 34.5 L142.5 30.7 L140.0 26.3 L137.4 22.0 L133.9 18.4 L129.4 15.3 L124.9 12.3 L121.4 8.6 L119.7 3.7 L119.5 -2.1 L119.6 -8.1 L119.0 -13.7 L116.8 -18.2 L113.5 -22.0 L109.9 -25.7 L107.0 -29.8 L105.0 -34.4 L103.2 -39.2 L100.5 -43.4 L96.4 -46.7 L91.0 -49.2 L85.4 -51.5 L80.9 -54.5 Z",
+  "M103.0 -68.9 L109.1 -66.9 L116.3 -65.6 L119.8 -61.9 L120.4 -56.3 L122.8 -51.9 L126.4 -48.3 L128.1 -43.4 L129.9 -38.7 L134.8 -35.9 L139.2 -32.8 L139.4 -26.9 L138.4 -20.3 L139.5 -15.1 L140.3 -9.6 L139.7 -3.3 L141.9 1.2 L148.1 3.2 L153.2 5.9 L155.4 10.3 L158.6 14.2 L163.0 17.3 L165.2 21.9 L166.5 27.0 L171.4 29.8 L178.6 31.1 L183.1 34.1 L185.7 38.4 L189.4 41.9 L191.9 46.3 L190.5 53.2 L189.3 59.9 L191.9 64.1 L195.3 67.9 L196.6 73.0 L198.9 77.5 L203.0 80.8 L204.7 85.6 L203.6 92.3 L204.8 97.5 L209.5 100.4 L213.8 103.6 L217.6 107.1 L224.0 108.9 L231.0 110.3 L234.0 114.3 L234.6 119.9 L237.3 124.1 L240.8 127.8 L242.2 132.8 L244.4 137.4 L249.5 140.0 L253.5 143.4 L253.3 149.5 L252.4 156.0 L253.7 161.1 L254.3 166.7 L265.3 159.6 L264.1 154.4 L261.4 150.2 L257.1 147.0 L251.5 144.7 L246.1 142.2 L241.9 139.0 L239.1 134.9 L237.2 130.1 L235.2 125.5 L232.3 121.4 L228.8 117.7 L225.4 114.0 L223.1 109.5 L222.3 104.0 L222.5 98.0 L222.3 92.1 L220.7 87.2 L217.4 83.4 L212.9 80.3 L208.5 77.2 L204.9 73.6 L202.3 69.3 L199.9 64.9 L196.7 61.0 L192.4 57.9 L187.3 55.2 L182.7 52.2 L179.6 48.3 L178.4 43.1 L178.2 37.3 L178.0 31.5 L176.6 26.4 L174.0 22.1 L170.7 18.3 L167.8 14.2 L165.8 9.5 L164.5 4.5 L162.8 -0.4 L159.7 -4.3 L154.9 -7.2 L149.3 -9.5 L143.9 -12.0 L139.9 -15.3 L137.5 -19.8 L136.1 -24.8 L134.6 -29.8 L132.2 -34.2 L129.0 -38.1 L125.9 -42.0 L123.8 -46.6 L123.1 -52.1 L123.0 -58.0 L122.5 -63.6 L120.4 -68.2 L116.5 -71.7 L111.5 -74.4 Z",
+  "M125.8 -83.7 L129.6 -80.2 L129.0 -73.8 L128.5 -67.6 L130.2 -62.7 L130.9 -57.2 L130.7 -51.1 L133.8 -47.1 L139.1 -44.6 L141.4 -40.2 L141.5 -34.3 L143.5 -29.6 L146.5 -25.6 L147.9 -20.5 L150.3 -16.1 L157.0 -14.5 L164.4 -13.4 L168.5 -10.1 L171.5 -6.1 L175.9 -2.9 L178.3 1.5 L177.9 7.7 L179.4 12.7 L184.3 15.5 L188.0 19.0 L189.1 24.2 L191.1 28.9 L193.6 33.2 L192.9 39.6 L190.8 47.0 L192.4 51.9 L196.9 54.9 L200.3 58.7 L203.6 62.5 L209.5 64.7 L214.7 67.2 L216.1 72.3 L217.2 77.5 L221.7 80.6 L226.6 83.4 L229.7 87.3 L234.2 90.3 L240.5 92.2 L243.8 96.1 L242.9 102.6 L242.7 108.7 L244.4 113.5 L244.9 119.2 L244.9 125.1 L248.4 128.8 L253.6 131.4 L255.5 136.1 L255.6 142.0 L257.9 146.5 L260.8 150.6 L262.0 155.7 L264.9 159.9 L272.7 154.8 L272.4 149.0 L272.7 142.8 L272.2 137.2 L270.1 132.6 L266.5 129.0 L262.4 125.7 L258.7 122.1 L256.0 117.9 L253.8 113.4 L251.1 109.2 L247.3 105.7 L242.2 103.0 L236.9 100.5 L232.5 97.4 L229.9 93.2 L228.9 87.9 L228.5 82.1 L227.6 76.8 L225.5 72.1 L222.6 68.1 L219.6 64.0 L217.5 59.4 L216.4 54.2 L215.5 48.9 L213.6 44.1 L210.0 40.5 L204.8 37.9 L199.2 35.6 L194.3 32.8 L190.9 29.1 L188.7 24.5 L186.9 19.7 L184.5 15.3 L181.3 11.5 L177.7 7.8 L174.8 3.7 L173.4 -1.3 L173.2 -7.2 L173.3 -13.2 L172.5 -18.6 L169.9 -22.9 L165.8 -26.2 L161.2 -29.2 L157.1 -32.5 L154.1 -36.5 L151.7 -40.9 L148.9 -45.1 L145.2 -48.6 L140.4 -51.4 L135.4 -54.2 L131.6 -57.6 L129.5 -62.3 L129.0 -67.9 L129.0 -73.8 L128.3 -79.3 L126.2 -83.9 Z"
+];
+
+function brush() {
+  let o = "";
+  for (let i = 0; i < BANDS.length; i++) {
+    o += `<path d="${BANDS[i][0]}" fill="#1b1b1b" opacity="${BANDS[i][2]}"/>`;
+  }
+  return o;
+}
+
+function patternMarkup(kit, back) {
+  let o = "";
+  const cuff = "M18 52L36 102M182 52L164 102";
+  if (kit.pat === "orange") {
+    o += BANDS.map(d => `<path d="${d}" fill="#1b1b1b" opacity=".92"/>`).join("");
+    o += `<path d="M50 187h100" stroke="#121212" stroke-width="5" opacity=".6"/>`;
+    o += `<path d="${cuff}" stroke="#121212" stroke-width="12"/>`;
+    o += `<path d="${cuff}" stroke="#f26a1b" stroke-width="2" opacity=".9"/>`;
+  } else {
+    o += `<path d="M54 96l8 30-4 64M146 96l-8 30 4 64" fill="none" stroke="#1c3f7a" stroke-width="1.1" opacity=".45"/>`;
+    o += `<path d="M50 187h100" stroke="#1c3f7a" stroke-width="3" opacity=".7"/>`;
+    o += `<path d="${cuff}" stroke="#1c3f7a" stroke-width="12"/>`;
+    o += `<path d="${cuff}" stroke="#ffffff" stroke-width="1.8" opacity=".9"/>`;
+  }
+  return o;
+}
+
+function jersey(kit, back) {
+  const id = "clip-" + kit.pat + (back ? "-b" : "-f");
+  const body = back
+    ? "M78 30q22 14 44 0l52 22-18 50-18-6v94H54V96l-18 6-18-50z"
+    : "M70 30q30 22 60 0l52 22-18 50-18-6v94H54V96l-18 6-18-50z";
+  const collar = back ? "M78 30q22 14 44 0" : "M70 30q30 22 60 0";
+  const numberFill = kit.pat === "orange" ? "#ffffff" : "#1c3f7a";
+  const numberEdge = kit.pat === "orange" ? "#1b1b1b" : "#ffffff";
+  return `<svg class="jersey" viewBox="0 22 200 176" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="${id}"><path d="${body}"/></clipPath>
+      <linearGradient id="shade-${kit.pat}${back ? "b" : "f"}" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#000" stop-opacity=".22"/>
+        <stop offset=".19" stop-color="#000" stop-opacity=".02"/>
+        <stop offset=".75" stop-color="#000" stop-opacity="0"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".20"/>
+      </linearGradient>
+      <linearGradient id="light-${kit.pat}${back ? "b" : "f"}" x1="0" y1="0" x2=".4" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".14"/>
+        <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="${body}" fill="${kit.s}"/>
+    <g clip-path="url(#${id})">
+      ${patternMarkup(kit, back)}
+      <rect x="0" y="0" width="200" height="200" fill="url(#shade-${kit.pat}${back ? "b" : "f"})"/>
+      <rect x="0" y="0" width="200" height="200" fill="url(#light-${kit.pat}${back ? "b" : "f"})"/>
+      <g fill="none" stroke="#000" stroke-linecap="round" opacity=".10">
+        <path d="M60 116q30 16 80 5" stroke-width="1.1"/>
+        <path d="M57 144q24 12 38 8" stroke-width=".8"/>
+        <path d="M143 170q-18 13-35 10" stroke-width=".8"/>
+      </g>
+    </g>
+    ${back ? `
+      <path d="${collar}" fill="none" stroke="${kit.collar}" stroke-width="6"/>
+      <path d="${collar}" fill="none" stroke="${kit.collarInner}" stroke-width="1.1" opacity=".9"/>
+      <image href="${CREST}" x="94" y="38" width="12" height="12"/>
+      <text x="100" y="152" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="57" font-weight="900" letter-spacing="-2" fill="${numberFill}" stroke="${numberEdge}" stroke-width="1.4" paint-order="stroke">10</text>
+    ` : `
+      <path d="${collar}" fill="none" stroke="${kit.collar}" stroke-width="7"/>
+      <path d="${collar}" fill="none" stroke="${kit.collarInner}" stroke-width="1.1" opacity=".95"/>
+      <image href="${CREST}" x="111" y="62" width="27" height="27"/>
+    `}
+    <path d="M55 189q45 4 90 0" fill="none" stroke="${kit.t}" stroke-width="1.1" opacity=".5"/>
+  </svg>`;
+}
+
+function shorts(kit) {
+  const accent = kit.pat === "orange" ? "#f26a1b" : "#ffffff";
+  return `<svg class="shorts" viewBox="0 0 200 170" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="short-shade-${kit.pat}" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#000" stop-opacity=".24"/>
+        <stop offset=".2" stop-color="#000" stop-opacity=".02"/>
+        <stop offset=".78" stop-color="#000" stop-opacity="0"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".19"/>
+      </linearGradient>
+    </defs>
+    <path d="M43 24h114l8 39-15 68h-44l-6-49-6 49H46L31 63z" fill="${kit.sh}"/>
+    <path d="M43 24h114l1 10H42z" fill="#000" opacity=".16"/>
+    <path d="M44 36h112" stroke="${accent}" stroke-width="2.4"/>
+    <path d="M45 41h110" stroke="${accent}" stroke-width="1" opacity=".6"/>
+    <path d="M34 66L47 126M166 66L153 126" stroke="${accent}" stroke-width="3.6"/>
+    <path d="M84 52q16 7 32 0" fill="none" stroke="${accent}" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="100" cy="63" r="2.2" fill="${accent}" opacity=".95"/>
+    <path d="M47 126h38M115 126h38" stroke="${accent}" stroke-width="2.2" opacity=".9"/>
+    <image href="${CREST}" x="53" y="89" width="17" height="17"/>
+    <text x="146" y="121" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="900" fill="${accent}" opacity=".95">10</text>
+  </svg>`;
+}
+
+function sock(kit, mirror) {
+  return `<svg class="socks${mirror ? " two" : ""}" viewBox="0 0 100 220" xmlns="http://www.w3.org/2000/svg" style="${mirror ? "transform:scaleX(-1)" : ""}">
+    <path d="M28 10h44v112l18 30q10 28-19 35-30 7-36-22l-7-35z" fill="${kit.so}"/>
+    <path d="M28 10h44v27H28z" fill="${kit.sockBand}"/>
+    <path d="M28 39h44" stroke="${kit.pat === "orange" ? "#1b1b1b" : "#1c3f7a"}" stroke-width="2.3"/>
+    <path d="M28 46h44" stroke="${kit.pat === "orange" ? "#1b1b1b" : "#1c3f7a"}" stroke-width=".9" opacity=".7"/>
+    <path d="M31 95h38" stroke="${kit.sockBand}" stroke-width="8"/>
+    <path d="M31 95h38" stroke="${kit.pat === "orange" ? "#1b1b1b" : "#1c3f7a"}" stroke-width="1.2"/>
+    <path d="M35 122q22 10 31 32" fill="none" stroke="#000" stroke-width="1" opacity=".15"/>
+    <path d="M30 18h9v92h-9z" fill="#fff" opacity=".08"/>
+  </svg>`;
+}
+
+function swatch(label, hex, name) {
+  return `<div class="swatch-card"><i class="chip" style="background:${hex}"></i><div><span>${label}</span><b>${name} · ${hex}</b></div></div>`;
+}
+
+function panel(kit, n, id, cls) {
+  const white = kit.pat === "white";
+  const label = white ? "SEGUNDA EQUIPACIÓN" : "PRIMERA EQUIPACIÓN";
+  const name = white ? "BLANC <em>DE GRÀCIA</em>" : "TARONJA <em>DE GRÀCIA</em>";
+  const tagline = white ? "SEGUNDA · BLANC" : "PRIMERA · TARONJA";
+  return `
+    <div class="watermark">${n}</div>
+    <div class="kicker">${label}</div>
+    <div class="badge"><i class="dot"></i> <b>${white ? "02 / BLANC" : "01 / TARONJA"}</b> · 2026/27</div>
+    <div class="name">${name}</div>
+    <div class="tagline">${tagline}</div>
+    <div class="jersey-wrap">${jersey(kit, false)}</div>
+    <div class="jersey-wrap back">${jersey(kit, true)}</div>
+    <div class="shadow-floor"></div>
+    <div class="divider"></div>
+    <div class="kit-bottom">
+      ${shorts(kit)}
+      ${sock(kit, false)}
+      ${sock(kit, true)}
+      <div class="kit-caption">
+        <div class="capt">PANTALÓN Y MEDIAS<b>${white ? "NEGRO + AZUL" : "NEGRO + TARONJA"}</b></div>
+        <div class="swatches">
+          ${white ? swatch("BASE", "#ffffff", "Blanc") : swatch("BASE", "#f26a1b", "Taronja")}
+          ${white ? swatch("VIVOS", "#1c3f7a", "Blau marí") : swatch("GRAFISMO", "#1b1b1b", "Negre")}
+          ${white ? swatch("PANTALÓN", "#121212", "Negre") : swatch("PANTALÓN", "#121212", "Negre")}
+        </div>
+      </div>
+    </div>
+    <div class="notes-title">DETALLES DE DISEÑO</div>
+    <ul class="notes">
+      ${white
+        ? `<li>Cuerpo blanco con cuello y puños azul marino.</li><li>Costuras y bajos en azul marino.</li><li>Pantalón negro y medias azules con banda blanca.</li>`
+        : `<li>Cuerpo taronja amb pinzellades negres.</li><li>Cuello y puños negros con filo taronja.</li><li>Pantalón negro y medias negras con banda taronja.</li>`}
+    </ul>
+    <div class="rule"></div>
+    <div class="panel-foot"><span>GRÀCIA FS</span><span>DISEÑO ${white ? "02" : "01"} / 02</span></div>
+  `;
+}
+
+const home = { s: "#f26a1b", t: "#121212", d: "#1b1b1b", collar: "#121212", collarInner: "#f26a1b", sh: "#121212", so: "#121212", sockBand: "#f26a1b", pat: "orange" };
+const away = { s: "#ffffff", t: "#1c3f7a", d: "#1c3f7a", collar: "#1c3f7a", collarInner: "#ffffff", sh: "#121212", so: "#1d4ed8", sockBand: "#ffffff", pat: "white" };
+document.getElementById("home").innerHTML = panel(home, "01", "home", "home");
+document.getElementById("away").innerHTML = panel(away, "02", "away", "away");
+</script>
+</body>
+</html>

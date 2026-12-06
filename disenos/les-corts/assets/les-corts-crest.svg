@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <path d="M120 8l88 25v100c0 54-40 85-88 101-48-16-88-47-88-101V33z" fill="#f2d21f"/>
+  <path d="M120 17l79 22v93c0 49-36 77-79 92-43-15-79-43-79-92V39z" fill="#0b5d2e"/>
+  <path d="M120 25l71 20v87c0 44-32 69-71 83-39-14-71-39-71-83V45z" fill="none" stroke="#f2d21f" stroke-width="2" opacity=".9"/>
+
+  <g fill="#ffffff" font-family="Avenir Next Condensed, Helvetica Neue, Arial, sans-serif" font-weight="800">
+    <text x="120" y="70" text-anchor="middle" font-size="14" letter-spacing="2.6">LES CORTS</text>
+  </g>
+  <path d="M82 80h76" stroke="#f2d21f" stroke-width="2"/>
+
+  <g fill="#ffffff" font-family="Avenir Next Condensed, Helvetica Neue, Arial, sans-serif" font-weight="800">
+    <text x="120" y="152" text-anchor="middle" font-size="72" letter-spacing="-2">LC</text>
+  </g>
+  <g fill="#f2d21f">
+    <rect x="88" y="168" width="64" height="4" rx="2"/>
+    <rect x="98" y="178" width="44" height="3" rx="1.5"/>
+  </g>
+</svg>

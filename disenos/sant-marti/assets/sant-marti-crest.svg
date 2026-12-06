@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <defs>
+    <path id="topArc" d="M24 120a96 96 0 0 1 192 0"/>
+    <path id="botArc" d="M34 120a86 86 0 0 0 172 0"/>
+    <clipPath id="inner"><circle cx="120" cy="120" r="94"/></clipPath>
+  </defs>
+
+  <circle cx="120" cy="120" r="116" fill="#111214"/>
+  <circle cx="120" cy="120" r="108" fill="none" stroke="#f6c500" stroke-width="2"/>
+  <circle cx="120" cy="120" r="99" fill="none" stroke="#f6c500" stroke-width="1" opacity=".55"/>
+  <circle cx="120" cy="120" r="94" fill="#f6c500"/>
+
+  <g fill="#f6c500" font-family="Avenir Next Condensed, Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="13.5" letter-spacing="2.2">
+    <text><textPath href="#topArc" startOffset="50%" text-anchor="middle">ACCIÓ SANT MARTÍ</textPath></text>
+  </g>
+
+  <g fill="#111214" font-family="Avenir Next Condensed, Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="9.5" letter-spacing="1.8">
+    <text><textPath href="#botArc" startOffset="50%" text-anchor="middle">FUTBOL SALA · BARCELONA</textPath></text>
+  </g>
+
+  <g fill="#111214" font-family="Avenir Next Condensed, Helvetica Neue, Arial, sans-serif" font-weight="800">
+    <text x="120" y="138" text-anchor="middle" font-size="66" letter-spacing="-3">ASM</text>
+  </g>
+  <path d="M74 148h92" stroke="#111214" stroke-width="2" opacity=".9"/>
+  <path d="M92 158h56" stroke="#111214" stroke-width="1" opacity=".55"/>
+</svg>

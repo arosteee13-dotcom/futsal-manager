@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <defs>
+    <clipPath id="sh"><path d="M120 18l78 22v92c0 48-35 76-78 91-43-15-78-43-78-91V40z"/></clipPath>
+  </defs>
+  <path d="M120 8l88 25v100c0 54-40 85-88 101-48-16-88-47-88-101V33z" fill="#ffffff"/>
+  <path d="M120 18l78 22v92c0 48-35 76-78 91-43-15-78-43-78-91V40z" fill="#f26a1b"/>
+  <g clip-path="url(#sh)">
+    <path d="M-20 150L150 -20" stroke="#12203f" stroke-width="34"/>
+    <path d="M20 210L190 40" stroke="#12203f" stroke-width="18"/>
+    <path d="M-30 90L110 -50" stroke="#12203f" stroke-width="12"/>
+  </g>
+  <path d="M120 18l78 22v92c0 48-35 76-78 91-43-15-78-43-78-91V40z" fill="none" stroke="#12203f" stroke-width="4"/>
+  <g fill="#ffffff" font-family="Avenir Next Condensed, Helvetica Neue, Arial, sans-serif" font-weight="800">
+    <text x="120" y="148" text-anchor="middle" font-size="58" letter-spacing="-2">GFS</text>
+  </g>
+  <path d="M84 160h72" stroke="#ffffff" stroke-width="3"/>
+  <g fill="#ffffff" font-family="Avenir Next Condensed, Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="9" letter-spacing="2.4">
+    <text x="120" y="178" text-anchor="middle">GRÀCIA</text>
+  </g>
+</svg>

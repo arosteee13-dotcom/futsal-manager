@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <defs>
+    <path id="topArc" d="M56 146a64 64 0 0 1 128 0"/>
+    <path id="botArc" d="M48 146a72 72 0 0 0 144 0"/>
+    <clipPath id="disc"><circle cx="120" cy="146" r="86"/></clipPath>
+  </defs>
+
+  <circle cx="120" cy="146" r="95" fill="#0b2e1c"/>
+  <circle cx="120" cy="146" r="92" fill="#ffffff"/>
+  <circle cx="120" cy="146" r="88" fill="none" stroke="#e6b13a" stroke-width="2"/>
+  <circle cx="120" cy="146" r="86" fill="#0b6b3d"/>
+
+  <g clip-path="url(#disc)">
+    <path d="M120 60l86 86-86 86-86-86z" fill="none" stroke="#ffffff" stroke-width="1" opacity=".18"/>
+  </g>
+
+  <g fill="#ffffff" font-family="Avenir Next Condensed, Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="12.5" letter-spacing="2.2">
+    <text><textPath href="#topArc" startOffset="50%" text-anchor="middle">CERDANYOLA</textPath></text>
+  </g>
+  <g fill="#ffffff" font-family="Avenir Next Condensed, Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="8.5" letter-spacing="1.6">
+    <text><textPath href="#botArc" startOffset="50%" text-anchor="middle">VALLÈS OCCIDENTAL</textPath></text>
+  </g>
+
+  <g fill="#ffffff" font-family="Avenir Next Condensed, Helvetica Neue, Arial, sans-serif" font-weight="800">
+    <text x="120" y="170" text-anchor="middle" font-size="58" letter-spacing="-3">CFC</text>
+  </g>
+  <path d="M82 180h76" stroke="#e6b13a" stroke-width="2"/>
+
+  <g stroke="#0b2e1c" stroke-width="4" stroke-linejoin="round">
+    <path d="M84 54L94 22L108 46L120 14L132 46L146 22L156 54Z" fill="#e6b13a"/>
+    <rect x="82" y="52" width="76" height="16" rx="4" fill="#e6b13a"/>
+    <circle cx="94" cy="20" r="6.5" fill="#e6b13a"/>
+    <circle cx="120" cy="12" r="6.5" fill="#e6b13a"/>
+    <circle cx="146" cy="20" r="6.5" fill="#e6b13a"/>
+  </g>
+</svg>
