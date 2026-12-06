@@ -1956,11 +1956,11 @@ for nombre_div, lista in leer_divisiones():
             if nombre == 'Acció Sant Martí Assoc CC': fila['presupuesto'] = 0.018
             if nombre == 'Acció Sant Martí Assoc CC':
                 # cantera personalizada: salen primero, en este orden (después, aleatorios)
-                fila['canteranos'] = [dict(nombre=n, posiciones=[p], pos={'POR': 'GK', 'DFC': 'DF', 'LD': 'DF', 'DC': 'FW'}.get(p, 'MF'), nac=na, nacido=an, pie=pie, gr=gr, potencial=62,
+                fila['canteranos'] = [dict(nombre=n, posiciones=[p], pos={'POR': 'GK', 'CIE': 'DF', 'PIV': 'FW'}.get(p, 'MF'), nac=na, nacido=an, pie=pie, gr=gr, potencial=62,
                     atributos=({k: gr for k in ('REF', 'COL', 'MAN', 'SAL', 'SAQ', 'PIE')} if p == 'POR' else {k: gr for k in ('RIT', 'TIR', 'PAS', 'REG', 'DEF', 'FÍS')}))
-                    for n, p, an, na, pie, gr in [('Álvaro', 'MC', 2012, 'ES', 'D', 38), ('Axel Martín', 'EI', 2012, 'ES', 'I', 38), ('Denis de Arostegui', 'MC', 2011, 'ES', 'D', 42),
-                    ('Enzo Labajos', 'DFC', 2011, 'ES', 'D', 42), ('Lautaro Lovage', 'DC', 2011, 'AR', 'D', 42), ('Leo Rodríguez', 'MCD', 2011, 'ES', 'D', 42),
-                    ('Martí Guasch', 'ED', 2011, 'ES', 'D', 42), ('Nil Franco', 'LD', 2011, 'ES', 'D', 42), ('Pablo Rodríguez', 'POR', 2012, 'ES', 'D', 38)]]
+                    for n, p, an, na, pie, gr in [('Álvaro', 'ALA', 2012, 'ES', 'D', 38), ('Axel Martín', 'ALA', 2012, 'ES', 'I', 38), ('Denis de Arostegui', 'ALA', 2011, 'ES', 'D', 42),
+                    ('Enzo Labajos', 'CIE', 2011, 'ES', 'D', 42), ('Lautaro Lovage', 'PIV', 2011, 'AR', 'D', 42), ('Leo Rodríguez', 'ALA', 2011, 'ES', 'D', 42),
+                    ('Martí Guasch', 'ALA', 2011, 'ES', 'D', 42), ('Nil Franco', 'CIE', 2011, 'ES', 'D', 42), ('Pablo Rodríguez', 'POR', 2012, 'ES', 'D', 38)]]
         filas.append(fila)
     idx = len(bajas)
     for f in filas:
