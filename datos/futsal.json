@@ -11373,8 +11373,30 @@
        "nombre": "Alzira FS",
        "nombre_corto": "Alzira FS",
        "corto": "AF",
-       "c1": "#00529f",
+       "c1": "#0b4fa8",
        "c2": "#ffffff",
+       "equipaciones": {
+        "primera": {
+         "s": "#0b4fa8",
+         "t": "#b6ff2e",
+         "d": "#ffffff",
+         "sh": "#0b4fa8",
+         "so": "#0b4fa8",
+         "pat": "alzira1"
+        },
+        "segunda": {
+         "s": "#f7f7f5",
+         "t": "#101820",
+         "d": "#b6ff2e",
+         "sh": "#f7f7f5",
+         "so": "#f7f7f5",
+         "pat": "alzira2"
+        },
+        "portero": [
+         "#d7ff2b",
+         "#101820"
+        ]
+       },
        "valoracion": 69,
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/108903.png?size=120x&lossy=1",
@@ -11422,8 +11444,30 @@
        "nombre": "Burela FS",
        "nombre_corto": "Burela FS",
        "corto": "BF",
-       "c1": "#ff6600",
-       "c2": "#0033a0",
+       "c1": "#f26a21",
+       "c2": "#101820",
+       "equipaciones": {
+        "primera": {
+         "s": "#f26a21",
+         "t": "#101820",
+         "d": "#ffffff",
+         "sh": "#f26a21",
+         "so": "#f26a21",
+         "pat": "burela1"
+        },
+        "segunda": {
+         "s": "#101820",
+         "t": "#f26a21",
+         "d": "#ffffff",
+         "sh": "#101820",
+         "so": "#101820",
+         "pat": "burela2"
+        },
+        "portero": [
+         "#d7ff2b",
+         "#101820"
+        ]
+       },
        "valoracion": 66,
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/3094.png?size=120x&lossy=1",
@@ -11446,8 +11490,30 @@
        "nombre": "CD Avanza Jaén",
        "nombre_corto": "CD Avanza Jaén",
        "corto": "CAJ",
-       "c1": "#ffcd00",
-       "c2": "#0033a0",
+       "c1": "#0a58c8",
+       "c2": "#ffffff",
+       "equipaciones": {
+        "primera": {
+         "s": "#0a58c8",
+         "t": "#ffffff",
+         "d": "#0b2a5b",
+         "sh": "#0a58c8",
+         "so": "#0a58c8",
+         "pat": "avanza1"
+        },
+        "segunda": {
+         "s": "#f7f8f7",
+         "t": "#0a58c8",
+         "d": "#0b2a5b",
+         "sh": "#0a58c8",
+         "so": "#f7f8f7",
+         "pat": "avanza2"
+        },
+        "portero": [
+         "#d7ff2b",
+         "#101820"
+        ]
+       },
        "valoracion": 70,
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/153125.png?size=120x&lossy=1",
@@ -11468,8 +11534,30 @@
        "nombre": "CD Leganés FS",
        "nombre_corto": "CD Leganés FS",
        "corto": "CLF",
-       "c1": "#004b87",
-       "c2": "#ffffff",
+       "c1": "#d50032",
+       "c2": "#007a33",
+       "equipaciones": {
+        "primera": {
+         "s": "#ffffff",
+         "t": "#d50032",
+         "d": "#0a1f44",
+         "sh": "#d50032",
+         "so": "#ffffff",
+         "pat": "leganes1"
+        },
+        "segunda": {
+         "s": "#007a33",
+         "t": "#ffffff",
+         "d": "#d50032",
+         "sh": "#007a33",
+         "so": "#ffffff",
+         "pat": "leganes2"
+        },
+        "portero": [
+         "#d7ff2b",
+         "#101820"
+        ]
+       },
        "valoracion": 64,
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/5196.png?size=120x&lossy=1",
@@ -11490,8 +11578,30 @@
        "nombre": "Ciudad de Móstoles FS",
        "nombre_corto": "Ciudad de Móstoles FS",
        "corto": "CDM",
-       "c1": "#00843d",
+       "c1": "#0057b8",
        "c2": "#ffffff",
+       "equipaciones": {
+        "primera": {
+         "s": "#0057b8",
+         "t": "#ffffff",
+         "d": "#101820",
+         "sh": "#0057b8",
+         "so": "#0057b8",
+         "pat": "mostoles1"
+        },
+        "segunda": {
+         "s": "#f7f7f7",
+         "t": "#101820",
+         "d": "#101820",
+         "sh": "#101820",
+         "so": "#f7f7f7",
+         "pat": "mostoles2"
+        },
+        "portero": [
+         "#d7ff2b",
+         "#101820"
+        ]
+       },
        "valoracion": 72,
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8038.png?size=120x&lossy=1",
@@ -11537,8 +11647,30 @@
        "nombre": "Entrerríos Zaragoza",
        "nombre_corto": "Entrerríos Zaragoza",
        "corto": "EZ",
-       "c1": "#0033a0",
-       "c2": "#ffffff",
+       "c1": "#0a1f44",
+       "c2": "#f2c230",
+       "equipaciones": {
+        "primera": {
+         "s": "#0a1f44",
+         "t": "#f2c230",
+         "d": "#e87722",
+         "sh": "#0a1f44",
+         "so": "#0a1f44",
+         "pat": "entrerrios1"
+        },
+        "segunda": {
+         "s": "#f4f1e8",
+         "t": "#0a1f44",
+         "d": "#f2c230",
+         "sh": "#0a1f44",
+         "so": "#f4f1e8",
+         "pat": "entrerrios2"
+        },
+        "portero": [
+         "#d7ff2b",
+         "#101820"
+        ]
+       },
        "valoracion": 69,
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8008.png?size=120x&lossy=1",
@@ -11559,8 +11691,30 @@
        "nombre": "Gasifred Atlético",
        "nombre_corto": "Gasifred Atlético",
        "corto": "GA",
-       "c1": "#0055a5",
+       "c1": "#0a5bc4",
        "c2": "#ffffff",
+       "equipaciones": {
+        "primera": {
+         "s": "#0a5bc4",
+         "t": "#ffffff",
+         "d": "#ffffff",
+         "sh": "#0a5bc4",
+         "so": "#ffffff",
+         "pat": "gasifred1"
+        },
+        "segunda": {
+         "s": "#c8102e",
+         "t": "#ffffff",
+         "d": "#ffffff",
+         "sh": "#c8102e",
+         "so": "#ffffff",
+         "pat": "gasifred2"
+        },
+        "portero": [
+         "#d7ff2b",
+         "#101820"
+        ]
+       },
        "valoracion": 67,
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/4160.png?size=120x&lossy=1",
@@ -11583,6 +11737,28 @@
        "corto": "MF",
        "c1": "#d50032",
        "c2": "#ffffff",
+       "equipaciones": {
+        "primera": {
+         "s": "#d50032",
+         "t": "#0a1f44",
+         "d": "#f2c230",
+         "sh": "#0a1f44",
+         "so": "#ffffff",
+         "pat": "mataro1"
+        },
+        "segunda": {
+         "s": "#101820",
+         "t": "#d50032",
+         "d": "#f2c230",
+         "sh": "#101820",
+         "so": "#101820",
+         "pat": "mataro2"
+        },
+        "portero": [
+         "#d7ff2b",
+         "#101820"
+        ]
+       },
        "valoracion": 64,
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69596.png?size=120x&lossy=1",
@@ -11605,6 +11781,28 @@
        "corto": "MF",
        "c1": "#00529f",
        "c2": "#ffcd00",
+       "equipaciones": {
+        "primera": {
+         "s": "#0d3f9f",
+         "t": "#f2b21b",
+         "d": "#ffffff",
+         "sh": "#0d3f9f",
+         "so": "#0d3f9f",
+         "pat": "melistar1"
+        },
+        "segunda": {
+         "s": "#f4f5f1",
+         "t": "#163d9e",
+         "d": "#d8a323",
+         "sh": "#163d9e",
+         "so": "#f4f5f1",
+         "pat": "melistar2"
+        },
+        "portero": [
+         "#d7ff2b",
+         "#1a1a1a"
+        ]
+       },
        "valoracion": 72,
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8369.png?size=120x&lossy=1",
@@ -11627,6 +11825,28 @@
        "corto": "S5M",
        "c1": "#d50032",
        "c2": "#101820",
+       "equipaciones": {
+        "primera": {
+         "s": "#f7f7f4",
+         "t": "#d50032",
+         "d": "#101820",
+         "sh": "#f7f7f4",
+         "so": "#f7f7f4",
+         "pat": "sala51"
+        },
+        "segunda": {
+         "s": "#d50032",
+         "t": "#f7f7f4",
+         "d": "#101820",
+         "sh": "#d50032",
+         "so": "#d50032",
+         "pat": "sala52"
+        },
+        "portero": [
+         "#d7ff2b",
+         "#101820"
+        ]
+       },
        "valoracion": 72,
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/107592.png?size=120x&lossy=1",
@@ -11649,6 +11869,28 @@
        "corto": "UÁC",
        "c1": "#ffffff",
        "c2": "#101820",
+       "equipaciones": {
+        "primera": {
+         "s": "#ffffff",
+         "t": "#101820",
+         "d": "#d81e2c",
+         "sh": "#ffffff",
+         "so": "#ffffff",
+         "pat": "ceuti1"
+        },
+        "segunda": {
+         "s": "#101820",
+         "t": "#ffffff",
+         "d": "#d81e2c",
+         "sh": "#101820",
+         "so": "#101820",
+         "pat": "ceuti2"
+        },
+        "portero": [
+         "#d7ff2b",
+         "#101820"
+        ]
+       },
        "valoracion": 69,
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/11126.png?size=120x&lossy=1",
@@ -11669,8 +11911,30 @@
        "nombre": "Xerez Toyota Nimauto",
        "nombre_corto": "Xerez Toyota Nimauto",
        "corto": "XTN",
-       "c1": "#004c97",
+       "c1": "#1e5bc6",
        "c2": "#ffffff",
+       "equipaciones": {
+        "primera": {
+         "s": "#1e5bc6",
+         "t": "#0a1b3f",
+         "d": "#ffffff",
+         "sh": "#ffffff",
+         "so": "#ffffff",
+         "pat": "xerez1"
+        },
+        "segunda": {
+         "s": "#f7f8f7",
+         "t": "#1e5bc6",
+         "d": "#0a1b3f",
+         "sh": "#ffffff",
+         "so": "#ffffff",
+         "pat": "xerez2"
+        },
+        "portero": [
+         "#d7ff2b",
+         "#101820"
+        ]
+       },
        "valoracion": 68,
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/41261.png?size=120x&lossy=1",
@@ -11691,8 +11955,30 @@
        "nombre": "Zambu Pinatar",
        "nombre_corto": "Zambu Pinatar",
        "corto": "ZP",
-       "c1": "#004b87",
-       "c2": "#ffcd00",
+       "c1": "#1b4fa8",
+       "c2": "#6e1e2e",
+       "equipaciones": {
+        "primera": {
+         "s": "#f7f7f5",
+         "t": "#1b4fa8",
+         "d": "#39c6c0",
+         "sh": "#ffffff",
+         "so": "#ffffff",
+         "pat": "zambu1"
+        },
+        "segunda": {
+         "s": "#6e1e2e",
+         "t": "#f7f7f5",
+         "d": "#39c6c0",
+         "sh": "#6e1e2e",
+         "so": "#6e1e2e",
+         "pat": "zambu2"
+        },
+        "portero": [
+         "#d7ff2b",
+         "#101820"
+        ]
+       },
        "valoracion": 65,
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8222.png?size=120x&lossy=1",
@@ -11713,8 +11999,30 @@
        "nombre": "C.F.S Ribera Navarra",
        "nombre_corto": "C.F.S Ribera Navarra",
        "corto": "CRN",
-       "c1": "#ff6600",
+       "c1": "#f26a21",
        "c2": "#101820",
+       "equipaciones": {
+        "primera": {
+         "s": "#f26a21",
+         "t": "#ffffff",
+         "d": "#101820",
+         "sh": "#101820",
+         "so": "#101820",
+         "pat": "ribera1"
+        },
+        "segunda": {
+         "s": "#f5d21f",
+         "t": "#101820",
+         "d": "#ffffff",
+         "sh": "#f5d21f",
+         "so": "#f5d21f",
+         "pat": "ribera2"
+        },
+        "portero": [
+         "#d7ff2b",
+         "#101820"
+        ]
+       },
        "valoracion": 66,
        "puntos": 0,
        "logo": "https://cdn-clientes.besoccerapps.com/lnfs/shields_futsal/png/17.png?size=120",
@@ -13504,8 +13812,30 @@
        "nombre": "Arrels AE FS",
        "nombre_corto": "Arrels AE FS",
        "corto": "AAF",
-       "c1": "#004c97",
-       "c2": "#ffffff",
+       "c1": "#ffd200",
+       "c2": "#004c97",
+       "equipaciones": {
+        "primera": {
+         "s": "#ffd200",
+         "t": "#004c97",
+         "d": "#00843d",
+         "sh": "#004c97",
+         "so": "#004c97",
+         "pat": "arrels1"
+        },
+        "segunda": {
+         "s": "#004c97",
+         "t": "#ffd200",
+         "d": "#00843d",
+         "sh": "#004c97",
+         "so": "#004c97",
+         "pat": "arrels2"
+        },
+        "portero": [
+         "#d7ff2b",
+         "#101820"
+        ]
+       },
        "valoracion": 36,
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69606.png?size=120x&lossy=1",
@@ -13539,8 +13869,30 @@
        "nombre": "CEFS Prosperitat",
        "nombre_corto": "CEFS Prosperitat",
        "corto": "CP",
-       "c1": "#ffcd00",
+       "c1": "#ffd200",
        "c2": "#101820",
+       "equipaciones": {
+        "primera": {
+         "s": "#ffd200",
+         "t": "#101820",
+         "d": "#d50032",
+         "sh": "#101820",
+         "so": "#101820",
+         "pat": "prosperitat1"
+        },
+        "segunda": {
+         "s": "#0057b8",
+         "t": "#101820",
+         "d": "#ffd200",
+         "sh": "#101820",
+         "so": "#101820",
+         "pat": "prosperitat2"
+        },
+        "portero": [
+         "#d7ff2b",
+         "#101820"
+        ]
+       },
        "valoracion": 38,
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/106329.png?size=120x&lossy=1",
@@ -13574,8 +13926,30 @@
        "nombre": "CFS La Unión Futsal",
        "nombre_corto": "CFS La Unión Futsal",
        "corto": "CLU",
-       "c1": "#d50032",
+       "c1": "#5cb3e8",
        "c2": "#101820",
+       "equipaciones": {
+        "primera": {
+         "s": "#5cb3e8",
+         "t": "#101820",
+         "d": "#ffffff",
+         "sh": "#101820",
+         "so": "#101820",
+         "pat": "launion1"
+        },
+        "segunda": {
+         "s": "#ffd200",
+         "t": "#101820",
+         "d": "#5cb3e8",
+         "sh": "#101820",
+         "so": "#101820",
+         "pat": "launion2"
+        },
+        "portero": [
+         "#d7ff2b",
+         "#101820"
+        ]
+       },
        "valoracion": 36,
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/8246.png?size=120x&lossy=1",
@@ -13680,8 +14054,30 @@
        "nombre": "Montsant FS",
        "nombre_corto": "Montsant FS",
        "corto": "MF",
-       "c1": "#00843d",
-       "c2": "#ffffff",
+       "c1": "#0057b8",
+       "c2": "#d50032",
+       "equipaciones": {
+        "primera": {
+         "s": "#0057b8",
+         "t": "#ffffff",
+         "d": "#d50032",
+         "sh": "#0057b8",
+         "so": "#ffffff",
+         "pat": "montsant1"
+        },
+        "segunda": {
+         "s": "#d50032",
+         "t": "#ffffff",
+         "d": "#f2c230",
+         "sh": "#d50032",
+         "so": "#ffffff",
+         "pat": "montsant2"
+        },
+        "portero": [
+         "#d7ff2b",
+         "#101820"
+        ]
+       },
        "valoracion": 39,
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/69597.png?size=120x&lossy=1",
@@ -14418,8 +14814,30 @@
        "nombre": "Frederic Mistral",
        "nombre_corto": "Frederic Mistral",
        "corto": "FM",
-       "c1": "#004c97",
+       "c1": "#d50032",
        "c2": "#ffffff",
+       "equipaciones": {
+        "primera": {
+         "s": "#ffffff",
+         "t": "#d50032",
+         "d": "#101820",
+         "sh": "#101820",
+         "so": "#ffffff",
+         "pat": "frederic1"
+        },
+        "segunda": {
+         "s": "#d50032",
+         "t": "#101820",
+         "d": "#ffffff",
+         "sh": "#101820",
+         "so": "#101820",
+         "pat": "frederic2"
+        },
+        "portero": [
+         "#d7ff2b",
+         "#101820"
+        ]
+       },
        "valoracion": 43,
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/21999.png?size=120x&lossy=1",

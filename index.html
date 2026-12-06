@@ -7740,8 +7740,34 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     return '<g clip-path="url(#'+id+')">'+h+'</g>';
   }
   function mfShirt(k){
-    var h=mfShirt0(k);if(!k.d)return h;
+    var h=mfShirt0(k);if(!k.d||k.pat==='melistar1'||k.pat==='melistar2'||k.pat==='sala51'||k.pat==='sala52'||k.pat==='mostoles1'||k.pat==='mostoles2'||k.pat==='avanza1'||k.pat==='avanza2'||k.pat==='alzira1'||k.pat==='alzira2'||k.pat==='entrerrios1'||k.pat==='entrerrios2'||k.pat==='ceuti1'||k.pat==='ceuti2'||k.pat==='xerez1'||k.pat==='xerez2'||k.pat==='ribera1'||k.pat==='ribera2'||k.pat==='gasifred1'||k.pat==='gasifred2'||k.pat==='zambu1'||k.pat==='zambu2'||k.pat==='burela1'||k.pat==='burela2'||k.pat==='mataro1'||k.pat==='mataro2'||k.pat==='leganes1'||k.pat==='leganes2'||k.pat==='montsant1'||k.pat==='montsant2'||k.pat==='prosperitat1'||k.pat==='prosperitat2'||k.pat==='arrels1'||k.pat==='arrels2'||k.pat==='launion1'||k.pat==='launion2'||k.pat==='frederic1'||k.pat==='frederic2')return h;
     return h.replace(/<\/svg>$/,'<g fill="none" stroke="'+k.d+'" stroke-linecap="round"><path d="M70 30q30 22 60 0" stroke-width="6"/><path d="M21 51L37 96M179 51L163 96" stroke-width="5"/><path d="M57 193l-6 65M143 193l6 65" stroke-width="3.5"/></g></svg>');
+  }
+  function alziraOrnament(c){
+    return '<g fill="none" stroke="'+c+'" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">'
+      +'<path d="M100 43v94"/><path d="M100 49l8 10-8 10-8-10z"/>'
+      +'<path d="M100 70c-13 0-16 11-7 15 9 4 18-4 13-11-4-6-16-4-16 3 0 7 9 10 16 5"/>'
+      +'<path d="M100 94c-13 0-16 11-7 15 9 4 18-4 13-11-4-6-16-4-16 3 0 7 9 10 16 5"/>'
+      +'<path d="M100 118l10 11-10 11-10-11z"/><path d="M87 78l-5 6 5 6M113 78l5 6-5 6"/>'
+      +'<circle cx="100" cy="85" r="1.8" fill="'+c+'"/><circle cx="100" cy="109" r="1.8" fill="'+c+'"/></g>';
+  }
+  function arrelsGrafic(c){
+    return '<g fill="none" stroke="'+c+'" stroke-linecap="round" stroke-linejoin="round">'
+      +'<path d="M150 198C142 168 140 142 128 118" stroke-width="7"/><path d="M144 198C150 170 146 146 134 124" stroke-width="5"/>'
+      +'<path d="M136 198C128 174 124 152 108 132" stroke-width="5"/><path d="M128 195C124 174 118 160 100 144" stroke-width="4.5"/>'
+      +'<path d="M120 190C112 174 108 158 92 146" stroke-width="4"/><path d="M146 180C142 160 142 146 136 132" stroke-width="3"/>'
+      +'<path d="M112 180C104 166 100 152 86 140" stroke-width="3"/><path d="M124 184C118 172 116 162 114 152" stroke-width="2.5"/></g>'
+      +'<g fill="'+c+'">'
+      +'<ellipse cx="128" cy="118" rx="7" ry="3.4" transform="rotate(-40 128 118)"/><ellipse cx="134" cy="124" rx="5.5" ry="2.8" transform="rotate(30 134 124)"/>'
+      +'<ellipse cx="108" cy="132" rx="6.5" ry="3.2" transform="rotate(-42 108 132)"/><ellipse cx="100" cy="144" rx="5.5" ry="2.8" transform="rotate(26 100 144)"/>'
+      +'<ellipse cx="92" cy="146" rx="5" ry="2.5" transform="rotate(-30 92 146)"/><ellipse cx="86" cy="140" rx="4.5" ry="2.3" transform="rotate(35 86 140)"/>'
+      +'<ellipse cx="136" cy="132" rx="4.5" ry="2.2" transform="rotate(-35 136 132)"/><ellipse cx="122" cy="160" rx="5" ry="2.5" transform="rotate(30 122 160)"/>'
+      +'<ellipse cx="112" cy="168" rx="4.5" ry="2.2" transform="rotate(-35 112 168)"/><ellipse cx="140" cy="156" rx="5" ry="2.5" transform="rotate(30 140 156)"/>'
+      +'<ellipse cx="104" cy="156" rx="4.5" ry="2.2" transform="rotate(-32 104 156)"/><ellipse cx="96" cy="168" rx="4.5" ry="2.2" transform="rotate(30 96 168)"/>'
+      +'<ellipse cx="116" cy="184" rx="4.5" ry="2.2" transform="rotate(-30 116 184)"/><ellipse cx="130" cy="172" rx="4.5" ry="2.2" transform="rotate(35 130 172)"/>'
+      +'<ellipse cx="146" cy="166" rx="4.5" ry="2.2" transform="rotate(-35 146 166)"/><ellipse cx="120" cy="146" rx="4" ry="2" transform="rotate(30 120 146)"/>'
+      +'<ellipse cx="114" cy="136" rx="3.5" ry="1.8" transform="rotate(-30 114 136)"/><ellipse cx="104" cy="176" rx="3.5" ry="1.8" transform="rotate(30 104 176)"/>'
+      +'<circle cx="145" cy="184" r="1.8"/><circle cx="108" cy="184" r="1.6"/><circle cx="138" cy="144" r="1.5"/><circle cx="92" cy="158" r="1.4"/></g>';
   }
   function mfShirt0(k){
     var o='',i;
@@ -7881,6 +7907,52 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       o+='<path d="M72 31L54 96L10 110V40zM128 31L146 96L190 110V40zM54 96l9 30-3 64h-6zM146 96l-9 30 3 64h6z" fill="'+k.t+'"/>'
         +'<path d="M18 52L36 102M182 52L164 102" stroke="'+k.s+'" stroke-width="11"/>';
     }
+    else if(k.pat==='melistar1'||k.pat==='melistar2'){
+      /* Melistar: azul real con ondas marinas y vivos dorados; la blanca invierte los bloques */
+      var mel1=k.pat==='melistar1',melDet=k.d||(mel1?'#ffffff':'#d8a323'),melCuff='M18 52L36 102M182 52L164 102';
+      if(mel1){
+        for(i=0;i<9;i++)o+='<path d="M54 '+(56+i*16)+'q23 -7 46 0t46 0" fill="none" stroke="#06255f" stroke-width="2.1" opacity=".3"/>';
+        o+='<path d="M54 96l7 30-3 64h-6zM146 96l-7 30 3 64h6z" fill="#08296e"/>'
+          +'<path d="M54 96l7 30-3 64M146 96l-7 30 3 64" fill="none" stroke="'+k.t+'" stroke-width="2"/>'
+          +'<path d="M56.5 100l5.5 26-2 60M143.5 100l-5.5 26 2 60" fill="none" stroke="'+melDet+'" stroke-width=".9" opacity=".85"/>';
+      }else{
+        for(i=0;i<7;i++)o+='<path d="M60 '+(74+i*16)+'l22-9" stroke="#d9dde4" stroke-width="1.4" opacity=".55"/>';
+        o+='<path d="M72 30L20 52l5 23 51-31zM128 30l52 22-5 23-51-31z" fill="'+k.t+'"/>'
+          +'<path d="M25 76q24-30 49-38M175 76q-24-30-49-38" fill="none" stroke="'+melDet+'" stroke-width="1.8"/>'
+          +'<path d="M54 96l8 30-4 64h-5zM146 96l-8 30 4 64h5z" fill="'+k.t+'"/>'
+          +'<path d="M56 100l5 26-2 60M144 100l-5 26 2 60" fill="none" stroke="'+melDet+'" stroke-width="1.1"/>';
+      }
+      o+='<path d="'+melCuff+'" stroke="'+k.t+'" stroke-width="19"/><path d="'+melCuff+'" stroke="'+melDet+'" stroke-width="3.4"/>';
+    }
+    else if(k.pat==='sala51'||k.pat==='sala52'){
+      /* Sala 5: chevron raglán, banda de pinstripes y contraste blanco-rojo */
+      var s5w=k.pat==='sala51',s5cuff='M18 52L36 102M182 52L164 102';
+      if(s5w){
+        o+='<path d="M70 30L18 52 0 102 36 102 54 96 100 78 146 96 164 102 200 102 182 52 130 30 100 54z" fill="'+k.t+'"/>';
+        for(i=0;i<10;i++)o+='<path d="M52 '+(84+i*3.2)+'H148" stroke="'+k.t+'" stroke-width=".9" opacity="'+(.55-i*.045).toFixed(2)+'"/>';
+        o+='<path d="M54 96l8 30-4 64M146 96l-8 30 4 64" fill="none" stroke="'+k.t+'" stroke-width="1.5" opacity=".55"/>'
+          +'<path d="'+s5cuff+'" stroke="'+k.t+'" stroke-width="19"/><path d="'+s5cuff+'" stroke="#ffffff" stroke-width="2.2" opacity=".9"/>';
+      }else{
+        o+='<path d="M70 30L18 52 0 102 36 102 54 96 70 88zM130 30l52 22 18 50h-36l-18-6z" fill="'+k.t+'"/>';
+        for(i=0;i<10;i++)o+='<path d="M52 '+(84+i*3.2)+'H148" stroke="'+k.t+'" stroke-width=".85" opacity="'+(.38-i*.028).toFixed(2)+'"/>';
+        o+='<path d="M54 96l8 30-4 64M146 96l-8 30 4 64" fill="none" stroke="'+k.t+'" stroke-width="1.3" opacity=".55"/>'
+          +'<path d="'+s5cuff+'" stroke="'+k.t+'" stroke-width="18"/><path d="'+s5cuff+'" stroke="'+k.s+'" stroke-width="3.2"/>';
+      }
+      if(s5w)o+='<path d="M23 63L37 100M177 63L163 100" stroke="#ffffff" stroke-width="1.4" opacity=".8"/>';
+      else o+='<path d="M23 63L37 100M177 63L163 100" stroke="'+k.s+'" stroke-width="6" opacity=".9"/><path d="M24 67L37 100M176 67L163 100" stroke="#ffffff" stroke-width=".8" opacity=".55"/>';
+      o+='<path d="M54 94L100 76l46 18" fill="none" stroke="#ffffff" stroke-width="1.4" opacity=".8"/>';
+    }
+    else if(k.pat==='mostoles1'||k.pat==='mostoles2'){
+      /* Móstoles: pinstripes verticales en el pecho y cuello en V a contraste */
+      var mosC=k.t,mosCuff='M18 52L36 102M182 52L164 102';
+      o+='<path d="M108 30q18 28 12 62t12 50l-13 4q-12-38-9-64t-8-52z" fill="'+mosC+'" opacity="'+(k.pat==='mostoles2'?'.055':'.10')+'"/>';
+      for(i=0;i<10;i++){
+        var mosX=109+i*3.2,mosT=34+((i*7)%18),mosL=42+((i*13)%48);
+        o+='<path d="M'+mosX+' '+mosT+'v'+mosL+'" stroke="'+mosC+'" stroke-width="'+(i%3===0?1.5:.8)+'" opacity="'+(.65-i*.035).toFixed(2)+'"/>';
+      }
+      o+='<path d="M54 96l8 30-4 64M146 96l-8 30 4 64" fill="none" stroke="'+mosC+'" stroke-width="1.2" opacity=".65"/>'
+        +'<path d="'+mosCuff+'" stroke="'+mosC+'" stroke-width="17"/><path d="'+mosCuff+'" stroke="'+k.s+'" stroke-width="3.2"/>';
+    }
     else if(k.pat==='wanapix1'){
       /* manga izquierda naranja, derecha turquesa, puños blancos y trazos en el costado */
       o+='<path d="M66 32L54 96L10 110V40z" fill="#f09a6c"/><path d="M134 32L146 96L190 110V40z" fill="#3fb5ac"/>'
@@ -7892,7 +7964,177 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       o+=['M52 70L96 30h12L52 86z','M54 128L140 40l8 12L84 112l-6 14-24 22z','M56 184l34-48 40-34 22-34 4 22-30 40-34 26-18 32z','M104 190l26-44 22-24v26l-20 20-10 22z','M150 40l32 22-4 14-30-24z','M20 66l22 16-4 12-22-14z'].map(function(p){return '<path d="'+p+'" fill="'+k.t+'" opacity=".8"/>'}).join('')
         +'<path d="M18 52L36 102M182 52L164 102" stroke="'+k.t+'" stroke-width="11"/>';
     }
-    var barca=k.pat==='blaugrana'||k.pat==='rayo',col=k.pat==='rayo'?k.t:'#152a63',conEsc=barca||/^(catgas|palma|jaen|jimbee|vina|cordoba|noia|pen|parrulo|osasuna|wanapix|sqf)/.test(k.pat);
+    else if(k.pat==='avanza1'||k.pat==='avanza2'){
+      /* Avanza: azul limpio con vivos blancos; la blanca lleva paneles azules */
+      var avC=k.t,avCuff='M18 52L36 102M182 52L164 102';
+      if(k.pat==='avanza1'){
+        o+='<path d="M72 31Q58 60 54 96M128 31Q142 60 146 96" fill="none" stroke="'+avC+'" stroke-width="1.3" opacity=".72"/>';
+        for(i=0;i<5;i++)o+='<path d="M116 '+(112+i*11)+'l22 8" stroke="#0a3f92" stroke-width="1.2" opacity=".28"/>';
+        o+='<path d="M54 96l8 30-4 64M146 96l-8 30 4 64" fill="none" stroke="'+avC+'" stroke-width="1.3" opacity=".75"/>'
+          +'<path d="'+avCuff+'" stroke="'+avC+'" stroke-width="17"/><path d="'+avCuff+'" stroke="'+k.s+'" stroke-width="3.2"/>';
+      }else{
+        o+='<path d="M54 96l10 30-5 64h-8zM146 96l-10 30 5 64h8z" fill="'+avC+'"/>'
+          +'<path d="M54 96L38 102L47 74L54 84zM146 96l16 6-9-28-7 12z" fill="'+avC+'"/>'
+          +'<path d="M72 31Q58 60 54 96M128 31Q142 60 146 96" fill="none" stroke="'+avC+'" stroke-width="1.1" opacity=".8"/>'
+          +'<path d="M54 96l10 30-5 64M146 96l-10 30 5 64" fill="none" stroke="'+avC+'" stroke-width="1.5"/>'
+          +'<path d="'+avCuff+'" stroke="'+avC+'" stroke-width="17"/><path d="'+avCuff+'" stroke="#ffffff" stroke-width="3.2"/>';
+      }
+    }
+    else if(k.pat==='alzira1'||k.pat==='alzira2'){
+      /* Alzira: azul eléctrico con lima; la blanca invierte a negro */
+      var alC=k.t,alCuff='M18 52L36 102M182 52L164 102';
+      if(k.pat==='alzira1'){
+        o+='<path d="M72 31Q58 60 54 96M128 31Q142 60 146 96" fill="none" stroke="'+alC+'" stroke-width="1.2" opacity=".72"/>'
+          +'<path d="M54 96l8 30-4 64M146 96l-8 30 4 64" fill="none" stroke="'+alC+'" stroke-width="1.3" opacity=".8"/>'
+          +'<path d="'+alCuff+'" stroke="'+alC+'" stroke-width="17"/><path d="'+alCuff+'" stroke="'+k.s+'" stroke-width="3.2"/>'
+          +alziraOrnament(alC);
+      }else{
+        o+='<path d="M54 96l10 30-5 64h-8zM146 96l-10 30 5 64h8z" fill="'+alC+'"/>'
+          +'<path d="M54 96L38 102L47 74L54 84zM146 96l16 6-9-28-7 12z" fill="'+alC+'"/>'
+          +'<path d="M54 96l10 30-5 64M146 96l-10 30 5 64" fill="none" stroke="'+alC+'" stroke-width="1.5"/>'
+          +'<path d="'+alCuff+'" stroke="'+alC+'" stroke-width="17"/><path d="'+alCuff+'" stroke="#ffffff" stroke-width="3.2"/>'
+          +alziraOrnament(alC);
+      }
+    }
+    else if(k.pat==='entrerrios1'||k.pat==='entrerrios2'){
+      /* Entrerríos: rayas verticales finas y vivos dorados sobre marino o marfil */
+      var enC=k.t,enCuff='M18 52L36 102M182 52L164 102';
+      for(i=0;i<25;i++){
+        var enX=4+i*8;
+        o+='<path d="M'+enX+' 0v200" stroke="'+enC+'" stroke-width=".85" opacity="'+(k.pat==='entrerrios1'?'.46':'.3')+'"/>';
+      }
+      o+='<path d="M54 96l8 30-4 64M146 96l-8 30 4 64" fill="none" stroke="'+enC+'" stroke-width="1.3" opacity=".7"/>'
+        +'<path d="'+enCuff+'" stroke="'+enC+'" stroke-width="17"/><path d="'+enCuff+'" stroke="'+k.s+'" stroke-width="3.2"/>';
+    }
+    else if(k.pat==='ceuti1'||k.pat==='ceuti2'){
+      /* Ceutí: monocromo limpio, cuello y puños a contraste y remaches en el hombro */
+      var ceC=k.t,ceCuff='M18 52L36 102M182 52L164 102',cePts=[[70,38],[67,47],[64,57],[61,67],[58,78],[56,88]];
+      o+='<path d="M72 31Q58 60 54 96M128 31Q142 60 146 96" fill="none" stroke="'+ceC+'" stroke-width="1.1" opacity=".75"/>';
+      for(i=0;i<cePts.length;i++){
+        o+='<circle cx="'+cePts[i][0]+'" cy="'+cePts[i][1]+'" r="1.8" fill="'+ceC+'" opacity=".9"/>'
+          +'<circle cx="'+(200-cePts[i][0])+'" cy="'+cePts[i][1]+'" r="1.8" fill="'+ceC+'" opacity=".9"/>';
+      }
+      o+='<path d="M54 96l8 30-4 64M146 96l-8 30 4 64" fill="none" stroke="'+ceC+'" stroke-width="1.3" opacity=".7"/>'
+        +'<path d="'+ceCuff+'" stroke="'+ceC+'" stroke-width="17"/><path d="'+ceCuff+'" stroke="'+k.s+'" stroke-width="3.2"/>';
+    }
+    else if(k.pat==='xerez1'||k.pat==='xerez2'){
+      /* Xerez: V profundo, franja de hombro y ondas tonales del escudo */
+      var xeC=k.t,xeD=k.d,xeCuff='M18 52L36 102M182 52L164 102',xeWave=k.pat==='xerez1'?'#3f7fe0':'#dbe7fa';
+      o+='<path d="M72 31L18 52M128 31L182 52" fill="none" stroke="'+xeC+'" stroke-width="7" stroke-linecap="round"/>'
+        +'<path d="M72 31L18 52M128 31L182 52" fill="none" stroke="'+xeD+'" stroke-width="1.5" opacity=".85" stroke-linecap="round"/>'
+        +'<path d="M54 96l8 30-4 64M146 96l-8 30 4 64" fill="none" stroke="'+xeC+'" stroke-width="1.3" opacity=".65"/>'
+        +'<path d="'+xeCuff+'" stroke="'+xeC+'" stroke-width="17"/><path d="'+xeCuff+'" stroke="'+k.s+'" stroke-width="3.2"/>';
+      for(i=0;i<3;i++)o+='<path d="M58 '+(132+i*11)+'q14 -7 28 0t28 0" fill="none" stroke="'+xeWave+'" stroke-width="1.2" opacity=".55"/>';
+    }
+    else if(k.pat==='ribera1'||k.pat==='ribera2'){
+      /* Ribera: hombros a contraste con líneas finas, cuello y puños clásicos */
+      var riC=k.t,riCuff='M18 52L36 102M182 52L164 102',riLine=k.pat==='ribera1'?'#c9ccd1':'#2b2f36';
+      o+='<path d="M70 30L18 52L26 70L76 44Z" fill="'+riC+'"/>'
+        +'<path d="M130 30l52 22-8 18-50-26z" fill="'+riC+'"/>'
+        +'<g stroke="'+riLine+'" stroke-width=".9" opacity=".85"><path d="M25 60L67 37"/><path d="M28 64L69 41"/><path d="M31 68L71 45"/><path d="M175 60L133 37"/><path d="M172 64L131 41"/><path d="M169 68L129 45"/></g>'
+        +'<path d="M54 96l8 30-4 64M146 96l-8 30 4 64" fill="none" stroke="'+riC+'" stroke-width="1.3" opacity=".65"/>'
+        +'<path d="'+riCuff+'" stroke="'+riC+'" stroke-width="17"/><path d="'+riCuff+'" stroke="'+k.s+'" stroke-width="3.2"/>';
+    }
+    else if(k.pat==='gasifred1'||k.pat==='gasifred2'){
+      /* Gasifred: paneles laterales curvos blancos y cuello polo con V */
+      var gaCuff='M18 52L36 102M182 52L164 102';
+      o+='<path d="M54 96C51 126 50 158 50 190H64C64 158 64 128 68 100Z" fill="#ffffff"/>'
+        +'<path d="M146 96c3 30 4 62 4 94h-14c0-32 0-62-4-90z" fill="#ffffff"/>'
+        +'<path d="M72 31Q58 60 54 96M128 31Q142 60 146 96" fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".9"/>'
+        +'<path d="'+gaCuff+'" stroke="#ffffff" stroke-width="17"/><path d="'+gaCuff+'" stroke="'+k.s+'" stroke-width="3.2"/>';
+    }
+    else if(k.pat==='zambu1'||k.pat==='zambu2'){
+      /* Zambú: mangas a contraste con filete turquesa */
+      var zaCuff='M18 52L36 102M182 52L164 102';
+      if(k.pat==='zambu1'){
+        o+='<path d="M70 30L18 52 0 102 36 102 54 96 70 88zM130 30l52 22 18 50h-36l-18-6z" fill="#1b4fa8"/>'
+          +'<path d="M70 30L18 52 0 102 36 102 54 96 70 88M130 30l52 22 18 50h-36l-18-6z" fill="none" stroke="#39c6c0" stroke-width="1.5" opacity=".95"/>'
+          +'<path d="'+zaCuff+'" stroke="#1b4fa8" stroke-width="17"/><path d="'+zaCuff+'" stroke="#ffffff" stroke-width="3.2"/>';
+      }else{
+        o+='<path d="M70 30L18 52 0 102 36 102 54 96 70 88zM130 30l52 22 18 50h-36l-18-6z" fill="#f7f7f5"/>'
+          +'<path d="M70 30L18 52L26 70L76 44Z" fill="#6e1e2e"/>'
+          +'<path d="M130 30l52 22-8 18-50-26z" fill="#6e1e2e"/>'
+          +'<path d="M26 70L76 44M174 70L124 44" fill="none" stroke="#39c6c0" stroke-width="1.5" opacity=".95"/>'
+          +'<path d="'+zaCuff+'" stroke="#f7f7f5" stroke-width="17"/><path d="'+zaCuff+'" stroke="#6e1e2e" stroke-width="3.2"/>';
+      }
+      o+='<path d="M54 96l8 30-4 64M146 96l-8 30 4 64" fill="none" stroke="'+(k.pat==='zambu1'?'#1b4fa8':'#6e1e2e')+'" stroke-width="1.3" opacity=".65"/>';
+    }
+    else if(k.pat==='burela1'||k.pat==='burela2'){
+      /* Burela: hombros a contraste y cuello/puños blancos */
+      var buC=k.t,buCuff='M18 52L36 102M182 52L164 102';
+      o+='<path d="M70 30L18 52L26 70L76 44Z" fill="'+buC+'"/>'
+        +'<path d="M130 30l52 22-8 18-50-26z" fill="'+buC+'"/>'
+        +'<path d="M26 70L76 44M174 70L124 44" fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".9"/>'
+        +'<path d="M54 96l8 30-4 64M146 96l-8 30 4 64" fill="none" stroke="'+buC+'" stroke-width="1.3" opacity=".65"/>'
+        +'<path d="'+buCuff+'" stroke="#ffffff" stroke-width="17"/><path d="'+buCuff+'" stroke="'+k.s+'" stroke-width="3.2"/>';
+    }
+    else if(k.pat==='mataro1'||k.pat==='mataro2'){
+      /* Mataró: costados a contraste y cinta catalana en puños y bajo */
+      var maC=k.t,maCuff='M18 52L36 102M182 52L164 102';
+      o+='<path d="M54 96l10 30-4 64H50zM146 96l-10 30 4 64h10z" fill="'+maC+'"/>'
+        +'<path d="M54 96l10 30-4 64M146 96l-10 30 4 64" fill="none" stroke="#f2c230" stroke-width="1.3" opacity=".9"/>'
+        +'<path d="M57 102l8 26-3 58M143 102l-8 26 3 58" fill="none" stroke="'+(k.pat==='mataro1'?'#d50032':'#101820')+'" stroke-width=".9" opacity=".6"/>'
+        +'<path d="'+maCuff+'" stroke="'+maC+'" stroke-width="18"/><path d="'+maCuff+'" stroke="#f2c230" stroke-width="10"/><path d="'+maCuff+'" stroke="'+(k.pat==='mataro1'?'#d50032':'#101820')+'" stroke-width="3.5"/>';
+    }
+    else if(k.pat==='leganes1'||k.pat==='leganes2'){
+      /* Leganés: costados a contraste con costura tonal */
+      var leC=k.t,leCuff='M18 52L36 102M182 52L164 102';
+      o+='<path d="M54 96l10 30-4 64H50zM146 96l-10 30 4 64h10z" fill="'+leC+'"/>'
+        +'<path d="M54 96l10 30-4 64M146 96l-10 30 4 64" fill="none" stroke="'+k.s+'" stroke-width="1" opacity=".35"/>';
+      for(i=0;i<3;i++)o+='<path d="M58 '+(132+i*10)+'l4 22M142 '+(132+i*10)+'l-4 22" fill="none" stroke="'+k.s+'" stroke-width=".9" opacity=".35"/>';
+      o+='<path d="'+leCuff+'" stroke="'+leC+'" stroke-width="17"/><path d="'+leCuff+'" stroke="'+k.s+'" stroke-width="3.2"/>';
+    }
+    else if(k.pat==='montsant1'||k.pat==='montsant2'){
+      /* Montsant: sash diagonal blanco con veladuras */
+      var moCuff='M18 52L36 102M182 52L164 102',moBands=[[-48,22],[12,32],[84,18]];
+      for(i=0;i<moBands.length;i++){
+        var moX=moBands[i][0],moW=moBands[i][1];
+        o+='<path d="M'+moX+' 200L'+(moX+moW)+' 200L'+(moX+moW+150)+' 20L'+(moX+150)+' 20Z" fill="#ffffff" opacity=".76"/>';
+      }
+      o+='<path d="M-10 200L-4 200L146 20L140 20Z" fill="#ffffff" opacity=".22"/>'
+        +'<path d="M96 200L102 200L252 20L246 20Z" fill="#ffffff" opacity=".22"/>'
+        +'<path d="M54 96l8 30-4 64M146 96l-8 30 4 64" fill="none" stroke="#ffffff" stroke-width="1.1" opacity=".55"/>'
+        +'<path d="'+moCuff+'" stroke="#ffffff" stroke-width="17"/><path d="'+moCuff+'" stroke="'+k.s+'" stroke-width="3.2"/>';
+    }
+    else if(k.pat==='prosperitat1'||k.pat==='prosperitat2'){
+      /* Prosperitat: mangas marinas y filo amarillo */
+      var prC=k.t,prCuff='M18 52L36 102M182 52L164 102';
+      o+='<path d="M70 30L18 52 0 102 36 102 54 96 70 88zM130 30l52 22 18 50h-36l-18-6z" fill="'+prC+'"/>'
+        +'<path d="M72 31Q58 60 54 96M128 31Q142 60 146 96" fill="none" stroke="#ffd200" stroke-width="1.1" opacity=".8"/>'
+        +'<path d="M54 96l8 30-4 64M146 96l-8 30 4 64" fill="none" stroke="#ffd200" stroke-width="1.2" opacity=".7"/>'
+        +'<path d="'+prCuff+'" stroke="'+prC+'" stroke-width="17"/><path d="'+prCuff+'" stroke="#ffd200" stroke-width="3.2"/>';
+    }
+    else if(k.pat==='arrels1'||k.pat==='arrels2'){
+      /* Arrels: raíces gráficas en el costado */
+      var arCuff='M18 52L36 102M182 52L164 102';
+      o+=arrelsGrafic(k.t)
+        +'<path d="M54 96l8 30-4 64M146 96l-8 30 4 64" fill="none" stroke="'+k.t+'" stroke-width="1.1" opacity=".55"/>'
+        +'<path d="'+arCuff+'" stroke="'+k.s+'" stroke-width="18"/><path d="'+arCuff+'" stroke="'+k.t+'" stroke-width="3.2"/>';
+    }
+    else if(k.pat==='launion1'||k.pat==='launion2'){
+      /* La Unión: mangas a contraste y filo claro */
+      var luC=k.t,luCuff='M18 52L36 102M182 52L164 102';
+      o+='<path d="M70 30L18 52 0 102 36 102 54 96 70 88zM130 30l52 22 18 50h-36l-18-6z" fill="'+luC+'"/>'
+        +'<path d="M72 31Q58 60 54 96M128 31Q142 60 146 96" fill="none" stroke="'+k.d+'" stroke-width="1.2" opacity=".8"/>'
+        +'<path d="M54 96l8 30-4 64M146 96l-8 30 4 64" fill="none" stroke="'+luC+'" stroke-width="1.2" opacity=".6"/>'
+        +'<path d="'+luCuff+'" stroke="'+luC+'" stroke-width="17"/><path d="'+luCuff+'" stroke="'+k.s+'" stroke-width="3.2"/>';
+    }
+    else if(k.pat==='frederic1'||k.pat==='frederic2'){
+      /* Frederic Mistral: bandas horizontales o mangas negras con costados blancos */
+      var frCuff='M18 52L36 102M182 52L164 102';
+      if(k.pat==='frederic1'){
+        o+='<rect x="50" y="98" width="100" height="11" fill="#101820"/><rect x="50" y="109" width="100" height="16" fill="#d50032"/><rect x="50" y="125" width="100" height="3" fill="#101820"/>'
+          +'<path d="M54 96l8 30-4 64M146 96l-8 30 4 64" fill="none" stroke="#101820" stroke-width="1.2" opacity=".55"/>'
+          +'<path d="'+frCuff+'" stroke="#d50032" stroke-width="17"/><path d="'+frCuff+'" stroke="#101820" stroke-width="3.2"/>';
+      }else{
+        o+='<path d="M70 30L18 52 0 102 36 102 54 96 70 88zM130 30l52 22 18 50h-36l-18-6z" fill="#101820"/>'
+          +'<path d="M54 96C51 126 50 158 50 190H64C64 158 64 128 68 100Z" fill="#ffffff"/>'
+          +'<path d="M146 96c3 30 4 62 4 94h-14c0-32 0-62-4-90z" fill="#ffffff"/>'
+          +'<path d="M54 96l8 30-4 64M146 96l-8 30 4 64" fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".55"/>'
+          +'<path d="'+frCuff+'" stroke="#ffffff" stroke-width="17"/><path d="'+frCuff+'" stroke="#d50032" stroke-width="3.2"/>';
+      }
+    }
+    var barca=k.pat==='blaugrana'||k.pat==='rayo',col=k.pat==='rayo'?k.t:'#152a63',conEsc=barca||/^(catgas|palma|jaen|jimbee|vina|cordoba|noia|pen|parrulo|osasuna|wanapix|melistar|sala5|mostoles|avanza|alzira|entrerrios|ceuti|xerez|ribera|gasifred|zambu|burela|mataro|leganes|montsant|prosperitat|arrels|launion|frederic|sqf)/.test(k.pat);
     var d='M70 30q30 22 60 0l52 22-18 50-18-6v94H54V96l-18 6-18-50z',id='mfk'+(k.id);
     return '<svg viewBox="0 0 200 300" width="210" height="315"><ellipse cx="100" cy="18" rx="22" ry="9" fill="#55565e"/><rect x="82" y="16" width="36" height="28" fill="#44454d"/><clipPath id="'+id+'"><path d="'+d+'"/></clipPath><path d="'+d+'" fill="'+k.s+'"/><g clip-path="url(#'+id+')">'+o+'</g>'+(k.pat==='ribete'
         ?'<path d="M70 30q30 22 60 0" fill="none" stroke="'+k.t+'" stroke-width="9"/><path d="M70 30q30 22 60 0" fill="none" stroke="'+k.s+'" stroke-width="2.5"/>'
@@ -7900,9 +8142,26 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
           +'<g clip-path="url(#'+id+')" fill="none"><path d="M18 52L36 102M182 52L164 102" stroke="'+k.t+'" stroke-width="20"/><path d="M18 52L36 102M182 52L164 102" stroke="'+k.s+'" stroke-width="11"/><path d="M18 52L36 102M182 52L164 102" stroke="'+k.t+'" stroke-width="5"/></g>'
           +'<path d="M59 104v86M141 104v86" stroke="'+k.t+'" stroke-width="2"/>'
           +(k.crest?'<foreignObject x="112" y="64" width="24" height="24">'+clubCrest(k.crest,24)+'</foreignObject>':'')
-        :(k.pat==='jamon'?mfJamon(k,id):'')+'<path d="M70 30q30 22 60 0" fill="none" stroke="'+(barca?col:k.pat==='jimbee2'?'#d6292b':k.pat==='osasuna2'?'#b0151c':k.t)+'" stroke-width="6"/>'+(k.pat==='jaen2'?'<path d="M70 30q30 22 60 0" fill="none" stroke="#fff" stroke-width="2"/>':'')
+        :(k.pat==='jamon'?mfJamon(k,id):'')+'<path d="M70 30q30 22 60 0" fill="none" stroke="'+(barca?col:k.pat==='jimbee2'?'#d6292b':k.pat==='osasuna2'?'#b0151c':k.pat==='sala52'?k.s:k.pat==='mostoles1'||k.pat==='mostoles2'?k.s:k.pat==='xerez1'||k.pat==='xerez2'?k.s:k.pat==='ribera1'?k.s:k.pat==='gasifred1'||k.pat==='gasifred2'?k.s:k.pat==='zambu2'?k.s:k.pat==='burela1'||k.pat==='burela2'?'#ffffff':k.t)+'" stroke-width="6"/>'+(k.pat==='jaen2'?'<path d="M70 30q30 22 60 0" fill="none" stroke="#fff" stroke-width="2"/>':'')
+          +(k.pat==='melistar1'||k.pat==='melistar2'?'<path d="M70 30q30 22 60 0" fill="none" stroke="'+(k.d||'#fff')+'" stroke-width="1.7" opacity=".95"/>':'')
+          +(k.pat==='mostoles1'||k.pat==='mostoles2'?'<path d="M78 31L100 57L122 31" fill="none" stroke="'+k.t+'" stroke-width="7" stroke-linejoin="round"/><path d="M83 34L100 53L117 34" fill="none" stroke="'+k.s+'" stroke-width="1.2" opacity=".55"/>':'')
+          +(k.pat==='alzira1'||k.pat==='alzira2'?'<path d="M70 30q30 22 60 0" fill="none" stroke="'+k.d+'" stroke-width="1.1" opacity=".85"/>':'')
+          +(k.pat==='entrerrios1'||k.pat==='entrerrios2'?'<path d="M70 30q30 22 60 0" fill="none" stroke="'+k.d+'" stroke-width="1.1" opacity=".9"/>':'')
+          +(k.pat==='ceuti1'||k.pat==='ceuti2'?'<path d="M70 30q30 22 60 0" fill="none" stroke="'+k.d+'" stroke-width="1.1" opacity=".9"/>':'')
+          +(k.pat==='xerez1'||k.pat==='xerez2'?'<path d="M78 31L100 57L122 31" fill="none" stroke="'+k.t+'" stroke-width="7" stroke-linejoin="round"/><path d="M83 34L100 53L117 34" fill="none" stroke="'+k.d+'" stroke-width="1.2" opacity=".9"/>':'')
+          +(k.pat==='ribera1'||k.pat==='ribera2'?'<path d="M70 30q30 22 60 0" fill="none" stroke="'+(k.pat==='ribera1'?'#ffffff':'#f5d21f')+'" stroke-width="1.1" opacity=".9"/>':'')
+          +(k.pat==='gasifred1'||k.pat==='gasifred2'?'<path d="M78 31L100 57L122 31" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/><path d="M83 34L100 53L117 34" fill="none" stroke="'+k.s+'" stroke-width="1.2" opacity=".8"/>':'')
+          +(k.pat==='zambu1'||k.pat==='zambu2'?'<path d="M70 30q30 22 60 0" fill="none" stroke="#ffffff" stroke-width="1.1" opacity=".95"/>':'')
+          +(k.pat==='burela1'||k.pat==='burela2'?'<path d="M70 30q30 22 60 0" fill="none" stroke="'+k.t+'" stroke-width="1.1" opacity=".95"/>':'')
+          +(k.pat==='mataro1'||k.pat==='mataro2'?'<path d="M70 30q30 22 60 0" fill="none" stroke="#f2c230" stroke-width="1.1" opacity=".9"/>':'')
+          +(k.pat==='leganes1'||k.pat==='leganes2'?'<path d="M70 30q30 22 60 0" fill="none" stroke="'+k.s+'" stroke-width="1.1" opacity=".9"/>':'')
+          +(k.pat==='montsant1'||k.pat==='montsant2'?'<path d="M70 30q30 22 60 0" fill="none" stroke="'+k.s+'" stroke-width="1.1" opacity=".85"/>':'')
+          +(k.pat==='prosperitat1'||k.pat==='prosperitat2'?'<path d="M70 30q30 22 60 0" fill="none" stroke="#ffd200" stroke-width="1.1" opacity=".95"/>':'')
+          +(k.pat==='arrels1'||k.pat==='arrels2'?'<path d="M70 30q30 22 60 0" fill="none" stroke="'+k.t+'" stroke-width="1.1" opacity=".9"/>':'')
+          +(k.pat==='launion1'||k.pat==='launion2'?'<path d="M70 30q30 22 60 0" fill="none" stroke="'+k.d+'" stroke-width="1.1" opacity=".95"/>':'')
+          +(k.pat==='frederic1'||k.pat==='frederic2'?'<path d="M70 30q30 22 60 0" fill="none" stroke="'+(k.pat==='frederic1'?'#ffffff':'#d50032')+'" stroke-width="1.1" opacity=".95"/>':'')
           +(barca?'<g clip-path="url(#'+id+')"><path d="M18 52L36 102M182 52L164 102" stroke="'+col+'" stroke-width="11"/></g>':'')
-          +((k.pat==='jamon'||conEsc)&&k.crest?'<foreignObject x="112" y="64" width="24" height="24">'+clubCrest(k.crest,24)+'</foreignObject>':''))
+          +((k.pat==='jamon'||conEsc)&&k.crest?'<foreignObject x="112" y="64" width="24" height="24">'+(k.pat==='alzira1'?'<div style="filter:brightness(0) invert(1)">'+clubCrest(k.crest,24)+'</div>':clubCrest(k.crest,24))+'</foreignObject>':''))
       +'<path d="M56 190h88l6 70h-40l-10-40-10 40H50z" fill="'+k.sh+'"/>'+(k.pat==='noia1'?'<path d="M57 192l-6 68M143 192l6 68" stroke="'+k.t+'" stroke-width="2.5"/>':'')+(k.pat==='palma1'?'<path d="M50.7 252h39l-2.5 8H50zM110.3 252h39l.7 8h-37.2z" fill="'+k.t+'"/>':'')+'<rect x="96" y="262" width="8" height="38" fill="#33343c"/></svg>';
   }
   function mfMan(av,c1,c2,hand){
@@ -13901,7 +14160,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     impBuild(sq,pl);
     sq.pl.forEach(function(p){if(sq.xi.length<11&&sq.xi.indexOf(p.n)<0)sq.xi.push(p.n);});
   }
-  var CC_PAT=[['plain','Lisa'],['stripes','Rayas'],['hoops','Aros'],['halves','Mitades'],['fundido','Degradado'],['mangas','Mangas de color'],['rayasm','Rayas y mangas'],['blaugrana','Franjas'],['rayo','Rayo'],['jamon','Jamón'],['ribete','Ribete'],['sqf1','Banda central'],['sqf2','Mangas'],['palma1','Rayas finas'],['palma2','Rayas finas II'],['catgas1','Puños'],['catgas2','Raglán'],['jaen1','Especial 1'],['jaen2','Especial 2'],['jimbee1','Especial 3'],['jimbee2','Especial 4'],['vina1','Especial 5'],['vina2','Especial 6'],['cordoba1','Especial 7'],['cordoba2','Especial 8'],['noia1','Especial 9'],['noia2','Especial 10'],['pen1','Especial 11'],['pen2','Especial 12'],['parrulo1','Especial 13'],['parrulo2','Especial 14'],['osasuna1','Especial 15'],['osasuna2','Especial 16'],['wanapix1','Especial 17'],['wanapix2','Zarpazos']];
+  var CC_PAT=[['plain','Lisa'],['stripes','Rayas'],['hoops','Aros'],['halves','Mitades'],['fundido','Degradado'],['mangas','Mangas de color'],['rayasm','Rayas y mangas'],['blaugrana','Franjas'],['rayo','Rayo'],['jamon','Jamón'],['ribete','Ribete'],['sqf1','Banda central'],['sqf2','Mangas'],['palma1','Rayas finas'],['palma2','Rayas finas II'],['catgas1','Puños'],['catgas2','Raglán'],['jaen1','Especial 1'],['jaen2','Especial 2'],['jimbee1','Especial 3'],['jimbee2','Especial 4'],['vina1','Especial 5'],['vina2','Especial 6'],['cordoba1','Especial 7'],['cordoba2','Especial 8'],['noia1','Especial 9'],['noia2','Especial 10'],['pen1','Especial 11'],['pen2','Especial 12'],['parrulo1','Especial 13'],['parrulo2','Especial 14'],['osasuna1','Especial 15'],['osasuna2','Especial 16'],['wanapix1','Especial 17'],['wanapix2','Zarpazos'],['melistar1','Melistar local'],['melistar2','Melistar visitante'],['sala51','Sala 5 blanca'],['sala52','Sala 5 roja'],['mostoles1','Móstoles azul'],['mostoles2','Móstoles blanca'],['avanza1','Avanza azul'],['avanza2','Avanza blanca'],['alzira1','Alzira azul'],['alzira2','Alzira blanca'],['entrerrios1','Entrerríos marino'],['entrerrios2','Entrerríos marfil'],['ceuti1','Ceutí blanco'],['ceuti2','Ceutí negro'],['xerez1','Xerez azul'],['xerez2','Xerez blanco'],['ribera1','Ribera naranja'],['ribera2','Ribera amarillo'],['gasifred1','Gasifred azul'],['gasifred2','Gasifred rojo'],['zambu1','Zambú blanco'],['zambu2','Zambú granate'],['burela1','Burela naranja'],['burela2','Burela negro'],['mataro1','Mataró rojo'],['mataro2','Mataró negro'],['leganes1','Leganés blanco'],['leganes2','Leganés verde'],['montsant1','Montsant azul'],['montsant2','Montsant rojo'],['prosperitat1','Prosperitat amarillo'],['prosperitat2','Prosperitat azul'],['arrels1','Arrels amarillo'],['arrels2','Arrels azul'],['launion1','La Unión celeste'],['launion2','La Unión amarillo'],['frederic1','Frederic blanco'],['frederic2','Frederic rojo']];
   function ccKitDef(){var a=CC.c1,b=CC.c2,d=CC.c3;return {a:{s:a,t:b,d:d,sh:b,so:a,pat:'plain'},b:{s:b,t:a,d:d,sh:a,so:b,pat:'plain'},gk:['#f4e22a','#222222']};}
   function ccShirt(k,id,w){return mfShirt({s:k.s,t:k.t,d:k.d,sh:k.sh,so:k.so,pat:k.pat,id:id}).replace('width="210" height="315"','width="'+w+'" height="'+Math.round(w*1.5)+'"');}
   function ccGkKit(){var g=CC.kit.gk;return {s:g[0],t:g[1],sh:g[1],so:g[0],pat:'plain'};}
