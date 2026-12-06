@@ -489,6 +489,26 @@ PLANTILLAS['sant-quirze'] = """
 77,Guillem Armengol,ALA PIV,D,26,58,61,12000,16000,57 58 56 59 48 61
 """
 
+PLANTILLAS['catgas-b'] = """
+1,Abraham,POR,D,20,58,68,12000,14000,58 60 56 61 53 55
+15,Oriol Blasco,POR,D,19,57,70,11000,13000,59 56 55 57 53 52
+23,Gerard Álvarez,POR,I,18,55,69,9000,10000,55 55 52 58 53 50
+4,Pol,CIE,D,20,59,71,13000,15000,58 53 58 57 64 62
+5,Marc López,CIE,D,21,60,69,13000,15000,58 54 61 55 63 65
+6,Biel Buscà,CIE,I,19,58,72,12000,14000,54 49 59 53 64 60
+8,Lluís Oliver,ALA,D,20,60,73,14000,16000,62 56 60 64 48 57
+10,Neil Hernández,ALA,I,20,61,74,15000,17000,67 57 63 63 53 60
+11,Julen Cepeda,ALA,D,19,58,71,12000,14000,60 54 56 64 48 57
+7,Marcos,ALA,D,18,56,70,10000,12000,58 54 56 60 47 53
+14,Víctor Sánchez,ALA,D,20,59,70,13000,15000,62 55 61 64 47 54
+18,Naim Ràfols,ALA,I,19,58,72,12000,14000,63 56 57 64 47 54
+17,Gaizka,ALA,D,18,56,71,10000,12000,61 55 56 60 47 51
+12,Roger Grau,ALA,D,18,56,70,10000,12000,62 52 58 58 44 55
+9,Aleix Molist,PIV,D,20,60,73,14000,16000,54 64 59 59 49 68
+16,Manuel Atienza,PIV,D,18,56,70,10000,12000,53 57 57 58 43 63
+19,Ángel David Hernández,PIV,I,18,57,71,11000,13000,52 59 58 58 44 65
+"""
+
 # avatares del Sant Quirze Vallès FS (según las fotos del club)
 AVATARES = {
  'Martí Puig': {'piel':'#e6b183','pelo':'corto','colorPelo':'#3a2418','barba':'barba','colorBarba':'#3a2418','colorOjos':'#3a2a1a'},
@@ -1741,6 +1761,8 @@ for nombre_div, lista in leer_divisiones():
                       'c1': c1, 'c2': c2, 'valoracion': val, 'puntos': 0,
                       'logo': DIV_LOGOS.get(nombre),
                       'jugadores': [], 'palmares': {}}
+        if nombre == 'Catgas B':
+            fila['jugadores'] = reales(PLANTILLAS['catgas-b'])
         if nombre == 'Sant Quirze Vallès FS':
             _jug = reales(PLANTILLAS['sant-quirze'])
             for _j in _jug:

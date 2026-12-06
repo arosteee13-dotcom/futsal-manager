@@ -6742,7 +6742,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       cats.forEach(function(cat,k){
         var d0=edCountry().divisiones[cat.idx[0]],tot=0;
         cat.idx.forEach(function(i){tot+=edCountry().divisiones[i].clubes.length;});
-        h+='<div class="e_er" data-a="cat" data-i="'+k+'"><div class="e_ri">'+edLogo(d0.logo,'#484872','#6a669a',34)+'</div><span class="e_rn">'+edEsc(cat.n)+'</span><b class="e_rm">'+(cat.idx.length>1?cat.idx.length+' grupos · ':'')+tot+' clubes</b></div>';
+        h+='<div class="e_er" data-a="cat" data-i="'+k+'"><div class="e_ri">'+edLogo(d0.logo||ptLogo(cat.n),'#484872','#6a669a',34)+'</div><span class="e_rn">'+edEsc(cat.n)+'</span><b class="e_rm">'+(cat.idx.length>1?cat.idx.length+' grupos · ':'')+tot+' clubes</b></div>';
       });
     }else if(ED.lv===2){
       h=up(edDiv().nombre)+'<div class="e_er e_a" data-a="newclub">+ NUEVO CLUB</div><input class="e_es" id="edQ" placeholder="Buscar club...">';
@@ -14632,7 +14632,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   function resElip(x,css){return '<div style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'+(css||'')+'">'+x+'</div>';}
   /* imagen del trofeo en la base de datos importada (liga: logo de la división; copas y Europa: logo de la competición) */
   function trofURL(nm,ci){
-    if(!IMPON||nm===IC_N||tfsKind(nm))return null;
+    if(!IMPON||nm===IC_N)return null;
+    if(tfsKind(nm))return ptLogo(nm,ci)||null; /* trofeos propios (Liga Placard, Taça...): el logo real si lo hay */
     var G=(window.__IMP&&window.__IMP.trofeos&&window.__IMP.trofeos.claves)||[],cy=ci!=null?CTRY[ci]:null,i,c,k=null,E=euroNames();
     if(cy){
       c=compsOf(ci).filter(function(q){return q.nombre===nm;})[0];if(c&&c.logo)return c.logo;
