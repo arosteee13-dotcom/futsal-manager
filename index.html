@@ -8713,46 +8713,7 @@ var GRACIA_BANDS = [
       +'<div class="bt"><button data-bm="ok">&#10003;</button><button data-bm="scout"'+(kn.pot?' disabled style="opacity:.4"':'')+'>'+IC_LUP+'</button></div></div>';
     $('brModal').innerHTML=h;$('brModal').style.zIndex='';$('brModal').className='on';
   }
-  $('brModal').addEventListener('click',function(e){
-    var b=e.target.closest('[data-bm]'),m=b&&b.getAttribute('data-bm');
-    if(!b){if(e.target===$('brModal'))$('brModal').className='';return;}
-    if(m==='x')$('brModal').className='';
-    if(m==='ok'){openBuy();}
-    if(m==='scout'&&S.brX){scoutPlayer();}
-  });
-  $('brBody').addEventListener('click',function(e){
-    var b=e.target.closest('[data-pg]');
-    if(b){var n=Math.max(1,Math.ceil((S.busFull||[]).length/11)),k=b.getAttribute('data-pg');
-      S.busPage=k==='first'?0:k==='prev'?S.busPage-1:k==='next'?S.busPage+1:n-1;renderBusRes();return;}
-    var r=e.target.closest('[data-bri]');
-    if(r){var x=S.busShow[+r.getAttribute('data-bri')];
-      if(x){if(e.target.closest('.bq5,.bq6')){S.viewClub=1;openTeam(x.t);}else brOpen(x);}}
-  });
-  $('busBody').addEventListener('click',function(e){
-    var b=e.target.closest('[data-bus]');
-    if(b&&b.getAttribute('data-bus')==='posopen'){go('busPos');return;}
-    if(b&&b.getAttribute('data-bus')==='nacopen'){go('busNac');return;}
-    if(b){var k=b.getAttribute('data-bus'),d=+b.getAttribute('data-d'),f=S.bus;
-      if(k==='pos')f.pos=busCycle(BUS_POS,f.pos,d);
-      if(k==='val')f.val=busCycle(BUS_VAL,f.val,d);
-      if(k==='age')f.age=busCycle(BUS_AGE,f.age,d);
-      if(k==='nac')f.nac=busCycle(S.busNacs,f.nac,d);
-      if(k==='flt')f.flt=busCycle(BUS_FLT,f.flt,d);
-      renderBus();return;}
-  });
-  $('busBody').addEventListener('input',function(e){
-    if(e.target.id==='busNom'){S.bus.nom=e.target.value;busList();}
-  });
   var BP_XY={PIV:[50,18],ALA:[20,46],CIE:[50,68],POR:[50,92]};
-  $('bpBody').addEventListener('click',function(e){
-    var b=e.target.closest('[data-bp]');if(!b)return;
-    var k=b.getAttribute('data-bp');S.bus.pos=k?BUS_POS.indexOf(k):0;back();
-  });
-  $('bnBody').addEventListener('input',function(e){if(e.target.id==='bnQ')bnList(e.target.value);});
-  $('bnBody').addEventListener('click',function(e){
-    var b=e.target.closest('[data-nac]');if(!b)return;
-    S.bus.nac=+b.getAttribute('data-nac');back();
-  });
   $('hubBody').addEventListener('click',function(e){
     var c=e.target.closest('[data-hub]');if(!c)return;
     var wl0=e.target.closest('[data-wl]');if(wl0&&+wl0.getAttribute('data-wl')>=0){S.wl={ci:+wl0.getAttribute('data-wl'),d:0,tab:'liga',view:'tabla'};go('clas');return;}
@@ -8881,13 +8842,18 @@ var GRACIA_BANDS = [
     for(i=0;i<r2.length;i+=2)w2.push(lgWin(r2[i],r2[i+1],'salaB2|'+i));
     for(i=0;i<w2.length;i+=2)w3.push(lgWin(w2[i],w2[i+1],'salaB3|'+i));
     var upSeg=w3.slice(0,3);
+    /* el campeon de tu grupo sube siempre: como mucho desplaza al ultimo clasificado del playoff */
+    var yo=S.career&&S.career.name,yoD=S.career?S.career.d:null;
+    if(yo&&yoD!=null&&gs.indexOf(yoD)>=0&&T[yoD]&&T[yoD][0]===yo&&upSeg.indexOf(yo)<0)upSeg[upSeg.length-1]=yo;
     upSeg.forEach(function(n){add(n,1);});
     var downB=[];
     gs.forEach(function(g){T[g].slice(-3).forEach(function(n){downB.push(n);});});
     var tIdx=[];
     for(d=8;d<tEnd;d++)tIdx.push(d);
-    tIdx.sort(function(a,b){return hash('salaT|'+a)-hash('salaT|'+b);});
+    var se=(S.slot>=0&&saves[S.slot]&&saves[S.slot].season)||'';
+    tIdx.sort(function(a,b){return hash('salaT|'+se+'|'+a)-hash('salaT|'+se+'|'+b);});
     var upT=tIdx.slice(0,18).map(function(g){var ind=T[g].filter(function(n){return !esFilial(n);});return {n:ind[0],g:g};}).filter(function(x){return !!x.n;});
+    if(yo&&yoD!=null&&tIdx.indexOf(yoD)>=0&&T[yoD]&&T[yoD][0]===yo&&!upT.some(function(x){return x.n===yo;}))upT[upT.length-1]={n:yo,g:yoD};
     var zona=function(n){return FZONA[n]||0;},gZone={},need={};
     gs.forEach(function(g){gZone[g]=zona(T[g][0]);});
     gs.forEach(function(g){
@@ -9029,9 +8995,7 @@ var GRACIA_BANDS = [
     var mas=oth.slice().sort(function(a,b){return hash(a.name+'|am34')-hash(b.name+'|am34');});
     return [away||homeC,homeC,mas[0]||homeC,mas[1]||homeC];
   }
-  $('tabRoles').addEventListener('click',function(){if(cur==='tac')go('roles');});
   ['mtBody','rsBody'].forEach(function(id){$(id).addEventListener('click',function(e){var r=e.target.closest('[data-tm]');if(!r)return;var cl=findClubByName(r.getAttribute('data-tm'));if(cl&&cl.sq){S.rival=1;S.viewClub=1;openTeam(cl);}else toast('Este equipo no tiene ficha');});});
-  $('tmHead').addEventListener('click',function(e){if(e.target.closest('.cmpTag')&&(cur==='mtch'||cur==='rs'))openComp();});
   $('tacTab').addEventListener('click',function(){if(cur==='tac'){S.viewClub=1;var t0=S.career||S.team;if(t0)openTeam(t0);return;}if(cur==='clas'){if(S.wl&&S.wl.ci!=null&&S.wl.view==='tabla'){go('comp');return;}if(S.wl&&S.wl.view==='ucl'){go('comp');return;}if(!S.wl&&hist[hist.length-1]!=='comp'){go('comp');return;}back();return;}if(cur==='fin'){S.finTab=S.finTab?0:1;finRender();return;}if(cur==='cal'){S.calH=!S.calH;$('calBody').scrollTop=0;renderCal(S.career||S.team);}});
 
   /* ===== Competicion: calendario completo, clasificacion y palmares ===== */
@@ -9048,19 +9012,6 @@ var GRACIA_BANDS = [
   /* algunos logos (3ª División) traen mucho margen blanco: se recortan para llenar el círculo */
   function logoFill(u){return /tercera-8\.jpg/.test(String(u||''))?'cover':'contain';}
   function logoPad(u,d){return /tercera-8\.jpg/.test(String(u||''))?'0':(d||'6px');}
-  $('comp').addEventListener('click',function(e){
-    var b=e.target.closest('[data-cp]');if(!b)return;
-    var k=b.getAttribute('data-cp');
-    if(S.cmpB){if(k==='pal'){go('palm');return;}if(k==='cla'){go('clas');return;}go(k==='gol'?'gol':'asi');return;}
-    if(S.wl&&S.wl.view==='ucl'){
-      if(k==='gol'||k==='asi'){go(k);return;}
-      S.wl.sub=k==='pal'?'pal':'cla';S.wl.rd=null;go('clas');return;
-    }
-    if(k==='cla'){go('clas');return;}
-    if(k==='pal'){go('palm');return;}
-    if((S.week||1)<=6&&!ajena()){toast('Sin partidos disputados');return;}
-    go(k==='gol'?'gol':'asi');
-  });
   $('cdUp').onclick=function(){stepCd(-1);};
   $('cdDn').onclick=function(){stepCd(1);};
   /* liga de otro país (tarjeta Ligas del mundo): clasificación, divisiones y Liga de Campeones */
@@ -9069,25 +9020,6 @@ var GRACIA_BANDS = [
   var COEF_REAL={ENG:119.519,IT:99.946,ES:97.046,DE:92.902,FR:83.498,PT:73.166,NL:67.929,BE:62.25,TR:51.875,CZ:48.525,GR:48.412,PL:46.75,DK:42.106,NO:41.237,CY:35.693,CH:34.7,AT:33.85,SCO:32.05,SE:29.625,HR:28.156,IL:27.5,HU:27.187,UA:25.912,RS:25.75,RO:25.25,RU:23.599,AZ:22.937,SK:22.375,BG:21.062,IE:17.343};
   /* Al acabar la temporada europea: puntos de cada club (2 victoria, 1 empate, 2 por ronda de KO, +2 campeón, +1 por jugar la Copa Continental) y media por país como nueva temporada del coeficiente (5 temporadas) */
   var UEFA=' ENG EN IT ES DE FR PT NL BE TR CZ GR PL DK NO CY CH AT SCO SC SE HR IL HU UA RS RO RU AZ SK BG IE SI BA AL AD AM BY EE FO FI GE GI IS KZ XK LV LI LT LU MT MD ME MK NIR SM WAL WA ';
-  $('clasBody').addEventListener('click',function(e){
-    if(!S.wl)return;
-    var W=S.wl;
-    var tb=e.target.closest('[data-wlt]');
-    var ra=e.target.closest('[data-wlr]');
-    if(ra){W.rd=(W.rd||0)+(+ra.getAttribute('data-wlr'));$('clasBody').scrollTop=0;renderWorld();return;}
-    var sb=e.target.closest('[data-wls]');
-    if(sb){W.sub=sb.getAttribute('data-wls');W.rd=null;$('clasBody').scrollTop=0;renderWorld();return;}
-    if(tb){W.tab=tb.getAttribute('data-wlt');W.rd=null;$('clasBody').scrollTop=0;renderWorld();return;}
-    var u=e.target.closest('[data-wlu]');
-    if(u){W.ci=null;W.view='ucl';W.tab='cl';W.sub=null;W.rd=null;$('clasBody').scrollTop=0;renderWorld();return;}
-    var c=e.target.closest('[data-wlc]');
-    if(c){W.ci=+c.getAttribute('data-wlc');W.d=0;W.view='tabla';W.tab='liga';$('clasBody').scrollTop=0;renderWorld();return;}
-    var dv=e.target.closest('[data-wld]');
-    if(dv){W.d=+dv.getAttribute('data-wld');W.view='tabla';W.tab='liga';$('clasBody').scrollTop=0;renderWorld();return;}
-    var r=e.target.closest('[data-tm]');if(!r)return;
-    var cl=findClubByName(r.getAttribute('data-tm'));
-    if(cl&&cl.sq){S.rival=1;S.viewClub=1;openTeam(cl);}else toast('Este equipo no tiene ficha');
-  });
   /* campeones históricos generados (1930/31 a 2025/26) entre los clubes del pool, con más peso para los primeros */
   /* palmarés histórico generado de la supercopa nacional (2011/12 a 2025/26), ganador entre los 8 primeros de la liga top */
   /* ===== Tactica ===== */
@@ -9100,16 +9032,6 @@ var GRACIA_BANDS = [
   /* ===== Roles del equipo ===== */
   var ROLN={cap:'Capitán',pen:'Penaltis',fk:'Tiro Libre'};
   /* ===== Dorsales ===== */
-  $('entBody').addEventListener('click',function(e){
-    var b=e.target.closest('[data-trn]');if(!b)return;
-    var t=S.career;if(!t||!t.sq)return;
-    var l=trnLvl(t);
-    if(l>=20){toast('Nivel máximo alcanzado');return;}
-    var c=trnCost(l);
-    if((S.money||0)<c){toast('No tienes suficiente dinero');return;}
-    upDlg('NIVEL DE ENTRENAMIENTO','las instalaciones de entrenamiento',c,l,function(){S.money=Math.round((S.money-c)*1000)/1000;t.sq.trn=l+1;persist();renderEnt();toast('Entrenamiento en nivel '+(l+1));});
-  });
-
   var CANSEL=null;
   var CAN_NAMES={};
   var CAN_POS=['POR','DFC','DFC','LI','LD','MCD','MC','MC','MCO','MI','MD','EI','ED','DC','DC'];
@@ -9119,7 +9041,7 @@ var GRACIA_BANDS = [
   /* un canterano que sube al primer equipo firma 3 temporadas: nunca se va libre en la misma temporada */
   function subeCanterano(t,p){
     var q={canq:1,n:freeNum(t.sq),nom:p.nom,pos:p.pos,nac:p.nac,edad:p.edad,ovr:p.ovr,pot:Math.max(p.ovr,Math.round(p.plo+Math.random()*(p.phi-p.plo)))};
-    t.sq.pl.push(q);t.sq._rows=null;
+    t.sq.pl.push(q);t.sq._rows=null;S.busAll=null;
     var sv=S.slot>=0&&saves[S.slot];
     if(sv){sv.ctr=sv.ctr||{};sv.ctr[q.nom]=[ctrAno(sv)+3,ctrMia(q)];}
     return q;
@@ -9204,79 +9126,7 @@ var GRACIA_BANDS = [
   /* se llama al avanzar cada semana: hornadas nuevas cada 8 semanas y paso de temporada */
   var CAN_LIN=[['PORTEROS',['POR']],['CIERRES',['DFC','MCD']],['ALAS',['LI','LD','MC','MCO','MI','MD','EI','ED']],['PÍVOTS',['DC']],['UNIVERSALES',['UNI']]];
   /* agrupa por línea y ordena por posición dentro de cada grupo; los porteros llevan sus propios atributos */
-  $('canBody').addEventListener('click',function(e){
-    var t=S.career;if(!t||!t.sq)return;
-    var b=e.target.closest('[data-can]');
-    if(b){
-      var l=canLvl(t);
-      if(l>=20){toast('Nivel máximo alcanzado');return;}
-      var c=canCost(l);
-      if((S.money||0)<c){toast('No tienes suficiente dinero');return;}
-      upDlg('NIVEL DE CANTERA','la cantera',c,l,function(){S.money=Math.round((S.money-c)*1000)/1000;$('hMoney').textContent=fmtM(S.money);t.sq.cantl=l+1;canSave();renderCan();toast('Cantera en nivel '+(l+1));});return;
-    }
-    var nb=e.target.closest('[data-nuevo]');
-    if(nb){
-      if(!t.sq.can)return;
-      var parts=nb.getAttribute('data-nuevo').split(':'),C=t.sq.can,p=C.nuevos[+parts[1]];if(!p)return;
-      if(parts[0]==='ok'){
-        if(C.list.length>=CAN_MAX){toast('Cantera llena: asciende o rechaza a alguien antes');return;}
-        C.nuevos.splice(+parts[1],1);C.list.push(p);canSort(C);toast(p.nom+' se queda en la cantera');
-      }else{C.nuevos.splice(+parts[1],1);}
-      canSave();renderCan();return;
-    }
-    var pb=e.target.closest('[data-promo]');if(!pb)return;
-    var C2=t.sq.can;if(!C2)return;
-    if(C2.promo<1){toast('No te quedan promociones esta temporada');return;}
-    var q=C2.list[+pb.getAttribute('data-promo')];if(!q)return;
-    CANSEL=q;
-    var gb=function(v,w){return '<span class="gb" style="background:'+grlC(v)+';color:'+grlTxt(v)+';width:'+(w||46)+'px">'+v+'</span>';},at=q.pos==='POR'?ATR_POR.map(function(x){return x[0];}):['RIT','TIR','PAS','REG','DEF','FÍS'];
-    if(!q.at)q.at=atributosCore({nom:q.nom,nac:q.nac,n:0,pos:q.pos,ovr:q.ovr},[]);
-    $('canModal').innerHTML='<div class="dbx"><h2>¿SUBIR A PRIMERA?</h2><div class="pc"><div class="n">'+esc(q.nom)+'</div><div class="h">'+faceOf(q,34,{id:t.sq.id,c1:t.sq.c1,c2:t.sq.c2})+'<span class="pt"><i style="background:'+lineaDe(q.pos).col+'">'+posTx(q.pos)+'</i>'+(q.sec?'<i class="s" style="background:'+lineaDe(q.sec).col+'">'+posTx(q.sec)+'</i>':'')+'</span><span class="nf2">'+flagSVG(q.nac,24)+'</span><span class="st2" style="margin-left:auto"><small>GRL</small><b style="color:'+atC(q.ovr)+'">'+q.ovr+'</b></span><span class="st2"><small>POT</small><b style="font-size:24px;white-space:nowrap"><span style="color:'+atC(q.plo)+'">'+q.plo+'</span><span style="color:#5c5c6e">-</span><span style="color:'+atC(q.phi)+'">'+q.phi+'</span></b></span></div><div class="g"><div class="ed info"><span class="cel"><i>EDAD</i><b>'+q.edad+'</b></span><span class="cel"><i>VALOR</i><b>'+fmtM(valorDe(q))+'</b></span><span class="cel"><i>SUELDO</i><b>'+sueldoDe(q)+'</b></span><span class="cel"><i>PIE</i><b>Derecho</b></span></div>'+at.map(function(a,k){return '<div class="at"><i>'+a+'</i><b style="color:'+atC(q.at[k])+'">'+q.at[k]+'</b></div>';}).join('')+'</div></div>'
-      +'<div class="cpk"><button data-can-act="ok">'+IC_CHK+'</button><button data-can-act="x">'+IC_X+'</button></div></div>';
-    $('canModal').className='on';
-  });
-  $('canModal').addEventListener('click',function(e){
-    var b=e.target.closest('[data-can-act]'),t=S.career;
-    if(!b){if(e.target===$('canModal')){$('canModal').className='';CANSEL=null;}return;}
-    var p=CANSEL;$('canModal').className='';CANSEL=null;
-    if(b.getAttribute('data-can-act')!=='ok'||!p||!t||!t.sq)return;
-    var C=t.sq.can,ix=C?C.list.indexOf(p):-1;if(ix<0||C.promo<1)return;
-    subeCanterano(t,p);
-    C.list.splice(ix,1);C.promo--;canSave();renderCan();toast(p.nom+' asciende al primer equipo');
-  });
-  $('canModal').addEventListener('click',function(e){
-    var b=e.target.closest('[data-can-act]'),t=S.career;
-    if(!b){if(e.target===$('canModal')){$('canModal').className='';CANSEL=null;}return;}
-    var p=CANSEL;$('canModal').className='';CANSEL=null;
-    if(b.getAttribute('data-can-act')!=='ok'||!p||!t||!t.sq)return;
-    var C=t.sq.can,ix=C?C.list.indexOf(p):-1;if(ix<0||C.promo<1)return;
-    subeCanterano(t,p);
-    C.list.splice(ix,1);C.promo--;persist();renderCan();toast(p.nom+' asciende al primer equipo');
-  });
   var DN=null;
-  $('dorsBody').addEventListener('click',function(e){
-    var r=e.target.closest('[data-dn]');if(!r||!S.career||!S.career.sq)return;
-    var sq=S.career.sq,p=sq.pl.filter(function(x){return x.nom===r.getAttribute('data-dn');})[0];
-    if(!p)return;
-    DN={p:p,v:dnOf(sq,p),sq:sq};dnRender();
-  });
-  $('dnModal').addEventListener('click',function(e){
-    var b=e.target.closest('[data-dn-act]'),d=DN;
-    if(!d)return;
-    if(!b){if(e.target===$('dnModal')){$('dnModal').className='';DN=null;}return;}
-    var a=b.getAttribute('data-dn-act');
-    if(a==='x'){$('dnModal').className='';DN=null;return;}
-    if(a==='ok'){
-      var sq=d.sq,old=dnOf(sq,d.p),other=sq.pl.filter(function(x){return x!==d.p&&dnOf(sq,x)===d.v;})[0];
-      sq.dors=sq.dors||{};
-      sq.dors[d.p.nom]=d.v;
-      if(other)sq.dors[other.nom]=old;
-      if(S.slot>=0&&saves[S.slot]){saves[S.slot].dors=JSON.parse(JSON.stringify(sq.dors));persist();}
-      $('dnModal').className='';DN=null;renderDors();return;
-    }
-    var dl={u1:1,d1:-1,u10:10,d10:-10}[a]||0;
-    d.v=Math.max(1,Math.min(99,d.v+dl));dnRender();
-  });
   $('brModal').addEventListener('click',function(e){
     var b=e.target.closest('[data-bm]'),m=b&&b.getAttribute('data-bm');
     if(!b){if(e.target===$('brModal'))$('brModal').className='';return;}
@@ -9321,6 +9171,7 @@ var GRACIA_BANDS = [
       h+='<div class="pp'+(cur0===k?' on':'')+'" data-bp="'+k+'" style="left:'+Math.round(x)+'px;top:'+Math.round(y)+'px;background:'+lineaDe(k).col+'">'+k+'</div>';
     });
     h+='<button class="pc" data-bp="">Cualquiera</button>';
+    h+='<div style="position:absolute;left:0;bottom:6px;width:100%;text-align:center;color:#fff;font-size:16px;opacity:.8">ALA agrupa ala izquierda y ala derecha</div>';
     $('bpBody').innerHTML=h;
   }
   $('bpBody').addEventListener('click',function(e){
@@ -13418,7 +13269,8 @@ var GRACIA_BANDS = [
       var mem=T.map(function(a){return a.slice();}),used={},mv=[];
       if(copaSala(ci)&&nd>9)mv=salaMoves(T,ci);
       if(esPT2(ci)){var S0=S.week;S.week=999;try{mv=pt2Moves(ci,T).concat(pt3Moves(ci,T));}finally{S.week=S0;}}
-      for(d=0;d<nd-1&&!mv.length;d++){
+      /* sin movimientos especiales (Portugal/Cataluña), se mueven todas las parejas de divisiones */
+      if(!mv.length)for(d=0;d<nd-1;d++){
         var top=T[d],bot=T[d+1];
         if(top.length<6||bot.length<6)continue;
         var down=top.slice(-3),R=poRun(ci,d,true),pl=R.pl,w=R.w;
@@ -14528,6 +14380,7 @@ var GRACIA_BANDS = [
   }
   function removePl(t,p){
     var sq=t.sq,k,sv=(S.slot>=0&&saves[S.slot]);
+    S.busAll=null;
     if(t===S.career&&sv&&sv.promo)sv.promo=sv.promo.filter(function(q){return q.nom!==p.nom;});
     for(k=0;k<sq.pl.length;k++)if(sq.pl[k].nom===p.nom){sq.xi=sq.xi.filter(function(x){return x!==sq.pl[k].n;});sq.pl.splice(k,1);break;}
     sq._rows=null;
@@ -14682,6 +14535,7 @@ var GRACIA_BANDS = [
   }
   function freeNum(sq){var u={},i;sq.pl.forEach(function(q){u[q.n]=1;});for(i=1;i<100;i++)if(!u[i])return i;return 99;}
   function addPlayer(p,fromClub,price,loan){
+    S.busAll=null;
     S.lastBuy={from:fromClub,price:price,nom:p.nom};
     var own=S.career||S.team,sq=own.sq,k;
     for(k=0;k<fromClub.sq.pl.length;k++)if(fromClub.sq.pl[k].nom===p.nom){fromClub.sq.xi=fromClub.sq.xi.filter(function(z){return z!==fromClub.sq.pl[k].n;});fromClub.sq.pl.splice(k,1);break;}
