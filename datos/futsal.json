@@ -12775,7 +12775,415 @@
        "valoracion": 57,
        "puntos": 0,
        "logo": "https://cdn.resfu.com/img_data/equipos/112057.png?size=120x&lossy=1",
-       "jugadores": [],
+       "jugadores": [
+        {
+         "nombre": "Abraham",
+         "dorsal": 1,
+         "posiciones": [
+          "POR"
+         ],
+         "pos": "GK",
+         "nac": "ES",
+         "nacido": 2006,
+         "pie": "D",
+         "gr": 58,
+         "potencial": 68,
+         "valor": 0.012,
+         "sueldo": 14,
+         "atributos": {
+          "REF": 58,
+          "COL": 60,
+          "MAN": 56,
+          "SAL": 61,
+          "SAQ": 53,
+          "PIE": 55
+         }
+        },
+        {
+         "nombre": "Oriol Blasco",
+         "dorsal": 15,
+         "posiciones": [
+          "POR"
+         ],
+         "pos": "GK",
+         "nac": "ES",
+         "nacido": 2007,
+         "pie": "D",
+         "gr": 57,
+         "potencial": 70,
+         "valor": 0.011,
+         "sueldo": 13,
+         "atributos": {
+          "REF": 59,
+          "COL": 56,
+          "MAN": 55,
+          "SAL": 57,
+          "SAQ": 53,
+          "PIE": 52
+         }
+        },
+        {
+         "nombre": "Gerard Álvarez",
+         "dorsal": 23,
+         "posiciones": [
+          "POR"
+         ],
+         "pos": "GK",
+         "nac": "ES",
+         "nacido": 2008,
+         "pie": "I",
+         "gr": 55,
+         "potencial": 69,
+         "valor": 0.009,
+         "sueldo": 10,
+         "atributos": {
+          "REF": 55,
+          "COL": 55,
+          "MAN": 52,
+          "SAL": 58,
+          "SAQ": 53,
+          "PIE": 50
+         }
+        },
+        {
+         "nombre": "Pol",
+         "dorsal": 4,
+         "posiciones": [
+          "CIE"
+         ],
+         "pos": "DF",
+         "nac": "ES",
+         "nacido": 2006,
+         "pie": "D",
+         "gr": 59,
+         "potencial": 71,
+         "valor": 0.013,
+         "sueldo": 15,
+         "atributos": {
+          "RIT": 58,
+          "TIR": 53,
+          "PAS": 58,
+          "REG": 57,
+          "DEF": 64,
+          "FÍS": 62
+         }
+        },
+        {
+         "nombre": "Marc López",
+         "dorsal": 5,
+         "posiciones": [
+          "CIE"
+         ],
+         "pos": "DF",
+         "nac": "ES",
+         "nacido": 2005,
+         "pie": "D",
+         "gr": 60,
+         "potencial": 69,
+         "valor": 0.013,
+         "sueldo": 15,
+         "atributos": {
+          "RIT": 58,
+          "TIR": 54,
+          "PAS": 61,
+          "REG": 55,
+          "DEF": 63,
+          "FÍS": 65
+         }
+        },
+        {
+         "nombre": "Biel Buscà",
+         "dorsal": 6,
+         "posiciones": [
+          "CIE"
+         ],
+         "pos": "DF",
+         "nac": "ES",
+         "nacido": 2007,
+         "pie": "I",
+         "gr": 58,
+         "potencial": 72,
+         "valor": 0.012,
+         "sueldo": 14,
+         "atributos": {
+          "RIT": 54,
+          "TIR": 49,
+          "PAS": 59,
+          "REG": 53,
+          "DEF": 64,
+          "FÍS": 60
+         }
+        },
+        {
+         "nombre": "Lluís Oliver",
+         "dorsal": 8,
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2006,
+         "pie": "D",
+         "gr": 60,
+         "potencial": 73,
+         "valor": 0.014,
+         "sueldo": 16,
+         "atributos": {
+          "RIT": 62,
+          "TIR": 56,
+          "PAS": 60,
+          "REG": 64,
+          "DEF": 48,
+          "FÍS": 57
+         }
+        },
+        {
+         "nombre": "Neil Hernández",
+         "dorsal": 10,
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2006,
+         "pie": "I",
+         "gr": 61,
+         "potencial": 74,
+         "valor": 0.015,
+         "sueldo": 17,
+         "atributos": {
+          "RIT": 67,
+          "TIR": 57,
+          "PAS": 63,
+          "REG": 63,
+          "DEF": 53,
+          "FÍS": 60
+         }
+        },
+        {
+         "nombre": "Julen Cepeda",
+         "dorsal": 11,
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2007,
+         "pie": "D",
+         "gr": 58,
+         "potencial": 71,
+         "valor": 0.012,
+         "sueldo": 14,
+         "atributos": {
+          "RIT": 60,
+          "TIR": 54,
+          "PAS": 56,
+          "REG": 64,
+          "DEF": 48,
+          "FÍS": 57
+         }
+        },
+        {
+         "nombre": "Marcos",
+         "dorsal": 7,
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2008,
+         "pie": "D",
+         "gr": 56,
+         "potencial": 70,
+         "valor": 0.01,
+         "sueldo": 12,
+         "atributos": {
+          "RIT": 58,
+          "TIR": 54,
+          "PAS": 56,
+          "REG": 60,
+          "DEF": 47,
+          "FÍS": 53
+         }
+        },
+        {
+         "nombre": "Víctor Sánchez",
+         "dorsal": 14,
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2006,
+         "pie": "D",
+         "gr": 59,
+         "potencial": 70,
+         "valor": 0.013,
+         "sueldo": 15,
+         "atributos": {
+          "RIT": 62,
+          "TIR": 55,
+          "PAS": 61,
+          "REG": 64,
+          "DEF": 47,
+          "FÍS": 54
+         }
+        },
+        {
+         "nombre": "Naim Ràfols",
+         "dorsal": 18,
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2007,
+         "pie": "I",
+         "gr": 58,
+         "potencial": 72,
+         "valor": 0.012,
+         "sueldo": 14,
+         "atributos": {
+          "RIT": 63,
+          "TIR": 56,
+          "PAS": 57,
+          "REG": 64,
+          "DEF": 47,
+          "FÍS": 54
+         }
+        },
+        {
+         "nombre": "Gaizka",
+         "dorsal": 17,
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2008,
+         "pie": "D",
+         "gr": 56,
+         "potencial": 71,
+         "valor": 0.01,
+         "sueldo": 12,
+         "atributos": {
+          "RIT": 61,
+          "TIR": 55,
+          "PAS": 56,
+          "REG": 60,
+          "DEF": 47,
+          "FÍS": 51
+         }
+        },
+        {
+         "nombre": "Roger Grau",
+         "dorsal": 12,
+         "posiciones": [
+          "ALA"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2008,
+         "pie": "D",
+         "gr": 56,
+         "potencial": 70,
+         "valor": 0.01,
+         "sueldo": 12,
+         "atributos": {
+          "RIT": 62,
+          "TIR": 52,
+          "PAS": 58,
+          "REG": 58,
+          "DEF": 44,
+          "FÍS": 55
+         },
+         "avatar": {
+          "piel": "#f3c7b0",
+          "pelo": "volumen",
+          "colorPelo": "#654531",
+          "barba": "ninguna",
+          "colorBarba": null,
+          "colorOjos": "#2b2b2b",
+          "cejasColor": null,
+          "puntas": null,
+          "c1": "#ffffff",
+          "c2": null,
+          "boca": 0,
+          "cejas": 0,
+          "mood": "normal"
+         },
+         "pot": 74
+        },
+        {
+         "nombre": "Aleix Molist",
+         "dorsal": 9,
+         "posiciones": [
+          "PIV"
+         ],
+         "pos": "FW",
+         "nac": "ES",
+         "nacido": 2006,
+         "pie": "D",
+         "gr": 60,
+         "potencial": 73,
+         "valor": 0.014,
+         "sueldo": 16,
+         "atributos": {
+          "RIT": 54,
+          "TIR": 64,
+          "PAS": 59,
+          "REG": 59,
+          "DEF": 49,
+          "FÍS": 68
+         }
+        },
+        {
+         "nombre": "Manuel Atienza",
+         "dorsal": 16,
+         "posiciones": [
+          "PIV"
+         ],
+         "pos": "FW",
+         "nac": "ES",
+         "nacido": 2008,
+         "pie": "D",
+         "gr": 56,
+         "potencial": 70,
+         "valor": 0.01,
+         "sueldo": 12,
+         "atributos": {
+          "RIT": 53,
+          "TIR": 57,
+          "PAS": 57,
+          "REG": 58,
+          "DEF": 43,
+          "FÍS": 63
+         }
+        },
+        {
+         "nombre": "Ángel David Hernández",
+         "dorsal": 19,
+         "posiciones": [
+          "PIV"
+         ],
+         "pos": "FW",
+         "nac": "ES",
+         "nacido": 2008,
+         "pie": "I",
+         "gr": 57,
+         "potencial": 71,
+         "valor": 0.011,
+         "sueldo": 13,
+         "atributos": {
+          "RIT": 52,
+          "TIR": 59,
+          "PAS": 58,
+          "REG": 58,
+          "DEF": 44,
+          "FÍS": 65
+         }
+        }
+       ],
        "palmares": {},
        "esFilialDe": "catgas-energia-a",
        "estadio": "Pavelló Nou",
@@ -13845,7 +14253,8 @@
        "aforo": 350,
        "presupuesto": 0.014,
        "ciudad": "Barcelona",
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "cefs-manlleu",
@@ -13862,7 +14271,8 @@
        "estadio": "Pavelló Municipal d'Esports de Manlleu",
        "aforo": 600,
        "presupuesto": 0.016,
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "cefs-prosperitat",
@@ -13902,7 +14312,8 @@
        "aforo": 300,
        "presupuesto": 0.012,
        "ciudad": "Barcelona",
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "cfs-arenys-de-munt",
@@ -13919,7 +14330,8 @@
        "estadio": "Pavelló Municipal d'Arenys de Munt",
        "aforo": 500,
        "presupuesto": 0.015,
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "cfs-la-union-futsal",
@@ -13958,7 +14370,8 @@
        "estadio": "Poliesportiu Municipal Santa Coloma",
        "aforo": 400,
        "presupuesto": 0.014,
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "cn-caldes-fs",
@@ -13976,7 +14389,8 @@
        "aforo": 500,
        "presupuesto": 0.018,
        "ciudad": "Caldes de Montbui",
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "castellar-fs",
@@ -13994,7 +14408,8 @@
        "aforo": 450,
        "presupuesto": 0.015,
        "ciudad": "Castellar del Vallès",
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "efs-palafolls",
@@ -14011,7 +14426,8 @@
        "estadio": "Palauet Municipal de Palafolls",
        "aforo": 600,
        "presupuesto": 0.014,
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "escola-pia-sabadell",
@@ -14028,7 +14444,8 @@
        "estadio": "Pavelló Escola Pia Sabadell",
        "aforo": 500,
        "presupuesto": 0.028,
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "mataro-b",
@@ -14047,7 +14464,8 @@
        "aforo": 1000,
        "presupuesto": 0.025,
        "ciudad": "Mataró",
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "montsant-fs",
@@ -14087,7 +14505,8 @@
        "aforo": 300,
        "presupuesto": 0.012,
        "ciudad": "Barcelona",
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "olimpic-floresta-fs",
@@ -14105,7 +14524,8 @@
        "aforo": 400,
        "presupuesto": 0.016,
        "ciudad": "Sant Cugat",
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "racing-pineda",
@@ -14123,7 +14543,8 @@
        "aforo": 600,
        "presupuesto": 0.015,
        "ciudad": "Pineda de Mar",
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "rubi-fs",
@@ -14141,7 +14562,8 @@
        "aforo": 500,
        "presupuesto": 0.018,
        "ciudad": "Rubí",
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "sant-joan-de-vilassar",
@@ -14159,7 +14581,8 @@
        "aforo": 500,
        "presupuesto": 0.015,
        "ciudad": "Vilassar de Mar",
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "sant-quirze-valles-fs",
@@ -14642,7 +15065,8 @@
        "estadio": "Pavelló Municipal de Sant Quirze",
        "aforo": 450,
        "presupuesto": 0.015,
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       }
      ],
      "reglas": null,
@@ -14666,7 +15090,8 @@
        "estadio": "Pavelló Municipal Sant Joan de Vilatorrada",
        "aforo": 450,
        "presupuesto": 0.014,
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "atletic-la-seu-d-urgell-fs",
@@ -14683,7 +15108,8 @@
        "estadio": "Palau d'Esports de La Seu d'Urgell",
        "aforo": 800,
        "presupuesto": 0.016,
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "balaguer-comtat-d-urgell",
@@ -14700,7 +15126,8 @@
        "estadio": "Pavelló Poliesportiu Molí de l'Esquerrà",
        "aforo": 650,
        "presupuesto": 0.016,
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "ce-barri-riera",
@@ -14718,7 +15145,8 @@
        "aforo": 350,
        "presupuesto": 0.013,
        "ciudad": "Cornellà",
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "enfaf",
@@ -14735,7 +15163,8 @@
        "estadio": "Poliesportiu d'Andorra / Prat Gran",
        "aforo": 500,
        "presupuesto": 0.022,
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "eixample-diferoptics",
@@ -14753,7 +15182,8 @@
        "aforo": 400,
        "presupuesto": 0.015,
        "ciudad": "BCN",
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "esparreguera-cfs",
@@ -14771,7 +15201,8 @@
        "aforo": 500,
        "presupuesto": 0.015,
        "ciudad": "Esparreguera",
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "fs-castelldefels",
@@ -14789,7 +15220,8 @@
        "aforo": 500,
        "presupuesto": 0.016,
        "ciudad": "Castelldefels",
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "fs-montbui",
@@ -14807,7 +15239,8 @@
        "aforo": 400,
        "presupuesto": 0.013,
        "ciudad": "Santa Margarida",
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "frederic-mistral",
@@ -14847,7 +15280,8 @@
        "aforo": 300,
        "presupuesto": 0.012,
        "ciudad": "Barcelona",
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "futsal-lleida",
@@ -14865,7 +15299,8 @@
        "aforo": 600,
        "presupuesto": 0.02,
        "ciudad": "Lleida",
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "guixes-fibra-fs-solsona",
@@ -14882,7 +15317,8 @@
        "estadio": "Pavelló Municipal de Solsona",
        "aforo": 450,
        "presupuesto": 0.014,
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "salou-fs",
@@ -14899,7 +15335,8 @@
        "estadio": "Pavelló Municipal d'Esports de Salou",
        "aforo": 700,
        "presupuesto": 0.018,
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "sant-sadurni",
@@ -14917,7 +15354,8 @@
        "aforo": 800,
        "presupuesto": 0.016,
        "ciudad": "Sant Sadurní",
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "tecnovit-alforja",
@@ -14934,7 +15372,8 @@
        "estadio": "Pavelló Poliesportiu d'Alforja",
        "aforo": 350,
        "presupuesto": 0.013,
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       },
       {
        "id": "vilomara-fs",
@@ -14951,7 +15390,8 @@
        "estadio": "Pavelló Municipal El Pont de Vilomara",
        "aforo": 350,
        "presupuesto": 0.012,
-       "zona": 2
+       "zona": 2,
+       "region": "CAT"
       }
      ],
      "reglas": null,
@@ -20557,6 +20997,827 @@
      ],
      "reglas": null,
      "logo": "https://admin.asturfutsal.es/clubes/log-competicion/tercera-8.jpg"
+    },
+    {
+     "nombre": "División de Honor Catalana - Grupo 1",
+     "clubes": [
+      {
+       "id": "holcim-cfs-montcada",
+       "nombre": "Holcim CFS Montcada",
+       "nombre_corto": "Holcim CFS Montcada",
+       "corto": "HCM",
+       "c1": "#d32f2f",
+       "c2": "#ffffff",
+       "valoracion": 31,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000861974_montcadafs_200.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Municipal Miquel Poblet",
+       "ciudad": "Montcada i Reixac",
+       "aforo": 700,
+       "presupuesto": 0.02,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "cerdanyola-valles-fc",
+       "nombre": "Cerdanyola Vallès FC",
+       "nombre_corto": "Cerdanyola Vallès FC",
+       "corto": "CVF",
+       "c1": "#1b5e20",
+       "c2": "#ffffff",
+       "valoracion": 38,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000741456_cerdanyolafc_200x200.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Municipal Can Xarau",
+       "ciudad": "Cerdanyola del Vallès",
+       "aforo": 800,
+       "presupuesto": 0.022,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "sport-sala-sta-perpetua-maskdeportes",
+       "nombre": "Sport Sala Sta. Perpètua - Maskdeportes",
+       "nombre_corto": "Sport Sala Sta. Perpètua - Maskdeportes",
+       "corto": "SSS",
+       "c1": "#d32f2f",
+       "c2": "#111111",
+       "valoracion": 34,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0001239327_SALAPERPET.jpg",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Municipal d'Esports Santa Perpètua",
+       "ciudad": "Santa Perpètua de Mogoda",
+       "aforo": 600,
+       "presupuesto": 0.018,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "grups-arrahona-nou-escorial-fs",
+       "nombre": "Grups Arrahona - Nou Escorial FS",
+       "nombre_corto": "Grups Arrahona - Nou Escorial FS",
+       "corto": "GAN",
+       "c1": "#ffffff",
+       "c2": "#004b87",
+       "valoracion": 32,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0001229748_ARRAHONA.jpg",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Municipal del Nord",
+       "ciudad": "Sabadell",
+       "aforo": 900,
+       "presupuesto": 0.024,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "efs-sant-julia-de-ramis",
+       "nombre": "EFS Sant Julià de Ramis",
+       "nombre_corto": "EFS Sant Julià de Ramis",
+       "corto": "ESJ",
+       "c1": "#111111",
+       "c2": "#ffd100",
+       "valoracion": 35,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000967703_00100_0000949880_01_Logotip_santjulia_futbolsala_color.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Municipal de Sant Julià de Ramis",
+       "ciudad": "Sant Julià de Ramis",
+       "aforo": 400,
+       "presupuesto": 0.014,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "cardedeu-fs",
+       "nombre": "Cardedeu FS",
+       "nombre_corto": "Cardedeu FS",
+       "corto": "CF",
+       "c1": "#d32f2f",
+       "c2": "#ffd100",
+       "valoracion": 38,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000958720_7125_CardedeuFS_200.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Municipal d'Esports de Cardedeu",
+       "ciudad": "Cardedeu",
+       "aforo": 550,
+       "presupuesto": 0.017,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "spall-cfs-ciutat-de-mataro",
+       "nombre": "Spall CFS Ciutat de Mataró",
+       "nombre_corto": "Spall CFS Ciutat de Mataró",
+       "corto": "SCC",
+       "c1": "#d32f2f",
+       "c2": "#111111",
+       "valoracion": 32,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0001268563_mataro.PNG",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Municipal Teresa Maria Roca",
+       "ciudad": "Mataró",
+       "aforo": 1000,
+       "presupuesto": 0.026,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "can-xam-pa-futsal-pineda",
+       "nombre": "Can Xam&Pa Futsal Pineda",
+       "nombre_corto": "Can Xam&Pa Futsal Pineda",
+       "corto": "CXF",
+       "c1": "#d32f2f",
+       "c2": "#ffffff",
+       "valoracion": 38,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0001188245_16427_PINEDA.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Municipal Nino Buscató",
+       "ciudad": "Pineda de Mar",
+       "aforo": 700,
+       "presupuesto": 0.02,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "escola-pia-sabadell-ce-b",
+       "nombre": "Escola Pia Sabadell CE B",
+       "nombre_corto": "Escola Pia Sabadell CE B",
+       "corto": "EPS",
+       "c1": "#007a33",
+       "c2": "#ffffff",
+       "valoracion": 34,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000484938_ESCOLA_PIA_SABADELL,_C.E._copia.png",
+       "jugadores": [],
+       "palmares": {},
+       "esFilialDe": "escola-pia-sabadell",
+       "estadio": "Pavelló Escola Pia Sabadell (Can Colapi)",
+       "ciudad": "Sabadell",
+       "aforo": 500,
+       "presupuesto": 0.016,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "cfs-castelltercol",
+       "nombre": "CFS Castellterçol",
+       "nombre_corto": "CFS Castellterçol",
+       "corto": "CC",
+       "c1": "#007a33",
+       "c2": "#ffd100",
+       "valoracion": 31,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0001188142_15606_CASTELLTER_OL_B.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Municipal de Castellterçol",
+       "ciudad": "Castellterçol",
+       "aforo": 400,
+       "presupuesto": 0.014,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "parets-fs",
+       "nombre": "Parets FS",
+       "nombre_corto": "Parets FS",
+       "corto": "PF",
+       "c1": "#d32f2f",
+       "c2": "#ffd100",
+       "valoracion": 32,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000756520_paretsfs_200x200.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Municipal Joaquim Rodríguez",
+       "ciudad": "Parets del Vallès",
+       "aforo": 650,
+       "presupuesto": 0.019,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "inter-esportiu-malgrat-sils-cfs",
+       "nombre": "Inter Esportiu Malgrat-Sils CFS",
+       "nombre_corto": "Inter Esportiu Malgrat-Sils CFS",
+       "corto": "IEM",
+       "c1": "#003399",
+       "c2": "#111111",
+       "valoracion": 36,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0001001266_1._Escudo_oficial_sin_fondo.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Municipal Germans Margall",
+       "ciudad": "Malgrat de Mar",
+       "aforo": 750,
+       "presupuesto": 0.021,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "blanesport-83-f-s",
+       "nombre": "Blanesport 83, F.S.",
+       "nombre_corto": "Blanesport 83, F.S.",
+       "corto": "B8F",
+       "c1": "#d32f2f",
+       "c2": "#ffffff",
+       "valoracion": 33,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0001069481_blaness.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Ciutat Esportiva de Blanes",
+       "ciudad": "Blanes",
+       "aforo": 1200,
+       "presupuesto": 0.03,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "montornes-futbol-sala-ae",
+       "nombre": "Montornès Futbol Sala AE",
+       "nombre_corto": "Montornès Futbol Sala AE",
+       "corto": "MFS",
+       "c1": "#007a33",
+       "c2": "#ffffff",
+       "valoracion": 33,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0001188170_19196_MONTORNES_B.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Municipal Sorli Emocions",
+       "ciudad": "Montornès del Vallès",
+       "aforo": 600,
+       "presupuesto": 0.018,
+       "region": "CAT",
+       "zona": 2
+      }
+     ],
+     "reglas": null,
+     "logo": null
+    },
+    {
+     "nombre": "División de Honor Catalana - Grupo 2",
+     "clubes": [
+      {
+       "id": "gracia-futbol-sala-club",
+       "nombre": "Gràcia Futbol Sala Club",
+       "nombre_corto": "Gràcia Futbol Sala Club",
+       "corto": "GFS",
+       "c1": "#ffffff",
+       "c2": "#d32f2f",
+       "valoracion": 36,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000656023_graciafs_200x200.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Poliesportiu Municipal Camp del Ferro",
+       "ciudad": "Barcelona",
+       "aforo": 700,
+       "presupuesto": 0.02,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "badia-futsal-monistrol",
+       "nombre": "Badia Futsal Monistrol",
+       "nombre_corto": "Badia Futsal Monistrol",
+       "corto": "BFM",
+       "c1": "#004b87",
+       "c2": "#d32f2f",
+       "valoracion": 35,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000484978_FUTSAL_MONISTROL_2016_ASSOC.ESP._copia.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Municipal de Badia del Vallès",
+       "ciudad": "Badia del Vallès",
+       "aforo": 600,
+       "presupuesto": 0.018,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "penya-esplugues-ae",
+       "nombre": "Penya Esplugues AE",
+       "nombre_corto": "Penya Esplugues AE",
+       "corto": "PEA",
+       "c1": "#004b87",
+       "c2": "#d32f2f",
+       "valoracion": 37,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000662686_penyaesplugues_200x200.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "CEM Les Moreres",
+       "ciudad": "Esplugues de Llobregat",
+       "aforo": 800,
+       "presupuesto": 0.022,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "les-corts-esportiu-futsal-b",
+       "nombre": "Les Corts Esportiu Futsal B",
+       "nombre_corto": "Les Corts Esportiu Futsal B",
+       "corto": "LCE",
+       "c1": "#007a33",
+       "c2": "#ffffff",
+       "valoracion": 36,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000921827_15503_Les_Corts_Esp_Futsal_200.png",
+       "jugadores": [],
+       "palmares": {},
+       "esFilialDe": "ae-les-corts-fs",
+       "estadio": "Poliesportiu Municipal de l'Illa Diagonal",
+       "ciudad": "Barcelona",
+       "aforo": 600,
+       "presupuesto": 0.018,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "sizen-badalona-futsal-iris",
+       "nombre": "Sizen Badalona Futsal Iris",
+       "nombre_corto": "Sizen Badalona Futsal Iris",
+       "corto": "SBF",
+       "c1": "#003399",
+       "c2": "#ffd100",
+       "valoracion": 37,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0001188122_15339_FUTSAL_IRIS_D.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Poliesportiu Municipal Casagemes - Albert Esteve",
+       "ciudad": "Badalona",
+       "aforo": 500,
+       "presupuesto": 0.016,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "alisis-real-estate-molins-99-cfs",
+       "nombre": "Alisis Real Estate Molins 99 CFS",
+       "nombre_corto": "Alisis Real Estate Molins 99 CFS",
+       "corto": "ARE",
+       "c1": "#004b87",
+       "c2": "#111111",
+       "valoracion": 37,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000595390_molins_200x200.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Poliesportiu Municipal de La Sínia",
+       "ciudad": "Molins de Rei",
+       "aforo": 600,
+       "presupuesto": 0.018,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "fs-prat-advantis",
+       "nombre": "FS Prat Advantis",
+       "nombre_corto": "FS Prat Advantis",
+       "corto": "FPA",
+       "c1": "#00428c",
+       "c2": "#ffffff",
+       "valoracion": 34,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000663932_fsprat_200x200.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "CEM Julio Méndez",
+       "ciudad": "El Prat de Llobregat",
+       "aforo": 800,
+       "presupuesto": 0.022,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "alhena-club-esportiu",
+       "nombre": "Alheña Club Esportiu",
+       "nombre_corto": "Alheña Club Esportiu",
+       "corto": "ACE",
+       "c1": "#d32f2f",
+       "c2": "#111111",
+       "valoracion": 37,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000661366_alhena_200x200.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Municipal de Santa Coloma de Cervelló",
+       "ciudad": "Santa Coloma de Cervelló",
+       "aforo": 500,
+       "presupuesto": 0.016,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "thotsala-futbol-sala-sant-adria-besos",
+       "nombre": "Thotsala Futbol Sala Sant Adrià Besòs",
+       "nombre_corto": "Thotsala Futbol Sala Sant Adrià Besòs",
+       "corto": "TFS",
+       "c1": "#111111",
+       "c2": "#d32f2f",
+       "valoracion": 36,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0001283310_thot.jpg",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Poliesportiu Municipal Marina Besòs",
+       "ciudad": "Sant Adrià de Besòs",
+       "aforo": 650,
+       "presupuesto": 0.019,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "fundacio-terrassa-fc-1906",
+       "nombre": "Fundació Terrassa FC 1906",
+       "nombre_corto": "Fundació Terrassa FC 1906",
+       "corto": "FTF",
+       "c1": "#d32f2f",
+       "c2": "#ffffff",
+       "valoracion": 37,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000988633_TERRASSAFCnou.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Municipal Can Jofresa",
+       "ciudad": "Terrassa",
+       "aforo": 850,
+       "presupuesto": 0.023,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "boscosants-fs",
+       "nombre": "Boscosants FS",
+       "nombre_corto": "Boscosants FS",
+       "corto": "BF",
+       "c1": "#111111",
+       "c2": "#ffffff",
+       "valoracion": 37,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000971685_bsb.jpg",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Col·legi Sant Joan Bosco - Salesians Horta",
+       "ciudad": "Barcelona",
+       "aforo": 400,
+       "presupuesto": 0.014,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "espanyol-fs-jm",
+       "nombre": "Espanyol FS JM",
+       "nombre_corto": "Espanyol FS JM",
+       "corto": "EFJ",
+       "c1": "#111111",
+       "c2": "#ffffff",
+       "valoracion": 31,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0001113642_logo_CEJMSG.jpg",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Poliesportiu Municipal de Sant Joan Despí",
+       "ciudad": "Sant Joan Despí",
+       "aforo": 500,
+       "presupuesto": 0.016,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "accio-sant-marti-assoc-cc",
+       "nombre": "Acció Sant Martí Assoc CC",
+       "nombre_corto": "Acció Sant Martí Assoc CC",
+       "corto": "ASM",
+       "c1": "#0055a4",
+       "c2": "#ffffff",
+       "valoracion": 32,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000005012_Accio%202009-2010.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "CEM Sant Martí",
+       "ciudad": "Barcelona",
+       "aforo": 550,
+       "presupuesto": 0.017,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "ribera-digital-futsal-vicenti-castellbell",
+       "nombre": "Ribera Digital Futsal Vicentí - Castellbell",
+       "nombre_corto": "Ribera Digital Futsal Vicentí - Castellbell",
+       "corto": "RDF",
+       "c1": "#ffd100",
+       "c2": "#111111",
+       "valoracion": 35,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0001028171_logo_futsal_vicenti.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Municipal de Sant Vicenç de Castellet",
+       "ciudad": "Sant Vicenç de Castellet",
+       "aforo": 500,
+       "presupuesto": 0.016,
+       "region": "CAT",
+       "zona": 2
+      }
+     ],
+     "reglas": null,
+     "logo": null
+    },
+    {
+     "nombre": "División de Honor Catalana - Grupo 3",
+     "clubes": [
+      {
+       "id": "palau-d-anglesola-futbol-sala",
+       "nombre": "Palau d'Anglesola Futbol Sala",
+       "nombre_corto": "Palau d'Anglesola Futbol Sala",
+       "corto": "PDF",
+       "c1": "#111111",
+       "c2": "#ffffff",
+       "valoracion": 30,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000820683_fs_anglesola_200.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Poliesportiu Municipal del Palau d'Anglesola",
+       "ciudad": "Palau d'Anglesola",
+       "aforo": 450,
+       "presupuesto": 0.015,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "maristes-montserrat-lleida-ce",
+       "nombre": "Maristes Montserrat Lleida CE",
+       "nombre_corto": "Maristes Montserrat Lleida CE",
+       "corto": "MML",
+       "c1": "#004b87",
+       "c2": "#ffffff",
+       "valoracion": 38,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000063310_ESCUT_CLUB_ESPORTIU_MARISTES_MONTSERRAT_LLEIDA.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Col·legi Maristes Montserrat",
+       "ciudad": "Lleida",
+       "aforo": 500,
+       "presupuesto": 0.016,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "cfs-nutricor-linyola",
+       "nombre": "CFS Nutricor Linyola",
+       "nombre_corto": "CFS Nutricor Linyola",
+       "corto": "CNL",
+       "c1": "#003399",
+       "c2": "#ffffff",
+       "valoracion": 38,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000971713_Escut_cfs_contorn_vermell__1_.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Poliesportiu Municipal de Linyola",
+       "ciudad": "Linyola",
+       "aforo": 450,
+       "presupuesto": 0.015,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "sumisertech-almacelles",
+       "nombre": "Sumisertech Almacelles",
+       "nombre_corto": "Sumisertech Almacelles",
+       "corto": "SA",
+       "c1": "#d32f2f",
+       "c2": "#ffffff",
+       "valoracion": 34,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000963466_16912_Almancelles_FS_200.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Poliesportiu Municipal d'Almacelles",
+       "ciudad": "Almacelles",
+       "aforo": 600,
+       "presupuesto": 0.018,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "huracans-transpais-la-selva",
+       "nombre": "Huracans Transpais La Selva",
+       "nombre_corto": "Huracans Transpais La Selva",
+       "corto": "HTL",
+       "c1": "#111111",
+       "c2": "#ffd100",
+       "valoracion": 36,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000795442_huracans_200x200.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Municipal d'Esports de La Selva del Camp",
+       "ciudad": "La Selva del Camp",
+       "aforo": 650,
+       "presupuesto": 0.019,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "cipte-alcanar-fs",
+       "nombre": "Cipte Alcanar FS",
+       "nombre_corto": "Cipte Alcanar FS",
+       "corto": "CAF",
+       "c1": "#d32f2f",
+       "c2": "#ffffff",
+       "valoracion": 31,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0001188078_16948_LES_CASES_B.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Poliesportiu Municipal d'Alcanar",
+       "ciudad": "Alcanar",
+       "aforo": 550,
+       "presupuesto": 0.017,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "futsal-valls",
+       "nombre": "Futsal Valls",
+       "nombre_corto": "Futsal Valls",
+       "corto": "FV",
+       "c1": "#d32f2f",
+       "c2": "#111111",
+       "valoracion": 37,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000665031_futsalvalls_200x200.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Joana Ballart",
+       "ciudad": "Valls",
+       "aforo": 850,
+       "presupuesto": 0.023,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "amposta-fs",
+       "nombre": "Amposta FS",
+       "nombre_corto": "Amposta FS",
+       "corto": "AF",
+       "c1": "#111111",
+       "c2": "#d32f2f",
+       "valoracion": 38,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000277068_escudo_fondo_blanco.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Municipal d'Esports d'Amposta",
+       "ciudad": "Amposta",
+       "aforo": 900,
+       "presupuesto": 0.024,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "cefs-fonollosa",
+       "nombre": "CEFS Fonollosa",
+       "nombre_corto": "CEFS Fonollosa",
+       "corto": "CF",
+       "c1": "#ffd100",
+       "c2": "#111111",
+       "valoracion": 35,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0001050509_FONOLLOSA.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Poliesportiu Municipal de Fonollosa",
+       "ciudad": "Fonollosa",
+       "aforo": 400,
+       "presupuesto": 0.014,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "priorat-nord",
+       "nombre": "Priorat Nord",
+       "nombre_corto": "Priorat Nord",
+       "corto": "PN",
+       "c1": "#d32f2f",
+       "c2": "#111111",
+       "valoracion": 30,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000936802_6489_priorat_nord_cf_200x200.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Poliesportiu Municipal de Cornudella de Montsant",
+       "ciudad": "Cornudella de Montsant",
+       "aforo": 400,
+       "presupuesto": 0.014,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "ponent-futsal-alcarras",
+       "nombre": "Ponent Futsal Alcarràs",
+       "nombre_corto": "Ponent Futsal Alcarràs",
+       "corto": "PFA",
+       "c1": "#0055a4",
+       "c2": "#ffffff",
+       "valoracion": 33,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0000889706_ponentfsalqasr_200.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Poliesportiu Municipal d'Alcarràs",
+       "ciudad": "Alcarràs",
+       "aforo": 650,
+       "presupuesto": 0.019,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "ilerdagua-cfs-pardinyes",
+       "nombre": "Ilerdagua CFS Pardinyes",
+       "nombre_corto": "Ilerdagua CFS Pardinyes",
+       "corto": "ICP",
+       "c1": "#ffd100",
+       "c2": "#111111",
+       "valoracion": 38,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0001025829_futbol_sala_pardinyes_sense_fx_rast.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Municipal de Pardinyes",
+       "ciudad": "Lleida",
+       "aforo": 600,
+       "presupuesto": 0.018,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "fs-vinyols-grup-arbo",
+       "nombre": "FS Vinyols-Grup Arbo",
+       "nombre_corto": "FS Vinyols-Grup Arbo",
+       "corto": "FVG",
+       "c1": "#ffd100",
+       "c2": "#007a33",
+       "valoracion": 32,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0001041122_ESCUT_BO.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Poliesportiu Municipal de Vinyols i els Arcs",
+       "ciudad": "Vinyols i els Arcs",
+       "aforo": 450,
+       "presupuesto": 0.015,
+       "region": "CAT",
+       "zona": 2
+      },
+      {
+       "id": "escola-futb-sala-cervera",
+       "nombre": "Escola Futb. Sala Cervera",
+       "nombre_corto": "Escola Futb. Sala Cervera",
+       "corto": "EFS",
+       "c1": "#007a33",
+       "c2": "#ffd100",
+       "valoracion": 33,
+       "puntos": 0,
+       "logo": "https://files.fcf.cat/escudos/clubes/escudos/00100_0001051802_ppp.png",
+       "jugadores": [],
+       "palmares": {},
+       "estadio": "Pavelló Poliesportiu Municipal de Cervera",
+       "ciudad": "Cervera",
+       "aforo": 600,
+       "presupuesto": 0.018,
+       "region": "CAT",
+       "zona": 2
+      }
+     ],
+     "reglas": null,
+     "logo": null
     }
    ]
   },
@@ -39791,5 +41052,9 @@
    "coef": 40
   }
  ],
- "version": 1796512572
+ "version": 1796553305,
+ "avsv": 3,
+ "meta": {
+  "editado": "2026-12-06"
+ }
 }
