@@ -50,12 +50,35 @@ EQUIPACIONES = {
  'servigroup': (('#1552c8','#0d1b52','#0d1b52','#1552c8','pen1'), ('#ffd60a','#b9bcc2','pen2'), ('#e0202a','#f2ff00')),
  'vina': (('#0a66c8',B,'#0a66c8','#0a66c8','vina1'), (B,'#c8231e','vina2'), ('#ffd400','#39ff14')),
  'wanapix': ((B,'#5b86d6',B,B,'wanapix1'), ('#d8141c','#121214','wanapix2','#121214','#121214'), ('#ff7a1a','#0033a0')),
+ 'melistar': (('#0d3f9f','#f2b21b','#0d3f9f','#0d3f9f','melistar1','#ffffff'), ('#f4f5f1','#163d9e','melistar2','#163d9e','#f4f5f1','#d8a323'), ('#d7ff2b',N)),
+ 'sala-5': (('#f7f7f4','#d50032','#f7f7f4','#f7f7f4','sala51','#101820'), ('#d50032','#f7f7f4','sala52','#d50032','#d50032','#101820'), ('#d7ff2b','#101820')),
+ 'ciudad-de-mostoles': (('#0057b8','#ffffff','#0057b8','#0057b8','mostoles1','#101820'), ('#f7f7f7','#101820','mostoles2','#101820','#f7f7f7','#101820'), ('#d7ff2b','#101820')),
+ 'cd-avanza': (('#0a58c8','#ffffff','#0a58c8','#0a58c8','avanza1','#0b2a5b'), ('#f7f8f7','#0a58c8','avanza2','#0a58c8','#f7f8f7','#0b2a5b'), ('#d7ff2b','#101820')),
+ 'alzira': (('#0b4fa8','#b6ff2e','#0b4fa8','#0b4fa8','alzira1','#ffffff'), ('#f7f7f5','#101820','alzira2','#f7f7f5','#f7f7f5','#b6ff2e'), ('#d7ff2b','#101820')),
+ 'entrerrios': (('#0a1f44','#f2c230','#0a1f44','#0a1f44','entrerrios1','#e87722'), ('#f4f1e8','#0a1f44','entrerrios2','#0a1f44','#f4f1e8','#f2c230'), ('#d7ff2b','#101820')),
+ 'union-africa-ceuti': (('#ffffff','#101820','#ffffff','#ffffff','ceuti1','#d81e2c'), ('#101820','#ffffff','ceuti2','#101820','#101820','#d81e2c'), ('#d7ff2b','#101820')),
+ 'xerez': (('#1e5bc6','#0a1b3f','#ffffff','#ffffff','xerez1','#ffffff'), ('#f7f8f7','#1e5bc6','xerez2','#ffffff','#ffffff','#0a1b3f'), ('#d7ff2b','#101820')),
+ 'c-f-s-ribera': (('#f26a21','#ffffff','#101820','#101820','ribera1','#101820'), ('#f5d21f','#101820','ribera2','#f5d21f','#f5d21f','#ffffff'), ('#d7ff2b','#101820')),
+ 'gasifred': (('#0a5bc4','#ffffff','#0a5bc4','#ffffff','gasifred1','#ffffff'), ('#c8102e','#ffffff','gasifred2','#c8102e','#ffffff','#ffffff'), ('#d7ff2b','#101820')),
+ 'zambu': (('#f7f7f5','#1b4fa8','#ffffff','#ffffff','zambu1','#39c6c0'), ('#6e1e2e','#f7f7f5','zambu2','#6e1e2e','#6e1e2e','#39c6c0'), ('#d7ff2b','#101820')),
+ 'burela': (('#f26a21','#101820','#f26a21','#f26a21','burela1','#ffffff'), ('#101820','#f26a21','burela2','#101820','#101820','#ffffff'), ('#d7ff2b','#101820')),
+ 'mataro': (('#d50032','#0a1f44','#0a1f44','#ffffff','mataro1','#f2c230'), ('#101820','#d50032','mataro2','#101820','#101820','#f2c230'), ('#d7ff2b','#101820')),
+ 'cd-leganes': (('#ffffff','#d50032','#d50032','#ffffff','leganes1','#0a1f44'), ('#007a33','#ffffff','leganes2','#007a33','#ffffff','#d50032'), ('#d7ff2b','#101820')),
+ 'montsant': (('#0057b8','#ffffff','#0057b8','#ffffff','montsant1','#d50032'), ('#d50032','#ffffff','montsant2','#d50032','#ffffff','#f2c230'), ('#d7ff2b','#101820')),
+ 'cefs-prosperitat': (('#ffd200','#101820','#101820','#101820','prosperitat1','#d50032'), ('#0057b8','#101820','prosperitat2','#101820','#101820','#ffd200'), ('#d7ff2b','#101820')),
+ 'arrels': (('#ffd200','#004c97','#004c97','#004c97','arrels1','#00843d'), ('#004c97','#ffd200','arrels2','#004c97','#004c97','#00843d'), ('#d7ff2b','#101820')),
+ 'cfs-la-union': (('#5cb3e8','#101820','#101820','#101820','launion1','#ffffff'), ('#ffd200','#101820','launion2','#101820','#101820','#5cb3e8'), ('#d7ff2b','#101820')),
+ 'frederic': (('#ffffff','#d50032','#101820','#101820','frederic1','#101820'), ('#d50032','#101820','frederic2','#101820','#101820','#ffffff'), ('#d7ff2b','#101820')),
 }
 def equipaciones(cid):
     k, (a, b, g) = next((k, v) for k, v in EQUIPACIONES.items() if cid.startswith(k))
     e = {'primera': {'s': a[0], 't': a[1], 'sh': a[2], 'so': a[3], 'pat': a[4]},
          'segunda': {'s': b[0], 't': b[1], 'sh': b[3] if len(b) > 3 else b[0], 'so': b[4] if len(b) > 4 else b[0], 'pat': b[2] if len(b) > 2 else 'plain'},
          'portero': list(g)}
+    if len(a) > 5:
+        e['primera']['d'] = a[5]
+    if len(b) > 5:
+        e['segunda']['d'] = b[5]
     if k == 'illes':
         e['tercera'] = {'s': '#ffd400', 't': '#101820', 'sh': '#ffd400', 'so': '#ffd400', 'pat': 'plain'}
     return {'equipaciones': e}
@@ -1582,22 +1605,22 @@ FILIALES = {
 # Segunda División: nombre -> (pista, ciudad, aforo, color1, color2, presupuesto min, max en millones)
 B, A = '#ffffff', '#0033a0'
 SEGUNDA = {
- 'Alzira FS': ("Palau d'Esports d'Alzira", 'Alzira', 2800, '#00529f', B, .35, .45),
+ 'Alzira FS': ("Palau d'Esports d'Alzira", 'Alzira', 2800, '#0b4fa8', B, .35, .45),
  'Barça Atlétic': ('Ciutat Esportiva Joan Gamper', 'Sant Joan Despí', 1000, '#004d98', '#a50044', .4, .55),
- 'Burela FS': ('Pabellón Municipal de Vista Alegre', 'Burela', 1400, '#ff6600', A, .4, .5),
- 'CD Avanza Jaén': ('Pabellón Municipal de La Salobreja', 'Jaén', 1400, '#ffcd00', A, .25, .35),
- 'CD Leganés FS': ('Pabellón Deportivo Europa', 'Leganés', 4250, '#004b87', B, .22, .3),
- 'Ciudad de Móstoles FS': ('Pabellón Eva Manguán (Villafontana)', 'Móstoles', 400, '#00843d', B, .2, .28),
+ 'Burela FS': ('Pabellón Municipal de Vista Alegre', 'Burela', 1400, '#f26a21', '#101820', .4, .5),
+ 'CD Avanza Jaén': ('Pabellón Municipal de La Salobreja', 'Jaén', 1400, '#0a58c8', B, .25, .35),
+ 'CD Leganés FS': ('Pabellón Deportivo Europa', 'Leganés', 4250, '#d50032', '#007a33', .22, .3),
+ 'Ciudad de Móstoles FS': ('Pabellón Eva Manguán (Villafontana)', 'Móstoles', 400, '#0057b8', B, .2, .28),
  'ElPozo Ciudad de Murcia': ('Palacio de los Deportes de Murcia', 'Murcia', 7450, '#d50032', B, .3, .4),
- 'Entrerríos Zaragoza': ('Centro Deportivo Municipal La Granja', 'Zaragoza', 1000, A, B, .22, .3),
- 'Gasifred Atlético': ('Pabellón Polideportivo Sa Blanca Dona', 'Ibiza', 500, '#0055a5', B, .25, .35),
+ 'Entrerríos Zaragoza': ('Centro Deportivo Municipal La Granja', 'Zaragoza', 1000, '#0a1f44', '#f2c230', .22, .3),
+ 'Gasifred Atlético': ('Pabellón Polideportivo Sa Blanca Dona', 'Ibiza', 500, '#0a5bc4', B, .25, .35),
  'Mataró Futsal': ('Pavelló Teresa Maria Roca i Vallmajor', 'Mataró', 1000, '#d50032', B, .18, .25),
  'Melistar Futsal': ('Pabellón Javier Imbroda Ortiz', 'Melilla', 2900, '#00529f', '#ffcd00', .35, .48),
  'Sala 5 Martorell': ('Pabellón Deportivo Municipal de Martorell', 'Martorell', 2000, '#d50032', '#101820', .22, .3),
  'Union África Ceutí': ('Pabellón Guillermo Molina Ríos', 'Ceuta', 1000, B, '#101820', .35, .48),
- 'Xerez Toyota Nimauto': ('Polideportivo José María Ruiz-Mateos', 'Jerez de la Frontera', 1650, '#004c97', B, .22, .3),
- 'Zambu Pinatar': ('Pabellón Príncipe de Asturias', 'San Pedro del Pinatar', 500, '#004b87', '#ffcd00', .22, .3),
- 'C.F.S Ribera Navarra': ('Pabellón Ciudad de Tudela', 'Tudela', 1200, '#ff6600', '#101820', .38, .48),
+ 'Xerez Toyota Nimauto': ('Polideportivo José María Ruiz-Mateos', 'Jerez de la Frontera', 1650, '#1e5bc6', B, .22, .3),
+ 'Zambu Pinatar': ('Pabellón Príncipe de Asturias', 'San Pedro del Pinatar', 500, '#1b4fa8', '#6e1e2e', .22, .3),
+ 'C.F.S Ribera Navarra': ('Pabellón Ciudad de Tudela', 'Tudela', 1200, '#f26a21', '#101820', .38, .48),
 }
 # Segunda División B, en el orden de la lista de clubes (DIV_TEXTO): comienzo del nombre|pista|ciudad|color1|color2
 SEGUNDA_B = iter('''5 Coruña|Polideportivo Barrio de las Flores|A Coruña|00529F|FFFFFF

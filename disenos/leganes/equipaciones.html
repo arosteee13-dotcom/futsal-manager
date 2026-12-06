@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Melistar Futsal · Equipaciones 2026/27</title>
+<style>
+  @page { size: 2200px 1500px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 2200px; height: 1500px; overflow: hidden; }
+  body {
+    font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+    color: #f6f7fb;
+    background:
+      radial-gradient(1100px 780px at 84% 6%, rgba(20, 80, 200, .42), transparent 68%),
+      radial-gradient(900px 720px at 10% 96%, rgba(47, 123, 255, .12), transparent 72%),
+      linear-gradient(160deg, #07101f 0%, #03070d 52%, #0a1424 100%);
+  }
+  .grain {
+    position: fixed; inset: 0; pointer-events: none; opacity: .16;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+    mix-blend-mode: soft-light;
+  }
+  .star-bg {
+    position: fixed; right: -150px; top: 20px; width: 880px; height: 880px; opacity: .055;
+    transform: rotate(-12deg);
+  }
+  .pitch-lines {
+    position: fixed; left: -180px; bottom: -220px; width: 1100px; height: 760px;
+    border: 2px solid rgba(255,255,255,.055); border-radius: 50%; transform: rotate(-18deg);
+  }
+  .pitch-lines:after {
+    content: ""; position: absolute; left: 50%; top: -20%; width: 2px; height: 140%;
+    background: rgba(255,255,255,.05);
+  }
+  header {
+    position: relative; z-index: 2; height: 224px; padding: 58px 82px 0;
+    display: flex; align-items: flex-start; justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,.10);
+  }
+  .brand { display: flex; align-items: center; gap: 28px; }
+  .crest-lockup { width: 126px; height: 126px; position: relative; }
+  .crest-lockup:before {
+    content: ""; position: absolute; inset: -12px; border-radius: 50%;
+    border: 1px solid rgba(242,178,27,.36); box-shadow: 0 0 0 9px rgba(242,178,27,.045);
+  }
+  .crest-lockup img { width: 126px; height: 126px; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(0,0,0,.42)); }
+  h1 {
+    margin: 2px 0 4px; font-family: "Avenir Next Condensed", "Helvetica Neue", sans-serif;
+    font-size: 67px; line-height: .94; letter-spacing: 1.6px; font-weight: 800;
+  }
+  h1 span { color: #d50032; }
+  .sub { margin-top: 12px; font-size: 15px; letter-spacing: 4.9px; font-weight: 700; color: #a8b3c8; }
+  .season { text-align: right; padding-top: 4px; }
+  .season small { display: block; font-size: 12px; letter-spacing: 4.4px; color: #8894ab; font-weight: 700; }
+  .season b {
+    display: block; margin-top: 10px; font-family: "Avenir Next Condensed", sans-serif;
+    font-size: 31px; letter-spacing: 2.2px; color: #fff;
+  }
+  .season i { display: block; margin-top: 12px; font-style: normal; font-size: 12px; letter-spacing: 2px; color: #0b4bb3; }
+  .layout {
+    position: relative; z-index: 2; display: flex; gap: 38px; padding: 38px 82px 0; height: 1276px;
+  }
+  .panel {
+    position: relative; width: 1010px; height: 1184px; overflow: hidden;
+    background: linear-gradient(155deg, rgba(255,255,255,.070), rgba(255,255,255,.026) 54%, rgba(255,255,255,.045));
+    border: 1px solid rgba(255,255,255,.11); border-radius: 28px;
+    box-shadow: 0 34px 70px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .panel:before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(520px 420px at 25% 25%, rgba(255,255,255,.055), transparent 70%);
+  }
+  .panel.home { background: linear-gradient(155deg, rgba(8,18,36,.98), rgba(5,10,20,.99) 55%, rgba(3,7,14,1)); border-color: rgba(98,140,210,.18); }
+  .panel.home:before { background: radial-gradient(560px 460px at 28% 26%, rgba(213,0,50,.15), transparent 70%); }
+  .panel.away { background: linear-gradient(155deg, rgba(241,244,248,.96), rgba(218,224,234,.94) 54%, rgba(198,207,221,.90)); border-color: rgba(255,255,255,.72); color: #0d1729; }
+  .panel.away:before { background: radial-gradient(520px 420px at 25% 25%, rgba(255,255,255,.9), transparent 70%); }
+  .panel.away .kicker { color: #007a33; }
+  .panel.away .kicker:before { background: #007a33; }
+  .panel.away .name { color: #0c1730; }
+  .panel.away .name em { color: #007a33; }
+  .panel.away .badge { border-color: rgba(8,20,40,.18); color: #263650; }
+  .panel.away .badge b { color: #0c1730; }
+  .panel.away .dot { background: #007a33; box-shadow: 0 0 0 4px rgba(0,122,51,.13); }
+  .panel.away .swatch-card { background: rgba(255,255,255,.48); border-color: rgba(8,20,40,.12); }
+  .panel.away .swatch-card span { color: #5d6a80; }
+  .panel.away .swatch-card b { color: #0c1730; }
+  .panel.away .notes li { color: #1f2d44; }
+  .panel.away .notes li:before { color: #a87d1f; }
+  .notes-title { position: absolute; left: 616px; top: 606px; font-size: 9px; letter-spacing: 2.2px; font-weight: 800; color: #79869b; z-index: 4; }
+  .panel.away .notes-title { color: #445168; }
+  .panel.away .watermark { color: rgba(8,20,40,.055); }
+  .panel.away .rule { background: rgba(8,20,40,.14); }
+  .panel.away .capt { color: #59657a; }
+  .panel.away .capt b { color: #0c1730; }
+  .panel.away .divider { background: rgba(8,20,40,.10); }
+  .watermark {
+    position: absolute; right: 34px; top: 4px; font-family: "Avenir Next Condensed", sans-serif;
+    font-size: 245px; line-height: 1; font-weight: 800; letter-spacing: -8px; color: rgba(255,255,255,.045);
+  }
+  .kicker {
+    position: absolute; left: 46px; top: 44px; font-size: 12px; letter-spacing: 4.1px; font-weight: 800; color: #d50032;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .kicker:before { content: ""; width: 32px; height: 2px; background: #d50032; }
+  .name { margin: 85px 0 0 46px; font-family: "Avenir Next Condensed", sans-serif; font-size: 57px; line-height: .95; font-weight: 800; letter-spacing: 1.5px; color: #fff; }
+  .name em { font-style: normal; color: #d50032; }
+  .tagline { margin: 12px 0 0 47px; font-size: 12px; letter-spacing: 3.6px; color: #93a1b9; font-weight: 700; }
+  .panel.away .tagline { color: #647188; }
+  .badge {
+    position: absolute; right: 46px; top: 54px; display: flex; align-items: center; gap: 9px;
+    border: 1px solid rgba(255,255,255,.18); border-radius: 100px; padding: 8px 13px 8px 9px;
+    font-size: 10px; letter-spacing: 1.8px; font-weight: 800; color: #c8d0df;
+  }
+  .badge b { color: #fff; font-size: 11px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #d50032; box-shadow: 0 0 0 4px rgba(242,178,27,.16); }
+  .jersey-wrap { position: absolute; left: 55px; top: 196px; width: 548px; height: 482px; }
+  .jersey-wrap.back { left: 606px; top: 248px; width: 374px; height: 329px; opacity: .98; }
+  .jersey { width: 100%; height: 100%; display: block; filter: drop-shadow(0 31px 28px rgba(0,0,0,.33)); }
+  .panel.away .jersey { filter: drop-shadow(0 27px 26px rgba(31,47,75,.22)); }
+  .shadow-floor { position: absolute; left: 135px; top: 690px; width: 390px; height: 30px; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,.45), transparent 68%); filter: blur(9px); }
+  .panel.away .shadow-floor { background: radial-gradient(ellipse, rgba(22,40,70,.24), transparent 68%); }
+  .divider { position: absolute; left: 46px; right: 46px; top: 744px; height: 1px; background: rgba(255,255,255,.13); }
+  .kit-bottom { position: absolute; left: 46px; right: 46px; top: 772px; display: flex; align-items: flex-start; gap: 24px; }
+  .shorts { width: 264px; height: 224px; flex: none; filter: drop-shadow(0 18px 16px rgba(0,0,0,.27)); }
+  .panel.away .shorts { filter: drop-shadow(0 16px 15px rgba(31,47,75,.19)); }
+  .socks { width: 78px; height: 220px; flex: none; margin-top: 4px; filter: drop-shadow(0 15px 13px rgba(0,0,0,.27)); }
+  .panel.away .socks { filter: drop-shadow(0 14px 12px rgba(31,47,75,.18)); }
+  .socks.two { margin-left: -8px; }
+  .kit-caption { display: flex; flex-direction: column; gap: 15px; padding-top: 2px; }
+  .capt { font-size: 10px; letter-spacing: 2.1px; color: #8e9bb1; font-weight: 800; }
+  .capt b { display: block; margin-top: 4px; font-size: 13px; letter-spacing: 1.1px; color: #eef2fa; }
+  .swatches { display: flex; flex-direction: column; gap: 9px; }
+  .swatch-card {
+    width: 266px; display: flex; align-items: center; gap: 11px; padding: 8px 11px;
+    border: 1px solid rgba(255,255,255,.11); border-radius: 11px; background: rgba(255,255,255,.035);
+  }
+  .chip { width: 21px; height: 21px; border-radius: 6px; flex: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
+  .swatch-card span { display: block; font-size: 8px; line-height: 1.2; letter-spacing: 1.4px; color: #8e9bb1; font-weight: 800; }
+  .swatch-card b { display: block; margin-top: 2px; font-size: 10px; line-height: 1.2; letter-spacing: .7px; color: #e9edf5; font-weight: 700; }
+  .notes { position: absolute; left: 616px; top: 628px; width: 350px; margin: 0; padding: 0 0 0 0; list-style: none; z-index: 4; }
+  .notes li { position: relative; padding-left: 18px; margin: 0 0 9px; font-size: 11px; line-height: 1.35; letter-spacing: .25px; color: #aeb8c9; }
+  .notes li:before { content: "—"; position: absolute; left: 0; color: #d50032; }
+  .rule { position: absolute; left: 46px; right: 46px; bottom: 40px; height: 1px; background: rgba(255,255,255,.10); }
+  .panel-foot { position: absolute; left: 46px; right: 46px; bottom: 16px; display: flex; justify-content: space-between; font-size: 8px; letter-spacing: 2.3px; color: #6d798d; font-weight: 800; }
+  .panel.away .panel-foot { color: #7a8596; }
+  .gold-star { position: absolute; right: 71px; bottom: 89px; width: 76px; height: 76px; opacity: .16; }
+  footer {
+    position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 84px 0; font-size: 10px; letter-spacing: 3.1px; color: #6d798d; font-weight: 700;
+  }
+  footer b { color: #b7c2d4; font-weight: 700; }
+  .gold { color: #d50032; }
+</style>
+</head>
+<body>
+  <div class="grain"></div>
+  <svg class="star-bg" viewBox="0 0 200 200" aria-hidden="true">
+    <path d="M100 7l22 55 59 4-45 38 16 57-52-31-52 31 16-57-45-38 59-4z" fill="none" stroke="#fff" stroke-width="1.2"/>
+    <path d="M100 34l15 39 42 3-32 27 11 40-36-22-36 22 11-40-32-27 42-3z" fill="none" stroke="#fff" stroke-width=".7"/>
+  </svg>
+  <div class="pitch-lines"></div>
+
+  <header>
+    <div class="brand">
+      <div class="crest-lockup"><img src="assets/leganes-crest.png" alt="Escudo Leganés FS"></div>
+      <div>
+        <h1>LEGANÉS <span>FS</span></h1>
+        <div class="sub">LEGANÉS · MADRID</div>
+      </div>
+    </div>
+    <div class="season">
+      <small>DISEÑO DE EQUIPACIONES</small>
+      <b>TEMPORADA 2026 / 27</b>
+      <i>PRIMERA · SEGUNDA</i>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel home" id="home"></section>
+    <section class="panel away" id="away"></section>
+  </main>
+
+  <footer>
+    <div><b>CD LEGANÉS FS</b> · PABELLÓN DEPORTIVO EUROPA</div>
+    <div>CONCEPTO <span class="gold">BLANCO Y VERDE</span> · 2026</div>
+  </footer>
+
+<script>
+const CREST = "assets/leganes-crest.png";
+const CREST_W = "assets/leganes-crest.png";
+
+function patternMarkup(kit, back) {
+  const contrast = kit.t;
+  let o = "";
+  const cuff = "M18 52L36 102M182 52L164 102";
+  o += `<path d="M54 96l10 30-4 64H50zM146 96l-10 30 4 64h10z" fill="${contrast}"/>`;
+  o += `<path d="M54 96l10 30-4 64M146 96l-10 30 4 64" fill="none" stroke="${kit.s}" stroke-width="1" opacity=".35"/>`;
+  for (let i = 0; i < 3; i++) {
+    o += `<path d="M58 ${132 + i * 10}l4 22M142 ${132 + i * 10}l-4 22" fill="none" stroke="${kit.s}" stroke-width=".9" opacity=".35"/>`;
+  }
+  o += `<path d="${cuff}" stroke="${contrast}" stroke-width="17"/><path d="${cuff}" stroke="${kit.s}" stroke-width="3.2"/>`;
+  return o;
+}
+
+function jersey(kit, back) {
+  const id = "clip-" + kit.pat + (back ? "-b" : "-f");
+  const body = back
+    ? "M78 30q22 14 44 0l52 22-18 50-18-6v94H54V96l-18 6-18-50z"
+    : "M70 30q30 22 60 0l52 22-18 50-18-6v94H54V96l-18 6-18-50z";
+  const collar = back ? "M78 30q22 14 44 0" : "M70 30q30 22 60 0";
+  const numberFill = kit.pat === "white" ? "#d50032" : "#ffffff";
+  const numberEdge = kit.pat === "white" ? "#ffffff" : "#007a33";
+  return `<svg class="jersey" viewBox="0 22 200 176" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="${id}"><path d="${body}"/></clipPath>
+      <linearGradient id="shade-${kit.pat}${back ? "b" : "f"}" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#000" stop-opacity=".22"/>
+        <stop offset=".19" stop-color="#000" stop-opacity=".02"/>
+        <stop offset=".75" stop-color="#000" stop-opacity="0"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".20"/>
+      </linearGradient>
+      <linearGradient id="light-${kit.pat}${back ? "b" : "f"}" x1="0" y1="0" x2=".4" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".16"/>
+        <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="${body}" fill="${kit.s}"/>
+    <g clip-path="url(#${id})">
+      ${patternMarkup(kit, back)}
+      <rect x="0" y="0" width="200" height="200" fill="url(#shade-${kit.pat}${back ? "b" : "f"})"/>
+      <rect x="0" y="0" width="200" height="200" fill="url(#light-${kit.pat}${back ? "b" : "f"})"/>
+      <g fill="none" stroke="#000" stroke-linecap="round" opacity=".11">
+        <path d="M60 116q30 16 80 5" stroke-width="1.1"/>
+        <path d="M57 144q24 12 38 8" stroke-width=".8"/>
+        <path d="M143 170q-18 13-35 10" stroke-width=".8"/>
+      </g>
+    </g>
+    ${back ? `
+      <path d="${collar}" fill="none" stroke="${kit.collar}" stroke-width="6"/>
+      <path d="${collar}" fill="none" stroke="${kit.collarInner}" stroke-width="1.1" opacity=".9"/>
+      <image href="${CREST}" x="94" y="38" width="12" height="12"/>
+      <text x="100" y="152" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="57" font-weight="900" letter-spacing="-2" fill="${numberFill}" stroke="${numberEdge}" stroke-width="1.4" paint-order="stroke">10</text>
+    ` : `
+      <path d="${collar}" fill="none" stroke="${kit.collar}" stroke-width="7"/>
+      <path d="${collar}" fill="none" stroke="${kit.collarInner}" stroke-width="1.1" opacity=".95"/>
+      <image href="${CREST}" x="111" y="62" width="27" height="27"/>
+    `}
+    <path d="M55 189q45 4 90 0" fill="none" stroke="${kit.t}" stroke-width="1.1" opacity=".6"/>
+  </svg>`;
+}
+
+function shorts(kit) {
+  return `<svg class="shorts" viewBox="0 0 200 170" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="short-shade-${kit.pat}" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#000" stop-opacity=".24"/>
+        <stop offset=".2" stop-color="#000" stop-opacity=".02"/>
+        <stop offset=".78" stop-color="#000" stop-opacity="0"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".19"/>
+      </linearGradient>
+    </defs>
+    <path d="M43 24h114l8 39-15 68h-44l-6-49-6 49H46L31 63z" fill="${kit.sh}"/>
+    <path d="M43 24h114l1 10H42z" fill="#000" opacity=".16"/>
+    <path d="M44 36h112" stroke="${kit.trim}" stroke-width="2.6"/>
+    <path d="M45 41h110" stroke="${kit.d}" stroke-width="1" opacity=".8"/>
+    <path d="M34 66L47 126M166 66L153 126" stroke="${kit.trim}" stroke-width="4"/>
+    <path d="M37 66L49 124M163 66L151 124" stroke="${kit.d}" stroke-width="1" opacity=".8"/>
+    <path d="M84 52q16 7 32 0" fill="none" stroke="${kit.trim}" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="100" cy="63" r="2.2" fill="${kit.trim}" opacity=".95"/>
+    <path d="M47 126h38M115 126h38" stroke="${kit.trim}" stroke-width="2.2" opacity=".9"/>
+    <image href="${kit.pat === "blue" ? CREST_W : CREST}" x="53" y="89" width="17" height="17"/>
+    <text x="146" y="121" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="900" fill="#ffffff" opacity=".95">10</text>
+  </svg>`;
+}
+
+function sock(kit, mirror) {
+  return `<svg class="socks${mirror ? " two" : ""}" viewBox="0 0 100 220" xmlns="http://www.w3.org/2000/svg" style="${mirror ? "transform:scaleX(-1)" : ""}">
+    <path d="M28 10h44v112l18 30q10 28-19 35-30 7-36-22l-7-35z" fill="${kit.so}"/>
+    <path d="M28 10h44v27H28z" fill="${kit.sockBand || kit.t}"/>
+    <path d="M28 39h44" stroke="${kit.d}" stroke-width="2.3"/>
+    <path d="M28 46h44" stroke="${kit.d}" stroke-width=".9" opacity=".75"/>
+    <path d="M31 95h38" stroke="${kit.sockBand || kit.t}" stroke-width="8"/>
+    <path d="M31 95h38" stroke="${kit.d}" stroke-width="1.2"/>
+    <path d="M35 122q22 10 31 32" fill="none" stroke="#000" stroke-width="1" opacity=".15"/>
+    <path d="M30 18h9v92h-9z" fill="#fff" opacity=".08"/>
+  </svg>`;
+}
+
+function swatch(label, hex, name) {
+  return `<div class="swatch-card"><i class="chip" style="background:${hex}"></i><div><span>${label}</span><b>${name} · ${hex}</b></div></div>`;
+}
+
+function panel(kit, n, id, cls) {
+  const green = kit.pat === "green";
+  const label = green ? "SEGUNDA EQUIPACIÓN" : "PRIMERA EQUIPACIÓN";
+  const name = green ? "VERDE <em>DE LEGANÉS</em>" : "BLANCO <em>DE LEGANÉS</em>";
+  const tagline = green ? "SEGUNDA · VERDE" : "PRIMERA · BLANCO";
+  return `
+    <div class="watermark">${n}</div>
+    <div class="kicker">${label}</div>
+    <div class="badge"><i class="dot"></i> <b>${green ? "02 / VERDE" : "01 / BLANCO"}</b> · 2026/27</div>
+    <div class="name">${name}</div>
+    <div class="tagline">${tagline}</div>
+    <div class="jersey-wrap">${jersey(kit, false)}</div>
+    <div class="jersey-wrap back">${jersey(kit, true)}</div>
+    <div class="shadow-floor"></div>
+    <div class="divider"></div>
+    <div class="kit-bottom">
+      ${shorts(kit)}
+      ${sock(kit, false)}
+      ${sock(kit, true)}
+      <div class="kit-caption">
+        <div class="capt">PANTALÓN Y MEDIAS<b>${green ? "VERDE + BLANCO" : "ROJO + BLANCO"}</b></div>
+        <div class="swatches">
+          ${green ? swatch("BASE", "#007a33", "Verde") : swatch("BASE", "#ffffff", "Blanco")}
+          ${green ? swatch("VIVOS", "#ffffff", "Blanco") : swatch("VIVOS", "#d50032", "Rojo")}
+          ${green ? swatch("DETALLE", "#d50032", "Rojo") : swatch("DETALLE", "#0a1f44", "Marino")}
+        </div>
+      </div>
+    </div>
+    <div class="notes-title">DETALLES DE DISEÑO</div>
+    <ul class="notes">
+      ${green
+        ? `<li>Cuello y puños blancos.</li><li>Costados blancos con costura tonal.</li><li>Pantalón verde y medias blancas.</li>`
+        : `<li>Cuello y puños rojos.</li><li>Costados rojos con costura tonal.</li><li>Pantalón rojo y medias blancas.</li>`}
+    </ul>
+    <div class="rule"></div>
+    <div class="panel-foot"><span>CD LEGANÉS FS</span><span>DISEÑO ${green ? "02" : "01"} / 02</span></div>
+  `;
+}
+
+const home = { s: "#ffffff", t: "#d50032", d: "#0a1f44", collar: "#d50032", collarInner: "#ffffff", trim: "#ffffff", sh: "#d50032", so: "#ffffff", sockBand: "#d50032", pat: "white" };
+const away = { s: "#007a33", t: "#ffffff", d: "#d50032", collar: "#ffffff", collarInner: "#007a33", trim: "#ffffff", sh: "#007a33", so: "#ffffff", sockBand: "#007a33", pat: "green" };
+document.getElementById("home").innerHTML = panel(home, "01", "home", "home");
+document.getElementById("away").innerHTML = panel(away, "02", "away", "away");
+</script>
+</body>
+</html>
