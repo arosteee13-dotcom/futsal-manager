@@ -21775,7 +21775,189 @@
        "aforo": 550,
        "presupuesto": 0.018,
        "region": "CAT",
-       "zona": 2
+       "zona": 2,
+       "canteranos": [
+        {
+         "nombre": "Álvaro",
+         "posiciones": [
+          "MC"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2012,
+         "pie": "D",
+         "gr": 38,
+         "potencial": 62,
+         "atributos": {
+          "RIT": 38,
+          "TIR": 38,
+          "PAS": 38,
+          "REG": 38,
+          "DEF": 38,
+          "FÍS": 38
+         }
+        },
+        {
+         "nombre": "Axel Martín",
+         "posiciones": [
+          "EI"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2012,
+         "pie": "I",
+         "gr": 38,
+         "potencial": 62,
+         "atributos": {
+          "RIT": 38,
+          "TIR": 38,
+          "PAS": 38,
+          "REG": 38,
+          "DEF": 38,
+          "FÍS": 38
+         }
+        },
+        {
+         "nombre": "Denis de Arostegui",
+         "posiciones": [
+          "MC"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2011,
+         "pie": "D",
+         "gr": 42,
+         "potencial": 62,
+         "atributos": {
+          "RIT": 42,
+          "TIR": 42,
+          "PAS": 42,
+          "REG": 42,
+          "DEF": 42,
+          "FÍS": 42
+         }
+        },
+        {
+         "nombre": "Enzo Labajos",
+         "posiciones": [
+          "DFC"
+         ],
+         "pos": "DF",
+         "nac": "ES",
+         "nacido": 2011,
+         "pie": "D",
+         "gr": 42,
+         "potencial": 62,
+         "atributos": {
+          "RIT": 42,
+          "TIR": 42,
+          "PAS": 42,
+          "REG": 42,
+          "DEF": 42,
+          "FÍS": 42
+         }
+        },
+        {
+         "nombre": "Lautaro Lovage",
+         "posiciones": [
+          "DC"
+         ],
+         "pos": "FW",
+         "nac": "AR",
+         "nacido": 2011,
+         "pie": "D",
+         "gr": 42,
+         "potencial": 62,
+         "atributos": {
+          "RIT": 42,
+          "TIR": 42,
+          "PAS": 42,
+          "REG": 42,
+          "DEF": 42,
+          "FÍS": 42
+         }
+        },
+        {
+         "nombre": "Leo Rodríguez",
+         "posiciones": [
+          "MCD"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2011,
+         "pie": "D",
+         "gr": 42,
+         "potencial": 62,
+         "atributos": {
+          "RIT": 42,
+          "TIR": 42,
+          "PAS": 42,
+          "REG": 42,
+          "DEF": 42,
+          "FÍS": 42
+         }
+        },
+        {
+         "nombre": "Martí Guasch",
+         "posiciones": [
+          "ED"
+         ],
+         "pos": "MF",
+         "nac": "ES",
+         "nacido": 2011,
+         "pie": "D",
+         "gr": 42,
+         "potencial": 62,
+         "atributos": {
+          "RIT": 42,
+          "TIR": 42,
+          "PAS": 42,
+          "REG": 42,
+          "DEF": 42,
+          "FÍS": 42
+         }
+        },
+        {
+         "nombre": "Nil Franco",
+         "posiciones": [
+          "LD"
+         ],
+         "pos": "DF",
+         "nac": "ES",
+         "nacido": 2011,
+         "pie": "D",
+         "gr": 42,
+         "potencial": 62,
+         "atributos": {
+          "RIT": 42,
+          "TIR": 42,
+          "PAS": 42,
+          "REG": 42,
+          "DEF": 42,
+          "FÍS": 42
+         }
+        },
+        {
+         "nombre": "Pablo Rodríguez",
+         "posiciones": [
+          "POR"
+         ],
+         "pos": "GK",
+         "nac": "ES",
+         "nacido": 2012,
+         "pie": "D",
+         "gr": 38,
+         "potencial": 62,
+         "atributos": {
+          "REF": 38,
+          "COL": 38,
+          "MAN": 38,
+          "SAL": 38,
+          "SAQ": 38,
+          "PIE": 38
+         }
+        }
+       ]
       },
       {
        "id": "ribera-digital-futsal-vicenti-castellbell",
@@ -41306,7 +41488,7 @@
    "coef": 40
   }
  ],
- "version": 1796553305,
+ "version": 1796555298,
  "avsv": 3,
  "meta": {
   "editado": "2026-12-06"
