@@ -1104,6 +1104,51 @@ Hermandad Melillense
 Imperio Melilla FS
 Melistar Futsal B
 Nueva Era Melilla FS B
+[División de Honor Catalana - Grupo 1]
+Holcim CFS Montcada
+Cerdanyola Vallès FC
+Sport Sala Sta. Perpètua - Maskdeportes
+Grups Arrahona - Nou Escorial FS
+EFS Sant Julià de Ramis
+Cardedeu FS
+Spall CFS Ciutat de Mataró
+Can Xam&Pa Futsal Pineda
+Escola Pia Sabadell CE B
+CFS Castellterçol
+Parets FS
+Inter Esportiu Malgrat-Sils CFS
+Blanesport 83, F.S.
+Montornès Futbol Sala AE
+[División de Honor Catalana - Grupo 2]
+Gràcia Futbol Sala Club
+Badia Futsal Monistrol
+Penya Esplugues AE
+Les Corts Esportiu Futsal B
+Sizen Badalona Futsal Iris
+Alisis Real Estate Molins 99 CFS
+FS Prat Advantis
+Alheña Club Esportiu
+Thotsala Futbol Sala Sant Adrià Besòs
+Fundació Terrassa FC 1906
+Boscosants FS
+Espanyol FS JM
+Acció Sant Martí Assoc CC
+Ribera Digital Futsal Vicentí - Castellbell
+[División de Honor Catalana - Grupo 3]
+Palau d'Anglesola Futbol Sala
+Maristes Montserrat Lleida CE
+CFS Nutricor Linyola
+Sumisertech Almacelles
+Huracans Transpais La Selva
+Cipte Alcanar FS
+Futsal Valls
+Amposta FS
+CEFS Fonollosa
+Priorat Nord
+Ponent Futsal Alcarràs
+Ilerdagua CFS Pardinyes
+FS Vinyols-Grup Arbo
+Escola Futb. Sala Cervera
 """
 
 # logos reales de los clubes (nombre exacto del club -> URL)
@@ -1582,7 +1627,53 @@ def _slug(t):
 PALETA = [('#c8102e','#ffffff'),('#0a4595','#ffffff'),('#00843d','#ffffff'),('#f2c200','#1a1a1a'),
           ('#e35205','#ffffff'),('#5b2d8e','#ffffff'),('#00a3ad','#ffffff'),('#111111','#f2c200'),
           ('#ffffff','#0a4595'),('#8a1538','#ffffff'),('#6cace4','#111111'),('#d50032','#111111')]
-NIVEL = {'Segunda División': (64, 72), 'Segunda División B': (56, 62), 'Tercera División': (36, 46)}
+NIVEL = {'Segunda División': (64, 72), 'Segunda División B': (56, 62), 'Tercera División': (36, 46), 'División de Honor Catalana': (30, 38)}
+# División de Honor Catalana (3 grupos de 14): nombre|pabellón|ciudad|aforo|color1|color2
+DH_CAT = {
+ 1: '''Holcim CFS Montcada|Pavelló Municipal Miquel Poblet|Montcada i Reixac|700|D32F2F|FFFFFF
+Cerdanyola Vallès FC|Pavelló Municipal Can Xarau|Cerdanyola del Vallès|800|1B5E20|FFFFFF
+Sport Sala Sta. Perpètua - Maskdeportes|Pavelló Municipal d'Esports Santa Perpètua|Santa Perpètua de Mogoda|600|D32F2F|111111
+Grups Arrahona - Nou Escorial FS|Pavelló Municipal del Nord|Sabadell|900|FFFFFF|004B87
+EFS Sant Julià de Ramis|Pavelló Municipal de Sant Julià de Ramis|Sant Julià de Ramis|400|111111|FFD100
+Cardedeu FS|Pavelló Municipal d'Esports de Cardedeu|Cardedeu|550|D32F2F|FFD100
+Spall CFS Ciutat de Mataró|Pavelló Municipal Teresa Maria Roca|Mataró|1000|D32F2F|111111
+Can Xam&Pa Futsal Pineda|Pavelló Municipal Nino Buscató|Pineda de Mar|700|D32F2F|FFFFFF
+Escola Pia Sabadell CE B|Pavelló Escola Pia Sabadell (Can Colapi)|Sabadell|500|007A33|FFFFFF
+CFS Castellterçol|Pavelló Municipal de Castellterçol|Castellterçol|400|007A33|FFD100
+Parets FS|Pavelló Municipal Joaquim Rodríguez|Parets del Vallès|650|D32F2F|FFD100
+Inter Esportiu Malgrat-Sils CFS|Pavelló Municipal Germans Margall|Malgrat de Mar|750|003399|111111
+Blanesport 83, F.S.|Ciutat Esportiva de Blanes|Blanes|1200|D32F2F|FFFFFF
+Montornès Futbol Sala AE|Pavelló Municipal Sorli Emocions|Montornès del Vallès|600|007A33|FFFFFF''',
+ 2: '''Gràcia Futbol Sala Club|Poliesportiu Municipal Camp del Ferro|Barcelona|700|FFFFFF|D32F2F
+Badia Futsal Monistrol|Pavelló Municipal de Badia del Vallès|Badia del Vallès|600|004B87|D32F2F
+Penya Esplugues AE|CEM Les Moreres|Esplugues de Llobregat|800|004B87|D32F2F
+Les Corts Esportiu Futsal B|Poliesportiu Municipal de l'Illa Diagonal|Barcelona|600|007A33|FFFFFF
+Sizen Badalona Futsal Iris|Poliesportiu Municipal Casagemes - Albert Esteve|Badalona|500|003399|FFD100
+Alisis Real Estate Molins 99 CFS|Poliesportiu Municipal de La Sínia|Molins de Rei|600|004B87|111111
+FS Prat Advantis|CEM Julio Méndez|El Prat de Llobregat|800|00428C|FFFFFF
+Alheña Club Esportiu|Pavelló Municipal de Santa Coloma de Cervelló|Santa Coloma de Cervelló|500|D32F2F|111111
+Thotsala Futbol Sala Sant Adrià Besòs|Poliesportiu Municipal Marina Besòs|Sant Adrià de Besòs|650|111111|D32F2F
+Fundació Terrassa FC 1906|Pavelló Municipal Can Jofresa|Terrassa|850|D32F2F|FFFFFF
+Boscosants FS|Pavelló Col·legi Sant Joan Bosco - Salesians Horta|Barcelona|400|111111|FFFFFF
+Espanyol FS JM|Poliesportiu Municipal de Sant Joan Despí|Sant Joan Despí|500|111111|FFFFFF
+Acció Sant Martí Assoc CC|CEM Sant Martí|Barcelona|550|0055A4|FFFFFF
+Ribera Digital Futsal Vicentí - Castellbell|Pavelló Municipal de Sant Vicenç de Castellet|Sant Vicenç de Castellet|500|FFD100|111111''',
+ 3: '''Palau d'Anglesola Futbol Sala|Pavelló Poliesportiu Municipal del Palau d'Anglesola|Palau d'Anglesola|450|111111|FFFFFF
+Maristes Montserrat Lleida CE|Pavelló Col·legi Maristes Montserrat|Lleida|500|004B87|FFFFFF
+CFS Nutricor Linyola|Pavelló Poliesportiu Municipal de Linyola|Linyola|450|003399|FFFFFF
+Sumisertech Almacelles|Pavelló Poliesportiu Municipal d'Almacelles|Almacelles|600|D32F2F|FFFFFF
+Huracans Transpais La Selva|Pavelló Municipal d'Esports de La Selva del Camp|La Selva del Camp|650|111111|FFD100
+Cipte Alcanar FS|Pavelló Poliesportiu Municipal d'Alcanar|Alcanar|550|D32F2F|FFFFFF
+Futsal Valls|Pavelló Joana Ballart|Valls|850|D32F2F|111111
+Amposta FS|Pavelló Municipal d'Esports d'Amposta|Amposta|900|111111|D32F2F
+CEFS Fonollosa|Pavelló Poliesportiu Municipal de Fonollosa|Fonollosa|400|FFD100|111111
+Priorat Nord|Pavelló Poliesportiu Municipal de Cornudella de Montsant|Cornudella de Montsant|400|D32F2F|111111
+Ponent Futsal Alcarràs|Pavelló Poliesportiu Municipal d'Alcarràs|Alcarràs|650|0055A4|FFFFFF
+Ilerdagua CFS Pardinyes|Pavelló Municipal de Pardinyes|Lleida|600|FFD100|111111
+FS Vinyols-Grup Arbo|Pavelló Poliesportiu Municipal de Vinyols i els Arcs|Vinyols i els Arcs|450|FFD100|007A33
+Escola Futb. Sala Cervera|Pavelló Poliesportiu Municipal de Cervera|Cervera|600|007A33|FFD100''',
+}
+DH_CAT = {g: {f.split('|')[0]: f.split('|') for f in t.splitlines()} for g, t in DH_CAT.items()}
 LOGO_DIV = {
  'Segunda División': 'https://cdn.resfu.com/media/img/league_logos/segunda-division-futsal.png?size=120x&lossy=1',
  'Segunda División B': 'https://cdn.resfu.com/media/img/league_logos/segunda-division-b-futsal.png?size=120x&lossy=1',
@@ -1594,6 +1685,8 @@ FILIALES = {
  'Noia Portus B': 'Noia Portus Apostoli',
  'Entrerríos Automatización': 'Entrerríos Zaragoza',
  'Catgas B': 'Catgas Energía A',
+ 'Escola Pia Sabadell CE B': 'Escola Pia Sabadell',
+ 'Les Corts Esportiu Futsal B': 'AE Les Corts FS',
  'Palma Futsal B': 'Illes Balears Palma Futsal',
  'Inter JP Financial FS B': 'Inter JP Financial',
  'Moral FS': 'Viña Albali Valdepeñas',
@@ -1795,6 +1888,11 @@ for nombre_div, lista in leer_divisiones():
             fila.update({'estadio': pista[:ciudad.start()].strip() if ciudad else pista, 'aforo': aforo,
                          'c1': c1, 'c2': c2, 'presupuesto': pr})
             if ciudad: fila['ciudad'] = ciudad[1]
+            if int(nombre_div.split()[-1]) in (1, 2): fila['region'] = 'CAT'  # Tercera catalana: puede descender a la División de Honor
+        if base == 'División de Honor Catalana':
+            _, pista, ciudad, aforo, c1, c2 = DH_CAT[int(nombre_div.split()[-1])][nombre]
+            fila.update({'estadio': pista, 'ciudad': ciudad, 'aforo': int(aforo), 'c1': '#' + c1.lower(), 'c2': '#' + c2.lower(),
+                         'presupuesto': round(0.012 + (int(aforo) - 300) * 0.00002, 3), 'region': 'CAT'})
         filas.append(fila)
     idx = len(bajas)
     for f in filas:
@@ -1804,6 +1902,7 @@ for nombre_div, lista in leer_divisiones():
             f['zona'] = ZONA_2B[idx-1]
         else:
             f['zona'] = ZONA_3A[min(len(ZONA_3A)-1, idx-7)]
+        if f.get('region') == 'CAT': f['zona'] = 2
     bajas.append({'nombre': nombre_div, 'clubes': filas, 'reglas': None, 'logo': LOGO_DIV.get(base)})
 assert not TERCERA, list(TERCERA)[:5]
 print(sum(len(d['clubes']) for d in bajas), 'clubes en divisiones inferiores,', sum(1 for d in bajas for c in d['clubes'] if c.get('logo')), 'con logo')
