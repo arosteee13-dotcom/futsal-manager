@@ -522,6 +522,7 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 #hchips{position:absolute;right:143px;top:7px;display:none;gap:6px}
 #strip.hub #hcrown,#strip.hub #hchips{display:flex}
 .hch{height:27px;padding:0 8px;border-radius:4px;background:#2a2a4a;display:flex;align-items:center;gap:6px;font-weight:700;font-size:16px;line-height:1}
+.hch.up{animation:chUp .9s ease-out}.hch.dn{animation:chDn .9s ease-out}@keyframes chUp{0%{background:#3fa86a}100%{background:#2a4a3a}}@keyframes chDn{0%{background:#b03a3a}100%{background:#2a4a3a}}
 #obj{background:linear-gradient(#0b0b45 0%,#05051f 30%,#04041a 100%)}
 #objBody{position:absolute;left:0;top:88px;width:100%;height:497px;color:#fff;text-align:center}
 #objBody .o1{position:absolute;left:0;width:100%;top:168px;font-size:27px;line-height:1.2}
@@ -1759,7 +1760,7 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 <div id="tabTrof">TROFEOS</div><div id="tabEst">ESTADÍSTICAS</div>
 <div id="strip"><div id="tacTab">MI EQUIPO</div><div id="tabRoles">ROLES</div><div class="st" id="stT"></div><div class="ss" id="stS"></div>
   <div id="hcrown"><svg><use href="#i-crown"/></svg></div>
-  <div id="hchips"><div class="hch" id="hcSus" title="Sancionados" style="background:#5a1f1f"><svg width="14" height="20" viewBox="0 0 14 20" style="transform:rotate(8deg)"><rect x="1" y="1" width="12" height="18" rx="2" fill="#e0222a"/></svg><span>0</span></div><div class="hch" id="hcInj" title="Lesionados"><svg width="22" height="18" viewBox="0 0 22 18"><rect x="1" y="4" width="20" height="13" rx="2" fill="#fff"/><rect x="7" y="1" width="8" height="4" rx="1" fill="none" stroke="#fff" stroke-width="2"/><path d="M9.5 7h3v2.5H15v3h-2.5V15h-3v-2.5H7v-3h2.5z" fill="#e0332f"/></svg><span>0</span></div><div class="hch hcm" style="background:#2a4a3a"><svg width="30" height="16" viewBox="0 0 30 16"><rect width="30" height="16" rx="2" fill="#2f9e44"/><circle cx="15" cy="8" r="5" fill="#dff5e0"/><text x="15" y="11.5" font-size="9" font-weight="800" fill="#2f9e44" text-anchor="middle" font-family="Arial">$</text></svg><span id="hMoney">€24.3M</span></div><div class="hch hcm" id="hcSue" title="Sueldo disponible al año para jugadores" style="background:#23406e"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="5" r="4" fill="#fff"/><path d="M1.5 17c0-4.5 3.4-7 7.5-7s7.5 2.5 7.5 7z" fill="#fff"/></svg><span id="hSue">€0</span></div></div>
+  <div id="hchips"><div class="hch" id="hcSus" title="Sancionados" style="background:#5a1f1f"><svg width="14" height="20" viewBox="0 0 14 20" style="transform:rotate(8deg)"><rect x="1" y="1" width="12" height="18" rx="2" fill="#e0222a"/></svg><span>0</span></div><div class="hch" id="hcInj" title="Lesionados"><svg width="22" height="18" viewBox="0 0 22 18"><rect x="1" y="4" width="20" height="13" rx="2" fill="#fff"/><rect x="7" y="1" width="8" height="4" rx="1" fill="none" stroke="#fff" stroke-width="2"/><path d="M9.5 7h3v2.5H15v3h-2.5V15h-3v-2.5H7v-3h2.5z" fill="#e0332f"/></svg><span>0</span></div><div class="hch hcm" style="background:#2a4a3a"><svg width="30" height="16" viewBox="0 0 30 16"><rect width="30" height="16" rx="2" fill="#2f9e44"/><circle cx="15" cy="8" r="5" fill="#dff5e0"/><text x="15" y="12" font-size="10" font-weight="800" fill="#2f9e44" text-anchor="middle" font-family="Arial">€</text></svg><span id="hMoney">€0</span></div><div class="hch hcm" id="hcSue" title="Sueldo disponible al año para jugadores" style="background:#23406e"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="5" r="4" fill="#fff"/><path d="M1.5 17c0-4.5 3.4-7 7.5-7s7.5 2.5 7.5 7z" fill="#fff"/></svg><span id="hSue">€0</span></div></div>
   <div id="bux"><svg width="18" height="18"><use href="#i-coin"/></svg><span id="buxN">646</span></div></div>
 
 <!-- Menu principal -->
@@ -7709,7 +7710,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(!e.target.closest('[data-std]'))return;var c=S.career,sv=S.slot>=0&&saves[S.slot];if(!c||!c.sq||!sv)return;
     var L=stdLvl(c);if(L>=20){toast('Nivel máximo alcanzado');return;}
     var cost=canCost(L);if(S.money!=null&&S.money<cost){toast('No tienes suficiente dinero');return;}
-    upDlg('NIVEL DE LA PISTA','la pista',cost,L,function(){if(S.money!=null){S.money=Math.round((S.money-cost)*1000)/1000;$('hMoney').textContent=fmtM(S.money);sv.money=S.money;}sv.stdL=L+1;c.sq.af=stdCap(c,L+1);sv.af=c.sq.af;persist();renderStd();toast('Pista en nivel '+(L+1));});
+    upDlg('NIVEL DE LA PISTA','la pista',cost,L,function(){if(S.money!=null){S.money=Math.round((S.money-cost)*1000)/1000;chipMoney(S.money);sv.money=S.money;}sv.stdL=L+1;c.sq.af=stdCap(c,L+1);sv.af=c.sq.af;persist();renderStd();toast('Pista en nivel '+(L+1));});
   });
   function renderMgr(){
     var c=S.career;if(!c)return;
@@ -8623,7 +8624,7 @@ var GRACIA_BANDS = [
     if(a==='lrep'&&o.hired[i].last&&o.hired[i].last.search){showSearchList(o.hired[i].last.list);return;}
     if(a==='lrep'){var lr=o.hired[i].last,en=null;if(lr)busAll().forEach(function(z){if(!en&&z.p.nom===lr.nom&&z.t.name===lr.club)en=z;});if(en){S.brX=en;brOpen(en);}else toast('Informe no disponible');return;}
     if(a==='rep'){if(S.opp&&S.opp.sq){S.rival=1;S.viewClub=1;S.team=S.opp;openTeam(S.opp);}else toast('Aún no hay informe');return;}
-    if(a==='hire'){var x=o.pool[i],pc=ojCost(x,S.ojHire);if(S.money<pc){toast('No tienes suficiente dinero');return;}S.money=Math.round((S.money-pc)*1000)/1000;$('hMoney').textContent=fmtM(S.money);o.hired.push({nom:x.nom,fl:x.fl,q:Math.round(ojMed(x,S.ojHire)),st:x.st,role:S.ojHire});S.ojHire=0;}
+    if(a==='hire'){var x=o.pool[i],pc=ojCost(x,S.ojHire);if(S.money<pc){toast('No tienes suficiente dinero');return;}S.money=Math.round((S.money-pc)*1000)/1000;chipMoney(S.money);o.hired.push({nom:x.nom,fl:x.fl,q:Math.round(ojMed(x,S.ojHire)),st:x.st,role:S.ojHire});S.ojHire=0;}
     saveOj();renderOj();
   });
   var BUS_POS=['Cualquiera','POR','CIE','ALA','PIV','UNI'];
@@ -9215,7 +9216,7 @@ var GRACIA_BANDS = [
     }
     if(sq&&t===S.career){var Tf=tacOf(t);f=Tf.f;}
     if(S.money==null)S.money=budgetOf(t);
-    $('hMoney').textContent=fmtM(S.money);
+    chipMoney(S.money);
     var lvl=trnLvl(t),lvl2=canLvl(t);
     function sm(x,sz){return '<span class="cw" style="width:'+sz+'px;height:'+sz+'px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center">'+crestOf(x,sz-8)+'</span>';}
     S.ami=o1;S.fix=nextFix(t);S.opp=S.fix?S.fix.o:o1;
@@ -9285,6 +9286,12 @@ var GRACIA_BANDS = [
     toast('Pantalla pendiente de construir');
   });
   function fmtM(v){if(v>=0&&v<0.001)return '\u20ac'+Math.round(v*1000000);if(v<1)return '\u20ac'+Math.max(1,Math.round(v*1000))+'K';return '\u20ac'+(v>=100?Math.round(v):Math.round(v*10)/10)+'M';}
+  /* cifra exacta al euro para los chips del hub: 2.487.000 EUR */
+  function fmtE(v){var n=Math.round((+v||0)*1e6),s=String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (n<0?'-':'')+'\u20ac'+s;}
+  /* pinta el chip de saldo con la cifra exacta y un parpadeo verde/rojo al cambiar */
+  function chipMoney(v){var el=$('hMoney');if(!el)return;var w=el.parentNode,t=fmtE(v),pv=el.getAttribute('data-v');
+    if(pv!=null&&+pv!==v&&w){w.classList.remove('up','dn');void w.offsetWidth;w.classList.add(v>+pv?'up':'dn');clearTimeout(w._ft);w._ft=setTimeout(function(){w.classList.remove('up','dn');},900);}
+    el.setAttribute('data-v',v);el.textContent=t;el.style.fontSize=t.length>10?'13px':'';}
   /* ofertas con sentido (como en Míster): solo llama un club de nivel parecido al jugador y con hueco en su puesto */
   function grupoDe(sq,p){var g=sqRows(sq),k;for(k in g)if(g[k].some(function(q){return q.nom===p.nom;}))return k;return null;}
   function interesado(t,p,usados){
@@ -10862,7 +10869,7 @@ var GRACIA_BANDS = [
     else if(/ - Final$/.test(f.n)&&!gano){tot=UCL_PREM.sub;x='como subcampeón';}
     if(!tot)return;
     var m=S.money!=null?S.money:sv.money;
-    if(m!=null){S.money=sv.money=Math.round((m+tot)*1000)/1000;finMov('pre','Premio '+UCL_N,tot);if($('hMoney'))$('hMoney').textContent=fmtM(S.money);}
+    if(m!=null){S.money=sv.money=Math.round((m+tot)*1000)/1000;finMov('pre','Premio '+UCL_N,tot);if($('hMoney'))chipMoney(S.money);}
     sv.euMsg={t:UCL_N,x:'Tu club recibe '+fmtM(tot)+' '+x+', ya sumados al presupuesto.'};
   }
   function euro(){
@@ -11723,7 +11730,7 @@ var GRACIA_BANDS = [
       if(l>=20){toast('Nivel máximo alcanzado');return;}
       var c=canCost(l);
       if((S.money||0)<c){toast('No tienes suficiente dinero');return;}
-      upDlg('NIVEL DE CANTERA','la cantera',c,l,function(){S.money=Math.round((S.money-c)*1000)/1000;$('hMoney').textContent=fmtM(S.money);t.sq.cantl=l+1;canSave();renderCan();toast('Cantera en nivel '+(l+1));});return;
+      upDlg('NIVEL DE CANTERA','la cantera',c,l,function(){S.money=Math.round((S.money-c)*1000)/1000;chipMoney(S.money);t.sq.cantl=l+1;canSave();renderCan();toast('Cantera en nivel '+(l+1));});return;
     }
     var nb=e.target.closest('[data-nuevo]');
     if(nb){
@@ -13789,7 +13796,7 @@ var GRACIA_BANDS = [
       if(ok)F.fin=A.pos===1||F.mov>0?'La directiva está fascinada con el rendimiento del club esta temporada.':'La directiva está satisfecha: has cumplido el objetivo.';
       D.fin=null;
       var add=F.sube+F.prem,m=S.money!=null?S.money:sv.money;
-      if(m!=null){S.money=sv.money=Math.round((m+add)*1000)/1000;finMov('pre','Premios de final de temporada',add);if($('hMoney'))$('hMoney').textContent=fmtM(S.money);}
+      if(m!=null){S.money=sv.money=Math.round((m+add)*1000)/1000;finMov('pre','Premios de final de temporada',add);if($('hMoney'))chipMoney(S.money);}
     }
     sv.finT=F;
   }
@@ -14045,7 +14052,7 @@ var GRACIA_BANDS = [
     var pct=w.liga?.35:w.n==='Copa Catalunya'?.06:(w.n===euroNames().sc)?.10:isSupName(w.n)?.05:.20,prem=/^Supertaça /.test(w.n)?.025:w.n==='Taça da Liga de Futsal'?.04:w.n==='UEFA Futsal Champions League'?.15:Math.max(.005,Math.round(budgetOf(S.career||S.team)*pct*1000)/1000);
     /* el premio se abona ya, para que no se pierda si se cierra el juego */
     var sv=S.slot>=0&&saves[S.slot];
-    if(S.money!=null){S.money=Math.round((S.money+prem)*1000)/1000;if($('hMoney'))$('hMoney').textContent=fmtM(S.money);if(sv){sv.money=S.money;finMov('pre','Premio: '+w.n,prem);persist();}}
+    if(S.money!=null){S.money=Math.round((S.money+prem)*1000)/1000;if($('hMoney'))chipMoney(S.money);if(sv){sv.money=S.money;finMov('pre','Premio: '+w.n,prem);persist();}}
     var o=document.createElement('div'),i,c='',cols=['#ffd400','#ff8a00','#e4261b','#3fe000','#b5e000'];
     for(i=0;i<70;i++)c+='<i style="position:absolute;left:'+Math.random()*1260+'px;top:-20px;width:14px;height:6px;border-radius:50%;background:'+cols[i%5]+';animation:trFall '+(3+Math.random()*4)+'s linear '+(-Math.random()*7)+'s infinite"></i>';
     o.id='trofeoOv';o.style.cssText='position:absolute;left:0;top:0;width:1266px;height:585px;background:#2f8291;z-index:60;overflow:hidden;cursor:pointer';
@@ -14128,7 +14135,7 @@ var GRACIA_BANDS = [
     }
     var tot=Math.round((gan+pase)*1000)/1000;if(!tot)return;
     var m=S.money!=null?S.money:sv.money;
-    if(m!=null){S.money=sv.money=Math.round((m+tot)*1000)/1000;finMov('pre','Premio '+euroNames()[f.eu],tot);if($('hMoney'))$('hMoney').textContent=fmtM(S.money);}
+    if(m!=null){S.money=sv.money=Math.round((m+tot)*1000)/1000;finMov('pre','Premio '+euroNames()[f.eu],tot);if($('hMoney'))chipMoney(S.money);}
     if(pase)sv.euMsg={t:euroNames()[f.eu],x:'Clasificado para '+ron+'. Tu club recibe '+fmtM(tot)+' en premios, ya sumados al presupuesto.'};
     else toast('Premio '+euroNames()[f.eu]+': '+fmtM(tot));
   }
@@ -14161,7 +14168,7 @@ var GRACIA_BANDS = [
         var cap=cH.sq.af||2000,att=Math.round(cap*fl*.45/10)*10,pr=ks==='ami'?6:ks==='copa'?12:(/Champ|Europ|Continental/i.test((S.fix&&S.fix.n)||'')?18:10);
         var inc=Math.round(att*pr*(1+0.06*(stdLvl(cH)-1))/1e3)/1000;
         eA.att=att;eA.cap=cap;eA.inc=inc;
-        if(S.money!=null){S.money=Math.round((S.money+inc)*1000)/1000;if($('hMoney'))$('hMoney').textContent=fmtM(S.money);saves[S.slot].money=S.money;finMov('taq','Taquilla contra '+M.a.name,inc);}
+        if(S.money!=null){S.money=Math.round((S.money+inc)*1000)/1000;if($('hMoney'))chipMoney(S.money);saves[S.slot].money=S.money;finMov('taq','Taquilla contra '+M.a.name,inc);}
       }}catch(e){}
     try{finViaje(M,typeof eA==='undefined'?null:eA);}catch(e){console.error(e);}
     S.redMine=[];
@@ -14387,7 +14394,7 @@ var GRACIA_BANDS = [
     if(S.offs)S.offs=S.offs.filter(function(x){return x.p.nom!==p.nom;});
   }
   function addMoney(v,key,nm){
-    S.money=Math.round((S.money+v)*1000)/1000;$('hMoney').textContent=fmtM(S.money);
+    S.money=Math.round((S.money+v)*1000)/1000;chipMoney(S.money);
     if(S.slot>=0&&saves[S.slot]){var sv=saves[S.slot];sv[key]=(sv[key]||[]).concat([nm]);sv.money=S.money;finMov(key==='sold'?'ven':'otr',(key==='sold'?'Venta de ':'')+nm,v);persist();}
   }
   function sellCore(p,club,price){
@@ -14542,7 +14549,7 @@ var GRACIA_BANDS = [
     fromClub.sq._rows=null;
     if(loan)p.ced=fromClub.name;else delete p.ced;
     p.n=freeNum(sq);sq.pl.push(p);sq._rows=null;
-    S.money=rnd2((S.money||0)-price);$('hMoney').textContent=fmtM(S.money);finMov('fic',(loan?'Cesión de ':'Fichaje de ')+p.nom,-price);
+    S.money=rnd2((S.money||0)-price);chipMoney(S.money);finMov('fic',(loan?'Cesión de ':'Fichaje de ')+p.nom,-price);
     if(S.slot>=0&&saves[S.slot]){var sv=saves[S.slot];if(sv.ctr)delete sv.ctr[p.nom];if(!loan)sv.ctr=Object.assign(sv.ctr||{},{[p.nom]:[ctrAno(sv)+(p.edad>=31?1:3),ctrMia(p)]});sv.bought=(sv.bought||[]).concat([{p:JSON.parse(JSON.stringify(p)),from:fromClub.name,loan:loan||0,endW:loan?loanEndW(loan):0}]);sv.money=S.money;persist();}
     if(S.buy&&S.buy.x){S.buy.x.t=own;}
   }
@@ -14965,8 +14972,11 @@ var GRACIA_BANDS = [
   function sueChip(){
     var el=$('hSue');if(!el)return;
     var ok=!!ctrSv();$('hcSue').style.display=ok?'':'none';if(!ok)return;
-    var C=finCostes(),v=Math.round((C.B*.48-C.sue)*1000)/1000;
-    el.textContent=Math.abs(v)<0.001?'€0':(v<0?'-':'')+fmtM(Math.abs(v));
+    var C=finCostes(),v=Math.round((C.B*.48-C.sue)*1000)/1000,w=$('hcSue'),pv=w&&w.getAttribute('data-v');
+    if(w&&pv!=null&&+pv!==v){w.classList.remove('up','dn');void w.offsetWidth;w.classList.add(v>+pv?'up':'dn');clearTimeout(w._ft);w._ft=setTimeout(function(){w.classList.remove('up','dn');},900);}
+    if(w)w.setAttribute('data-v',v);
+    var t=Math.abs(v)<0.001?'€0':(v<0?'-':'')+fmtE(Math.abs(v));
+    el.textContent=t;el.style.fontSize=t.length>10?'13px':'';
     el.style.color=v<0?'#ff7b7b':'';
   }
   new MutationObserver(function(){try{sueChip();}catch(e){console.error(e);}}).observe($('hMoney'),{childList:true});
@@ -14982,7 +14992,7 @@ var GRACIA_BANDS = [
     if(!F.ini){F.ini=1;finPon('sub','Subvenciones de la temporada',C.sub);finPon('taq','Abonos de la temporada',C.abo);finPon('fed','Inscripción, licencias y arbitrajes',-C.fed);}
     finPon('pat','Patrocinadores',C.pat*k);finPon('tv','Televisión y reparto de liga',C.tv*k);
     finPon('sue','Sueldos de plantilla y cuerpo técnico',-C.sue*k);finPon('man','Pabellón, material y servicios médicos',-(C.pab+C.med)*k);
-    sv.money=S.money;if($('hMoney'))$('hMoney').textContent=fmtM(S.money);
+    sv.money=S.money;if($('hMoney'))chipMoney(S.money);
     if(S.money<0&&!F.neg){F.neg=1;sv.euMsg={t:'Números rojos',x:'El club está en saldo negativo. No podrás fichar hasta recuperarte: vende jugadores o mejora los ingresos.'};}
     else if(S.money>=0)F.neg=0;
   }
@@ -14992,7 +15002,7 @@ var GRACIA_BANDS = [
     if(!cH||cH.nat||!M.a||M.a.name!==cH.name||S.money==null||(S.fix&&S.fix.neu)||(eA&&/^Amistoso/.test(eA.n||'')))return;
     var isla=/Palma/.test(cH.name)||/Palma/.test((M.h&&M.h.name)||'');
     finPon('via','Viaje a casa de '+M.h.name,-(isla?.009:.005));
-    saves[S.slot].money=S.money;if($('hMoney'))$('hMoney').textContent=fmtM(S.money);
+    saves[S.slot].money=S.money;if($('hMoney'))chipMoney(S.money);
   }
   function finTx(v){return (v<0?'-':'+')+fmtM(Math.abs(v));}
   function finAbrir(){
@@ -15024,7 +15034,7 @@ var GRACIA_BANDS = [
   }
   function finCard(){
     var hg=$('hg'),sv=S.slot>=0&&saves[S.slot],w=document.createElement('div'),m=S.money!=null?S.money:(sv&&sv.money)||0;
-    w.innerHTML=hcard('Finanzas','<div style="font-size:15px">Saldo</div><div style="font-size:22px;font-weight:700;color:'+(m<0?'#ff7a66':'#5ee07f')+'">'+(m<0?'-':'')+fmtM(Math.abs(m))+'</div>',{sm:1});
+    w.innerHTML=hcard('Finanzas','<div style="font-size:15px">Saldo</div><div style="font-size:22px;font-weight:700;color:'+(m<0?'#ff7a66':'#5ee07f')+'">'+(m<0?'-':'')+fmtE(Math.abs(m))+'</div>',{sm:1});
     var c=w.firstChild;c.style.gridColumn='2';c.style.gridRow='2';
     c.onclick=function(e){e.stopPropagation();finAbrir();};
     hg.appendChild(c);
