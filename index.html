@@ -7795,7 +7795,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     h+='</div><div class="pn r">';
     if(sq){
       var ed=0,ex=0,val=0;sq.pl.forEach(function(p){ed+=p.edad;if(p.nac!==(t.flag||'ES'))ex++;val+=valorDe(p);});
-      h+='<div>Edad media del equipo: '+(ed/sq.pl.length).toFixed(1)+'</div><div>Extranjeros: '+ex+'</div><div>Valor total equipo: €'+Math.round(val)+'M</div>';
+      h+='<div>Edad media del equipo: '+(ed/sq.pl.length).toFixed(1)+'</div><div>Extranjeros: '+ex+'</div><div>Valor total equipo: '+(val>=1?('\u20ac'+(val>=100?Math.round(val):Math.round(val*10)/10)+'M'):(val>=0.001?('\u20ac'+Math.max(1,Math.round(val*1000))+'K'):('\u20ac'+Math.round(val*1000000))))+'</div><div>Jugadores en plantilla: '+sq.pl.length+'</div>';
     }
     h+='</div></div>';
     if(sq){
