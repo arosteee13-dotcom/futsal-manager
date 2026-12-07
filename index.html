@@ -5624,6 +5624,7 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
     if(/superkauss/.test(s))return 'lvsuk';
     if(s==='liga placard')return 'ptliga';
     if(s==='supertaca de futsal')return 'ptsup';
+    if(/torneo apertura|torneo clausura/.test(s))return 'ptapert';
     if(/liga prime|^primera division|^liga$|^playoffs?/.test(s))return 'liga';
     return null;
   }
@@ -5827,6 +5828,30 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
         +E(82,150,4.5,13,G)+E(120,188,4.5,15,G)
         +L('M96 128 C100 160 96 190 86 218','#fff',4,.75);
       [['FPF',201,5],['LIGA',210,10],['FUTSAL',218,7]].forEach(function(q){h+='<text x="100" y="'+q[1]+'" font-family="Arial,sans-serif" font-size="'+q[2]+'" font-weight="800" text-anchor="middle" fill="#1b1b1f">'+q[0]+'</text>';});
+    }else if(k==='ptapert'){
+      /* Torneo Apertura / Clausura (Liga Prime Futsal): copa alta acanalada de plata y peana azul */
+      h+=P('M64 198 H136 L143 227 H57Z','#15304a',' stroke="#0a1a28" stroke-width="1"')
+        +P('M64 198 H136 L134 205 H66Z','#20476a')
+        +E(100,198,37,5,'#2b5f83')
+        +R(85,207,30,14,2,'#f3f6f8',2)
+        +P('M94 218 L100 209.5 L106 218Z','#20476a')+R(92,211,16,2.4,'#20476a');
+      /* cuello */
+      h+=P('M91 181 H109 L114 200 H86Z',S1,' stroke="#5b636f" stroke-width=".8"')
+        +E(100,181,10.5,3,S1)+E(100,199,15,3,'#9aa2ae');
+      /* cuerpo: cono alto y estrecho */
+      h+=P('M54 32 C54 23 146 23 146 32 L113 176 C112 184 106 189 100 189 C94 189 88 184 87 176Z',S1,' stroke="#5b636f" stroke-width="1"');
+      /* acanaladuras */
+      for(var i=0;i<17;i++){
+        var t=i/16,x1=56+88*t,x2=88+24*t;
+        h+=L('M'+x1.toFixed(1)+' 33 L'+x2.toFixed(1)+' 174','#6f7682',2,.3);
+        h+=L('M'+(x1+2.4).toFixed(1)+' 34 L'+(x2+2).toFixed(1)+' 172','#ffffff',1.4,.16);
+      }
+      /* borde pulido y reflejos */
+      h+=E(100,31,46,8.5,S1)+E(100,30,42,6,'#f6f9fb')+E(100,30,42,6,'#8e96a3',.28)
+        +L('M60 35 C80 26 120 26 140 35','#fff',3,.5)
+        +L('M70 44 C84 96 90 140 94 172','#fff',5,.45)
+        +L('M129 46 C121 96 115 140 109 170','#ffffff',3,.2)
+        +E(100,188,14,4.4,'#c9cfd9');
     }else if(k==='ptsup'){
       /* Supertaça de Portugal: dos alas curvas de acero oscuro, veta dorada y base de plata */
       d=d.replace('</defs>',lg('h',['#2b211d','#8d7f78','#e9e2dd','#5a4a43','#a8978d','#241b18'])+'</defs>');
