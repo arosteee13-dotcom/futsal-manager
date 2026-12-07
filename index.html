@@ -7505,6 +7505,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     try{ajustaAgregados(sv);}catch(e){console.error(e);}
     try{quitaRetirados(sv);}catch(e){console.error(e);}
     try{if(syncAvatares(f.t))canSave();}catch(e){console.error(e);}
+    try{if(reparaMundo(sv))persist();}catch(e){console.error(e);}
     var _bkw=[];try{_bkw=rescueLibres(sv)||[];}catch(e){console.error(e);}
     setBlueHead(f.t);reset('hub');
     if(_bkw.length)setTimeout(function(){toast('Vuelven a la plantilla: '+_bkw.join(', ')+' (contrato prorrogado)');},900);
@@ -14802,15 +14803,15 @@ var GRACIA_BANDS = [
     if(e>=40)return 1;
     return [.02,.06,.14,.28,.46,.66,.85][e-33];
   }
-  function juvenilPara(t,porFijo){
+  function juvenilPara(t,porFijo,posFijo){
     var sq=t.sq,cy=CTRY[t.ci!=null?t.ci:S.country]||CTRY[0],code=(cy&&cy.f)||'ES',
         nm=canNames(code),used={},nom,k=0;
     sq.pl.forEach(function(p){used[p.nom]=1;});
     var sd=(t.name||'club')+'|j'+(sq._jg=(sq._jg||0)+1);
     do{nom=nm.f[hash(sd+'f'+k)%nm.f.length]+' '+nm.l[hash(sd+'l'+k)%nm.l.length];k++;}while(used[nom]&&k<40);
     var gks=sq.pl.filter(function(p){return p.pos==='POR';}).length,
-        pos=(porFijo||gks<2)?'POR':CAN_POS[hash(sd+'p')%CAN_POS.length],
-        base=(t.avg||55),
+        pos=posFijo||((porFijo||gks<2)?'POR':CAN_POS[hash(sd+'p')%CAN_POS.length]),
+        base=((t.avg&&t.avg>40)?t.avg:55),
         ovr=clamp(Math.round(base-7+hash(sd+'o')%6),28,82),
         edad=17+hash(sd+'a')%4,
         p={nom:nom,pos:pos,nac:hash(sd+'n')%100<82?code:'BR',edad:edad,ovr:ovr,n:freeNum(sq),
@@ -14818,6 +14819,27 @@ var GRACIA_BANDS = [
     p.at=atributosCore({nom:nom,nac:p.nac,n:0,pos:pos,ovr:ovr},[]);
     try{var s2=posSec(p);if(s2&&s2.length)p.sec=s2;}catch(e){}
     return p;
+  }
+  /* ninguna plantilla puede quedarse sin porteros, cierres, alas o pivots: se rellena con juveniles */
+  function reparaSquad(t,sv){
+    var sq=t&&t.sq;if(!sq||!sq.pl||!sq.pl.length)return 0;
+    var lim=(t===S.career)?18:20,add=0,need=[['POR',2,'POR'],['DEL',1,'DC'],['DEF',4,'DFC'],['MED',3,'MC']];
+    if(sv)sv.aip=sv.aip||{};
+    var cnt={};sq.pl.forEach(function(p){var k=lineaDe(p.pos).k;cnt[k]=(cnt[k]||0)+1;});
+    need.forEach(function(w){
+      while((cnt[w[0]]||0)<w[1]&&sq.pl.length<lim){
+        var q=juvenilPara(t,w[2]==='POR'?1:0,w[2]);q.canq=1;
+        if(sv){q.sy=sv.season;if(t!==S.career)q.agN=sv.edadN||0;}
+        sq.pl.push(q);cnt[w[0]]=(cnt[w[0]]||0)+1;add++;
+        if(sv&&t!==S.career)(sv.aip[t.name]=sv.aip[t.name]||{ci:t.ci,list:[]}).list.push(JSON.parse(JSON.stringify(q)));
+      }
+    });
+    if(add)sq._rows=null;
+    return add;
+  }
+  function reparaMundo(sv){
+    var n=0;try{clubsMundo().forEach(function(t){if(t!==S.career)try{n+=reparaSquad(t,sv);}catch(e){}});}catch(e){console.error(e);}
+    return n;
   }
   function retira(t,p){
     var sq=t.sq;
@@ -14868,7 +14890,13 @@ var GRACIA_BANDS = [
     clubsMundo().forEach(function(t){by[t.name]=t;});
     sv.retAll.forEach(function(x){
       var t=by[x[0]];if(!t||!t.sq)return;
-      for(var k=0;k<t.sq.pl.length;k++)if(t.sq.pl[k].nom===x[1]){retira(t,t.sq.pl[k]);break;}
+      for(var k=0;k<t.sq.pl.length;k++){
+        var p=t.sq.pl[k];
+        if(p.nom!==x[1])continue;
+        /* solo se retira al que de verdad tenia esa edad: un juvenil nuevo con el mismo nombre se queda */
+        var okEdad=(x[2]!=null)?((p.edad||25)>=x[2]-1):((p.edad||25)>=33);
+        if(okEdad){retira(t,p);break;}
+      }
     });
   }
   function envejeceMundo(sv,seasonEnd){
@@ -14884,7 +14912,7 @@ var GRACIA_BANDS = [
       });
       bajas.forEach(function(p){
         ret.push({t:t.name,p:p.nom,e:p.edad});retira(t,p);
-        if(sv)sv.retAll.push([t.name,p.nom]);
+        if(sv)sv.retAll.push([t.name,p.nom,p.edad]);
       });
       var add=0;
       function mete(porFijo){
@@ -14898,6 +14926,7 @@ var GRACIA_BANDS = [
       if(!sq.pl.some(function(p){return p.pos==='POR';}))mete(1);
       while(sq.pl.length<meta)mete(0);
       if(t===S.career){nuevosMios=add;mios=ret.filter(function(r){return r.t===t.name;});}
+      if(t!==S.career)try{reparaSquad(t,sv);}catch(e){}
     });
     if(sv&&sv.retAll.length>12000)sv.retAll=sv.retAll.slice(-12000);
     if(sv)sv.ren={};
