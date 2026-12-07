@@ -12567,29 +12567,27 @@ var GRACIA_BANDS = [
   var CAN_LIN=[['PORTEROS',['POR']],['CIERRES',['DFC','MCD']],['ALAS',['LI','LD','MC','MCO','MI','MD','EI','ED']],['PÍVOTS',['DC']],['UNIVERSALES',['UNI']]];
   /* agrupa por línea y ordena por posición dentro de cada grupo; los porteros llevan sus propios atributos */
   function canGroups(arr,sq,acts){
-    var h='',z=0;
+    var h='';
     CAN_LIN.forEach(function(g){
       var it=[];arr.forEach(function(p,i){if(g[1].indexOf(p.pos)>=0)it.push({p:p,i:i});});
       if(!it.length)return;
       it.sort(function(a,b){return POSORD.indexOf(a.p.pos)-POSORD.indexOf(b.p.pos)||b.p.phi-a.p.phi||b.p.ovr-a.p.ovr;});
-      var labs=(g[1][0]==='POR'?ATR_POR.map(function(x){return x[0];}):['RIT','TIR','PAS','REG','DEF','FÍS']),
-          heads=[[g[0],136,0,'left'],['EDAD',396,46]];
-      labs.forEach(function(a,k){heads.push([a,456+k*46,42]);});
-      heads.push(['GRL',742,48]);heads.push(['POTENCIAL',812,104]);
-      h+='<div class="dh" style="margin-top:'+(z?8:0)+'px">'+heads.map(function(x){return '<span style="left:'+x[1]+'px;'+(x[2]?'width:'+x[2]+'px;':'')+(x[3]?'text-align:left':'')+'">'+x[0]+'</span>';}).join('')+'</div>';
+      var labs=(g[1][0]==='POR'?ATR_POR.map(function(x){return x[0];}):['RIT','TIR','PAS','REG','DEF','FÍS']);
+      h+=thead(g[0],labs);
       it.forEach(function(o,r){h+=canRowHtml(o.p,o.i,sq,r%2?'#c9c9cd':'#b3b3b8',acts);});
-      z++;
     });
     return h;
   }
   function canRowHtml(p,i,sq,bg,isNew){
-    var gb=function(v,left,w){return '<div class="gb" style="background:'+grlC(v)+';color:'+grlTxt(v)+';left:'+left+'px;width:'+w+'px">'+v+'</div>';};
-    var h='<div class="dr" data-can-open="'+(isNew?'n':'l')+':'+i+'" style="background:'+bg+';cursor:pointer"><div class="ps" style="background:'+lineaDe(p.pos).col+';left:24px'+'">'+posTx(p.pos)+'</div>'+'<div class="fc" style="left:66px">'+faceOf(p,31,sq)+'</div><div class="fg" style="left:102px">'+flagSVG(p.nac,24)+'</div><div class="na" style="left:136px">'+esc(p.nom)+'</div>'
-      +'<div style="left:396px;width:46px;justify-content:center;font-weight:700;font-size:17px">'+p.edad+'</div>';
     if(!p.at)p.at=atributosCore({nom:p.nom,nac:p.nac,n:0,pos:p.pos,ovr:p.ovr},[]);
-    for(var k=0;k<6;k++)h+=gb(p.at[k],456+k*46,42);
-    h+=gb(p.ovr,742,48)+'<div class="gb" style="background:none;left:812px;width:104px;color:#1a1a6e"><span style="color:'+atCl(p.plo)+'">'+p.plo+'</span> - <span style="color:'+atCl(p.phi)+'">'+p.phi+'</span></div>';
-    h+='</div>';
+    var ln=lineaDe(p.pos).col,
+        h='<div class="pr" data-can-open="'+(isNew?'n':'l')+':'+i+'" style="background:'+bg+';cursor:pointer">'
+      +'<div class="fc">'+faceOf(p,31,sq)+'</div><div class="fg">'+flagSVG(p.nac,24)+'</div>'
+      +'<div class="nu">'+((p.dor||p.n)||'')+'</div><div class="na">'+esc(p.nom)+'</div>'
+      +'<div class="ps" style="background:'+ln+'">'+posTx(p.pos)+'</div>';
+    for(var k=0;k<6;k++)h+='<div class="at" style="left:'+(ACX[k]-22)+'px"><span class="ab" style="background:none;color:'+atCl(p.at[k])+'">'+p.at[k]+'</span></div>';
+    h+='<div class="gb" style="left:672px;background:none;color:'+atCl(p.ovr)+'">'+p.ovr+'</div>';
+    h+='<div class="gb" style="left:718px;width:auto;background:none;color:#1a1a6e"><span style="color:'+atCl(p.plo)+'">'+p.plo+'</span><span style="color:#8d8d98">-</span><span style="color:'+atCl(p.phi)+'">'+p.phi+'</span></div></div>';
     return h;
   }
   function renderCan(){
