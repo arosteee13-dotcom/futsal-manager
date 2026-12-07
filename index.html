@@ -8071,7 +8071,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     }
     var tag=acadTag();
     if(t.sq.acad&&t.sq.acadK===tag)return acadNoGone(t,t.sq.acad);
-    var real=acadNoGone(t,acadReal(t)).sort(function(a,b){return (b.phi-a.phi)||(b.ovr-a.ovr);}).slice(0,9),
+    var real=acadNoGone(t,acadReal(t)).sort(function(a,b){return (b.phi-a.phi)||(b.ovr-a.ovr);}).slice(0,Math.max(9,(t.sq.canq||[]).length)),
         want=Math.max(5,Math.min(10,6+Math.floor(canLvl(t)/6))),
         out=real.concat(acadGen(t,Math.max(0,want-real.length)));
     out.sort(function(a,b){return (POSORD.indexOf(a.pos)-POSORD.indexOf(b.pos))||(a.edad-b.edad)||(a.nom<b.nom?-1:1);});
@@ -9166,7 +9166,7 @@ var GRACIA_BANDS = [
           if(!_sv.palHist.some(function(h){return h.k==='sc'&&h.a===x[0];}))_sv.palHist.push({k:'sc',a:x[0],n:x[1]});
         });}}catch(e){}
       persist();}
-    if(t.sq){if(!t.sq.xi0)t.sq.xi0=t.sq.xi.slice();t.sq.tac=null;t.sq.dors=null;t.sq.yel={};t.sq.susp={};t.sq.fit={};t.sq.trn=null;t.sq.cantl=null;t.sq.can=null;t.sq.xi=t.sq.xi0.slice();}
+    if(t.sq){t.sq.acad=null;t.sq.acadK=null;if(!t.sq.xi0)t.sq.xi0=t.sq.xi.slice();t.sq.tac=null;t.sq.dors=null;t.sq.yel={};t.sq.susp={};t.sq.fit={};t.sq.trn=null;t.sq.cantl=null;t.sq.can=null;t.sq.xi=t.sq.xi0.slice();}
     S.career=t;S.seen=0;S.offFor=null;S.money=null;S.loans=[];S.kit=0;S.week=1;S.oj=null;S.hubKeep=0;S.hubSL=0;S.hubTab=0;S.cantSeen={};S.cantT=null;
     startLoans(t);
     showMgrFich(t,function(){setBlueHead(t);renderObj(t);reset('obj');});
@@ -12709,6 +12709,27 @@ var GRACIA_BANDS = [
     var C={promo:2,list:[],nuevos:[],lastH:S.week||1,seasonMark:0,seasonTag:(S.slot>=0&&saves[S.slot]&&saves[S.slot].season)||'',seq:0,y:1};
     t.sq.can=C;
     C.list=canNew(t,Math.max(6+Math.floor(canLvl(t)/7),(t.sq.canq||[]).length));
+    /* los canteranos que vienen de la base no pueden desaparecer aunque el generador se los salte */
+    function canAddQ(q){
+      if(!q||!q.nom)return false;
+      if((t.sq.pl||[]).some(function(p){return p.nom===q.nom;}))return false;
+      if(C.list.some(function(p){return p.nom===q.nom;}))return false;
+      var c=JSON.parse(JSON.stringify(q));
+      if(!c.at)c.at=atributosCore({nom:c.nom,nac:c.nac,n:0,pos:c.pos,ovr:c.ovr},[]);
+      if(c.sec==null)c.sec=posSec({nom:c.nom,nac:c.nac,n:0,pos:c.pos,ovr:c.ovr,edad:c.edad,at:c.at})[0]||null;
+      if(c.plo==null)c.plo=Math.max(c.ovr,((c.pot!=null?c.pot:c.ovr)-4));
+      if(c.phi==null)c.phi=(c.pot!=null?c.pot:c.ovr);
+      C.list.push(c);return true;
+    }
+    (t.sq.canq||[]).forEach(canAddQ);
+    /* si el que sobra es un generado, se va el de menos potencial */
+    var qn={}; (t.sq.canq||[]).forEach(function(q){if(q&&q.nom)qn[q.nom]=1;});
+    while(C.list.length>CAN_MAX){
+      var out=null;
+      C.list.forEach(function(p){if(qn[p.nom])return;if(!out||(p.phi||0)<(out.phi||0))out=p;});
+      if(!out)break;
+      C.list.splice(C.list.indexOf(out),1);
+    }
     canSort(C);
     canSave();
   }
