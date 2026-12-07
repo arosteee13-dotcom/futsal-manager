@@ -9723,13 +9723,14 @@ var GRACIA_BANDS = [
     rows.push({w:1,c:'ami',n:'Amistoso',o:ams[0],h:0});
     rows.push({w:2,c:'ami',n:'Amistoso',o:ams[1],h:1});
     var cn=t.nat?(t.conf||'Torneo'):(t.div||LGN[t.flag]||'Liga');
-    var _pp=pospuestos();
+    var _pp=pospuestos(),_liga=String(cn).replace(/\s*-\s*Grupo\s+\S+$/i,'');
     sc.forEach(function(rd,r){
       rd.forEach(function(pr){
         var w=semLiga(r,sc.length),pa=_pp[pr[0].name],pb=_pp[pr[1].name];
         if(pa&&pa.r===r)w=pa.w;else if(pb&&pb.r===r)w=pb.w;
-        if(pr[0].name===t.name)rows.push({w:w,c:'liga',n:cn,o:pr[1],h:1,r:r});
-        else if(pr[1].name===t.name)rows.push({w:w,c:'liga',n:cn,o:pr[0],h:0,r:r});
+        var lbl=_liga+' · Jornada '+(r+1);
+        if(pr[0].name===t.name)rows.push({w:w,c:'liga',n:cn,lbl:lbl,o:pr[1],h:1,r:r});
+        else if(pr[1].name===t.name)rows.push({w:w,c:'liga',n:cn,lbl:lbl,o:pr[0],h:0,r:r});
       });
     });
     var cupCi=t.ci!=null?t.ci:S.country;
