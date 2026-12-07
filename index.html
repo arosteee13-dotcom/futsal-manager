@@ -4047,7 +4047,8 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
       var mood0=av0.mood||AV_VMOOD[+av0.boca||0]||'normal';
       var cfg0={piel:skin0,pelo:hair0,peloColor:av0.colorPelo||'#3a2418',puntas:av0.puntas||null,mechaColor:null,
         barba:beard0,barbaColor:av0.colorBarba||null,ojosColor:av0.colorOjos||av0.ojos||'#182c55',cejasColor:av0.cejasColor||null,
-        camiseta:av0.c1||(cl0&&(cl0.c1||(cl0.sq&&cl0.sq.c1)))||'#3a2fd0',camiseta2:av0.c2||(cl0&&(cl0.c2||(cl0.sq&&cl0.sq.c2)))||null};
+        camiseta:(cl0&&((cl0.eq&&cl0.eq.primera&&cl0.eq.primera.s)||cl0.c1||(cl0.sq&&((cl0.sq.eq&&cl0.sq.eq.primera&&cl0.sq.eq.primera.s)||cl0.sq.c1))))||av0.c1||'#3a2fd0',
+        camiseta2:(cl0&&((cl0.eq&&cl0.eq.primera&&cl0.eq.primera.t)||cl0.c2||(cl0.sq&&((cl0.sq.eq&&cl0.sq.eq.primera&&cl0.sq.eq.primera.t)||cl0.sq.c2))))||av0.c2||null};
       return PFV.svg(cfg0,mood0,size,null);
     }
     var a=p.av||{},id='av'+(++AVN),cl=club||null,f=AV_FORMA[a.forma]||AV_FORMA.ovalada,
@@ -7570,6 +7571,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     try{Object.keys(sv.aip||{}).forEach(function(nm){var a=sv.aip[nm],g=a&&findClub({club:nm,ci:a.ci});if(!g&&uclOn()){var U=uclClubes();if(U[nm])g={t:U[nm],ci:U[nm].ci};}if(g&&g.t&&g.t.sq)promoAplica(g.t.sq,a.list);});}catch(e){console.error(e);}
     try{Object.keys(sv.arch||{}).forEach(function(nm){var a=sv.arch[nm],g;if(!a||nm===sv.club||!a.promo)return;g=findClub({club:nm,ci:a.ci});if(g&&g.t&&g.t.sq)promoAplica(g.t.sq,a.promo);});}catch(e){console.error(e);}
     try{loadEvo(f.t.sq,sv.evo);}catch(e){console.error(e);}
+    try{loadEvoMundo(sv);}catch(e){console.error(e);}
     try{ajustaAgregados(sv);}catch(e){console.error(e);}
     try{quitaRetirados(sv);}catch(e){console.error(e);}
     try{if(syncAvatares(f.t))canSave();}catch(e){console.error(e);}
@@ -7795,7 +7797,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   }
   function prow(p,sq,i){
     var bg=i%2?'#c9c9cd':'#b3b3b8',ln=lineaDe(p.pos).col,h='<div class="pr" style="background:'+bg+'">';
-    h+='<div class="fc">'+faceOf(p,31,{id:sq.id,c1:sq.c1,c2:sq.c2})+'</div><div class="fg">'+flagSVG(p.nac,24)+'</div><div class="nu">'+p.n+'</div><div class="na">'+esc(p.nom)+cedTag(p)+'</div>'
+    h+='<div class="fc">'+faceOf(p,31,sq)+'</div><div class="fg">'+flagSVG(p.nac,24)+'</div><div class="nu">'+p.n+'</div><div class="na">'+esc(p.nom)+cedTag(p)+'</div>'
       +'<div class="ps" style="background:'+ln+'">'+posTx(p.pos)+'</div>';
     var wq=sq.inj&&sq.inj[p.n]>0?sq.inj[p.n]:0,mq=!wq?suspShow(sq,p):0;
     if(wq||mq)h+='<div title="'+(wq?'Lesionado':'Sancionado')+'" style="position:absolute;left:356px;top:5px;height:20px;display:inline-flex;align-items:center;gap:2px;background:#fff;color:#222;border-radius:3px;padding:0 3px;font-size:12px;font-weight:800">'+(wq?'<svg width="14" height="14" viewBox="-12 -10 24 25"><circle cx="0" cy="0" r="10" fill="#e0412a" stroke="#fff" stroke-width="1"/><path d="M0 -4.5v9M-4.5 0h9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>':'<svg width="10" height="14" viewBox="0 0 34 40"><rect x="8" y="2" width="18" height="26" rx="2" fill="#e0412a" transform="rotate(8 17 15)"/></svg>')+(wq||mq)+'</div>';
@@ -7913,7 +7915,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var sq=t.sq,v=acadVis(t,p),labs=p.pos==='POR'?CANT_LBLP:CANT_LBL,
         h='<div class="dr" data-cant="'+i+'" style="background:'+bg+'">'
           +'<div class="ps" style="background:'+lineaDe(p.pos).col+'">'+posTx(p.pos)+'</div>'
-          +'<div class="fc">'+faceOf(p,31,{id:sq.id,c1:sq.c1,c2:sq.c2})+'</div><div class="fg">'+flagSVG(p.nac,24)+'</div>'
+          +'<div class="fc">'+faceOf(p,31,sq)+'</div><div class="fg">'+flagSVG(p.nac,24)+'</div>'
           +'<div class="na">'+esc(p.nom)+'</div><div class="ag">'+p.edad+'</div>';
     if(!p.at)p.at=atributosCore({nom:p.nom,nac:p.nac,n:0,pos:p.pos,ovr:p.ovr},[]);
     for(var k=0;k<6;k++)h+='<div class="at" style="left:'+(374+k*42)+'px;color:'+(v.a[k]?atCl(p.at[k]):'#6b6b80')+'">'+(v.a[k]?p.at[k]:'?')+'</div>';
@@ -12219,7 +12221,7 @@ var GRACIA_BANDS = [
     ['POR','DEF','MED','DEL'].forEach(function(k){
       g[k].forEach(function(p){
         var bg=i%2?'#c9c9cd':'#b3b3b8',pn=dnOf(sq,p),kn=know(p,t);
-        h+='<div class="dr" data-dn="'+esc(p.nom)+'" style="background:'+bg+'"><div class="ps" style="background:'+lineaDe(p.pos).col+'">'+posTx(p.pos)+'</div><div class="fc">'+faceOf(p,31,{id:sq.id,c1:sq.c1,c2:sq.c2})+'</div><div class="fg">'+flagSVG(p.nac,24)+'</div><div class="na">'+esc(p.nom)+cedTag(p)+'</div><div class="gb" style="background:'+grlC(p.ovr)+';color:'+grlTxt(p.ovr)+'">'+p.ovr+'</div><div class="nu">'+pn+'</div></div>';
+        h+='<div class="dr" data-dn="'+esc(p.nom)+'" style="background:'+bg+'"><div class="ps" style="background:'+lineaDe(p.pos).col+'">'+posTx(p.pos)+'</div><div class="fc">'+faceOf(p,31,sq)+'</div><div class="fg">'+flagSVG(p.nac,24)+'</div><div class="na">'+esc(p.nom)+cedTag(p)+'</div><div class="gb" style="background:'+grlC(p.ovr)+';color:'+grlTxt(p.ovr)+'">'+p.ovr+'</div><div class="nu">'+pn+'</div></div>';
         i++;
       });
     });
@@ -12255,7 +12257,7 @@ var GRACIA_BANDS = [
         var chv=function(t,left,a,b,s){var W=4,x=1,o='',i2;for(i2=0;i2<t.length;i2++)W+=(t[i2]==='g'?12:8);o='<svg width="'+W+'" height="20" viewBox="0 0 '+W+' 18"><defs><linearGradient id="cg'+a.slice(1)+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs><g'+(left?' transform="translate('+W+' 0) scale(-1 1)"':'')+' stroke-linejoin="round" stroke-linecap="round">';for(i2=0;i2<t.length;i2++){if(t[i2]==='f'){o+='<path d="M'+(x+1)+' 2.5L'+(x+7)+' 9L'+(x+1)+' 15.5" fill="none" stroke="'+b+'" stroke-width="2.4"/>';x+=8;}else{o+='<polygon points="'+x+',1.5 '+(x+7)+',1.5 '+(x+13)+',9 '+(x+7)+',16.5 '+x+',16.5 '+(x+6)+',9" fill="url(#cg'+a.slice(1)+')"/>';x+=6;}}return o+'</g></svg>';};
         var GR=['#8be84e','#2f9e2f','#1e6b1e'];
         var ar=dec?chv(['f'],1,'#ff8a6a','#d0301a','#8a1c0e'):rate?chv(rate===5?['f','g','g']:rate===4?['f','g']:rate===3?['f','f','f']:rate===2?['f','f']:['f'],0,GR[0],GR[1],GR[2]):'<svg width="24" height="18" viewBox="0 0 24 18"><path d="M4 9h16" stroke="#3aa0e0" stroke-width="3" stroke-linecap="round"/></svg>';
-        h+='<div class="dr" style="background:'+bg+'"><div class="ps" style="background:'+lineaDe(p.pos).col+'">'+posTx(p.pos)+'</div><div class="fc">'+faceOf(p,31,{id:sq.id,c1:sq.c1,c2:sq.c2})+'</div><div class="fg">'+flagSVG(p.nac,24)+'</div><div class="na">'+esc(p.nom)+cedTag(p)+'</div><div class="gb" style="background:'+grlC(p.ovr)+';color:'+grlTxt(p.ovr)+';left:500px">'+p.ovr+'</div><div style="left:580px;width:46px;justify-content:center;font-size:18px;font-weight:700">'+p.edad+'</div><div style="left:650px;width:46px;justify-content:center">'+ar+'</div><div class="gb" style="background:'+grlC(potOf(p))+';color:'+grlTxt(potOf(p))+';left:737px">'+potOf(p)+'</div></div>';
+        h+='<div class="dr" style="background:'+bg+'"><div class="ps" style="background:'+lineaDe(p.pos).col+'">'+posTx(p.pos)+'</div><div class="fc">'+faceOf(p,31,sq)+'</div><div class="fg">'+flagSVG(p.nac,24)+'</div><div class="na">'+esc(p.nom)+cedTag(p)+'</div><div class="gb" style="background:'+grlC(p.ovr)+';color:'+grlTxt(p.ovr)+';left:500px">'+p.ovr+'</div><div style="left:580px;width:46px;justify-content:center;font-size:18px;font-weight:700">'+p.edad+'</div><div style="left:650px;width:46px;justify-content:center">'+ar+'</div><div class="gb" style="background:'+grlC(potOf(p))+';color:'+grlTxt(potOf(p))+';left:737px">'+potOf(p)+'</div></div>';
         i++;
     });
     $('entBody').innerHTML=h+'</div>';$('entBody').scrollTop=0;
@@ -12400,7 +12402,7 @@ var GRACIA_BANDS = [
   }
   function canRowHtml(p,i,sq,bg,isNew){
     var gb=function(v,left,w){return '<div class="gb" style="background:'+grlC(v)+';color:'+grlTxt(v)+';left:'+left+'px;width:'+w+'px">'+v+'</div>';};
-    var h='<div class="dr" data-can-open="'+(isNew?'n':'l')+':'+i+'" style="background:'+bg+';cursor:pointer"><div class="ps" style="background:'+lineaDe(p.pos).col+';left:24px'+'">'+posTx(p.pos)+'</div>'+'<div class="fc" style="left:66px">'+faceOf(p,31,{id:sq.id,c1:sq.c1,c2:sq.c2})+'</div><div class="fg" style="left:102px">'+flagSVG(p.nac,24)+'</div><div class="na" style="left:136px">'+esc(p.nom)+'</div>'
+    var h='<div class="dr" data-can-open="'+(isNew?'n':'l')+':'+i+'" style="background:'+bg+';cursor:pointer"><div class="ps" style="background:'+lineaDe(p.pos).col+';left:24px'+'">'+posTx(p.pos)+'</div>'+'<div class="fc" style="left:66px">'+faceOf(p,31,sq)+'</div><div class="fg" style="left:102px">'+flagSVG(p.nac,24)+'</div><div class="na" style="left:136px">'+esc(p.nom)+'</div>'
       +'<div style="left:396px;width:46px;justify-content:center;font-weight:700;font-size:17px">'+p.edad+'</div>';
     if(!p.at)p.at=atributosCore({nom:p.nom,nac:p.nac,n:0,pos:p.pos,ovr:p.ovr},[]);
     for(var k=0;k<6;k++)h+=gb(p.at[k],456+k*46,42);
@@ -12449,7 +12451,7 @@ var GRACIA_BANDS = [
         potH=!pot?'<b class="q">?</b>':(pot[0]===pot[1]?'<b style="color:'+atC(pot[0])+'">'+pot[0]+'</b>'
           :'<b><span style="color:'+atC(pot[0])+'">'+pot[0]+'</span><span class="dm">-</span><span style="color:'+atC(pot[1])+'">'+pot[1]+'</span></b>');
     return '<div class="plc"><div class="n">'+esc(p.nom)+'</div><div class="h">'
-      +'<span class="fa">'+faceOf(p,34,{id:sq.id,c1:sq.c1,c2:sq.c2})+'</span>'
+      +'<span class="fa">'+faceOf(p,34,sq)+'</span>'
       +(num!==''?'<span class="nu">'+num+'</span>':'')
       +'<span class="pt"><i style="background:'+cc(p.pos)+'">'+posTx(p.pos)+'</i>'+(secs[0]?'<i class="s" style="background:'+cc(secs[0])+'">'+posTx(secs[0])+'</i>':'')+'</span>'
       +'<span class="fl">'+flagSVG(p.nac,24)+'</span>'
@@ -12546,7 +12548,7 @@ var GRACIA_BANDS = [
       var q=g.mp[g.T.rol[k]],card='';
       if(q){
         var at=atributosDe({n:q.n,nom:q.nom,pos:q.pos,nac:q.nac,edad:q.edad,ovr:q.ovr,at:q.at},true),secs=posSec(q),cc=function(x){return x==='FB'?LINEAS[1].col:lineaDe(x).col;};
-        card='<div class="pc"><div class="n">'+esc(q.nom)+'</div><div class="h">'+faceOf(q,34,{id:sq.id,c1:sq.c1,c2:sq.c2})+'<span>'+q.n+'</span><span class="pt"><i style="background:'+cc(q.pos)+'">'+posTx(q.pos)+'</i>'+secs.slice(0,2).map(function(x){return '<i class="s" style="background:'+cc(x)+'">'+posTx(x)+'</i>';}).join('')+'</span><span class="nf2">'+flagSVG(q.nac,24)+'</span>'+nodisp(sq,q)
+        card='<div class="pc"><div class="n">'+esc(q.nom)+'</div><div class="h">'+faceOf(q,34,sq)+'<span>'+q.n+'</span><span class="pt"><i style="background:'+cc(q.pos)+'">'+posTx(q.pos)+'</i>'+secs.slice(0,2).map(function(x){return '<i class="s" style="background:'+cc(x)+'">'+posTx(x)+'</i>';}).join('')+'</span><span class="nf2">'+flagSVG(q.nac,24)+'</span>'+nodisp(sq,q)
           +'<span class="st2" style="margin-left:auto"><small>GRL</small><b style="color:'+atC(q.ovr)+'">'+q.ovr+'</b></span><span class="st2"><small>POT</small><b style="color:'+atC(potOf(q))+'">'+potOf(q)+'</b></span></div>'
           +'<div class="g"><div class="ed info"><span class="cel"><i>EDAD</i><b>'+q.edad+'</b></span><span class="cel"><i>VALOR</i><b>'+fmtM(valorDe(q))+'</b></span><span class="cel"><i>SUELDO</i><b>'+sueldoDe(q)+'</b></span><span class="cel"><i>PIE</i><b>'+(q.pie==='I'?'Zurdo':q.pie==='A'?'Ambidiestro':'Derecho')+'</b></span></div>'+at.map(function(x){return '<div class="at"><i>'+x.k+'</i><b style="color:'+atC(x.v)+'">'+x.v+'</b></div>';}).join('')+'</div></div>';
       }
@@ -12563,7 +12565,7 @@ var GRACIA_BANDS = [
     h+='<span style="left:670px;width:48px">GRL</span><span style="left:722px;width:48px">EDAD</span></div>';
     list.forEach(function(p,i){
       var bg=i%2?'#c9c9cd':'#b3b3b8',por=p.pos==='POR';
-      h+='<div class="pr'+(g.T.rol[k]===p.n?' cur':'')+'" data-rolp="'+p.n+'" style="background:'+bg+'"><div class="fc">'+faceOf(p,31,{id:sq.id,c1:sq.c1,c2:sq.c2})+'</div><div class="fg">'+flagSVG(p.nac,24)+'</div><div class="nu">'+p.n+'</div><div class="na">'+esc(p.nom)+cedTag(p)+'</div><div class="ps" style="background:'+lineaDe(p.pos).col+'">'+posTx(p.pos)+'</div>';
+      h+='<div class="pr'+(g.T.rol[k]===p.n?' cur':'')+'" data-rolp="'+p.n+'" style="background:'+bg+'"><div class="fc">'+faceOf(p,31,sq)+'</div><div class="fg">'+flagSVG(p.nac,24)+'</div><div class="nu">'+p.n+'</div><div class="na">'+esc(p.nom)+cedTag(p)+'</div><div class="ps" style="background:'+lineaDe(p.pos).col+'">'+posTx(p.pos)+'</div>';
       p.at.forEach(function(a,j){h+=por?'<div class="at" style="left:'+(ACX[j]-22)+'px;color:#6b6b80">–</div>':'<div class="at" style="left:'+(ACX[j]-22)+'px"><span class="ab" style="color:'+atCl(a.v)+'">'+a.v+'</span></div>';});
       h+='<div class="gb" style="left:672px;color:'+atCl(p.ovr)+'">'+p.ovr+'</div><div class="at" style="left:722px;width:48px">'+p.edad+'</div></div>';
     });
@@ -12969,7 +12971,7 @@ var GRACIA_BANDS = [
     return lejos(l[0])>=90||l.length<2||lejos(l[0])>=lejos(l[1])?l[0]:l[1];
   }
   function bodyAv(p,sq,kit,gk){
-    var face=faceOf(p,30,{id:sq.id,c1:sq.c1,c2:sq.c2}).replace('<svg class="pv"','<svg x="2" y="0" class="pv"'),
+    var face=faceOf(p,30,sq).replace('<svg class="pv"','<svg x="2" y="0" class="pv"'),
       sh=gk?'#f4e22a':kit.s,tr=gk?'#222':kit.t,sho=gk?'#222':kit.sh,so=gk?'#f4e22a':kit.so,pat=gk?'plain':kit.pat,o='',i;
     if(gk&&kit.gk)sh=so=kit.gk;
     o+='<rect x="9" y="30" width="16" height="16" fill="'+sh+'"/>';
@@ -13749,9 +13751,18 @@ var GRACIA_BANDS = [
   var EVO_K=['ovr','pot','at','ovrAnt','potAnt','atAnt'];
   function saveEvo(){
     var c=S.career,sv=saves[S.slot];if(!c||!c.sq||!c.sq.pl||!sv)return;
-    var m={};c.sq.pl.forEach(function(p){if(p.ovrAnt==null&&!p.at)return;var o={};EVO_K.forEach(function(k){if(p[k]!=null)o[k]=Array.isArray(p[k])?p[k].slice():p[k];});m[p.nom]=o;});
+    /* se acumula: la evolucion de un jugador no se pierde al cambiar de equipo o al venderlo */
+    var m=sv.evo||{};
+    c.sq.pl.forEach(function(p){if(p.ovrAnt==null&&!p.at)return;var o={};EVO_K.forEach(function(k){if(p[k]!=null)o[k]=Array.isArray(p[k])?p[k].slice():p[k];});m[p.nom]=o;});
+    var ks=Object.keys(m);if(ks.length>800)ks.slice(0,ks.length-800).forEach(function(k){delete m[k];});
     sv.evo=m;
     promoSave();
+  }
+  /* aplica la evolucion guardada a TODOS los clubes: un jugador que se fue sigue con su GRL real */
+  function loadEvoMundo(sv){
+    if(!sv||!sv.evo)return 0;
+    var n=0;try{clubsMundo().forEach(function(t){if(t&&t.sq){try{loadEvo(t.sq,sv.evo);n++;}catch(e){}}});}catch(e){console.error(e);}
+    return n;
   }
   function loadEvo(sq,m){
     if(!sq||!sq.pl||!m)return;
@@ -14604,7 +14615,7 @@ var GRACIA_BANDS = [
     h+=resPnl(30,246,400,283,'TUS COMPETICIONES',M.comps.map(function(x,i){return resRow(i,46,resTro(x[0],34,t.ci)+'<div style="min-width:0;flex:1">'+resElip(esc(x[0]),'font-size:13px;color:#33335c')+resElip(esc(x[1]),'font-size:17px;font-weight:700')+'</div>',x[2]);}).join(''),'rs');
     h+=resPnl(442,246,400,283,'TUS MEJORES',M.dest.map(function(d,i){
       var v=d[1],p=v&&sq.pl.filter(function(q){return q.nom===v[0];})[0];
-      return resRow(i,60,'<div style="width:48px;height:48px;flex:none;border-radius:50%;overflow:hidden;background:#fff;line-height:0">'+(p?faceOf(p,48,{id:sq.id,c1:sq.c1,c2:sq.c2}):'')+'</div><div style="flex:1;min-width:0">'+resElip(d[0],'font-size:13px;color:#33335c')+resElip(v?esc(v[0]):'-','font-size:18px;font-weight:700')+'</div><b style="font-size:23px;color:#17173a">'+(v?(d[2]==='nota'?v[1].toFixed(1).replace('.',','):v[1]):'')+'</b>');}).join(''));
+      return resRow(i,60,'<div style="width:48px;height:48px;flex:none;border-radius:50%;overflow:hidden;background:#fff;line-height:0">'+(p?faceOf(p,48,sq):'')+'</div><div style="flex:1;min-width:0">'+resElip(d[0],'font-size:13px;color:#33335c')+resElip(v?esc(v[0]):'-','font-size:18px;font-weight:700')+'</div><b style="font-size:23px;color:#17173a">'+(v?(d[2]==='nota'?v[1].toFixed(1).replace('.',','):v[1]):'')+'</b>');}).join(''));
     function lin(i,a,b,col){return resRow(i,26,'<span style="flex:1;font-size:15px">'+a+'</span><b style="font-size:16px;color:'+(col||'#17173a')+'">'+b+'</b>');}
     function marca(x){return x?x.gh+' - '+x.ga+' '+esc(abr(x.a)):'-';}
     var bal=Math.round((M.fin[0]-M.fin[1])*100)/100;
@@ -15374,7 +15385,7 @@ var GRACIA_BANDS = [
   function pctCol(v){return v>=70?'#2e7d1e':v>=35?'#c77a00':'#c0392b';}
   function accCard(p,sq,q,at){
     var cc=function(x){return x==='FB'?LINEAS[1].col:lineaDe(x).col;},secs=posSec(p),pn=potOf(p);
-    return '<div class="pc"><div class="n">'+esc(p.nom)+'</div><div class="h">'+faceOf(p,34,{id:sq.id,c1:sq.c1,c2:sq.c2})+'<span>'+p.edad+'</span><span class="pt"><i style="background:'+cc(p.pos)+'">'+posTx(p.pos)+'</i>'+secs.slice(0,2).map(function(z){return '<i class="s" style="background:'+cc(z)+'">'+posTx(z)+'</i>';}).join('')+'</span><span class="nf2">'+flagSVG(p.nac,24)+'</span>'
+    return '<div class="pc"><div class="n">'+esc(p.nom)+'</div><div class="h">'+faceOf(p,34,sq)+'<span>'+p.edad+'</span><span class="pt"><i style="background:'+cc(p.pos)+'">'+posTx(p.pos)+'</i>'+secs.slice(0,2).map(function(z){return '<i class="s" style="background:'+cc(z)+'">'+posTx(z)+'</i>';}).join('')+'</span><span class="nf2">'+flagSVG(p.nac,24)+'</span>'
       +'<span class="st2" style="margin-left:auto"><small>GRL</small><b style="color:'+atC(p.ovr)+'">'+p.ovr+'</b></span><span class="st2"><small>POT</small><b style="color:'+atC(pn)+'">'+pn+'</b></span></div>'
       +'<div class="g"><div class="ed info"><span class="cel"><i>EDAD</i><b>'+p.edad+'</b></span><span class="cel"><i>VALOR</i><b>'+fmtM(valorDe(p))+'</b></span><span class="cel"><i>SUELDO</i><b>'+sueldoDe(p)+'</b></span><span class="cel"><i>PIE</i><b>'+(p.pie==='I'?'Zurdo':p.pie==='A'?'Ambidiestro':'Derecho')+'</b></span></div>'+at.map(function(x){return '<div class="at"><i>'+x.k+'</i><b style="color:'+atC(x.v)+'">'+x.v+'</b></div>';}).join('')+'</div></div>';
   }
@@ -15382,7 +15393,7 @@ var GRACIA_BANDS = [
     var o=S.offs[i];if(!o)return;S.oi=i;
     var p=o.p,q={n:p.n,nom:p.nom,pos:p.pos,nac:p.nac,edad:p.edad,ovr:p.ovr,at:p.at},at=atributosDe(q,true),sq=(S.career||S.team).sq,hs=hash(p.nom);
     function g(k){return at[k]?at[k].v:60;}
-    var face=faceOf(q,34,{id:sq.id,c1:sq.c1,c2:sq.c2});
+    var face=faceOf(q,34,sq);
     smShow('<div class="smc w1" style="width:500px"><div class="smx" data-sm="close">'+IC_X.replace('stroke="#fff"','stroke="#2a3a8f"')+'</div><h2>¿Aceptar oferta?</h2><div class="sms">(o negociar con '+esc(o.club.name)+(o.rol?' · lo quieren como '+o.rol.toLowerCase():'')+')</div>'
       +'<div class="acc"><div class="of2">'+crestOf(o.club,62)+'<svg width="54" height="40" viewBox="0 0 54 40"><path d="M52 20 34 4v10H20v12h14v10z" fill="#5fb06a"/><path d="M4 12h3v16H4zM10 12h3v16h-3zM16 12h3v16h-3z" fill="#5fb06a"/></svg><span>'+fmtM(o.off)+'</span></div>'+accCard(p,sq,q,at)+'</div>'
       +'<div class="smb"><b data-sm="acc">'+IC_CHK+'</b><b data-sm="neg">'+IC_USD+'</b><b data-sm="rej">'+IC_X+'</b></div></div>');
@@ -15772,7 +15783,7 @@ var GRACIA_BANDS = [
   });
   function srow(p,sq,i,right,oi,pn){
     var bg=i%2?'#c9c9cd':'#b3b3b8',ln=lineaDe(p.pos).col;
-    return '<div class="rw" style="background:'+bg+'" data-p="'+esc(p.nom)+'"'+(oi!=null?' data-oi="'+oi+'"':'')+(pn?' data-pn="'+esc(p.nom)+'"':'')+'><div class="ps" style="background:'+ln+'">'+posShort(p)+'</div><div class="fc">'+faceOf(p,31,{id:sq.id,c1:sq.c1,c2:sq.c2})+'</div><div class="fg">'+flagSVG(p.nac,22)+'</div><div class="nm">'+esc(p.nom)+cedTag(p)+'</div>'+right+'</div>';
+    return '<div class="rw" style="background:'+bg+'" data-p="'+esc(p.nom)+'"'+(oi!=null?' data-oi="'+oi+'"':'')+(pn?' data-pn="'+esc(p.nom)+'"':'')+'><div class="ps" style="background:'+ln+'">'+posShort(p)+'</div><div class="fc">'+faceOf(p,31,sq)+'</div><div class="fg">'+flagSVG(p.nac,22)+'</div><div class="nm">'+esc(p.nom)+cedTag(p)+'</div>'+right+'</div>';
   }
   function renderSal(t,keep){
     var sc0=$('salBody').scrollTop;
