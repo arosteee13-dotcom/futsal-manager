@@ -3973,6 +3973,12 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
     return (defs?'<defs>'+defs+'</defs>':'')+s;
   }
   function avatarSVG(p,size,club){
+    /* foto real del jugador (campo avatar como data URI): recorte cuadrado redondeado */
+    var avp=p&&p.av;
+    if(avp&&(typeof avp==='string'||avp.img)){
+      var src=(typeof avp==='string')?avp:avp.img,pid='ph'+(++AVN);
+      return '<svg class="pv" width="'+size+'" height="'+size+'" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="'+pid+'"><path d="M9 0H39A9 9 0 0 1 48 9V39A9 9 0 0 1 39 48H9A9 9 0 0 1 0 39V9A9 9 0 0 1 9 0Z"/></clipPath></defs><image href="'+src+'" x="0" y="0" width="48" height="48" preserveAspectRatio="xMidYMid slice" clip-path="url(#'+pid+')"/></svg>';
+    }
     /* Avatar personalizado en vector: fondo transparente y misma estetica que el editor de diseno.
        Acepta tanto los campos antiguos (piel 0-5, pelo/barba del editor de base) como los nuevos. */
     if(typeof PFV!=='undefined'){
