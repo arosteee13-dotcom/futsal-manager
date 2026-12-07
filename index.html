@@ -9502,10 +9502,24 @@ var GRACIA_BANDS = [
     return rounds;
   }
   /* Copa Catalunya: clubes catalanes no filiales, de la División de Honor Catalana a Primera; partido único y entradas escalonadas */
-  var CAT_PIR=['Barça','Catgas','Mataró Futsal','Sala 5 Martorell','AE Les Corts FS','CCR Castelldefels','Canet FS','Club Manresa FS','Hospitalet Bellsport','Natació Sabadell','Ripollet','Sant Joan Despí CFS'],CAT_SEEN={},CAT_C={};
+  var CAT_PIR=['Barça','Catgas','Mataró Futsal','Sala 5 Martorell','AE Les Corts FS','CCR Castelldefels','Canet FS','Club Manresa FS','Hospitalet Bellsport','Natació Sabadell','Ripollet','Sant Joan Despí CFS'],CAT_SEEN={},CAT_C={},CAT_LAST4=[];
+  /* primera Final Four de una partida nueva: catalanes de Primera + los 2 mejores catalanes de Segunda/Segunda B */
+  function catSeedFF(ci){
+    var dvs=clubsOf(ci),top=[],low=[],d,i,rows,k,pts;
+    (dvs[0]||[]).forEach(function(c){if(CAT_PIR.indexOf(c.name)>=0)top.push(c);});
+    for(d=1;d<Math.min(8,dvs.length);d++){(dvs[d]||[]).forEach(function(c){
+      if(CAT_PIR.indexOf(c.name)<0)return;
+      rows=catTabla(ci,d);pts=0;for(k=0;k<rows.length;k++)if(rows[k].t.name===c.name){pts=rows[k].pts;break;}
+      low.push({c:c,pts:pts});
+    });}
+    low.sort(function(a,b){return b.pts-a.pts||hash(a.c.name)-hash(b.c.name);});
+    var out=top.slice(0,4);
+    low.forEach(function(x){if(out.length<4)out.push(x.c);});
+    return out.slice(0,4);
+  }
   function cupCat(ci){
     var cy=CTRY[ci],dvs=clubsOf(ci),dn=cy.dn||[],sv=S.slot>=0&&saves[S.slot],se=(sv&&sv.season)||'2026/27',cn=(S.career&&S.career.ci===ci)?S.career.name:'',res=curRes(),label='Copa Catalunya',G=[[],[],[],[],[]];
-    var ck=ci+'|'+se+'|'+cn+'|'+res.length+'|'+dvs.map(function(d){return d.length;}).join(',');if(CAT_C.k===ck)return CAT_C.r;
+    var ck=ci+'|'+se+'|'+cn+'|'+res.length+'|'+dvs.map(function(d){return d.length;}).join(',');if(CAT_C.k===ck){CAT_LAST4=CAT_C.l4||[];return CAT_C.r;}
     CAT_PIR.forEach(function(n){CAT_SEEN[n]=1;});
     dvs.forEach(function(dv,di){var nm=String(dn[di]||''),dh=/^Divisi.n de Honor Catalana/.test(nm),t3=/^Tercera Divisi.n - Grupo [12]$/.test(nm);
       if(dh||t3)(dv||[]).forEach(function(c){if(c&&c.name)CAT_SEEN[c.name]=1;});});
@@ -9536,15 +9550,36 @@ var GRACIA_BANDS = [
     if(need>0){
       var e1=Math.ceil(need*0.55),e2=Math.ceil(need*0.25);
       play('Primera Ronda',3,N-e1);
-      play('Segunda Ronda',4,N-e1-e2);
-      play('Tercera Ronda',5,32);
+      play('Segunda Ronda',5,N-e1-e2);
+      play('Tercera Ronda',9,32);
     }
-    play('Dieciseisavos de final',9,16);
-    play('Octavos de final',14,8);
-    play('Cuartos de final',18,4);
-    play('Semifinales',35,2,true);
-    play('Final',35,1,true);
-    CAT_C={k:ck,r:rounds};return rounds;
+    play('Dieciseisavos de final',14,16);
+    play('Octavos de final',18,8);
+    play('Cuartos de final',22,4);
+    /* Final Four: se juega al principio de la temporada siguiente (semana 4) */
+    var ffT=null;
+    if(sv&&sv.catFF&&sv.catFF.se===se)ffT=(sv.catFF.teams||[]).map(findClubByName).filter(Boolean);
+    else if(sv&&(sv.year||1)<=1)ffT=catSeedFF(ci);
+    if(ffT&&ffT.length===4){
+      var ff=function(nom,list){
+        var ms=[],nx=[],q;
+        for(q=0;q<list.length;q+=2){
+          var h=list[q],a=list[q+1],rg=rngOf(hash('catff|'+se+'|'+nom+'|'+h.name+'|'+a.name)),g=miniSim(h,a,rg),
+            win=g[0]>g[1]?h:g[1]>g[0]?a:(rg()<.5?h:a);
+          if(cn&&(h.name===cn||a.name===cn)){
+            var rr=res.filter(function(x){return x.n===label+' - '+nom&&((x.h===h.name&&x.a===a.name)||(x.h===a.name&&x.a===h.name));})[0];
+            if(rr){var inv=rr.h!==h.name;g=inv?[rr.ga,rr.gh]:[rr.gh,rr.ga];win=(difRes(rr)*(inv?-1:1))>0?h:a;}
+            else win=h.name===cn?h:a;
+          }
+          ms.push({h:h,a:a,gh:g[0],ga:g[1],win:win});nx.push(win);
+        }
+        rounds.push({w:4,n:nom,ms:ms,neu:true});
+        return nx;
+      };
+      ff('Final',ff('Semifinales',[ffT[0],ffT[3],ffT[1],ffT[2]]));
+    }
+    CAT_LAST4=alive;
+    CAT_C={k:ck,r:rounds,l4:alive};return rounds;
   }
   function cupOf(ci,k){
     if(k===1&&copaSala(ci))return cupCat(ci);
@@ -14069,6 +14104,14 @@ var GRACIA_BANDS = [
     try{recordSeasonPalmares(sv,resu,seasonEnd);}catch(e){console.error(e);}
     try{var yF=ctrAno(sv);if(ctrMios().some(function(p){var c=contratoDe(p);return c&&c[0]<=yF;}))sv.ctrPend=yF;else ctrFin(sv);}catch(e){console.error(e);}
     try{dirFin(dirA);}catch(e){}
+    /* semifinalistas de la Copa Catalunya para la Final Four de la temporada que empieza */
+    try{
+      var _a=(parseInt(sv.season,10)||2026)+1,_ns=_a+'/'+('0'+((_a+1)%100)).slice(-2);
+      if(S.career&&S.career.ci!=null&&copaSala(S.career.ci)){
+        cupCat(S.career.ci);
+        if(CAT_LAST4&&CAT_LAST4.length===4)sv.catFF={se:_ns,teams:CAT_LAST4.map(function(c){return c.name;})};
+      }
+    }catch(e){console.error(e);}
     var a=(parseInt(sv.season,10)||2026)+1;
     sv.season=a+'/'+('0'+((a+1)%100)).slice(-2);
     sv.year=(sv.year||1)+1;sv.euRec=null;
