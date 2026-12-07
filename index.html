@@ -10092,7 +10092,7 @@ var GRACIA_BANDS = [
     if(p.ovr>=76)[0,1,2,3,4].forEach(function(i){if(CTRY[i]&&cis.indexOf(i)<0)cis.push(i);});
     cis.forEach(function(ci){clubsOf(ci).forEach(function(dv){dv.forEach(function(c){
       if(!c||!c.sq||!c.sq.pl||c.name===t.name||c.sq===t.sq||usados.indexOf(c)>=0)return;
-      var top=c.sq.pl.map(function(q){return q.ovr;}).sort(function(a,b){return b-a;}).slice(0,11);if(top.length<11)return;
+      var top=c.sq.pl.map(function(q){return q.ovr;}).sort(function(a,b){return b-a;}).slice(0,11);if(top.length<11||c.sq.pl.length>19)return;
       var xi=top.reduce(function(a,b){return a+b;},0)/top.length,gap=xi-p.ovr;
       var joven=p.edad<=21&&(p.pot||p.ovr)>=p.ovr+8;
       if(gap>(joven?11:6)||gap<-12)return;
@@ -16089,6 +16089,15 @@ var GRACIA_BANDS = [
     if(S.slot>=0&&saves[S.slot]){var sv=saves[S.slot];sv[key]=(sv[key]||[]).concat([nm]);sv.money=S.money;finMov(key==='sold'?'ven':'otr',(key==='sold'?'Venta de ':'')+nm,v);persist();}
   }
   function sellCore(p,club,price){
+    var sv=S.slot>=0?saves[S.slot]:null;
+    try{
+      if(club&&club.sq&&club.sq.pl){
+        var q=JSON.parse(JSON.stringify(p));
+        q.n=freeNum(club.sq);q.sy=(sv&&sv.season)||'';q.agN=(sv&&sv.edadN)||0;delete q.ced;
+        club.sq.pl.push(q);club.sq._rows=null;
+        if(sv){sv.aip=sv.aip||{};sv.aip[club.name]=sv.aip[club.name]||{ci:club.ci,list:[]};sv.aip[club.name].list=sv.aip[club.name].list||[];sv.aip[club.name].list.push(JSON.parse(JSON.stringify(q)));}
+      }
+    }catch(e){console.error(e);}
     removePl(S.career||S.team,p);addMoney(price,'sold',p.nom);
     sellInfo('Jugador vendido',esc(p.nom)+' fue vendido a '+esc(club.name)+' por '+fmtM(price)+'.',club);
     S.after=1;
@@ -16106,9 +16115,27 @@ var GRACIA_BANDS = [
     S.loans.splice(i,1);saveLoans();
     toast(q.nom+' vuelve a la plantilla');renderSal(t,true);
   }
+  /* club que ficha al jugador: que lo necesite de verdad (nivel y posicion) */
   function pickClub(p){
-    var t=S.career||S.team,fr=clubsOf(S.country)[0].filter(function(x){return x.name!==t.name;}).sort(function(a,b){return b.avg-a.avg;}).slice(0,12);
-    return fr[Math.floor(Math.random()*fr.length)];
+    var t=S.career||S.team;
+    try{var it=interesado(t,p,[]);if(it&&it.club)return it.club;}catch(e){console.error(e);}
+    var k=null;try{k=grupoDe(t.sq,p);}catch(e){}
+    var best=null,bs=-1e9;
+    try{
+      clubsOf(S.country).forEach(function(dv){dv.forEach(function(c){
+        if(!c||!c.sq||!c.sq.pl||c.name===t.name||c.sq===t.sq)return;
+        var top=c.sq.pl.map(function(q){return q.ovr;}).sort(function(a,b){return b-a;}).slice(0,11);
+        if(top.length<9)return;
+        var xi=top.reduce(function(a,b){return a+b;},0)/top.length,gap=Math.abs(xi-p.ovr);
+        if(gap>10)return;
+        var arr=(sqRows(c.sq)[k]||[]),mej=arr.filter(function(q){return q.ovr>=p.ovr;}).length;
+        var sc=100-gap*7-mej*5+(c.sq.pl.length<17?4:0);
+        if(sc>bs){bs=sc;best=c;}
+      });});
+    }catch(e){console.error(e);}
+    if(best)return best;
+    var l=clubsOf(S.country).reduce(function(a,dv){return a.concat(dv);},[]).filter(function(c){return c.sq&&Math.abs((c.avg||50)-p.ovr)<18;});
+    return l.length?l[Math.floor(Math.random()*l.length)]:clubsOf(S.country)[0][0];
   }
   function openQuick(nm){
     var t=S.career||S.team,p=null,k;
