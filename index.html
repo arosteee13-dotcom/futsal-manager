@@ -9703,12 +9703,6 @@ var GRACIA_BANDS = [
     rows.forEach(function(r){has[r.w+'|'+r.n]=1;});
     function add(w,n){var k=w+'|'+n;if(has[k])return;has[k]=1;rows.push({w:w,c:'info',n:n});}
     try{
-      var dvs=clubsOf(ci),top=dvs[0]||[],inTop=false;
-      top.forEach(function(c){if(c.name===t.name)inTop=true;});
-      if(!inTop&&top.length){
-        var nm=String(((CTRY[ci]||{}).dn||[])[0]||top[0].div||'Primera División'),sc=schedOf(top[0]),n=sc.length;
-        for(i=0;i<n;i++)add(semLiga(i,n),nm+' · Jornada '+(i+1));
-      }
       cupList(ci).forEach(function(cu){
         cupOf(ci,cu.k).forEach(function(rd){if(!rd.hide)add(rd.w,cu.label+' - '+rd.n);});
       });
@@ -9829,7 +9823,7 @@ var GRACIA_BANDS = [
     var n=String(nm||''),ci=t.ci!=null?t.ci:S.country,clean=n.replace(/ · Jornada \d+$/,''),u=null;
     if(!n||/^Amistoso/i.test(n))return compIcon();
     if(esEuropea(clean)){
-      if(/intercontinental/i.test(clean))return trofeo(IC_N).replace('<svg ','<svg style="width:100%;height:100%;display:block" ');
+      if(/intercontinental/i.test(clean))return '<span style="display:block;width:100%;height:100%;background:#12203c;border-radius:50%;padding:3px;box-sizing:border-box">'+trofeo(IC_N).replace('<svg ','<svg style="width:100%;height:100%;display:block" ')+'</span>';
       u=COMP_IMG['UEFA Futsal Champions League']||null;
       if(!u){var k=Object.keys(COMP_IMG).filter(function(x){return clean.toLowerCase().indexOf(x.toLowerCase())>=0;})[0];if(k)u=COMP_IMG[k];}
     }else{
@@ -9860,7 +9854,7 @@ var GRACIA_BANDS = [
     }else rows.forEach(function(r){
       if(r.w<wk)return;
       var ic=calCompIcon(t,r.n);
-      h+='<div class="cr'+(r===fx?' now':'')+'"'+(r.o?'':' style="opacity:.5"')+'><span class="ks">'+r.w+'</span><span class="ki">'+ic+'</span><span class="kn">'+esc(r.lbl||r.n)+'</span>'
+      h+='<div class="cr'+(r===fx?' now':'')+'"><span class="ks">'+r.w+'</span><span class="ki">'+ic+'</span><span class="kn">'+esc(r.lbl||r.n)+'</span>'
         +(r.o?'<span class="kl">'+(r.neu?'N':r.h?'L':'V')+'</span><span class="kc">'+crestOf(r.o,28)+'</span><span class="kt">'+esc(abr(r.o.name))+'</span>':'')+'</div>';
     });
     $('calBody').innerHTML=h;$('calBody').scrollTop=top;
