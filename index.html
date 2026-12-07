@@ -129,11 +129,13 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 .cw .bd{display:none}
 .flag{display:inline-block;vertical-align:middle;border-radius:2px;border:1px solid rgba(255,255,255,.25)}
 #tmBody{position:absolute;left:226px;top:128px;width:804px;height:457px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:16px 0 24px}
-.pn-row{display:flex;gap:13px;height:182px}
+.pn-row{display:flex;gap:13px;min-height:182px}
 .pn{background:rgba(88,88,128,.78);color:#fff;font-size:19px;padding:22px 24px;line-height:1}
 .pn.l{width:474px}
 .pn.r{width:302px;text-align:right}
 .pn div{margin-bottom:22px;white-space:nowrap}
+.pn div.pav{white-space:normal;line-height:1.22;overflow-wrap:anywhere}
+.pn div.pav .af{white-space:nowrap}
 .pn .fl{display:flex;align-items:center;gap:12px}
 .pn .fl .pl-n{min-width:0;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
 .pn .fl svg,.pn .fl img,.pn .chv{flex:none}
@@ -7514,7 +7516,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   function renderTeam(t){
     var sq=t.sq,cn=t.nat?t.conf:t.div===UCL_N?nacName(t.flag):((CTRY[t.ci!=null?t.ci:S.country]||{}).n||''),div=t.nat?'Selección':IC_PL[t.name]?IC_N:String(t.div||'').replace(/(Tercera (?:Federaci[oó]n|RFEF).*?Grupo\s+[IVXL0-9]+).*$/i,'$1');
     var code=t.flag,h='<div class="pn-row"><div class="pn l"><div class="fl">'+(code?flagSVG(code,34):'')+'<span class="pl-n">'+esc(cn)+' - '+esc(div)+'</span><span class="chv"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></div>';
-    if(sq)h+='<div>'+esc(sq.es)+' ('+sq.af.toLocaleString('es-ES')+')</div><div>Fundado en: '+sq.fu+'</div><div>Títulos del club: '+sq.tt+'</div>';
+    if(sq)h+='<div class="pav">'+esc(sq.es)+' <span class="af">('+sq.af.toLocaleString('es-ES')+')</span></div><div>Fundado en: '+sq.fu+'</div><div>Títulos del club: '+sq.tt+'</div>';
     h+='</div><div class="pn r">';
     if(sq){
       var ed=0,ex=0,val=0;sq.pl.forEach(function(p){ed+=p.edad;if(p.nac!==(t.flag||'ES'))ex++;val+=valorDe(p);});
@@ -7720,7 +7722,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var n=H.length,tot=0,mx=null,mn=null,inc=0;
     H.forEach(function(q){tot+=q.att;inc+=q.inc||0;if(!mx||q.att>mx.att)mx=q;if(!mn||q.att<mn.att)mn=q;});
     var avg=n?Math.round(tot/n):0,fmtN=function(v){return Math.round(v).toLocaleString('es-ES');};
-    var h='<div class="pn-row"><div class="pn l"><div><b>'+esc(sq.es||'Pista')+'</b></div><div>Aforo: '+fmtN(sq.af||0)+'</div><div class="rt" style="gap:3px">Nivel:&nbsp;'+stars(L/4,20)+'<span style="margin-left:10px">'+L+'/20</span></div><div>Ingresos por entrada: +'+(L-1)*6+'%</div></div>';
+    var h='<div class="pn-row"><div class="pn l"><div class="pav"><b>'+esc(sq.es||'Pista')+'</b></div><div>Aforo: '+fmtN(sq.af||0)+'</div><div class="rt" style="gap:3px">Nivel:&nbsp;'+stars(L/4,20)+'<span style="margin-left:10px">'+L+'/20</span></div><div>Ingresos por entrada: +'+(L-1)*6+'%</div></div>';
     h+='<div class="pn r"><div>Asistencia media: '+(n?fmtN(avg):'-')+'</div><div>Récord de público: '+(mx?fmtN(mx.att):'-')+'</div><div>Menor asistencia: '+(mn?fmtN(mn.att):'-')+'</div><div>Taquilla total: '+(inc>0?fmtM(inc):'€0')+'</div></div></div>';
     h+='<div class="stdUp"><span>'+(mx20?'Nivel máximo':'Mejorar sube el aforo y los ingresos'+(cost?' · '+fmtM(cost):''))+'</span><div class="enB'+(can?'':' off')+'" data-std="up">MEJORAR</div></div>';
     h+='<div class="th2"><span style="left:40px;text-align:left">ÚLTIMOS PARTIDOS EN CASA</span><span style="left:560px;width:110px">ASISTENCIA</span><span style="left:680px;width:100px">INGRESOS</span></div>';
