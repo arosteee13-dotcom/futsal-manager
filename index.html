@@ -6826,6 +6826,27 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     rec(vieja,function(k,p){if(p.avatar)A[k]=p.avatar;});
     rec(nueva,function(k,p){if(A[k])p.avatar=A[k];});
   }
+  /* avatares editados en local: se conservan al actualizar la base oficial */
+  function ghAvataresLoc(loc,vieja,nueva){
+    var L={},V={},n=0;
+    function rec(o,f){
+      if(!o||typeof o!=='object')return;
+      if(Array.isArray(o)){o.forEach(function(x){rec(x,f);});return;}
+      if(o.id&&o.nombre){
+        (o.jugadores||[]).forEach(function(p){f(o.id+'|'+p.nombre,p);});
+        (o.canteranos||[]).forEach(function(p){f(o.id+'|'+p.nombre,p);});
+      }
+      Object.keys(o).forEach(function(k){if(k!=='jugadores'&&k!=='canteranos')rec(o[k],f);});
+    }
+    rec(loc,function(k,p){if(p.avatar)L[k]=p.avatar;});
+    rec(vieja,function(k,p){if(p.avatar)V[k]=p.avatar;});
+    rec(nueva,function(k,p){
+      var a=L[k];if(!a)return;
+      if(JSON.stringify(a)===JSON.stringify(V[k]||null))return; /* no se toco: manda la oficial */
+      p.avatar=JSON.parse(JSON.stringify(a));n++;
+    });
+    return n;
+  }
   /* equipaciones editadas en local: se conservan al actualizar la base oficial */
   function ghKits(loc,vieja,nueva){
     var L={},V={},n=0;
@@ -6876,7 +6897,9 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
             return idbP('get','db',null).then(function(loc){
               var o2=o;
               try{if(loc&&ghCanteranos(JSON.parse(loc),vieja,db))o2=impConvertDB(db);}catch(e){console.error(e);}
+              try{if(loc&&ghAvataresLoc(JSON.parse(loc),vieja,db))o2=impConvertDB(db);}catch(e){console.error(e);}
               try{if(loc&&ghKits(JSON.parse(loc),vieja,db))o2=impConvertDB(db);}catch(e){console.error(e);}
+              try{if(loc)idbP('put','db:prev',loc);}catch(e){}
               return idbP('put','db',JSON.stringify(db)).then(function(){return idbP('put','imp',o2);});
             }).then(function(){if(cur==='menu')location.reload();});
           }
