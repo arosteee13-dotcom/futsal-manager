@@ -1850,7 +1850,7 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 <div id="tabTrof">TROFEOS</div><div id="tabEst">ESTADÍSTICAS</div><div id="tabCan">CANTERA</div>
 <div id="strip"><div id="tacTab">MI EQUIPO</div><div id="tabRoles">ROLES</div><div class="st" id="stT"></div><div class="ss" id="stS"></div>
   <div id="hcrown"><svg><use href="#i-crown"/></svg></div>
-  <div id="hchips"><div class="hch" id="hcSus" title="Sancionados" style="background:#5a1f1f"><svg width="14" height="20" viewBox="0 0 14 20" style="transform:rotate(8deg)"><rect x="1" y="1" width="12" height="18" rx="2" fill="#e0222a"/></svg><span>0</span></div><div class="hch" id="hcInj" title="Lesionados"><svg width="22" height="18" viewBox="0 0 22 18"><rect x="1" y="4" width="20" height="13" rx="2" fill="#fff"/><rect x="7" y="1" width="8" height="4" rx="1" fill="none" stroke="#fff" stroke-width="2"/><path d="M9.5 7h3v2.5H15v3h-2.5V15h-3v-2.5H7v-3h2.5z" fill="#e0332f"/></svg><span>0</span></div><div class="hch hcm" style="background:#2a4a3a"><svg width="30" height="16" viewBox="0 0 30 16"><rect width="30" height="16" rx="2" fill="#2f9e44"/><circle cx="15" cy="8" r="5" fill="#dff5e0"/><text x="15" y="12" font-size="10" font-weight="800" fill="#2f9e44" text-anchor="middle" font-family="Arial">€</text></svg><span id="hMoney">€0</span></div><div class="hch hcm" id="hcSue" title="Sueldo disponible al año para jugadores" style="background:#23406e"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="5" r="4" fill="#fff"/><path d="M1.5 17c0-4.5 3.4-7 7.5-7s7.5 2.5 7.5 7z" fill="#fff"/></svg><span id="hSue">€0</span></div></div>
+  <div id="hchips"><div class="hch" id="hcSus" title="Sancionados" style="background:#5a1f1f"><svg width="14" height="20" viewBox="0 0 14 20" style="transform:rotate(8deg)"><rect x="1" y="1" width="12" height="18" rx="2" fill="#e0222a"/></svg><span>0</span></div><div class="hch" id="hcInj" title="Lesionados"><svg width="22" height="18" viewBox="0 0 22 18"><rect x="1" y="4" width="20" height="13" rx="2" fill="#fff"/><rect x="7" y="1" width="8" height="4" rx="1" fill="none" stroke="#fff" stroke-width="2"/><path d="M9.5 7h3v2.5H15v3h-2.5V15h-3v-2.5H7v-3h2.5z" fill="#e0332f"/></svg><span>0</span></div><div class="hch hcm" style="background:#2a4a3a"><svg width="30" height="16" viewBox="0 0 30 16"><rect width="30" height="16" rx="2" fill="#2f9e44"/><circle cx="15" cy="8" r="5" fill="#dff5e0"/><text x="15" y="12" font-size="10" font-weight="800" fill="#2f9e44" text-anchor="middle" font-family="Arial">€</text></svg><span id="hMoney">€0</span></div><div class="hch hcm" id="hcSue" title="Margen de sueldos: 48 % del presupuesto del club (más las ventas y menos los fichajes) menos los sueldos actuales" style="background:#23406e"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="5" r="4" fill="#fff"/><path d="M1.5 17c0-4.5 3.4-7 7.5-7s7.5 2.5 7.5 7z" fill="#fff"/></svg><span id="hSue">€0</span></div></div>
   <div id="bux"><svg width="18" height="18"><use href="#i-coin"/></svg><span id="buxN">646</span></div></div>
 
 <!-- Menu principal -->
@@ -16062,13 +16062,20 @@ var GRACIA_BANDS = [
     var F=finDatos();if(!F||S.money==null)return;
     if(F.last!=null){var o=Math.round((S.money-v-F.last)*1000)/1000;if(Math.abs(o)>.002)finApunta(F,'otr','Mejoras y otros',o);}
     if(v)finApunta(F,cat,txt,Math.round(v*1000)/1000);
+    /* el saldo neto de traspasos (ventas - fichajes) mueve el techo de sueldos del club */
+    if(v&&(cat==='ven'||cat==='fic')){var sve=S.slot>=0?saves[S.slot]:null;if(sve){sve.eco=Math.round(((sve.eco||0)+v)*1000)/1000;}}
     F.last=S.money;
   }
+  /* presupuesto estructural del club (el que viene en la base de datos) */
+  function budPr(){var t=S.career,sq=t&&t.sq;return sq&&sq.pr>0?sq.pr:Math.max(.3,budgetOf(t||S.team||{})*4);}
+  /* base de sueldos: presupuesto del club + saldo neto de traspasos (vender sube, fichar baja) */
+  function budWage(){var sve=S.slot>=0?saves[S.slot]:null,e=(sve&&sve.eco)||0;return Math.max(.3,Math.round((budPr()+e)*1000)/1000);}
   /* economia de futbol sala: todo en millones al año, sobre el presupuesto del club (B) */
   function finCostes(){
-    var t=S.career,sq=t.sq||{},cap=sq.af||2000,B=sq.pr>0?sq.pr:Math.max(.3,budgetOf(t)*4),
-        fichas=(sq.pl||[]).reduce(function(a,p){return a+(p.ced?.5:1)*((contratoDe(p)||[0,ctrMia(p)])[1])/1000;},0);
-    return {B:B,cap:cap,sue:fichas*1.3,pab:B*.04,med:B*.04,fed:B*.06,
+    var t=S.career,sq=t.sq||{},cap=sq.af||2000,B=budPr(),
+        fichas=(sq.pl||[]).reduce(function(a,p){return a+(p.ced?.5:1)*((contratoDe(p)||[0,ctrMia(p)])[1])/1000;},0),
+        sve=S.slot>=0?saves[S.slot]:null,eco=(sve&&sve.eco)||0;
+    return {B:B,Bw:budWage(),eco:eco,cap:cap,sue:fichas*1.3,pab:B*.04,med:B*.04,fed:B*.06,
       pat:B*.55,sub:B*.25,tv:Math.min(.1,Math.max(.05,B*.07)),abo:cap*.15*90/1e6};
   }
   var FIN_SEM=46;
@@ -16076,7 +16083,7 @@ var GRACIA_BANDS = [
   function sueChip(){
     var el=$('hSue');if(!el)return;
     var ok=!!ctrSv();$('hcSue').style.display=ok?'':'none';if(!ok)return;
-    var C=finCostes(),v=C.B*.48-C.sue,w=$('hcSue'),pv=w&&w.getAttribute('data-v');
+    var C=finCostes(),v=C.Bw*.48-C.sue,w=$('hcSue'),pv=w&&w.getAttribute('data-v');
     if(w&&pv!=null&&+pv!==v){w.classList.remove('up','dn');void w.offsetWidth;w.classList.add(v>+pv?'up':'dn');clearTimeout(w._ft);w._ft=setTimeout(function(){w.classList.remove('up','dn');},900);}
     if(w)w.setAttribute('data-v',v);
     var t=Math.abs(v)<0.001?'€0':(v<0?'-':'')+fmtE(Math.abs(v));
@@ -16131,7 +16138,8 @@ var GRACIA_BANDS = [
     if(S.finTab)h='<div class="cr hd"><span class="ks">SEMANA</span><span class="kn">CONCEPTO</span><b>IMPORTE</b></div>'+(F.mov.length?F.mov.map(function(m){return '<div class="cr"><span class="ks">'+m.w+'</span><span class="kn">'+esc(m.t)+'</span><b class="'+(m.v<0?'no':'si')+'">'+(m.v<0?'-':'+')+din(m.v)+'</b></div>';}).join(''):'<div class="cr"><span class="kn">Sin movimientos todavía</span></div>');
     else h='<div class="cols">'+columna('INGRESOS',ENT,ing)+columna('GASTOS',SAL,gas)+'</div>'
       +'<div class="cr"><span class="ks">Balance de la temporada '+esc(F.se)+'</span><b class="'+(res<0?'no':'si')+'">'+(res<0?'-':'+')+din(res)+'</b></div>'
-      +'<div class="cr"><span class="ks">Sueldos al año (plantilla y cuerpo técnico)</span><b>'+din(C.sue)+'</b></div>';
+      +'<div class="cr"><span class="ks">Sueldos al año (plantilla y cuerpo técnico)</span><b>'+din(C.sue)+'</b></div>'
+      +'<div class="cr"><span class="ks">Margen de sueldos (base de '+fmtM(C.Bw)+')</span><b class="'+((C.Bw*.48-C.sue)<0?'no':'si')+'">'+((C.Bw*.48-C.sue)<0?'-':'+')+din(C.Bw*.48-C.sue)+'</b></div>';
     $('tacTab').textContent=S.finTab?'RESUMEN':'MOVIMIENTOS';
     $('stT').textContent='Finanzas';
     $('finBody').innerHTML=h;$('finBody').scrollTop=0;
