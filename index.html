@@ -15315,12 +15315,50 @@ var GRACIA_BANDS = [
       if(t!==S.career)try{reparaSquad(t,sv);}catch(e){}
     });
     if(sv&&sv.retAll.length>12000)sv.retAll=sv.retAll.slice(-12000);
+    try{equilibraMundo(sv);}catch(e){console.error(e);}
     if(sv)sv.ren={};
     try{if(S.career)promoSave();}catch(e){}
     try{
       if(mios.length)ctrMsg(sv,'Retiradas','Se retiran: '+mios.map(function(r){return r.p+' ('+r.e+' años)';}).join(', ')+'.');
       if(sv&&mios.length){sv.ret=(sv.ret||[]).concat(mios.map(function(r){return {p:r.p,e:r.e,se:seasonEnd||sv.season};}));if(sv.ret.length>60)sv.ret=sv.ret.slice(-60);}
     }catch(e){console.error(e);}
+  }
+  /* nivel de un club = media de sus 11 mejores */
+  function clubNivel(t){
+    if(!t||!t.sq||!t.sq.pl||!t.sq.pl.length)return 50;
+    var l=t.sq.pl.map(function(p){return p.ovr;}).sort(function(a,b){return b-a;}).slice(0,11),m=0;
+    l.forEach(function(v){m+=v;});
+    return m/l.length;
+  }
+  /* los equipos no cambian de nivel de golpe: cada temporada se mueven como mucho 3 puntos hacia su nivel
+     de siempre, con una deriva lenta (y de vez en cuando un año bueno o malo) */
+  function equilibraMundo(sv){
+    if(!sv)return 0;
+    var n=0;
+    clubsMundo().forEach(function(t){
+      if(!t||!t.sq||!t.sq.pl||t===S.career)return;
+      try{
+        if(t.pre==null)t.pre=clubNivel(t);
+        var d=t.drift||0;
+        d=d*.72+(Math.random()*3.2-1.6);
+        if(Math.random()<.10)d+=(Math.random()<.5?-1.6:1.6);
+        d=Math.max(-7,Math.min(7,d));
+        t.drift=Math.round(d*100)/100;
+        var target=t.pre+d,cur=clubNivel(t),diff=Math.round(target-cur);
+        if(Math.abs(diff)<1)return;
+        var dir=diff>0?1:-1,todo=Math.min(3,Math.abs(diff)),
+            list=t.sq.pl.slice().sort(function(a,b){return dir>0?a.ovr-b.ovr:b.ovr-a.ovr;});
+        for(var i=0;i<todo&&i<list.length;i++){
+          var p=list[i];if(!p)continue;
+          var nv=(p.ovr||50)+dir;if(nv<30||nv>95)continue;
+          p.ovr=nv;if(p.pot!=null&&p.pot<p.ovr)p.pot=p.ovr;
+          try{bumpAt(p,dir);}catch(e){}
+          n++;
+        }
+        t.sq._rows=null;
+      }catch(e){}
+    });
+    return n;
   }
   function nextSeason(){
     var sv=S.slot>=0&&saves[S.slot];if(!sv)return;
