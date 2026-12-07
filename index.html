@@ -6248,6 +6248,11 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(id==='gol'){if(S.wl&&S.wl.view==='ucl')renderEuroStat('gol');else renderStat(wt()||S.career||S.team,'gol');}
     if(id==='asi'){if(S.wl&&S.wl.view==='ucl')renderEuroStat('asi');else renderStat(wt()||S.career||S.team,'asi');}
     if(c.blue&&S.career&&!c.league)setBlueHead(S.career);
+    /* en ficha y estadisticas de otro club, la cabecera muestra ese club */
+    if((id==='team'||id==='tro'||id==='est')&&S.career){
+      var vt=id==='est'?(S.estT||S.viewTeam):(S.viewTeam||S.team);
+      if(vt&&vt.sq&&vt.name!==S.career.name)setBlueHead(vt);
+    }
     if(id==='mtch')renderMtch(S.career||S.team);
     if(id==='ln')renderLn(S.career||S.team);
     if(id==='mv')renderMv();
@@ -7532,7 +7537,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   }
   function openTeam(t){
     tsOf(t);
-    S.team=t;
+    S.team=t;S.viewTeam=t;
     var crest=t.sq?clubCrest(t.sq.id,52):badge(t,58);
     $('tmHead').innerHTML='<div class="cr">'+crest+'</div><div class="nm">'+esc(abr(t.name))+'</div>';
     renderTeam(t);$('tmBody').scrollTop=0;go('team');
@@ -7809,7 +7814,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     h+='<div class="gr"><span>Clubes dirigidos</span><span>-</span><span>'+((sv.dir&&sv.dir.clubes)||1)+'</span></div>';
     $('mgrBody').innerHTML=h;
   }
-  $('tabEst').onclick=function(){var t0=S.team;if(!t0)return;S.estT=t0;$('tmHead').innerHTML='<div class="cr">'+(t0.sq?clubCrest(t0.sq.id,52):badge(t0,58))+'</div><div class="nm">'+esc(abr(t0.name))+'</div>';go('est');};
+  $('tabEst').onclick=function(){var t0=S.viewTeam||S.team;if(!t0)return;S.estT=t0;$('tmHead').innerHTML='<div class="cr">'+(t0.sq?clubCrest(t0.sq.id,52):badge(t0,58))+'</div><div class="nm">'+esc(abr(t0.name))+'</div>';go('est');};
   var troG=[];
   function troImp(t){
     var own=t.ci!=null?t.ci:S.country;
