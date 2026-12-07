@@ -12420,9 +12420,17 @@ var GRACIA_BANDS = [
     '2-2':[['MC',28,28],['DC',72,28],['DFC',28,62],['MC',72,62],['POR',50,92]]
   };
   function five(l){var o=l.slice().sort(function(a,b){return b.ovr-a.ovr;}),g=o.filter(function(p){return p.pos==='POR';})[0],r=o.filter(function(p){return p.pos!=='POR';}).slice(0,g?4:5);if(g)r.push(g);return r.sort(function(a,b){return POSORD.indexOf(a.pos)-POSORD.indexOf(b.pos)||b.ovr-a.ovr;});}
+  /* dos formas de decir la misma posicion (ALA y MC, CIE y DFC, PIV y DC, MCD...) cuentan igual */
+  function posFits(p,sp){
+    if(!p)return false;
+    var S=canonPos(sp);
+    if(p.pos==='UNI')return S!=='POR';
+    if(canonPos(p.pos)===S)return true;
+    return posSec(p).some(function(x){return canonPos(x)===S;});
+  }
   function posScore(sp,p){
     if(p.pos==='UNI')return lineaDe(sp).k==='POR'?9:0;
-    if(p.pos===sp||posSec(p).indexOf(sp)>=0)return 0;
+    if(posFits(p,sp))return 0;
     var a=lineaDe(sp).k,b=lineaDe(p.pos).k;
     if(a==='POR'||b==='POR')return 9;
     if(a===b)return 1;
@@ -13199,7 +13207,7 @@ var GRACIA_BANDS = [
     var ov=effOvr(p,k==='x'?pos:null),tq=TKSQ||(S.career&&S.career.sq),tc=(tq&&tq.c1)||'#ffffff',ts=(tq&&tq.c2)||'#ffffff',tt=ctrOf(tc,ts)>=3?ts:txtOn(tc);
     pos=pos||p.pos;
     var en=(S.career&&S.career.sq&&S.career.sq.pl.indexOf(p)>=0)?fitOf(S.career.sq,p):100,pw=pos.length*2.2+2.8,nm=shortNm(p.nom).toUpperCase(),col=(pos==='FB'?LINEAS[1].col:lineaDe(pos).col),
-      bad=(p.pos==='UNI'?canonPos(pos)==='POR':pos!==p.pos&&posSec(p).indexOf(pos)<0),inj=S.career&&S.career.sq&&!healthy(S.career.sq,p);
+      bad=!posFits(p,pos),inj=S.career&&S.career.sq&&!healthy(S.career.sq,p);
     var fl=S.flash&&k==='x'&&S.flash[i]!=null,sqc=S.career&&S.career.sq,sus=!!(sqc&&sqc.pl.indexOf(p)>=0&&suspended(sqc,p)),isCap=!!(sqc&&sqc.pl.indexOf(p)>=0&&sqc.tac&&sqc.tac.rol&&sqc.tac.rol.cap===p.n);
     return '<div class="tk'+(sel?' sel':'')+(fl?' nw':'')+'" data-k="'+k+'" data-i="'+i+'" style="'+(att||'')+(fl?';--d:'+S.flash[i]+'ms':'')+'"><svg viewBox="-12 -10 24 25">'
       +(sel?'<circle r="7.6" fill="none" stroke="#fff" stroke-width=".9"/><circle r="7.6" fill="#fff" opacity=".18"/>':'')
