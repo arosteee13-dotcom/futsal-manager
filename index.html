@@ -69,6 +69,7 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 #legBody .er>span{text-align:center}#legBody .er .nm{text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-left:6px}
 #legBody .er i{font-style:normal;display:inline-block;min-width:30px;padding:1px 0;border-radius:3px;font-size:13px;color:#fff}
 #mgrBody,#stdBody{position:absolute;left:50%;margin-left:-330px;top:110px;width:660px;height:475px;overflow-y:auto;overflow-x:hidden;padding:4px 0 24px}
+#mgrBody{top:158px;height:427px;padding-top:0}
 #legBody{position:absolute;left:50%;margin-left:-330px;top:158px;width:660px;height:427px;overflow-y:auto;overflow-x:hidden;padding:0 0 24px}
 #stdBody{left:226px;margin-left:0;top:128px;width:804px;height:457px;padding:16px 0 24px}
 #stdBody .stdUp{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:13px;width:789px;box-sizing:border-box;padding:8px 8px 8px 24px;background:rgba(88,88,128,.78);color:#fff;font-size:19px}
@@ -84,6 +85,8 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 #mgrBody .gh,#legBody .gh,#stdBody .gh{background:#444449;color:#fff;font-size:13px;height:30px;margin-bottom:3px}
 #mgrBody .gh span+span,#legBody .gh span+span,#stdBody .gh span+span,#mgrBody .gr span+span,#legBody .gr span+span,#stdBody .gr span+span{text-align:center}
 #mgrBody .gr,#legBody .gr,#stdBody .gr{background:#c4c4cc;margin-bottom:2px}
+#mgrBody .gh,#mgrBody .gr{height:32px;font-size:15px}
+#mgrBody .gh{height:30px;font-size:12px}
 #mgrBody .gr:nth-of-type(even),#legBody .gr:nth-of-type(even),#stdBody .gr:nth-of-type(even){background:#d6d6dc}
 #mgrBody .gr.sep{margin-top:10px}
 #coefBody,#estBody{position:absolute;left:50%;margin-left:-330px;top:110px;width:660px;height:475px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:4px 0 24px}
@@ -8733,7 +8736,7 @@ var GRACIA_BANDS = [
       +'<div class="bt"><button data-bm="ok">&#10003;</button><button data-bm="scout"'+(kn.pot?' disabled style="opacity:.4"':'')+'>'+IC_LUP+'</button></div></div>';
     $('brModal').innerHTML=h;$('brModal').style.zIndex='';$('brModal').className='on';
   }
-  var BP_XY={PIV:[50,18],ALA:[20,46],CIE:[50,68],POR:[50,92]};
+  var BP_XY={PIV:[50,18],ALA:[50,46],CIE:[50,68],POR:[50,92]};
   $('hubBody').addEventListener('click',function(e){
     var c=e.target.closest('[data-hub]');if(!c)return;
     var wl0=e.target.closest('[data-wl]');if(wl0&&+wl0.getAttribute('data-wl')>=0){S.wl={ci:+wl0.getAttribute('data-wl'),d:0,tab:'liga',view:'tabla'};go('clas');return;}
@@ -9183,7 +9186,7 @@ var GRACIA_BANDS = [
   $('busBody').addEventListener('input',function(e){
     if(e.target.id==='busNom'){S.bus.nom=e.target.value;busList();}
   });
-  var BP_XY={PIV:[50,18],ALA:[20,46],CIE:[50,68],POR:[50,92]};
+  var BP_XY={PIV:[50,18],ALA:[50,46],CIE:[50,68],POR:[50,92]};
   function renderBusPos(){
     var cur0=S.bus?BUS_POS[S.bus.pos]:'Cualquiera',i,h='';
     h+='<svg class="fld" width="1266" height="585" viewBox="0 0 1266 585"><polygon points="113,508 711,508 711,520 113,520" fill="#123a66"/>'
@@ -9197,7 +9200,6 @@ var GRACIA_BANDS = [
       h+='<div class="pp'+(cur0===k?' on':'')+'" data-bp="'+k+'" style="left:'+Math.round(x)+'px;top:'+Math.round(y)+'px;background:'+lineaDe(k).col+'">'+k+'</div>';
     });
     h+='<button class="pc" data-bp="">Cualquiera</button>';
-    h+='<div style="position:absolute;left:0;bottom:6px;width:100%;text-align:center;color:#fff;font-size:16px;opacity:.8">ALA agrupa ala izquierda y ala derecha</div>';
     $('bpBody').innerHTML=h;
   }
   $('bpBody').addEventListener('click',function(e){
