@@ -6003,18 +6003,21 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   }
   var SKIP={CD:1,UD:1,SD:1,CF:1,FC:1,SC:1,US:1,CA:1,AC:1,AS:1,SK:1,FK:1,Real:1,Club:1,Deportivo:1,Deportiva:1,'Atlético':1,Racing:1,de:1,Royal:1,'Unión':1};
   function initials(n){var w=n.split(' ').filter(function(x){return !SKIP[x];});if(!w.length)w=n.split(' ');return (w.length>1?w[0][0]+w[1][0]:w[0].slice(0,2)).toUpperCase();}
-  function sqStats(sq){
-    var a={D:[],M:[],A:[]};
+  function sqStats(sq,tac){
+    var a={D:[],M:[],A:[]},T=tac&&tac.xi&&tac.xi.length===5&&FORMS[tac.f]?tac:null;
     sq.pl.forEach(function(p){
-      if(sq.xi.indexOf(p.n)<0)return;
-      var k=lineaDe(p.pos).k;(k==='POR'||k==='DEF'?a.D:k==='MED'||k==='UNI'?a.M:a.A).push(p.ovr);
+      var ix=sq.xi.indexOf(p.n);if(ix<0)return;
+      var k=null;
+      if(T&&T.xi[ix]===p.n)k=lineaDe(FORMS[T.f][ix][0]).k;
+      if(!k)k=lineaDe(p.pos).k;
+      (k==='POR'||k==='DEF'?a.D:k==='MED'||k==='UNI'?a.M:a.A).push(p.ovr);
     });
     function av(l){var m=0;l.forEach(function(v){m+=v;});return Math.round(m/(l.length||1));}
     return {def:av(a.D),med:av(a.M),ata:av(a.A)};
   }
   /* DEF/MED/ATA se recalculan con los cinco titulares actuales cada vez que se muestran */
   function tsOf(t){
-    if(t&&t.sq&&t.sq.pl){var q=sqStats(t.sq);t.def=q.def;t.med=q.med;t.ata=q.ata;t.avg=(q.def+q.med+q.ata)/3;t.st=starsOf(t.avg);}
+    if(t&&t.sq&&t.sq.pl){var q=sqStats(t.sq,t.sq.tac);t.def=q.def;t.med=q.med;t.ata=q.ata;t.avg=(q.def+q.med+q.ata)/3;t.st=starsOf(t.avg);}
     return t;
   }
   function clubsOf(ci){
@@ -8815,7 +8818,8 @@ var GRACIA_BANDS = [
     var c=e.target.closest('[data-hub]');if(!c)return;
     var wl0=e.target.closest('[data-wl]');if(wl0&&+wl0.getAttribute('data-wl')>=0){S.wl={ci:+wl0.getAttribute('data-wl'),d:0,tab:'liga',view:'tabla'};go('clas');return;}
     if(c.getAttribute('data-hub')==='Ligas del mundo'){S.wl={ci:null,d:0,tab:'liga',view:'paises'};go('clas');return;}
-    var ahb=e.target.closest('[data-autohub]');if(ahb){var tt=S.career||S.team;if(tt&&tt.sq){tacAuto(tt);tacOf(tt);tacSave(tt);var cd=ahb.parentElement,ib=ahb.firstElementChild,old=ib.innerHTML;if(!xiBad())cd.querySelectorAll('[title="Lesionado en el once"],[title="Sancionado en el once"]').forEach(function(n){n.remove();});xiFade();cd.classList.remove('hcFlash');void cd.offsetWidth;cd.classList.add('hcFlash');for(var q=0;q<10;q++){var sp=document.createElement('i');sp.className='hcSp';var an=Math.PI*(0.5+q/9*1.0),di=60+Math.random()*90;sp.style.setProperty('--dx',(Math.cos(an)*di)+'px');sp.style.setProperty('--dy',(-Math.sin(an)*di)+'px');sp.style.animationDelay=(q*0.02)+'s';cd.appendChild(sp);setTimeout(function(x){x.remove();}.bind(null,sp),1000);}ib.style.background='#1ab76a';ib.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="hcChk"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';setTimeout(function(){cd.classList.remove('hcFlash');ib.style.background='#fff';ib.innerHTML=old;},1500);}return;}
+    var ahb=e.target.closest('[data-autohub]');if(ahb){var tt=S.career||S.team;if(tt&&tt.sq){tacAuto(tt);tacOf(tt);tacSave(tt);var cd=ahb.parentElement,ib=ahb.firstElementChild,old=ib.innerHTML;
+      try{var sc=cd.querySelector('.sc');if(sc)sc.outerHTML=statsHtml(tt);var stx=cd.querySelector('.stx');if(stx)stx.innerHTML=stars(tt.st,18);var fm=cd.querySelector('.fm');if(fm)fm.textContent=tacOf(tt).f+' - Energía: 100%';}catch(e){}if(!xiBad())cd.querySelectorAll('[title="Lesionado en el once"],[title="Sancionado en el once"]').forEach(function(n){n.remove();});xiFade();cd.classList.remove('hcFlash');void cd.offsetWidth;cd.classList.add('hcFlash');for(var q=0;q<10;q++){var sp=document.createElement('i');sp.className='hcSp';var an=Math.PI*(0.5+q/9*1.0),di=60+Math.random()*90;sp.style.setProperty('--dx',(Math.cos(an)*di)+'px');sp.style.setProperty('--dy',(-Math.sin(an)*di)+'px');sp.style.animationDelay=(q*0.02)+'s';cd.appendChild(sp);setTimeout(function(x){x.remove();}.bind(null,sp),1000);}ib.style.background='#1ab76a';ib.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="hcChk"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';setTimeout(function(){cd.classList.remove('hcFlash');ib.style.background='#fff';ib.innerHTML=old;},1500);}return;}
     if(c.getAttribute('data-hub')==='sal'){S.fromSal=1;go('sal');return;}
     if(c.getAttribute('data-hub')==='Próximo partido'&&S.opp&&S.opp.sq){S.rival=1;S.viewClub=1;S.team=S.opp;openTeam(S.opp);return;}
     if(c.getAttribute('data-hub')==='Cuerpo técnico'){S.ojHire=0;go('oj');return;}
@@ -9329,7 +9333,7 @@ var GRACIA_BANDS = [
     var offs=genOffers(t),h='';
     h+=hcard('Próximo partido','<div class="dim" style="font-size:21px;height:25px;line-height:25px;margin-bottom:8px">'+esc(cmpName())+'</div><div class="vs nm2" style="max-width:300px;height:29px;line-height:29px">'+esc(abr(S.opp.name))+'</div>'+statsHtml(S.opp)+'<div style="margin-top:11px;line-height:0">'+stars(S.opp.st,18)+'</div>'+'<div class="cr2">'+crestOf(S.opp,76)+'</div>',{st:'grid-column:1/span 2;grid-row:1'});
     h+=hcard('Calendario','<div class="cal" style="margin-top:-2px">'+calCard(t)+'</div>',{st:'grid-column:1/span 2;grid-row:2'});
-    h+=hcard('Gestión del equipo','<div style="height:25px;margin-bottom:8px;display:flex;align-items:center"><div class="bar" style="margin:0;width:100%"></div></div><div style="height:29px;line-height:29px;margin-bottom:4px;font-size:21px">'+f+' - Energía: 100%</div>'+statsHtml(t)+'<div style="margin-top:11px;line-height:0">'+stars(t.st,18)+'</div>'+(xiBad()?xiIcon():'')+'<div data-autohub="1" title="Alineación automática" style="position:absolute;right:8px;bottom:6px;width:33px;height:33px;display:flex;align-items:center;justify-content:center"><div style="width:27px;height:27px;background:#fff;border-radius:3px;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L12 8"/><path d="M12.5 3.2l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" fill="#222"/><path d="M16.5 8.5v2M15.5 9.5h2M8.5 3.5v1.6M7.7 4.3h1.6" stroke-width="1.2"/></svg></div></div>'+'',{st:'grid-column:3/span 2;grid-row:1'});
+    h+=hcard('Gestión del equipo','<div style="height:25px;margin-bottom:8px;display:flex;align-items:center"><div class="bar" style="margin:0;width:100%"></div></div><div class="fm" style="height:29px;line-height:29px;margin-bottom:4px;font-size:21px">'+f+' - Energía: 100%</div>'+statsHtml(t)+'<div class="stx" style="margin-top:11px;line-height:0">'+stars(t.st,18)+'</div>'+(xiBad()?xiIcon():'')+'<div data-autohub="1" title="Alineación automática" style="position:absolute;right:8px;bottom:6px;width:33px;height:33px;display:flex;align-items:center;justify-content:center"><div style="width:27px;height:27px;background:#fff;border-radius:3px;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L12 8"/><path d="M12.5 3.2l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" fill="#222"/><path d="M16.5 8.5v2M15.5 9.5h2M8.5 3.5v1.6M7.7 4.3h1.6" stroke-width="1.2"/></svg></div></div>'+'',{st:'grid-column:3/span 2;grid-row:1'});
     h+='<div class="hw" style="grid-column:3/span 2;grid-row:2">'
       +hcard('Fichajes','<b>Llegadas</b> <svg width="46" height="22" viewBox="0 0 46 22" style="vertical-align:middle"><path d="M2 11l12-9v6h8v6h-8v6z" fill="#7be0a0"/><path d="M26 6h2v10h-2zM30 6h2v10h-2zM34 6h2v10h-2z" fill="#7be0a0"/></svg>',{bc:'c1',head:'Fichajes'})
       +hcard('Fichajes','<b>Salidas</b> <svg width="46" height="22" viewBox="0 0 46 22" style="vertical-align:middle"><path d="M44 11 32 2v6h-8v6h8v6z" fill="#e8483c"/><path d="M12 6h2v10h-2zM16 6h2v10h-2zM20 6h2v10h-2z" fill="#e8483c"/></svg> <span class="dim">'+(offs.length||'')+'</span>',{bc:'c1',key:'sal',cls:(offs.length&&!S.seen)?'blink':''})
