@@ -6140,6 +6140,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(id!=='mv')mvStop();
     var a=document.querySelectorAll('.screen');
     for(var i=0;i<a.length;i++)a[i].classList.toggle('on',a[i].id===id);
+    if(id==='team')fitPav($('tmBody'));
+    if(id==='std')fitPav($('stdBody'));
     var c=CFG[id]||{};
     if(id==='busRes'&&S.repMode)c=Object.assign({},c,{t:'Informe del ojeador'});
     if(id==='tac'&&S.lv&&S.lv.paused)c=Object.assign({},c,{cont:1,nobk:1,bk:0});
@@ -9939,6 +9941,7 @@ var GRACIA_BANDS = [
   function esEuropea(n){n=String(n||'');var E=euroNames();return n.indexOf(E.sc)===0||n.indexOf(E.cl)===0||n.indexOf(E.cc)===0||/continental|de europa|europa league|champions|conference league|liga de campeones|uefa/i.test(n);}
   function renderCal(t){
     if(!t)return;
+    if(S.calClub){S.calClub=0;S.rival=0;S.viewClub=0;if(S.career)S.team=S.career;}
     $('tmHead').innerHTML='<div class="cr">'+crestOf(t,56)+'</div><div class="nm">'+esc(abr(t.name))+'</div>';
     $('tacTab').textContent=S.calH?'CALENDARIO':'HISTORIAL';
     var rows=calOf(t),wk=S.week||1,top=$('calBody').scrollTop,h='<div class="cr hd"><span class="ks">S</span><span class="kn" style="left:118px">COMPETICIÓN</span><span class="kt" style="left:666px">EQUIPO</span></div>',fx=nextFix(t);
@@ -9949,16 +9952,22 @@ var GRACIA_BANDS = [
       res.slice().reverse().forEach(function(x){
         var o=mp[x.a],ic=calCompIcon(t,x.n||'Amistoso');
         h+='<div class="cr"><span class="ks">'+(x.w||'-')+'</span><span class="ki">'+ic+'</span><span class="kn">'+esc(x.n||'Amistoso')+'</span><span class="kl" style="left:588px;width:34px">'+x.gh+'-'+x.ga+'</span>'
-          +(o?'<span class="kc">'+crestOf(o,28)+'</span>':'')+'<span class="kt">'+esc(abr(x.a))+'</span></div>';
+          +(o?'<span class="kc" data-club="'+esc(x.a)+'" style="cursor:pointer">'+crestOf(o,28)+'</span>':'')+'<span class="kt" data-club="'+esc(x.a)+'" style="cursor:pointer">'+esc(abr(x.a))+'</span></div>';
       });
     }else rows.forEach(function(r){
       if(r.w<wk)return;
       var ic=calCompIcon(t,r.n);
       h+='<div class="cr'+(r===fx?' now':'')+'"><span class="ks">'+r.w+'</span><span class="ki">'+ic+'</span><span class="kn">'+esc(r.lbl||r.n)+'</span>'
-        +(r.o?'<span class="kl">'+(r.neu?'N':r.h?'L':'V')+'</span><span class="kc">'+crestOf(r.o,28)+'</span><span class="kt">'+esc(abr(r.o.name))+'</span>':'')+'</div>';
+        +(r.o?'<span class="kl">'+(r.neu?'N':r.h?'L':'V')+'</span><span class="kc" data-club="'+esc(r.o.name)+'" style="cursor:pointer">'+crestOf(r.o,28)+'</span><span class="kt" data-club="'+esc(r.o.name)+'" style="cursor:pointer">'+esc(abr(r.o.name))+'</span>':'')+'</div>';
     });
     $('calBody').innerHTML=h;$('calBody').scrollTop=top;
   }
+  $('calBody').addEventListener('click',function(e){
+    var s=e.target.closest('[data-club]');if(!s)return;
+    var cl=findClubByName(s.getAttribute('data-club'));
+    if(!cl||!cl.sq){toast('Este equipo no tiene ficha');return;}
+    S.calClub=1;S.rival=1;S.viewClub=1;openTeam(cl);
+  });
   $('tabRoles').addEventListener('click',function(){if(cur==='tac')go('roles');});
   ['mtBody','rsBody'].forEach(function(id){$(id).addEventListener('click',function(e){var r=e.target.closest('[data-tm]');if(!r)return;var cl=findClubByName(r.getAttribute('data-tm'));if(cl&&cl.sq){S.rival=1;S.viewClub=1;openTeam(cl);}else toast('Este equipo no tiene ficha');});});
   $('tmHead').addEventListener('click',function(e){if(e.target.closest('.cmpTag')&&(cur==='mtch'||cur==='rs'))openComp();});
