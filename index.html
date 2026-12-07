@@ -3901,13 +3901,16 @@ window.__BOOT=function(){
   var ESC_SALA=1/150; /* dinero a escala de fútbol sala */
 function interp(T,x){ if(x<=T[0][0]) return T[0][1]; for(var i=1;i<T.length;i++){ if(x<=T[i][0]){ var a=T[i-1],b=T[i]; return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]); } } return T[T.length-1][1]; }
 /* tabla de la Liga Prime Futsal: valor en millones (25-29 años) y sueldo en miles al año, por media */
-var VAL_SALA=[[44,0],[55,.001],[65,.005],[70,.012],[75,.030],[80,.060],[85,.110],[90,.200],[95,.350]];
+var VAL_SALA=[[40,0],[45,.0005],[50,.0015],[55,.004],[60,.012],[65,.03],[70,.08],[75,.3],[80,.9],[85,2.2],[90,5],[95,9]];
+/* escala antigua: los valores que ya vienen fijados en la base se reescalan con ella */
+var VAL_SALA_OLD=[[44,0],[55,.001],[65,.005],[70,.012],[75,.030],[80,.060],[85,.110],[90,.200],[95,.350]];
 var SUE_SALA=[[29,0],[30,.2],[44,.5],[54,1],[64,2.5],[69,4],[75,8],[80,15],[85,24],[90,36],[95,50]];
-function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
+function valRat(v){var o=interp(VAL_SALA_OLD,v);return o<=0?1:interp(VAL_SALA,v)/o;}
+function valorDe(p){ if(p.val!=null)return Math.round(Math.min(20,p.val*valRat(p.ovr))*10000)/10000; var e=p.edad,
   fe=e<=21?Math.min(1.5,1.2+(21-e)*.1):e<=24?1.15:e<=29?1:e<=32?.75:Math.max(.35,.5-(e-33)*.05),
   m=Math.max(0,potOf(p)-p.ovr), fp=m>=15?Math.min(1.4,1.3+(m-15)*.02):1+m*.02,
   t=posTx(p.pos), fx=(t==='ALA'||t==='PIV')?1.1:1, vr=.95+(semilla(p.nom+'|v|'+p.n)%11)/100;
-  return Math.round(Math.min(.45,interp(VAL_SALA,p.ovr)*fe*fp*fx*vr)*10000)/10000; }
+  return Math.round(Math.min(20,interp(VAL_SALA,p.ovr)*fe*fp*fx*vr)*10000)/10000; }
   function extRng(seed){ var a = seed >>> 0; return function(){ a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
   function tmix(hex, f, modo){
     var n = parseInt(hex.slice(1), 16), r = (n>>16)&255, g = (n>>8)&255, b = n&255;
@@ -6271,6 +6274,17 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       if(!k)k=lineaDe(p.pos).k;
       (k==='POR'||k==='DEF'?a.D:k==='MED'||k==='UNI'?a.M:a.A).push(p.ovr);
     });
+    /* si el once no tiene nadie de una linea se usa el mejor de la plantilla en esa linea:
+       un equipo nunca puede aparecer con DEF/MED/ATA 0 si tiene jugadores de esa posicion */
+    (function(){
+      var best=function(k){var v=0;sq.pl.forEach(function(p){var l=lineaDe(p.pos).k;
+        if(k==='D'&&(l==='POR'||l==='DEF')&&p.pos!=='POR'&&p.ovr>v)v=p.ovr;
+        if(k==='M'&&(l==='MED'||l==='UNI')&&p.ovr>v)v=p.ovr;
+        if(k==='A'&&l==='DEL'&&p.ovr>v)v=p.ovr;});return v;};
+      if(!a.D.length){var d=best('D');if(d)a.D=[d];}
+      if(!a.M.length){var m=best('M');if(m)a.M=[m];}
+      if(!a.A.length){var t2=best('A');if(t2)a.A=[t2];}
+    })();
     function av(l){var m=0;l.forEach(function(v){m+=v;});return Math.round(m/(l.length||1));}
     return {def:av(a.D),med:av(a.M),ata:av(a.A)};
   }
@@ -15180,17 +15194,30 @@ var GRACIA_BANDS = [
   /* ninguna plantilla puede quedarse sin porteros, cierres, alas o pivots: se rellena con juveniles */
   function reparaSquad(t,sv){
     var sq=t&&t.sq;if(!sq||!sq.pl||!sq.pl.length)return 0;
-    var lim=(t===S.career)?18:20,add=0,need=[['POR',2,'POR'],['DEL',1,'DC'],['DEF',4,'DFC'],['MED',3,'MC']];
+    var lim=(t===S.career)?18:20,add=0,need=[['POR',2,'POR'],['DEF',4,'DFC'],['MED',3,'MC'],['DEL',2,'DC']];
     if(sv)sv.aip=sv.aip||{};
     var cnt={};sq.pl.forEach(function(p){var k=lineaDe(p.pos).k;cnt[k]=(cnt[k]||0)+1;});
     need.forEach(function(w){
-      while((cnt[w[0]]||0)<w[1]&&sq.pl.length<lim){
+      while((cnt[w[0]]||0)<w[1]&&sq.pl.length<lim+3){
         var q=juvenilPara(t,w[2]==='POR'?1:0,w[2]);q.canq=1;
         if(sv){q.sy=sv.season;if(t!==S.career)q.agN=sv.edadN||0;}
         sq.pl.push(q);cnt[w[0]]=(cnt[w[0]]||0)+1;add++;
         if(sv&&t!==S.career)(sv.aip[t.name]=sv.aip[t.name]||{ci:t.ci,list:[]}).list.push(JSON.parse(JSON.stringify(q)));
       }
     });
+    /* si sobran jugadores de una linea (p.ej. todo alas) se sueltan los peores sobrantes
+       hasta volver al limite de plantilla, sin dejar nunca una linea vacia */
+    var nd={},caps={POR:3,DEF:7,MED:7,DEL:4,UNI:2};need.forEach(function(w){nd[w[0]]=w[1];});
+    while(true){
+      var cand=null;
+      sq.pl.forEach(function(p){var k=lineaDe(p.pos).k,cap=Math.max(nd[k]||1,caps[k]||1);
+        if((cnt[k]||0)<=cap)return;
+        if(sq.pl.length<=12)return;
+        if(sq.pl.length<=lim&&(cnt[k]||0)<=cap)return;
+        if(!cand||p.ovr<cand.p.ovr)cand={p:p,k:k};});
+      if(!cand)break;
+      removePl(t,cand.p);cnt[cand.k]--;add--;
+    }
     if(add)sq._rows=null;
     return add;
   }
@@ -15894,6 +15921,8 @@ var GRACIA_BANDS = [
     var own=S.career||S.team,sq=own.sq,k;
     for(k=0;k<fromClub.sq.pl.length;k++)if(fromClub.sq.pl[k].nom===p.nom){fromClub.sq.xi=fromClub.sq.xi.filter(function(z){return z!==fromClub.sq.pl[k].n;});fromClub.sq.pl.splice(k,1);break;}
     fromClub.sq._rows=null;
+    /* el club que se queda sin el jugador no puede quedarse sin porteros/cierres/alas/pivots */
+    try{reparaSquad(fromClub,S.slot>=0?saves[S.slot]:null);}catch(e){}
     if(loan)p.ced=fromClub.name;else delete p.ced;
     p.n=freeNum(sq);sq.pl.push(p);sq._rows=null;
     S.money=rnd2((S.money||0)-price);chipMoney(S.money);finMov('fic',(loan?'Cesión de ':'Fichaje de ')+p.nom,-price);
