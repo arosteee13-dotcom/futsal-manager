@@ -11435,7 +11435,7 @@ var GRACIA_BANDS = [
     var take=function(p){if(p&&!taken[p.n]&&sub.length<9){taken[p.n]=1;sub.push(p);}};
     take(rest.filter(function(p){return p.pos==='POR';})[0]);
     var sps=[],seen={};FORMS[T.f].forEach(function(sl){if(sl[0]!=='POR'&&!seen[sl[0]]){seen[sl[0]]=1;sps.push(sl[0]);}});
-    sps.forEach(function(sp){take(rest.filter(function(p){return !taken[p.n]&&(p.pos===sp||posSec(p).indexOf(sp)>=0);})[0]);});
+    sps.forEach(function(sp){take(rest.filter(function(p){return !taken[p.n]&&(p.pos===sp||p.pos==='UNI'||posSec(p).indexOf(sp)>=0);})[0]);});
     ['DEF','MED','DEL'].forEach(function(k){take(rest.filter(function(p){return !taken[p.n]&&p.pos!=='POR'&&lineaDe(p.pos).k===k;})[0]);});
     rest.forEach(function(p){if(p.pos!=='POR')take(p);});
     var res=rest.filter(function(p){return !taken[p.n];}).concat(hurt).sort(ord);
@@ -11997,7 +11997,7 @@ var GRACIA_BANDS = [
     var ov=effOvr(p,k==='x'?pos:null),tq=TKSQ||(S.career&&S.career.sq),tc=(tq&&tq.c1)||'#ffffff',ts=(tq&&tq.c2)||'#ffffff',tt=ctrOf(tc,ts)>=3?ts:txtOn(tc);
     pos=pos||p.pos;
     var en=(S.career&&S.career.sq&&S.career.sq.pl.indexOf(p)>=0)?fitOf(S.career.sq,p):100,pw=pos.length*2.2+2.8,nm=shortNm(p.nom).toUpperCase(),col=(pos==='FB'?LINEAS[1].col:lineaDe(pos).col),
-      bad=pos!==p.pos&&posSec(p).indexOf(pos)<0,inj=S.career&&S.career.sq&&!healthy(S.career.sq,p);
+      bad=(p.pos==='UNI'?canonPos(pos)==='POR':pos!==p.pos&&posSec(p).indexOf(pos)<0),inj=S.career&&S.career.sq&&!healthy(S.career.sq,p);
     var fl=S.flash&&k==='x'&&S.flash[i]!=null,sqc=S.career&&S.career.sq,sus=!!(sqc&&sqc.pl.indexOf(p)>=0&&suspended(sqc,p)),isCap=!!(sqc&&sqc.pl.indexOf(p)>=0&&sqc.tac&&sqc.tac.rol&&sqc.tac.rol.cap===p.n);
     return '<div class="tk'+(sel?' sel':'')+(fl?' nw':'')+'" data-k="'+k+'" data-i="'+i+'" style="'+(att||'')+(fl?';--d:'+S.flash[i]+'ms':'')+'"><svg viewBox="-12 -10 24 25">'
       +(sel?'<circle r="7.6" fill="none" stroke="#fff" stroke-width=".9"/><circle r="7.6" fill="#fff" opacity=".18"/>':'')
@@ -12504,7 +12504,7 @@ var GRACIA_BANDS = [
     campo.slice(0,8).forEach(function(p){main[p.nom]=1;});
     all.forEach(function(p){E[p.nom]=fitIni(t.sq,p);mins[p.nom]=0;half[p.nom]=0;});
     var enPista=function(p){return on.some(function(q){return q.nom===p.nom;});};
-    var vale=function(q,o){var a=canonPos(o.pos),b=canonPos(q.pos);return a===b?2:posSec(q).indexOf(a)>=0?1:0;};
+    var vale=function(q,o){var a=canonPos(o.pos),b=canonPos(q.pos);if(b==='UNI')return a==='POR'?0:1;return a===b?2:posSec(q).indexOf(a)>=0?1:0;};
     var entra=function(i,q,min){on[i]=q;if(inn[q.nom]==null&&!l.some(function(z){return z.nom===q.nom;}))inn[q.nom]=min;};
     var mejor=function(o,fil){
       return campo.filter(function(q){return !enPista(q)&&vale(q,o)&&fil(q);}).sort(function(a,b){
