@@ -6739,6 +6739,21 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     rec(vieja,function(k,p){if(p.avatar)A[k]=p.avatar;});
     rec(nueva,function(k,p){if(A[k])p.avatar=A[k];});
   }
+  /* equipaciones editadas en local: se conservan al actualizar la base oficial */
+  function ghKits(loc,vieja,nueva){
+    var L={},V={},n=0;
+    var walk=function(o,f){if(!o||typeof o!=='object')return;if(Array.isArray(o)){o.forEach(function(x){walk(x,f);});return;}
+      if(o.id&&o.nombre)f(o);
+      Object.keys(o).forEach(function(k){if(k==='jugadores'||k==='canteranos')return;walk(o[k],f);});};
+    walk(loc,function(c){if(c.equipaciones)L[c.id]=c.equipaciones;});
+    walk(vieja,function(c){if(c.equipaciones)V[c.id]=c.equipaciones;});
+    walk(nueva,function(c){
+      var l=L[c.id];if(!l)return;
+      if(JSON.stringify(l)===JSON.stringify(V[c.id]||null))return; /* no se toco: manda la oficial */
+      c.equipaciones=JSON.parse(JSON.stringify(l));n++;
+    });
+    return n;
+  }
   /* canteranos creados en local (distintos de los de la base oficial anterior) se conservan al actualizar la base */
   function ghCanteranos(loc,vieja,nueva){
     var L={},V={},n=0;
@@ -6774,6 +6789,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
             return idbP('get','db',null).then(function(loc){
               var o2=o;
               try{if(loc&&ghCanteranos(JSON.parse(loc),vieja,db))o2=impConvertDB(db);}catch(e){console.error(e);}
+              try{if(loc&&ghKits(JSON.parse(loc),vieja,db))o2=impConvertDB(db);}catch(e){console.error(e);}
               return idbP('put','db',JSON.stringify(db)).then(function(){return idbP('put','imp',o2);});
             }).then(function(){if(cur==='menu')location.reload();});
           }
@@ -7557,6 +7573,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     try{ajustaAgregados(sv);}catch(e){console.error(e);}
     try{quitaRetirados(sv);}catch(e){console.error(e);}
     try{if(syncAvatares(f.t))canSave();}catch(e){console.error(e);}
+    try{syncAvataresMundo();}catch(e){console.error(e);}
     try{if(reparaMundo(sv))persist();}catch(e){console.error(e);}
     var _bkw=[];try{_bkw=rescueLibres(sv)||[];}catch(e){console.error(e);}
     setBlueHead(f.t);reset('hub');
@@ -9511,6 +9528,7 @@ var GRACIA_BANDS = [
   /* un canterano que sube al primer equipo firma 3 temporadas: nunca se va libre en la misma temporada */
   function subeCanterano(t,p){
     var q={canq:1,n:freeNum(t.sq),nom:p.nom,pos:p.pos,nac:p.nac,edad:p.edad,ovr:p.ovr,pot:Math.max(p.ovr,Math.round(p.plo+Math.random()*(p.phi-p.plo)))};
+    if(p.av)q.av=JSON.parse(JSON.stringify(p.av));
     t.sq.pl.push(q);t.sq._rows=null;S.busAll=null;
     var sv=S.slot>=0&&saves[S.slot];
     if(sv){sv.ctr=sv.ctr||{};sv.ctr[q.nom]=[ctrAno(sv)+3,ctrMia(q)];}
@@ -9564,6 +9582,7 @@ var GRACIA_BANDS = [
         var nr=Math.min(real.length,Math.max(k,3));
         for(j=0;j<nr&&pl.length<18;j++){
           var q=real[j],pp={canq:1,sy:yr,agN:sv.edadN||0,n:freeNum(t.sq),nom:q.nom,pos:q.pos,nac:q.nac,edad:Math.min(q.edad+1,20),ovr:q.ovr,pot:Math.max(q.ovr,Math.round((q.plo+q.phi)/2))};
+          if(q.av)pp.av=JSON.parse(JSON.stringify(q.av));
           used[q.nom]=1;pl.push(pp);t.sq._rows=null;
           (A[t.name]=A[t.name]||{ci:ci,list:[]}).list.push(JSON.parse(JSON.stringify(pp)));tot++;
         }
@@ -12301,12 +12320,24 @@ var GRACIA_BANDS = [
     if(S.slot>=0&&saves[S.slot]){saves[S.slot].can=t.sq.can;saves[S.slot].cantl=t.sq.cantl;promoSave();persist();}
   }
   /* las caras disenadas en la base (o en el editor) se aplican a la cantera guardada en la partida */
+  function syncAvataresMundo(){
+    var n=0;try{clubsMundo().forEach(function(t){if(!t||!t.sq)return;try{n+=syncAvatares(t);}catch(e){}});}catch(e){console.error(e);}
+    return n;
+  }
   function syncAvatares(t){
     var C=t&&t.sq&&t.sq.can,n=0;if(!C)return 0;
     var src={};(t.sq.canq||[]).forEach(function(q){if(q&&q.av)src[q.nom]=q.av;});
-    (t.sq.pl||[]).forEach(function(p){if(p&&p.av&&!src[p.nom])src[p.nom]=p.av;});
+    var src2={};Object.keys(src).forEach(function(k){src2[k]=src[k];});
+    (t.sq.pl||[]).forEach(function(p){if(p&&p.av&&!src2[p.nom])src2[p.nom]=p.av;});
+    /* cantera guardada en la partida */
     (C.list||[]).concat(C.nuevos||[]).forEach(function(p){
-      var a=src[p.nom];if(!a)return;
+      var a=src2[p.nom];if(!a)return;
+      if(JSON.stringify(a)===JSON.stringify(p.av))return;
+      p.av=JSON.parse(JSON.stringify(a));n++;
+    });
+    /* jugadores que ya subieron al primer equipo: conservan la cara que se diseno en la base */
+    (t.sq.pl||[]).forEach(function(p){
+      var a=src[p.nom];if(!a||!p.canq&&!p.sy)return;
       if(JSON.stringify(a)===JSON.stringify(p.av))return;
       p.av=JSON.parse(JSON.stringify(a));n++;
     });
