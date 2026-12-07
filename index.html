@@ -62,6 +62,34 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 #tabTrof.on{display:block}
 #tabEst{position:absolute;left:178px;top:88px;height:28px;padding:0 12px;border-radius:0 0 6px 6px;background:#e4e4e8;color:#1a1a22;font-size:13px;font-weight:700;line-height:28px;z-index:6;display:none;cursor:pointer}
 #tabEst.on{display:block}
+#tabCan{position:absolute;left:270px;top:88px;height:28px;padding:0 12px;border-radius:0 0 6px 6px;background:#e4e4e8;color:#1a1a22;font-size:13px;font-weight:700;line-height:28px;z-index:6;display:none;cursor:pointer}
+#tabCan.on{display:block}
+#tabCan:active{transform:scale(.94)}
+/* cantera de cualquier club: filas oscuras sobre el fondo de la ficha */
+#cantBody{position:absolute;left:50%;margin-left:-410px;top:126px;width:820px;height:459px;overflow-y:auto;overflow-x:hidden;color:#fff;padding-bottom:22px}
+#cantBody .ch{position:relative;box-sizing:border-box;width:100%;margin:0 0 10px;padding:13px 20px;border-radius:10px;background:linear-gradient(135deg,#565b9a,#363a72);border:1px solid rgba(255,255,255,.2);box-shadow:0 6px 18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.18);display:flex;align-items:center;justify-content:space-between;gap:18px}
+#cantBody .ch b{font-size:21px;letter-spacing:.3px;display:block}
+#cantBody .ch .rt{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:15px;font-weight:700}
+#cantBody .ch .crw{flex:none;line-height:0}
+#cantBody .chL{min-width:0}
+#cantBody .chR{text-align:right;font-size:15px;line-height:1.45}
+#cantBody .chR .dim{opacity:.85}
+#cantBody .dh{position:relative;height:31px;background:#3c3c3c;font-weight:700;font-size:14px;line-height:31px;clip-path:polygon(0 0,100% 0,100% 100%,24px 100%);margin-top:2px}
+#cantBody .dh span{position:absolute;top:0;width:44px;text-align:center}
+#cantBody .dr{position:relative;height:30px;color:#17173a;clip-path:polygon(0 0,100% 0,100% 100%,24px 100%);cursor:pointer;margin-bottom:1px}
+#cantBody .dr>*{position:absolute;top:0;height:30px;display:flex;align-items:center}
+#cantBody .dr .ps{left:16px;width:36px;height:18px;top:6px;border-radius:3px;justify-content:center;font-size:11px;font-weight:700;color:#111}
+#cantBody .dr .fc{left:58px;top:-1px;height:31px}
+#cantBody .dr .fg{left:94px}
+#cantBody .dr .na{left:128px;max-width:196px;font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cantBody .dr .ag{left:330px;width:40px;justify-content:center;font-weight:700;font-size:16px}
+#cantBody .dr .at{width:38px;justify-content:center;font-size:14px;font-weight:700}
+#cantBody .dr .gb{left:632px;width:46px;justify-content:center;height:22px;top:4px;border-radius:4px;font-weight:800;font-size:16px;color:#fff}
+#cantBody .dr .po{left:688px;width:112px;justify-content:center;font-size:15px;font-weight:800;color:#1a1a6e}
+#cantBody .dr .q{color:#5b5b74;font-weight:800}
+#cantBody .ft{margin:13px 3px 0;font-size:14px;line-height:1.5;opacity:.92}
+#cantBody .ft .dim{opacity:.8}
+#cantBody .pend{margin:18px auto;padding:16px 22px;background:rgba(78,80,112,.9);border-radius:4px;font-size:17px;text-align:center;max-width:520px}
 #legBody .eh,#legBody .er{display:grid;align-items:center;height:32px;font-size:16px;font-weight:700;color:#1f1f3a;box-sizing:border-box;padding:0 6px}
 #legBody .eh{position:sticky;top:0;z-index:2;background:#444449;color:#fff;font-size:12px;height:30px;margin-bottom:3px}
 #legBody .eh span{cursor:pointer;user-select:none;text-align:center}#legBody .eh span.on{color:#ffd24a}
@@ -1784,7 +1812,7 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
   <div class="hb" id="hbSkip" data-nav="skip" style="right:219px;width:148px;display:none">SIMULAR <svg viewBox="0 0 12 14"><polygon points="0,0 0,14 12,7" fill="#fff"/></svg></div>
   <div class="hb" id="hbCont" data-nav="cont" style="right:70px;width:185px;display:none"><span id="hbContT">CONTINUAR</span> <svg viewBox="0 0 12 14"><polygon points="0,0 0,14 12,7" fill="#fff"/></svg></div>
 </div>
-<div id="tabTrof">TROFEOS</div><div id="tabEst">ESTADÍSTICAS</div>
+<div id="tabTrof">TROFEOS</div><div id="tabEst">ESTADÍSTICAS</div><div id="tabCan">CANTERA</div>
 <div id="strip"><div id="tacTab">MI EQUIPO</div><div id="tabRoles">ROLES</div><div class="st" id="stT"></div><div class="ss" id="stS"></div>
   <div id="hcrown"><svg><use href="#i-crown"/></svg></div>
   <div id="hchips"><div class="hch" id="hcSus" title="Sancionados" style="background:#5a1f1f"><svg width="14" height="20" viewBox="0 0 14 20" style="transform:rotate(8deg)"><rect x="1" y="1" width="12" height="18" rx="2" fill="#e0222a"/></svg><span>0</span></div><div class="hch" id="hcInj" title="Lesionados"><svg width="22" height="18" viewBox="0 0 22 18"><rect x="1" y="4" width="20" height="13" rx="2" fill="#fff"/><rect x="7" y="1" width="8" height="4" rx="1" fill="none" stroke="#fff" stroke-width="2"/><path d="M9.5 7h3v2.5H15v3h-2.5V15h-3v-2.5H7v-3h2.5z" fill="#e0332f"/></svg><span>0</span></div><div class="hch hcm" style="background:#2a4a3a"><svg width="30" height="16" viewBox="0 0 30 16"><rect width="30" height="16" rx="2" fill="#2f9e44"/><circle cx="15" cy="8" r="5" fill="#dff5e0"/><text x="15" y="12" font-size="10" font-weight="800" fill="#2f9e44" text-anchor="middle" font-family="Arial">€</text></svg><span id="hMoney">€0</span></div><div class="hch hcm" id="hcSue" title="Sueldo disponible al año para jugadores" style="background:#23406e"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="5" r="4" fill="#fff"/><path d="M1.5 17c0-4.5 3.4-7 7.5-7s7.5 2.5 7.5 7z" fill="#fff"/></svg><span id="hSue">€0</span></div></div>
@@ -1830,6 +1858,7 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 
 <section id="trm" class="screen sub"></section>
 <section id="est" class="screen sub"><div id="estBody"></div></section>
+<section id="cant" class="screen sub"><div id="cantBody"></div></section>
 <section id="coef" class="screen sub"><div id="coefTabs"></div><div id="coefBody"></div><div id="coefInfo"><div class="ci2"><h3>PUNTOS DE COEFICIENTE</h3><p>El coeficiente ordena a los países según el nivel europeo de sus clubes. Ese ranking decide las plazas de Champions League: los 4 primeros países meten 2 equipos, del 5.º al 23.º meten 1 y el resto juega la ronda preliminar.</p><button id="coefOk">&#10003;</button></div></div></section>
 <section id="mgr" class="screen sub"><div id="mgrBody"></div></section>
 <section id="leg" class="screen sub"><div id="legBody"></div></section>
@@ -6206,6 +6235,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     tro:{team:1,cont:1,contT:'Controlar',bux:1,tro:1},
     trm:{t:'Trofeos'},
     est:{team:1,noteam:1,bk:1,bux:1,t:'Plantilla'},
+    cant:{team:1,bk:1,bux:1,t:'Cantera'},
     coef:{blue:1,hub:1,bk:1,bux:1,t:'Clasificación continental de clubes'},
     mgr:{blue:1,hub:1,bk:1,bux:1,t:'Estadísticas de entrenador'},
     leg:{blue:1,hub:1,bk:1,bux:1,t:'Leyendas del club'},
@@ -6277,9 +6307,11 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(id==='rolp'&&ROLN[S.rolK])c=Object.assign({},c,{t:ROLN[S.rolK]});
     $('hdr').className=c.none?'none':c.dark?'dark':c.blue?('blue'+(c.hub?' hub':'')+(c.bk?' hbk':'')+(c.bc?' bc':'')):c.gray?'gray':c.team?'white team':'light';
     clubTheme();
-    var tabOK=c.team&&!S.troHub;
-    $('tabEst').className=(tabOK&&(S.viewClub||S.rival||S.ofm||id==='est'))?'on':'';$('tabTrof').className=tabOK?'on':'';$('tabTrof').textContent=c.tro?'PLANTILLA':'TROFEOS';
+    var tabOK=c.team&&!S.troHub,tabClub=!!(S.viewClub||S.rival||S.ofm||id==='est'||id==='cant');
+    $('tabEst').className=(tabOK&&tabClub)?'on':'';$('tabTrof').className=tabOK?'on':'';$('tabTrof').textContent=c.tro?'PLANTILLA':'TROFEOS';
     $('tabEst').textContent=id==='est'?'PLANTILLA':'ESTADÍSTICAS';
+    var tcan=S.cantT||S.estT||S.viewTeam||S.team;
+    $('tabCan').className=(tabOK&&tabClub&&tcan&&tcan.sq&&!tcan.nat)?'on':'';
     $('hbContT').textContent=c.contT||(id==='bus'&&S.asgMode?'ASIGNAR':'CONTINUAR');
     var strip=$('strip');
     if(c.hub){strip.className=c.nostrip?'':'on hub'+(c.cal?' cal':c.fin?' cal':c.tac?' tac':c.clas?' clas':c.palm?' palm':(c.bk||c.bc)?' sal':'');$('tacTab').textContent=c.cal?'HISTORIAL':c.clas?'COMPETICIÓN':'MI EQUIPO';$('stT').textContent=c.cal?(seasonTxt().replace(/ \(.*\)/,'')+' - Semana '+(S.week||1)):(c.t||seasonTxt()+' - Semana '+(S.week||1));$('stS').style.display='none';if(c.tac||c.cal||c.clas)$('tacTab').style.display='';}
@@ -6287,7 +6319,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     else if(c.t){strip.className='on'+(c.tall?' tall':'');$('stT').textContent=c.t;$('stS').textContent=c.sub||'';$('stS').style.display=c.sub?'block':'none';}
     else strip.className='';
     if(id==='tac'){var tt1=$('tacTab');$('tabRoles').style.left=(tt1.offsetLeft+tt1.offsetWidth+10)+'px';}
-    if($('tabTrof').className==='on')$('tabEst').style.left=($('tabTrof').offsetLeft+$('tabTrof').offsetWidth+10)+'px';
+    if($('tabTrof').className==='on'){$('tabEst').style.left=($('tabTrof').offsetLeft+$('tabTrof').offsetWidth+10)+'px';$('tabCan').style.left=($('tabEst').offsetLeft+$('tabEst').offsetWidth+10)+'px';}
     $('bux').className=c.bux?'on':'';
     $('hchips').style.display=c.nochips?'none':'';
     $('buxN').textContent=S.bux;
@@ -6301,6 +6333,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(id==='ajus'){ajRender();ajMsg('');}
     if(id==='trm')$('trm').innerHTML='<div class="cpb" data-tm2="car" style="top:250px"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 2h8l-1.5 7h-5z"/><circle cx="12" cy="16" r="5"/></svg></div><span>CARRERA</span></div><div class="cpb" data-tm2="club" style="top:324px"><div class="ci"><svg><use href="#i-trophy"/></svg></div><span>CLUB</span></div>';
     if(id==='est')renderEst(S.estT||S.team);
+    if(id==='cant')renderCantTeam(S.cantT||S.viewTeam||S.estT||S.team);
     if(id==='coef')renderCoef();
     if(id==='mgr')renderMgr();
     if(id==='leg')renderLeg();
@@ -7423,6 +7456,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     try{localStorage.removeItem('golazo_try');}catch(e){}
     try{aplicaEdad(sv);}catch(e){console.error(e);}
     S.slot=i;S.country=f.ci;S.team=f.t;S.career=f.t;S.seen=!!sv.seen;S.offFor=null;S.money=(sv.money!=null?sv.money:null);S.loans=(sv.loan||[]).filter(function(l){return typeof l==='object';});S.kit=sv.kit||0;S.week=sv.week||1;if(S.career&&S.career.sq)S.career.sq.inj=sv.inj||{};S.carTit=sv.carTit||[];try{applySavePals(sv);}catch(e){console.error(e);}S.oj=(sv.oj&&sv.oj.length)?{hired:sv.oj.slice(),pool:ojPool(),known:sv.ojk||{}}:null;
+    S.cantSeen=Object.assign({},sv.cant||{});S.cantT=null;
     if(f.t.sq){if(sv.af)f.t.sq.af=sv.af;if(!f.t.sq.xi0)f.t.sq.xi0=f.t.sq.xi.slice();f.t.sq.tac=sv.tac?JSON.parse(JSON.stringify(sv.tac)):null;f.t.sq.dors=sv.dors?JSON.parse(JSON.stringify(sv.dors)):null;f.t.sq.yel=sv.yel||{};f.t.sq.susp=sv.susp||{};f.t.sq.fit=sv.fit||{};f.t.sq.trn=sv.trn||null;f.t.sq.can=sv.can||null;f.t.sq.cantl=sv.cantl!=null?sv.cantl:null;if(!sv.tac)f.t.sq.xi=f.t.sq.xi0.slice();}
     (sv.sold||[]).concat(sv.libres||[]).concat((sv.loan||[]).map(function(l){return typeof l==='object'?l.p[1]:l;})).forEach(function(nm){var q=f.t.sq&&f.t.sq.pl,k;if(!q)return;for(k=0;k<q.length;k++)if(q[k].nom===nm){f.t.sq.xi=f.t.sq.xi.filter(function(x){return x!==q[k].n;});q.splice(k,1);f.t.sq._rows=null;break;}});
     try{(sv.left||[]).forEach(function(x){
@@ -7613,7 +7647,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     return 'DEF: '+t.def+' MED: '+t.med+' ATA: '+t.ata+' &nbsp;'+goldStars(t.st,24);
   }
   /* ===== Ficha de club desde cualquier pantalla: escudo (siempre) o nombre (en listas de solo lectura) ===== */
-  var FICHA_NO={ccv:1,menu:1,play:1,pack:1,type:1,conf:1,country:1,teams:1,offers:1,team:1,tro:1,est:1,mv:1,dis:1,dbed:1,ajus:1,ph:1},FICHA_RET=null;
+  var FICHA_NO={ccv:1,menu:1,play:1,pack:1,type:1,conf:1,country:1,teams:1,offers:1,team:1,tro:1,est:1,cant:1,mv:1,dis:1,dbed:1,ajus:1,ph:1},FICHA_RET=null;
   function fichaClub(el){
     var key=null,nm=null,c=el.closest('[data-club]'),d=el.closest('[data-tm]'),found=null;
     if(c)key=c.getAttribute('data-club');
@@ -7692,6 +7726,147 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     } else h+='<div class="pend">Plantilla pendiente de añadir para este equipo.</div>';
     $('tmBody').innerHTML=h;fitPav($('tmBody'));
   }
+  /* ===== Cantera de cualquier club: pestaña de la ficha ===== */
+  var CANT_LBL=['RIT','TIR','PAS','REG','DEF','FÍS'],CANT_LBLP=['REF','COL','MAN','SAL','SAQ','PIE'];
+  function acadOwn(t){return !!(S.career&&t&&t.sq===S.career.sq);}
+  function acadTag(){var sv=S.slot>=0?saves[S.slot]:null;return (sv&&sv.season)||'';}
+  /* canteranos que llegan de la base de datos y aun no han subido al primer equipo */
+  function acadReal(t){
+    var V={};try{var sv=S.slot>=0?saves[S.slot]:null;V=(sv&&sv.aipV)||{};}catch(e){}
+    var pl=(t.sq&&t.sq.pl)||[];
+    return ((t.sq&&t.sq.canq)||[]).filter(function(q){return q&&q.pos&&!V[q.nom]&&!pl.some(function(p){return p.nom===q.nom;});}).map(function(q0){
+      var q=Object.assign({},q0);
+      if(q.edad==null)q.edad=17;if(q.ovr==null)q.ovr=52;
+      if(q.plo==null)q.plo=(q.pot!=null?q.pot:q.ovr);
+      if(q.phi==null)q.phi=Math.max(q.plo,q.ovr+6);
+      q.plo=Math.max(q.ovr,Math.min(99,q.plo));q.phi=Math.max(Math.min(99,q.plo+2),Math.min(99,q.phi));
+      if(!q.at)q.at=atributosCore({nom:q.nom,nac:q.nac,n:0,pos:q.pos,ovr:q.ovr},[]);
+      return q;
+    });
+  }
+  /* hornada propia del club (misma fórmula que la cantera del usuario), estable durante la temporada */
+  function acadGen(t,n){
+    var cy=CTRY[t.ci!=null?t.ci:S.country]||{},code=t.flag||cy.f||'ES',nm=canNames(code),l=canLvl(t),
+        sd0=t.name+'|ac'+acadTag(),used={},out=[],i;
+    ((t.sq&&t.sq.pl)||[]).forEach(function(p){used[p.nom]=1;});
+    ((t.sq&&t.sq.canq)||[]).forEach(function(p){used[p.nom]=1;});
+    for(i=0;i<n;i++){
+      var sd=sd0+'|'+i,nom,k=0;
+      do{nom=nm.f[hash(sd+'f'+k)%nm.f.length]+' '+nm.l[hash(sd+'l'+k)%nm.l.length];k++;}while(used[nom]&&k<40);
+      used[nom]=1;
+      var r=(hash(sd+'o')%1000)/1000,age=15+hash(sd+'a')%4,
+          pos=(hash(sd+'u')%100<3?'UNI':CAN_POS[hash(sd+'p')%CAN_POS.length]),
+          ovr=clamp(Math.round(37+l*1.4+r*r*13-2),28,84),
+          plo=Math.min(ovr+hash(sd+'q')%6,96),phi=Math.min(99,plo+9+hash(sd+'h')%9+Math.floor(l/7));
+      plo=Math.min(plo,phi-4);
+      var nac=hash(sd+'n')%100<88?code:(function(){var o=['BR','AR','FR','PT','ES','IT'].filter(function(c){return c!==code;});return o[hash(sd+'m')%o.length];})();
+      var q={nom:nom,pos:pos,nac:nac,edad:age,ovr:ovr,plo:plo,phi:phi};
+      q.at=atributosCore({nom:nom,nac:nac,n:0,pos:pos,ovr:ovr},[]);
+      out.push(q);
+    }
+    return out;
+  }
+  function acadOf(t){
+    if(!t||!t.sq)return [];
+    if(acadOwn(t)){
+      if(!t.sq.can)canInit(t);
+      var C=t.sq.can;
+      return (C.list||[]).concat(C.nuevos||[]).sort(function(a,b){return (POSORD.indexOf(a.pos)-POSORD.indexOf(b.pos))||(b.phi-a.phi);});
+    }
+    var tag=acadTag();
+    if(t.sq.acad&&t.sq.acadK===tag)return t.sq.acad;
+    var real=acadReal(t).sort(function(a,b){return (b.phi-a.phi)||(b.ovr-a.ovr);}).slice(0,9),
+        want=Math.max(5,Math.min(10,6+Math.floor(canLvl(t)/6))),
+        out=real.concat(acadGen(t,Math.max(0,want-real.length)));
+    out.sort(function(a,b){return (POSORD.indexOf(a.pos)-POSORD.indexOf(b.pos))||(a.edad-b.edad)||(a.nom<b.nom?-1:1);});
+    t.sq.acad=out;t.sq.acadK=tag;return out;
+  }
+  function acadQ(t){if(acadOwn(t)||!S.career)return 9;var oj=ojBy(ojState(),'oje');return oj?oj.q:0;}
+  function acadErr(q){return [0,15,11,7,4,2][Math.max(0,Math.min(5,q|0))];}
+  function acadEst(p,q){
+    if(q>=9)return {lo:p.plo,hi:p.phi,exact:1};
+    if(!q)return null;
+    var e=acadErr(q),lo=Math.max(p.ovr,Math.round((p.plo-e)/2)*2),hi=Math.min(99,Math.round((p.phi+e)/2)*2);
+    if(hi<lo+2)hi=Math.min(99,lo+2);
+    return {lo:lo,hi:hi,exact:0};
+  }
+  function cantSeen(){
+    var sv=S.slot>=0?saves[S.slot]:null;
+    if(!S.cantSeen)S.cantSeen=(sv&&sv.cant)||{};
+    return S.cantSeen;
+  }
+  function acadVis(t,p){
+    if(acadOwn(t))return {own:1,q:9,a:[1,1,1,1,1,1],grl:1,pot:1};
+    var q=acadQ(t),seen=!!cantSeen()[t.name+'|'+p.nom],a=[],na=Math.min(6,Math.max(0,q+1));
+    for(var i=0;i<6;i++)a.push(q>=5||(q>0&&hash(p.nom+'ca'+i)%6<na)?1:0);
+    return {own:0,q:q,a:a,grl:seen?1:0,pot:seen?1:0};
+  }
+  function cantPotTxt(p,v){
+    var est=acadEst(p,v.q);
+    if(!v.pot||!est)return '<span class="q">?</span>';
+    return est.lo+' - '+est.hi;
+  }
+  function cantRow(t,p,i,bg){
+    var sq=t.sq,v=acadVis(t,p),labs=p.pos==='POR'?CANT_LBLP:CANT_LBL,
+        h='<div class="dr" data-cant="'+i+'" style="background:'+bg+'">'
+          +'<div class="ps" style="background:'+lineaDe(p.pos).col+'">'+posTx(p.pos)+'</div>'
+          +'<div class="fc">'+faceOf(p,31,{id:sq.id,c1:sq.c1,c2:sq.c2})+'</div><div class="fg">'+flagSVG(p.nac,24)+'</div>'
+          +'<div class="na">'+esc(p.nom)+'</div><div class="ag">'+p.edad+'</div>';
+    if(!p.at)p.at=atributosCore({nom:p.nom,nac:p.nac,n:0,pos:p.pos,ovr:p.ovr},[]);
+    for(var k=0;k<6;k++)h+='<div class="at" style="left:'+(374+k*42)+'px;color:'+(v.a[k]?atCl(p.at[k]):'#6b6b80')+'">'+(v.a[k]?p.at[k]:'?')+'</div>';
+    h+=v.grl?'<div class="gb" style="background:'+grlC(p.ovr)+'">'+p.ovr+'</div>':'<div class="gb" style="background:#5b5b74">?</div>';
+    h+='<div class="po'+(v.pot?'':' q')+'">'+cantPotTxt(p,v)+'</div></div>';
+    return h;
+  }
+  function renderCantTeam(t){
+    t=t||S.cantT||S.viewTeam||S.team;
+    var B=$('cantBody');if(!B)return;
+    if(!t||!t.sq){S.cantT=t;B.innerHTML='<div class="pend">Cantera no disponible para este equipo.</div>';return;}
+    S.cantT=t;
+    var sq=t.sq,L=acadOf(t),own=acadOwn(t),q=acadQ(t),l=canLvl(t),
+        oj=(!own&&q)?ojBy(ojState(),'oje'):null,
+        h='<div class="ch"><div class="crw">'+crestOf(t,54)+'</div><div class="chL"><b>Cantera de '+esc(t.name)+'</b>'
+          +'<div class="rt">'+stars(l/4,17)+'<span class="dim">Nivel '+l+'/20</span><span class="dim">·</span><span class="dim">'+L.length+' jugadores</span></div></div>'
+          +'<div class="chR">'+(own?'Información completa<br><span class="dim">Tu cantera, sin secretos</span>'
+            :(q?'Ojeador: '+esc(oj?oj.nom:'—')+'<br>Precisión '+stars(q,13)+'<span class="dim"> · potencial ±'+acadErr(q)+'</span>'
+              :'Sin ojeador<br><span class="dim">No hay quien evalúe el potencial</span>'))+'</div></div>';
+    h+='<div class="dh"><span style="left:16px;width:36px">#</span><span style="left:128px;width:190px;text-align:left">JUGADOR</span><span style="left:330px;width:40px">EDAD</span>';
+    CANT_LBL.forEach(function(x,k){h+='<span style="left:'+(374+k*42)+'px;width:38px">'+x+'</span>';});
+    h+='<span style="left:632px;width:46px">GRL</span><span style="left:688px;width:112px">POTENCIAL</span></div>';
+    if(!L.length)h+='<div class="pend">Este club no tiene canteranos ahora mismo.</div>';
+    L.forEach(function(p,i){h+=cantRow(t,p,i,i%2?'#c9c9cd':'#b3b3b8');});
+    h+='<div class="ft">Toca un canterano para ver su informe. '+(own?'Los puedes subir al primer equipo desde <b>Mi equipo · Cantera</b>.':'Cuanto mejor sea el ojeador, más exactos serán los atributos y el potencial que te muestre.')+'</div>';
+    B.innerHTML=h;B.scrollTop=0;
+  }
+  function cantReport(t,p){
+    if(!t||!p)return;
+    var sq=t.sq,own=acadOwn(t);
+    if(!own){var k=t.name+'|'+p.nom;cantSeen()[k]=1;var sv=S.slot>=0?saves[S.slot]:null;if(sv){sv.cant=sv.cant||{};sv.cant[k]=1;persist();}}
+    var v=acadVis(t,p),est=acadEst(p,v.q),labs=p.pos==='POR'?CANT_LBLP:CANT_LBL,at='',i;
+    if(!p.at)p.at=atributosCore({nom:p.nom,nac:p.nac,n:0,pos:p.pos,ovr:p.ovr},[]);
+    for(i=0;i<6;i++)at+='<div style="width:154px;display:flex;justify-content:space-between;align-items:center;padding:4px 9px;background:rgba(255,255,255,.8);border-radius:6px;margin:3px 0"><span style="font-weight:700;color:#3a3a5a;font-size:15px">'+labs[i]+'</span><span style="font-weight:800;font-size:16px;color:'+(v.a[i]?atCl(p.at[i]):'#8a8a9a')+'">'+(v.a[i]?p.at[i]:'?')+'</span></div>';
+    var pot=est?('<b style="font-size:25px;color:'+atCl(est.hi)+'">'+est.lo+' - '+est.hi+'</b> <span class="dim" style="font-size:14px">'+(est.exact?'exacto':'estimado')+'</span>')
+      :'<b style="font-size:23px;color:#a8323b">?</b> <span class="dim" style="font-size:14px">sin ojeador</span>';
+    var nota=own?'Tu cantera: ves todos los atributos y el potencial exacto.'
+      :(v.q?'Precisión del ojeador: '+stars(v.q,14)+'<br>Con un ojeador mejor la estimación del potencial se ajusta más.'
+        :'Sin ojeador no se puede estimar el potencial.<br>Ficha uno en el cuerpo técnico.');
+    smShow('<div class="smc w2 top" style="width:600px"><div class="smx" data-sm="canx">'+IC_X.replace('stroke="#fff"','stroke="#2a3a8f"')+'</div>'
+      +'<div class="smcr">'+crestOf(t,64)+'</div><h2 style="font-size:23px">'+esc(p.nom)+'</h2>'
+      +'<div class="smt"><div style="display:flex;gap:18px;align-items:center;justify-content:center;margin-bottom:12px">'
+      +'<div style="line-height:0">'+faceOf(p,118,{id:sq.id,c1:sq.c1,c2:sq.c2})+'</div>'
+      +'<div style="text-align:left;font-size:17px;line-height:1.55"><div>'+flagSVG(p.nac,26)+' '+esc(nacName(p.nac))+'</div>'
+      +'<div><b>'+posTx(p.pos)+'</b> · '+p.edad+' años</div><div class="dim">Cantera de '+esc(t.name)+'</div><div class="dim">Nivel de cantera '+canLvl(t)+'/20</div></div></div>'
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">'+at+'</div>'
+      +'<div style="display:flex;gap:26px;justify-content:center;align-items:center;margin-top:12px"><div><div class="dim" style="font-size:14px">GRL</div><b style="font-size:26px;color:'+grlC(p.ovr)+';text-shadow:0 1px 1px rgba(0,0,0,.35)">'+p.ovr+'</b></div>'
+      +'<div><div class="dim" style="font-size:14px">POTENCIAL</div>'+pot+'</div></div>'
+      +'<div class="dim" style="margin-top:11px;font-size:14px;line-height:1.45">'+nota+'</div></div>'
+      +'<div class="smb"><b data-sm="canx">'+IC_CHK+'</b></div></div>');
+  }
+  $('cantBody').addEventListener('click',function(e){
+    var el=e.target.closest('[data-cant]');if(!el)return;
+    var t=S.cantT||S.viewTeam||S.team,p=(t?acadOf(t):[])[+el.getAttribute('data-cant')];
+    if(p)cantReport(t,p);
+  });
   /* el nombre del pabellón se encoge para caber en una línea: la tarjeta no cambia de tamaño */
   function fitPav(root){
     var els=root?root.querySelectorAll('.pn .pav'):[];
@@ -7701,6 +7876,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     }
   }
   $('tabTrof').onclick=function(){var tt=S.viewTeam||S.estT||S.team;if(tt&&tt.sq)S.team=tt;S.troHub=0;S.troMode=0;if(cur==='tro')back();else go('tro');};
+  $('tabCan').onclick=function(){var t0=S.viewTeam||S.estT||S.cantT||S.team;if(!t0||!t0.sq)return;S.cantT=t0;S.team=t0;if(cur==='cant'){renderCantTeam(t0);return;}S.troHub=0;go('cant');};
   $('trm').addEventListener('click',function(e){
     var b=e.target.closest('[data-tm2]');if(!b)return;
     var tt0=S.team;if(!tt0)return;
@@ -8631,7 +8807,7 @@ var GRACIA_BANDS = [
         });}}catch(e){}
       persist();}
     if(t.sq){if(!t.sq.xi0)t.sq.xi0=t.sq.xi.slice();t.sq.tac=null;t.sq.dors=null;t.sq.yel={};t.sq.susp={};t.sq.fit={};t.sq.trn=null;t.sq.cantl=null;t.sq.can=null;t.sq.xi=t.sq.xi0.slice();}
-    S.career=t;S.seen=0;S.offFor=null;S.money=null;S.loans=[];S.kit=0;S.week=1;S.oj=null;S.hubKeep=0;S.hubSL=0;S.hubTab=0;
+    S.career=t;S.seen=0;S.offFor=null;S.money=null;S.loans=[];S.kit=0;S.week=1;S.oj=null;S.hubKeep=0;S.hubSL=0;S.hubTab=0;S.cantSeen={};S.cantT=null;
     startLoans(t);
     showMgrFich(t,function(){setBlueHead(t);renderObj(t);reset('obj');});
   }
@@ -15296,6 +15472,7 @@ var GRACIA_BANDS = [
     else if(act==='hornok'){smHide();}
     else if(act==='horngo'){smHide();go('can');}
     else if(act==='rpx'){smHide();if(S.oj&&S.oj.pend&&S.oj.pend.length)setTimeout(showReport,250);}
+    else if(act==='canx'){smHide();if(cur==='cant')renderCantTeam(S.cantT);}
   });
   function seasonLen(){var r=calOf(S.career||S.team)||[],m=0;r.forEach(function(x){if(x.o&&x.w>m)m=x.w;});return m>4?m+1:38;}
   function loanEndW(n){var L=seasonLen(),base=Math.ceil((S.week||1)/L)*L;return base+(n-1)*L;}
