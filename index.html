@@ -6276,13 +6276,83 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   (function(){var f=0;saves=saves.map(function(s){
     if(s&&s.ci==null&&s.money==null&&!s.kit&&!s.loan&&((s.club==="Warta Poznań"&&s.week===14&&s.year===1)||(s.club==="Getafe"&&s.week===30&&s.year===5)||(s.club==="Badalona"&&s.week===26&&s.year===59))){f=1;return null;}
     return s;});if(f)persist();})();
+  /* La partida crece cada temporada (canteranos ascendidos, retiradas...). Se guarda en formato
+     reducido: los atributos y el potencial se reconstruyen con el generador del juego. */
+  function compactaSave(sv,duro){
+    if(!sv||typeof sv!=='object')return 0;
+    var n=0,A=sv.aip,k,e,L,o,max=duro?2:3,cur=parseInt(sv.season,10)||0,win=duro?2:3;
+    if(A&&typeof A==='object'){
+      for(k in A){
+        e=A[k];if(!e||!e.list||!e.list.length)continue;
+        L=[];
+        e.list.forEach(function(q){
+          if(!q||!q.nom)return;
+          /* los ascensos de canteranos viejos ya no hacen falta: la plantilla se recompone sola */
+          if(cur&&q.sy&&(parseInt(q.sy,10)||0)<cur-win)return;
+          o={nom:q.nom,pos:q.pos,nac:q.nac,edad:q.edad,ovr:q.ovr,n:q.n,sy:q.sy,canq:1};
+          if(q.pot!=null)o.pot=q.pot;
+          if(q.sec)o.sec=q.sec;
+          if(q.pie)o.pie=q.pie;
+          if(q.av)o.av=q.av;
+          if(q.agN)o.agN=q.agN;
+          L.push(o);
+        });
+        if(L.length>max)L=L.slice(L.length-max);
+        if(L.length!==e.list.length)n+=e.list.length-L.length;
+        e.list=L;
+        if(!L.length)delete A[k];
+      }
+    }
+    if(sv.retAll&&sv.retAll.length>(duro?600:1500)){sv.retAll=sv.retAll.slice(-(duro?600:1500));n++;}
+    if(duro){
+      if(sv.arch){for(k in sv.arch)if(k!==sv.club)delete sv.arch[k];}
+      if(sv.evo){var ks=Object.keys(sv.evo);if(ks.length>500)ks.slice(0,ks.length-500).forEach(function(x){delete sv.evo[x];});}
+      if(sv.res&&sv.res.length>240)sv.res=sv.res.slice(-240);
+      if(sv.indiv&&sv.indiv.length>800)sv.indiv=sv.indiv.slice(-800);
+    }
+    return n;
+  }
+  var SAVE_ERR=0,SAVE_N=0;
+  /* una partida de otra ventana más avanzada nunca se pisa con una copia vieja */
+  function slotNewer(b,a){
+    if(!b)return false;
+    return ((+b.year||0)*10000+(+b.week||0))>((+a.year||0)*10000+(+a.week||0));
+  }
   function persist(){
+    var has=false,i,raw;
     try{
-      var raw=JSON.stringify(saves),has=false;
-      for(var i=0;i<saves.length;i++)if(saves[i])has=true;
-      localStorage.setItem(KEY,raw);
-      /* copia de seguridad: se guarda siempre que haya alguna partida */
-      if(has)localStorage.setItem(BK,raw);else localStorage.removeItem(BK);
+      for(i=0;i<saves.length;i++)if(saves[i])has=true;
+      raw=JSON.stringify(saves);
+    }catch(e){return;}
+    try{
+      var disk=leeSaves(KEY);
+      if(disk&&S.slot>=0&&saves[S.slot]&&disk[S.slot]&&slotNewer(disk[S.slot],saves[S.slot])){
+        /* otra ventana lleva la partida más adelantada: aquí no se guarda para no hacerla retroceder */
+        if(!S.otherTab){S.otherTab=1;if(typeof toast==='function')toast('Otra ventana tiene la partida más avanzada: recarga para seguir desde ahí.');}
+        return;
+      }
+    }catch(e){}
+    function put(){localStorage.setItem(KEY,raw);}
+    try{put();}
+    catch(e1){
+      try{
+        for(i=0;i<saves.length;i++)if(saves[i])compactaSave(saves[i],true);
+        raw=JSON.stringify(saves);put();
+      }catch(e2){
+        try{localStorage.removeItem(BK);put();}
+        catch(e3){
+          SAVE_ERR=1;
+          if(typeof toast==='function')toast('¡Sin espacio para guardar! Borra una partida antigua para poder seguir.');
+          return;
+        }
+      }
+    }
+    SAVE_ERR=0;
+    try{
+      /* copia de seguridad: cada pocas escrituras, para no ocupar el doble de espacio */
+      SAVE_N++;
+      if(!has)localStorage.removeItem(BK);
+      else if(SAVE_N%5===1)localStorage.setItem(BK,raw);
     }catch(e){}
   }
 
@@ -7783,6 +7853,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     try{ajustaAgregados(sv);}catch(e){console.error(e);}
     try{quitaRetirados(sv);}catch(e){console.error(e);}
     try{if(syncAvatares(f.t))canSave();}catch(e){console.error(e);}
+    try{if(f.t.sq.can&&canSync(f.t))canSave();}catch(e){console.error(e);}
+    try{compactaSave(sv);}catch(e){console.error(e);}
     try{syncAvataresMundo();}catch(e){console.error(e);}
     try{if(reparaMundo(sv))persist();}catch(e){console.error(e);}
     var _bkw=[];try{_bkw=rescueLibres(sv)||[];}catch(e){console.error(e);}
@@ -8096,6 +8168,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(!t||!t.sq)return [];
     if(acadOwn(t)){
       if(!t.sq.can)canInit(t);
+      try{if(canSync(t))canSave();}catch(e){console.error(e);}
       var C=t.sq.can;
       return (C.list||[]).concat(C.nuevos||[]).sort(function(a,b){return (POSORD.indexOf(a.pos)-POSORD.indexOf(b.pos))||(b.phi-a.phi);});
     }
@@ -9928,6 +10001,7 @@ var GRACIA_BANDS = [
       });});
     });
     if(msg){if(tot)msg.push(tot+' canteranos han subido al primer equipo en otros clubes');if(vend)msg.push('Traspasos: '+vend+' canteranos con poco protagonismo cambian de club'+(tr.length?'. Por ejemplo: '+tr.join(', '):''));}
+    try{compactaSave(sv);}catch(e){console.error(e);}
     persist();
   }
   function promoAplica(sq,L){
@@ -12766,6 +12840,39 @@ var GRACIA_BANDS = [
     });
     return n;
   }
+  /* La cantera de una partida ya empezada se pone al día con la base: aparecen los canteranos
+     creados después en el editor, con su cara y sus datos (sin tocar los que ya están). */
+  function canSync(t){
+    var C=t&&t.sq&&t.sq.can,qs=(t&&t.sq&&t.sq.canq)||[],n=0;
+    if(!C||!qs.length)return 0;
+    if(!C.list)C.list=[];if(!C.nuevos)C.nuevos=[];
+    var sv=S.slot>=0?saves[S.slot]:null,G=(sv&&sv.canGone)||{},en={};
+    (t.sq.pl||[]).forEach(function(p){if(p&&p.nom)en[p.nom]=1;});
+    qs.forEach(function(q){
+      if(!q||!q.nom)return;
+      if(en[q.nom]||G[t.name+'|'+q.nom])return;
+      var p=null,k;
+      for(k=0;k<C.list.length;k++)if(C.list[k]&&C.list[k].nom===q.nom){p=C.list[k];break;}
+      if(p){
+        if(q.av&&JSON.stringify(q.av)!==JSON.stringify(p.av)){p.av=JSON.parse(JSON.stringify(q.av));n++;}
+        if(q.pos&&p.pos!==q.pos){p.pos=q.pos;n++;}
+        if(q.pie&&!p.pie){p.pie=q.pie;n++;}
+        if(q.sec&&!p.sec){p.sec=q.sec.slice?q.sec.slice():q.sec;n++;}
+        if(q.pot!=null&&p.phi!=null&&q.pot>p.phi){p.phi=q.pot;if(q.pot-4>(p.plo||0))p.plo=Math.max(p.ovr||0,q.pot-4);n++;}
+        if(!p.at&&q.at){p.at=q.at.slice();n++;}
+        return;
+      }
+      if(!q.pos)return;
+      var c=JSON.parse(JSON.stringify(q));
+      if(!c.at)c.at=atributosCore({nom:c.nom,nac:c.nac,n:0,pos:c.pos,ovr:c.ovr},[]);
+      if(c.sec==null)c.sec=posSec({nom:c.nom,nac:c.nac,n:0,pos:c.pos,ovr:c.ovr,edad:c.edad,at:c.at})[0]||null;
+      if(c.plo==null)c.plo=Math.max(c.ovr,((c.pot!=null?c.pot:c.ovr)-4));
+      if(c.phi==null)c.phi=(c.pot!=null?c.pot:c.ovr);
+      C.list.push(c);n++;
+    });
+    if(n)canSort(C);
+    return n;
+  }
   function canInit(t){
     var C={promo:2,list:[],nuevos:[],lastH:S.week||1,seasonMark:0,seasonTag:(S.slot>=0&&saves[S.slot]&&saves[S.slot].season)||'',seq:0,y:1};
     t.sq.can=C;
@@ -12790,6 +12897,7 @@ var GRACIA_BANDS = [
   function canTick(){
     var t=S.career;if(!t||!t.sq)return;
     if(!t.sq.can)canInit(t);
+    else try{canSync(t);}catch(e){console.error(e);}
     if(t.sq.can.promo==null)t.sq.can.promo=2;
     var C=t.sq.can,L=seasonLen(),l=canLvl(t),msg=[];
     var _svC=(S.slot>=0?saves[S.slot]:null),_tag=(_svC&&_svC.season)||'';
@@ -12943,6 +13051,8 @@ var GRACIA_BANDS = [
       }
     }else if(act==='door'){
       var arr2=kind==='n'?C.nuevos:C.list,i3=arr2.indexOf(p);if(i3<0)return;
+      /* el que se va no puede reaparecer al poner la cantera al día con la base */
+      if(t&&S.slot>=0&&saves[S.slot]){var svc=saves[S.slot];svc.canGone=svc.canGone||{};svc.canGone[t.name+'|'+p.nom]=1;}
       arr2.splice(i3,1);toast(kind==='n'?p.nom+' no se queda en la cantera':p.nom+' sale de la cantera');
     }
     canClose();canSave();renderCan();
@@ -15621,7 +15731,8 @@ var GRACIA_BANDS = [
       if(t===S.career){nuevosMios=add;mios=ret.filter(function(r){return r.t===t.name;});}
       if(t!==S.career)try{reparaSquad(t,sv);}catch(e){}
     });
-    if(sv&&sv.retAll.length>12000)sv.retAll=sv.retAll.slice(-12000);
+    if(sv&&sv.retAll.length>3000)sv.retAll=sv.retAll.slice(-3000);
+    try{if(sv)compactaSave(sv);}catch(e){console.error(e);}
     try{equilibraMundo(sv);}catch(e){console.error(e);}
     if(sv)sv.ren={};
     try{if(S.career)promoSave();}catch(e){}
@@ -15737,6 +15848,7 @@ var GRACIA_BANDS = [
     S.week=1;sv.week=1;
     S._tbK=S._schK=S._stK=S._eK=S._cbK=S._calK=null;S._cal=null;S._es=null;S._eu=null;
     try{envejeceMundo(sv,seasonEnd);}catch(e){console.error(e);}
+    try{compactaSave(sv);}catch(e){console.error(e);}
     try{tempPrep(sv,dirA);if(sv.finT&&gala)sv.finT.gala=gala;if(sv.finT&&resu)sv.finT.res=resu;}catch(e){console.error(e);}
     persist();
   }
