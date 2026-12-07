@@ -13006,8 +13006,9 @@ var GRACIA_BANDS = [
     if(S.fix&&S.fix.neu)return 'Campo neutral';
     return ((M.h.sq||SQ[M.h.name])||{}).es||('Pista de '+M.h.name);
   }
-  function rondaPartido(){
+  function rondaPartido(larga){
     var f=S.fix;if(!f)return 'Amistoso';
+    if(f.c==='liga'&&f.r!=null&&larga)return 'Jornada '+(f.r+1);
     if(f.eu==='cc'&&/intercontinental/i.test(euroNames().cc)){
       var P=icPhase();
       return P>=0?(IC_FASES[P]||'Torneo final'):'Torneo final';
@@ -14665,7 +14666,7 @@ var GRACIA_BANDS = [
           h+=A(1100,y,'width:70px;text-align:right;font-size:34px;font-weight:700',ks.filter(function(q){return q.ok;}).length);
         });
       }
-      h+=A(0,89,'width:1195px;text-align:right;font-size:19px',esc(rondaPartido()+(S.fix&&S.fix.ida?' · Global '+(S.fix.ida[0]+golesA(S.m.hg,S.mm))+' - '+(S.fix.ida[1]+golesA(S.m.ag,S.mm)):'')));
+      h+=A(0,89,'width:1195px;text-align:right;font-size:19px',esc(rondaPartido(1)+(S.fix&&S.fix.ida?' · Global '+(S.fix.ida[0]+golesA(S.m.hg,S.mm))+' - '+(S.fix.ida[1]+golesA(S.m.ag,S.mm)):'')));
       var n=Math.max(grp(hg).length,grp(ag).length);
       if(n){
         h+='<div class="a" style="left:0;top:123px;width:1266px;height:'+(24*n+25)+'px;background:rgba(14,40,72,.55)"></div><div class="a" style="left:629px;top:123px;width:7px;height:'+(24*n+25)+'px;background:#2368a8"></div>';
