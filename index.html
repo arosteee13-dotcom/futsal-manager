@@ -8083,15 +8083,30 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     $('canModal').className='on';
   }
   /* ficha de un jugador de la plantilla (propia o rival) */
+  function ojearJug(t,p){
+    if(!t||!p)return;
+    var o=ojState(),key=p.nom+'|'+t.name,kn=know(p,S.team||t);
+    if(kn.pot||o.known[key]){toast('Ya conoces a este jugador');return;}
+    if(o.hired.some(function(h){return h.busy&&h.busy.k===key;})){toast('Ya hay un ojeador siguiendo a este jugador');return;}
+    var sc=null;o.hired.forEach(function(h){if(h.role==='oje'&&!h.busy&&!sc)sc=h;});
+    if(!sc){toast('No tienes ojeadores libres: gestiónalos en Ojeadores');return;}
+    var w=Math.max(1,6-sc.q);
+    sc.busy={k:key,nom:p.nom,club:t.name,end:(S.week||1)+w};
+    saveOj();
+    toast('Ojeador '+sc.nom+' asignado a '+p.nom+': informe en '+w+' semana(s)');
+    $('canModal').className='';CANSEL=null;
+  }
   function openPlCard(t,p){
     if(!t||!p)return;
-    var own=!!(S.career&&t.sq===S.career.sq),ofm0=S.ofm,kn,pot=potOf(p),at;
-    S.ofm=0;try{kn=own?{a:[1,1,1,1,1,1],o:1,pot:1}:know(p,S.career);}catch(e){kn={a:[0,0,0,0,0,0],o:0,pot:0};}S.ofm=ofm0;
+    var myN=(S.slot>=0&&saves[S.slot]&&saves[S.slot].club)||(S.career&&S.career.name)||'',own=!!(myN&&t.name===myN),kn,pot=potOf(p),at;
+    try{kn=own?{a:[1,1,1,1,1,1],o:1,pot:1}:know(p,S.team||t);}catch(e){kn={a:[0,0,0,0,0,0],o:0,pot:0};}
     at=atributosDe({n:p.n,nom:p.nom,pos:p.pos,nac:p.nac,edad:p.edad,ovr:p.ovr,at:p.at},true);
+    S.plCard={t:t,p:p};
     $('canModal').innerHTML='<div class="dbx"><span class="pcl" data-can-act="x" title="Cerrar">&times;</span><h2>'+esc(t.name)+'</h2>'
       +plcHTML(p,t.sq,{labs:at.map(function(x){return x.k;}),vals:at.map(function(x){return x.v;}),grl:kn.o?p.ovr:null,pot:kn.pot?[pot,pot]:null,vis:kn.a})
-      +'<div class="ccn">'+(own?'Tu jugador: todos los datos a la vista.':'Jugador rival: ficha para el análisis.')+'</div>'
-      +'<div class="pbt"><button data-can-act="x" title="Cerrar">'+IC_CHK+'</button></div></div>';
+      +'<div class="ccn">'+(own?'Tu jugador: todos los datos a la vista.':(kn.pot?'Jugador rival: ya lo tienes ojeado.':'Jugador rival: pulsa la lupa para enviar a un ojeador.'))+'</div>'
+      +'<div class="pbt"><button data-can-act="x" title="Cerrar">'+IC_CHK+'</button>'
+      +(own||kn.pot?'':'<button data-can-act="plscout" title="Ojear jugador">'+IC_LUP+'</button>')+'</div></div>';
     $('canModal').className='on';
   }
   $('tmBody').addEventListener('click',function(e){
@@ -12687,6 +12702,7 @@ var GRACIA_BANDS = [
     var b=e.target.closest('[data-can-act]'),N=CANSEL,t=S.career;
     if(!b){if(e.target===$('canModal')){$('canModal').className='';CANSEL=null;}return;}
     var act=b.getAttribute('data-can-act');
+    if(act==='plscout'){var pc=S.plCard;if(pc)ojearJug(pc.t,pc.p);return;}
     /* ficha de canterano de otro club (pestaña Cantera de la ficha) */
     if(N&&N.rep){
       if(act==='scout'){
