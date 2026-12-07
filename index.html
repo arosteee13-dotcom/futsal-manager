@@ -13854,7 +13854,7 @@ var GRACIA_BANDS = [
     try{var svC=ctrSv();if(svC&&svC.ctrPend&&svC.ctrCard)ctrLibres(svC);}catch(e){console.error(e);}
     var me=S.career||S.team,op=S.opp||me;
     mvStop();S.m=simGame(me,op,Math.random);S.m.kit=S.kit;S.mm=skip?40:0;S.mode=skip?'final':'live';
-    S.lv=null;if(!skip&&me===S.career)lvInit();
+    S.lv=null;if(me===S.career)lvInit(); /* tambien al simular: el partido se para en el descanso */
     go('mv');
     S.mm=0;S.sec=0;S.mode='live';
     renderMv();mvRun(skip);
@@ -13880,7 +13880,7 @@ var GRACIA_BANDS = [
       /* eliminatoria empatada: prórroga a partir del 40 y, si sigue el empate, penaltis */
       var M=S.m;if(S.mm===40&&!M.te&&esElim()&&!soloPenaltis()&&empate(M,40))tiempoExtra(M);
       /* descanso: el reloj se para hasta que le des a seguir */
-      var desc=!skip&&S.mm===20&&S.lv;if(desc){mvStop();S.lv.up=1;}
+      var desc=S.mm===20&&S.lv;if(desc){S.lv.qs=skip?1:0;mvStop();S.lv.up=1;}
       renderMv();if(S.mm>=finMin()){mvStop();if((esElim()&&empate(M,999))||(penGrupo()&&M.gh===M.ga))tandaPenaltis(skip);else acabarPartido();}},100);
   }
   /* celebracion justo al acabar el partido en el que se gana un titulo */
@@ -15983,7 +15983,7 @@ var GRACIA_BANDS = [
     if(e.isTrusted&&Date.now()-mvPd<600)return;
     if(S.mode==='live'&&S.lv&&e.target.closest('[data-mv="pause"]')){lvPause();return;}
     if(S.mode==='live'&&S.lv&&e.target.closest('[data-mv="vel"]')){S.vel=S.vel===2?1:2;renderMv();return;}
-    if(S.mode==='live'&&S.lv&&e.target.closest('[data-mv="hold"]')){if(S.lv.up){S.lv.up=0;renderMv();mvRun(0);}else{S.lv.up=1;mvStop();renderMv();}return;}
+    if(S.mode==='live'&&S.lv&&e.target.closest('[data-mv="hold"]')){if(S.lv.up){S.lv.up=0;var q0=S.lv.qs||0;S.lv.qs=0;renderMv();mvRun(q0);}else{S.lv.up=1;mvStop();renderMv();}return;}
     if(S.mode==='rate'){go('rs');return;}
     if(S.mode==='final'&&e.target.closest('[data-mv]')){S.mode='rate';renderMv();}
   });
@@ -16461,7 +16461,7 @@ var GRACIA_BANDS = [
       if(cur==='bus'){if(S.asgMode){assignSearch();return;}S.busPage=0;S.repMode=0;go('busRes');return;}
       if(cur==='obj'){reset('hub');return;}
       if((cur==='ln'||cur==='mtch'||cur==='hub')&&nv!=='back'&&!S.evt&&xiBad()){toast('Tienes lesionados o sancionados en el cinco');return;}
-      if(nv==='skip'){startMatch(1);return;}
+      if(nv==='skip'){if(S.m&&S.mode==='live'&&S.lv){S.lv.up=0;S.lv.qs=1;renderMv();mvRun(1);}else startMatch(1);return;}
       if(cur==='hub'){S.fromSal=1;go('mtch');return;}
       if(cur==='mtch'){if(S.evt){go('rs');return;}
         if(S.fix&&S.fix.eu==='cc'){var icm=[];try{icm=euroJor('cc',S.fix.w);}catch(e){}if(icm.length&&!icm.some(function(m){return m.me;})){go('rs');return;}}
