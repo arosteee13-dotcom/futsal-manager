@@ -8938,6 +8938,8 @@ var GRACIA_BANDS = [
   }
   function compImg(nm){
     var n=String(nm||''),u=ptLogo(n)||COMP_IMG[n]||(/copa catalunya/i.test(n)?CAT_LOGO:null)||null;
+    /* logo de la competición en la base de datos (Liga Placard, Latvijas Kauss...) */
+    if(!u)u=compLogoFor(S.career&&S.career.ci!=null?S.career.ci:S.country,n)||null;
     if(!u){var k=Object.keys(COMP_IMG).filter(function(x){return n&&x.toLowerCase().indexOf(n.toLowerCase())>=0||n.toLowerCase().indexOf('champions')>=0;})[0];if(k)u=COMP_IMG[k];}
     if(!u)return null;
     return '<img src="'+esc(u)+'" onerror="this.remove()" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:5px;box-sizing:border-box">';
