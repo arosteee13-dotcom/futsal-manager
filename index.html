@@ -6520,7 +6520,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
         return {p:[100+i,r.nombre,IMPPOS[tk]?tk:(r.pos==='GK'?'POR':r.pos==='DF'?'DFC':r.pos==='FW'?'DC':'MC'),IMPN[nc]||nc,2026-r.nacido,r.gr],club:byId(LC[x.to])||x.toNom||'Otro club',dur:'1',xi:0};});
     });
     BUILT.forEach(function(b){b.sq.cedIn.forEach(function(c){b.sq.pl.forEach(function(p){if(p.nom===c.nom)p.ced=c.de;});});});
-    return {ces:1,avsv:db.avsv,DATA:D,SQ:SQn,EXT:EXT,PAL:{},fildep:FILDEP,zonas:FZONA,libres:db.agentesLibres||[],hist:(db.paises||[]).reduce(function(a,c){return a.concat(c.historicos||[]);},[]),trofeos:db.trofeos,formulas:db.formulas,meta:{paises:D.length,clubes:nC,reales:nP,generados:nG,at:Date.now()}};
+    return {ces:1,avsv:db.avsv,DATA:D,SQ:SQn,EXT:EXT,PAL:{},fildep:FILDEP,zonas:FZONA,libres:db.agentesLibres||[],hist:(db.paises||[]).reduce(function(a,c){var p_=c.codigo||'';return a.concat((c.historicos||[]).map(function(h){if(!h.pais)h.pais=p_;return h;}));},[]),trofeos:db.trofeos,formulas:db.formulas,meta:{paises:D.length,clubes:nC,reales:nP,generados:nG,at:Date.now()}};
   }
   function ajRender(){
     var m=window.__IMP&&window.__IMP.meta,l=bkList();
@@ -10363,9 +10363,10 @@ var GRACIA_BANDS = [
     return null;
   }
   /* campeones desaparecidos: solo cuentan en los palmarés */
-  function palHist(clave){
-    var sv=savePalSv(),add=(sv&&sv.pals)||{};
-    return ((window.__IMP&&window.__IMP.hist)||[]).map(function(h){return {t:{name:h.nombre,hist:1,logo:h.logo},k:((h.palmares&&h.palmares[clave])||0)+((add[h.nombre]&&add[h.nombre][clave])||0)};}).filter(function(r){return r.k>0;});
+  function palHist(clave,ci){
+    var sv=savePalSv(),add=(sv&&sv.pals)||{},
+        code=(ci!=null&&CTRY[ci])?CTRY[ci].f:null;
+    return ((window.__IMP&&window.__IMP.hist)||[]).filter(function(h){return !code||!h.pais||h.pais===code;}).map(function(h){return {t:{name:h.nombre,hist:1,logo:h.logo},k:((h.palmares&&h.palmares[clave])||0)+((add[h.nombre]&&add[h.nombre][clave])||0)};}).filter(function(r){return r.k>0;});
   }
 
   /* ===== Palmarés de la partida: títulos ganados por tu club y por los rivales ===== */
@@ -10426,7 +10427,7 @@ var GRACIA_BANDS = [
     function add(c){var k=(c&&c.sq&&c.sq.pal&&c.sq.pal[clave])||0;if(k>0)out.push({t:c,k:k});}
     if(ci!=null)clubsOf(ci).forEach(function(dv){(dv||[]).forEach(add);});
     else CTRY.forEach(function(cy,ix){clubsOf(ix).forEach(function(dv){(dv||[]).forEach(add);});});
-    out=out.concat(palHist(clave));
+    out=out.concat(palHist(clave,ci));
     var M={};out.forEach(function(r){var o=M[r.t.name];if(!o||r.k>o.k||(r.k===o.k&&o.t.hist&&!r.t.hist))M[r.t.name]=r;});
     out=Object.keys(M).map(function(n){return M[n];});
     out.sort(function(a,b){return b.k-a.k||(a.t.name<b.t.name?-1:1);});
@@ -11669,7 +11670,7 @@ var GRACIA_BANDS = [
     }
     var L=listOf(t).slice().sort(function(a,b){return b.avg-a.avg;}).slice(0,9),HC=histWinners('liga',L,null),pr=L.map(function(c){return {t:c,k:HC[c.name]||0};}).filter(function(r){return r.k>0;});
     var lk=t.div==='Segunda División'?'seg':'league';
-    if(IMPON){pr=(lk==='seg'?palmDbRows(lk,S.wl?S.wl.ci:S.country):listOf(t).map(function(c){var k=(c.sq&&c.sq.pal&&c.sq.pal[lk])||0;return {t:c,k:k};}).filter(function(r){return r.k>0;}).concat(palHist(lk))).sort(function(a,b){return b.k-a.k;}).slice(0,lk==='seg'?20:12);if(!pr.length)pr=[{t:t,k:0}];}
+    if(IMPON){pr=(lk==='seg'?palmDbRows(lk,S.wl?S.wl.ci:S.country):listOf(t).map(function(c){var k=(c.sq&&c.sq.pal&&c.sq.pal[lk])||0;return {t:c,k:k};}).filter(function(r){return r.k>0;}).concat(palHist(lk,t.ci!=null?t.ci:S.country))).sort(function(a,b){return b.k-a.k;}).slice(0,lk==='seg'?20:12);if(!pr.length)pr=[{t:t,k:0}];}
     pr.sort(function(a,b){return b.k-a.k;});
     var h=palRows(pr,t)+palHistRows(lk);
     $('palmBody').innerHTML=h;
