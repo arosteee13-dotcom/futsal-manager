@@ -13296,26 +13296,31 @@ var GRACIA_BANDS = [
   function showUp(){
     if(!S.hubUp||!S.hubUp.length)return;
     if($('sm').className==='on'){setTimeout(showUp,600);return;}
-    var L=S.hubUp.slice(0,6),more=S.hubUp.length-6,pot=S.hubPot||0,cols={'1':'#2e9e5b','-1':'#c0392b'};
+    var L=S.hubUp.slice(0,6),more=S.hubUp.length-6,cols={'1':'#2e9e5b','-1':'#c0392b'};
     S.hubUp=[];S.hubPot=0;
     function pct(v){return Math.max(0,Math.min(100,(v-40)/59*100));}
     var rows=L.map(function(u,i){
       var col=cols[String(u.dir)]||'#2e9e5b',up=u.dir>0?'\u25b2':'\u25bc';
-      return '<div style="display:flex;align-items:center;gap:10px;margin:9px 0">'
-        +'<span style="width:168px;text-align:left;font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(u.nom)+'</span>'
-        +'<span style="flex:1;height:13px;background:#c2c2cc;border-radius:7px;overflow:hidden"><i data-upbar="'+i+'" style="display:block;height:100%;width:'+pct(u.from).toFixed(1)+'%;background:'+col+';border-radius:7px;transition:none"></i></span>'
-        +'<b style="width:22px;color:'+col+';font-size:13px">'+up+'</b>'
-        +'<b data-upnum="'+i+'" style="width:46px;text-align:right;color:'+col+';font-size:20px">'+u.from+'</b></div>';
+      return '<div style="display:flex;align-items:center;gap:9px;margin:10px 0">'
+        +'<span style="width:160px;text-align:left;font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(u.nom)+'</span>'
+        +'<span style="flex:1;height:13px;background:#c2c2cc;border-radius:7px;overflow:hidden"><i data-upbar="'+i+'" style="display:block;height:100%;width:'+pct(u.from).toFixed(1)+'%;background:'+col+';border-radius:7px"></i></span>'
+        +'<b style="width:24px;text-align:right;font-size:17px;color:#8a8a95">'+u.from+'</b>'
+        +'<b style="width:14px;text-align:center;font-size:15px;color:#8a8a95">\u2192</b>'
+        +'<b data-upnum="'+i+'" style="width:26px;text-align:right;color:'+col+';font-size:22px">'+u.from+'</b>'
+        +'<b style="width:18px;color:'+col+';font-size:13px">'+up+'</b></div>';
     }).join('');
-    smShow('<div class="smc w2 top" style="width:640px"><div class="smq" style="background:#fff"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#12925a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg></div><h2 style="font-size:23px">EVOLUCI\u00d3N DE LA PLANTILLA</h2><div class="smt" style="font-size:17px">'+rows+(more>0?'<div style="margin-top:4px;opacity:.7">y '+more+' jugador'+(more>1?'es':'')+' m\u00e1s</div>':'')+(pot>0?'<div style="margin-top:8px;opacity:.75">'+pot+' potencial'+(pot>1?'es':'')+' cambia'+(pot>1?'n':'')+'</div>':'')+'</div><div class="smb"><b data-sm="upok">'+IC_CHK+'</b></div></div>');
-    var t0=null,dur=1100;
+    smShow('<div class="smc w2 top" style="width:660px"><div class="smq" style="background:#fff"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#12925a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg></div><h2 style="font-size:23px">EVOLUCI\u00d3N DE LA PLANTILLA</h2><div class="smt" style="font-size:17px">'+rows+(more>0?'<div style="margin-top:4px;opacity:.7">y '+more+' jugador'+(more>1?'es':'')+' m\u00e1s</div>':'')+'</div><div class="smb"><b data-sm="upok">'+IC_CHK+'</b></div></div>');
+    var t0=null,dur=1400,ini=null;
     function step(ts){
-      if(!document.querySelector('[data-upnum="0"]'))return;
-      if(t0==null)t0=ts;var k=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-k,3);
+      var first=document.querySelector('[data-upnum="0"]');if(!first)return;
+      if(ini==null)ini=ts;
+      if(ts-ini<180){requestAnimationFrame(step);return;}   /* pequena pausa para ver el valor de partida */
+      if(t0==null)t0=ts;
+      var k=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-k,3);
       L.forEach(function(u,i){
         var bar=document.querySelector('[data-upbar="'+i+'"]'),num=document.querySelector('[data-upnum="'+i+'"]');
         if(!bar||!num)return;
-        var a=pct(u.from),b=pct(u.to);
+        var a=Math.max(0,pct(u.from)-10),b=pct(u.to);
         bar.style.width=(a+(b-a)*e).toFixed(1)+'%';
         num.textContent=Math.round(u.from+(u.to-u.from)*e);
       });
