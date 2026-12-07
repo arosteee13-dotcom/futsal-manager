@@ -11240,11 +11240,34 @@ var GRACIA_BANDS = [
   }
   /* partido europeo en formato de listado */
   function euroMs(m,h,a,w){return {h:h,a:a,gh:m.g[0],ga:m.g[1],win:m.w||null,eu:1,leg:m.leg||0,agg:m.agg||null,ida:m.ida||null,pk:m.pk||null,real:m.real||0,x:m.x||null};}
+  var IC_FASES=['Fase de grupos - J1','Fase de grupos - J2','Fase de grupos - J3','5.\u00ba y 6.\u00ba puesto','Semifinales','3.er y 4.\u00ba puesto y Final'];
+  /* fase del torneo intercontinental que toca segun el partido que se esta jugando (0-5) o -1 si no es la Intercontinental */
+  function icPhase(){
+    var f=S.fix;if(!f||f.eu!=='cc')return -1;
+    var fn2=String(f.n||''),mj=/- J(\d)$/.exec(fn2);
+    if(mj)return Math.max(0,Math.min(2,+mj[1]-1));
+    if(/5\./.test(fn2))return 3;
+    if(/Semifinal/i.test(fn2))return 4;
+    if(/3\.er/i.test(fn2))return 5;
+    return 0;
+  }
   function euroJor(k,w,fn){
-    var c=euro()[k],out=[],me=S.career&&S.career.name,dia=0;
+    var c=euro()[k],out=[],me=S.career&&S.career.name,dia=0,ic=k==='cc'&&/intercontinental/i.test(euroNames()[k]);
     if(fn)c.KO.forEach(function(rd){if(rd.w===w&&rd.dia&&String(fn).slice(-rd.n.length)===rd.n)dia=rd.dia;});
-    c.G.forEach(function(gr){gr.M.forEach(function(md){if(md.w===w)md.m.forEach(function(m){out.push(euroMs(m,m.h,m.a));});});});
-    c.KO.forEach(function(rd){if(rd.w===w&&!/Fase de grupos/.test(fn||'')&&(!dia||rd.dia===dia))rd.m.forEach(function(m){out.push(euroMs(m,m.a,m.b));});});
+    if(ic){
+      /* el torneo se juega entero en una semana pero se muestra jornada a jornada */
+      var P=icPhase();
+      if(P>=0){
+        if(P<3)c.G.forEach(function(gr){gr.M.forEach(function(md,mi){if(md.w===w&&mi===P)md.m.forEach(function(m){out.push(euroMs(m,m.h,m.a));});});});
+        else c.KO.forEach(function(rd){if(rd.w===w&&rd.dia===(P-2))rd.m.forEach(function(m){out.push(euroMs(m,m.a,m.b));});});
+      }else{
+        c.G.forEach(function(gr){gr.M.forEach(function(md){if(md.w===w)md.m.forEach(function(m){out.push(euroMs(m,m.h,m.a));});});});
+        c.KO.forEach(function(rd){if(rd.w===w)rd.m.forEach(function(m){out.push(euroMs(m,m.a,m.b));});});
+      }
+    }else{
+      c.G.forEach(function(gr){gr.M.forEach(function(md){if(md.w===w)md.m.forEach(function(m){out.push(euroMs(m,m.h,m.a));});});});
+      c.KO.forEach(function(rd){if(rd.w===w&&!/Fase de grupos/.test(fn||'')&&(!dia||rd.dia===dia))rd.m.forEach(function(m){out.push(euroMs(m,m.a,m.b));});});
+    }
     out.forEach(function(m){m.me=m.h.name===me||m.a.name===me;m.cup=euroNames()[k];});
     return out.sort(function(a,b){return (b.me?1:0)-(a.me?1:0);});
   }
@@ -12985,6 +13008,10 @@ var GRACIA_BANDS = [
   }
   function rondaPartido(){
     var f=S.fix;if(!f)return 'Amistoso';
+    if(f.eu==='cc'&&/intercontinental/i.test(euroNames().cc)){
+      var P=icPhase();
+      return P>=0?(IC_FASES[P]||'Torneo final'):'Torneo final';
+    }
     if(f.c==='liga'&&f.r!=null)return 'J'+(f.r+1);
     if(f.c!=='copa')return f.n;
     var i=f.n.indexOf(' - ');return i>=0?f.n.slice(i+3):'Final';
@@ -15110,12 +15137,22 @@ var GRACIA_BANDS = [
       if((cur==='ln'||cur==='mtch'||cur==='hub')&&nv!=='back'&&!S.evt&&xiBad()){toast('Tienes lesionados o sancionados en el cinco');return;}
       if(nv==='skip'){startMatch(1);return;}
       if(cur==='hub'){S.fromSal=1;go('mtch');return;}
-      if(cur==='mtch'){if(S.evt){go('rs');return;}go('ln');return;}
+      if(cur==='mtch'){if(S.evt){go('rs');return;}
+        if(S.fix&&S.fix.eu==='cc'){var icm=[];try{icm=euroJor('cc',S.fix.w);}catch(e){}if(icm.length&&!icm.some(function(m){return m.me;})){go('rs');return;}}
+        go('ln');return;}
       if(cur==='ln'){startMatch(0);return;}
       if(cur==='clas'&&S.postRes){S.postRes=0;volverHub();return;}
       if(cur==='rs'){
         if(S.evt){S.evq.shift();S.evt=null;}
         if(S.evq&&S.evq.length){S.evt=S.evq[0];go('mtch');return;}
+        if(S.fix&&S.fix.eu==='cc'){var P=icPhase();
+          if(P>=0&&P<5){S.fix.snap=null;S._calK=null;
+            S.fix.n='Copa Intercontinental Futsal - '+IC_FASES[P+1];
+            /* el rival cambia con la fase */
+            try{var icms=euroJor('cc',S.fix.w),myname=S.career&&S.career.name,mym=icms.filter(function(m){return m.me;})[0];
+              if(mym){S.opp=mym.h.name===myname?mym.a:mym.h;S.fix.o=S.opp;}else{S.opp=null;S.fix.o=null;}
+            }catch(e){}
+            go('mtch');return;}}
         if(S.fix&&S.fix.c==='liga'&&S.career&&S.career.sq){S.postRes=1;S.wl=null;go('clas');return;}
         volverHub();return;
       }
