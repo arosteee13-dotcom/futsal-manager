@@ -66,7 +66,7 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 #tabCan.on{display:block}
 #tabCan:active{transform:scale(.94)}
 /* cantera de cualquier club: filas oscuras sobre el fondo de la ficha */
-#cantBody{position:absolute;left:50%;margin-left:-410px;top:126px;width:820px;height:459px;overflow-y:auto;overflow-x:hidden;color:#fff;padding-bottom:22px}
+#cantBody{position:absolute;left:50%;margin-left:-410px;top:140px;width:820px;height:459px;overflow-y:auto;overflow-x:hidden;color:#fff;padding-bottom:22px}
 #cantBody .ch{position:relative;box-sizing:border-box;width:100%;margin:0 0 10px;padding:13px 20px;border-radius:10px;background:linear-gradient(135deg,#565b9a,#363a72);border:1px solid rgba(255,255,255,.2);box-shadow:0 6px 18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.18);display:flex;align-items:center;justify-content:space-between;gap:18px}
 #cantBody .ch b{font-size:21px;letter-spacing:.3px;display:block}
 #cantBody .ch .rt{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:15px;font-weight:700}
@@ -7908,7 +7908,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     return h+'<span style="left:670px;width:48px">GRL</span><span style="left:722px;width:48px">POT</span></div>';
   }
   function prow(p,sq,i){
-    var bg=i%2?'#c9c9cd':'#b3b3b8',ln=lineaDe(p.pos).col,h='<div class="pr" style="background:'+bg+'">';
+    var bg=i%2?'#c9c9cd':'#b3b3b8',ln=lineaDe(p.pos).col,ix=-1,zz;if(sq&&sq.pl)for(zz=0;zz<sq.pl.length;zz++)if(sq.pl[zz].nom===p.nom){ix=zz;break;}var h='<div class="pr"'+(ix>=0?' data-pl="'+ix+'"':'')+' style="background:'+bg+';cursor:pointer">';
     h+='<div class="fc">'+faceOf(p,31,sq)+'</div><div class="fg">'+flagSVG(p.nac,24)+'</div><div class="nu">'+p.n+'</div><div class="na">'+esc(p.nom)+cedTag(p)+'</div>'
       +'<div class="ps" style="background:'+ln+'">'+posTx(p.pos)+'</div>';
     var wq=sq.inj&&sq.inj[p.n]>0?sq.inj[p.n]:0,mq=!wq?suspShow(sq,p):0;
@@ -8024,15 +8024,17 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     return est.lo+' - '+est.hi;
   }
   function cantRow(t,p,i,bg){
-    var sq=t.sq,v=acadVis(t,p),labs=p.pos==='POR'?CANT_LBLP:CANT_LBL,
-        h='<div class="dr" data-cant="'+i+'" style="background:'+bg+'">'
-          +'<div class="ps" style="background:'+lineaDe(p.pos).col+'">'+posTx(p.pos)+'</div>'
-          +'<div class="fc">'+faceOf(p,31,sq)+'</div><div class="fg">'+flagSVG(p.nac,24)+'</div>'
-          +'<div class="na">'+esc(p.nom)+'</div><div class="ag">'+p.edad+'</div>';
+    var sq=t.sq,v=acadVis(t,p),pt=cantPotTxt(p,v);
     if(!p.at)p.at=atributosCore({nom:p.nom,nac:p.nac,n:0,pos:p.pos,ovr:p.ovr},[]);
-    for(var k=0;k<6;k++)h+='<div class="at" style="left:'+(374+k*42)+'px;color:'+(v.a[k]?atCl(p.at[k]):'#6b6b80')+'">'+(v.a[k]?p.at[k]:'?')+'</div>';
-    h+=v.grl?'<div class="gb" style="background:'+grlC(p.ovr)+'">'+p.ovr+'</div>':'<div class="po q" style="left:632px;width:46px">?</div>';
-    h+='<div class="po'+(v.pot?'':' q')+'">'+cantPotTxt(p,v)+'</div></div>';
+    var h='<div class="pr" data-cant="'+i+'" style="background:'+bg+';cursor:pointer">'
+      +'<div class="fc">'+faceOf(p,31,sq)+'</div><div class="fg">'+flagSVG(p.nac,24)+'</div>'
+      +'<div class="nu">'+((p.dor||p.n)||'')+'</div><div class="na">'+esc(p.nom)+'</div>'
+      +'<div class="ps" style="background:'+lineaDe(p.pos).col+'">'+posTx(p.pos)+'</div>'
+      +'<div class="at" style="left:340px">'+p.edad+'</div>';
+    for(var k=0;k<6;k++)h+='<div class="at" style="left:'+(ACX[k]-22)+'px"><span class="ab" style="background:none;color:'+(v.a[k]?atCl(p.at[k]):'#6b6b80')+'">'+(v.a[k]?p.at[k]:'?')+'</span></div>';
+    h+=v.grl?'<div class="gb" style="left:672px;background:none;color:'+atCl(p.ovr)+'">'+p.ovr+'</div>'
+           :'<div class="gb" style="left:672px;background:none;color:#6b6b80">?</div>';
+    h+='<div class="gb" style="left:716px;width:auto;background:none;color:'+(v.pot?'#1a1a6e':'#6b6b80')+'">'+pt+'</div></div>';
     return h;
   }
   function renderCantTeam(t){
@@ -8047,9 +8049,9 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
           +'<div class="chR">'+(own?'Información completa<br><span class="dim">Tu cantera, sin secretos</span>'
             :(q?'Ojeador: '+esc(oj?oj.nom:'—')+'<br>Precisión '+stars(q,13)+'<span class="dim"> · potencial ±'+acadErr(q)+'</span>'
               :'Sin ojeador<br><span class="dim">No hay quien evalúe el potencial</span>'))+'</div></div>';
-    h+='<div class="dh"><span style="left:16px;width:36px">#</span><span style="left:128px;width:190px;text-align:left">JUGADOR</span><span style="left:330px;width:40px">EDAD</span>';
-    CANT_LBL.forEach(function(x,k){h+='<span style="left:'+(374+k*42)+'px;width:38px">'+x+'</span>';});
-    h+='<span style="left:632px;width:46px">GRL</span><span style="left:688px;width:112px">POTENCIAL</span></div>';
+    h+='<div class="th2"><span style="left:130px;width:40px">#</span><span style="left:172px;text-align:left">JUGADOR</span><span style="left:340px;width:44px">EDAD</span>';
+    CANT_LBL.forEach(function(x,k){h+='<span style="left:'+(ACX[k]-22)+'px;width:44px">'+x+'</span>';});
+    h+='<span style="left:670px;width:48px">GRL</span><span style="left:716px;width:90px">POTENCIAL</span></div>';
     if(!L.length)h+='<div class="pend">Este club no tiene canteranos ahora mismo.</div>';
     L.forEach(function(p,i){h+=cantRow(t,p,i,i%2?'#c9c9cd':'#b3b3b8');});
     h+='<div class="ft">Toca un canterano para ver su informe. '+(own?'Los puedes subir al primer equipo desde <b>Mi equipo · Cantera</b>.':'Cuanto mejor sea el ojeador, más exactos serán los atributos y el potencial que te muestre.')+'</div>';
@@ -8072,6 +8074,23 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       +'<button data-can-act="scout"'+(seen?' disabled':'')+' title="Informe del ojeador">'+IC_LUP+'</button></div></div>';
     $('canModal').className='on';
   }
+  /* ficha de un jugador de la plantilla (propia o rival) */
+  function openPlCard(t,p){
+    if(!t||!p)return;
+    var own=!!(S.career&&t.sq===S.career.sq),ofm0=S.ofm,kn,pot=potOf(p),at;
+    S.ofm=0;try{kn=own?{a:[1,1,1,1,1,1],o:1,pot:1}:know(p,S.career);}catch(e){kn={a:[0,0,0,0,0,0],o:0,pot:0};}S.ofm=ofm0;
+    at=atributosDe({n:p.n,nom:p.nom,pos:p.pos,nac:p.nac,edad:p.edad,ovr:p.ovr,at:p.at},true);
+    $('canModal').innerHTML='<div class="dbx"><span class="pcl" data-can-act="x" title="Cerrar">&times;</span><h2>'+esc(t.name)+'</h2>'
+      +plcHTML(p,t.sq,{labs:at.map(function(x){return x.k;}),vals:at.map(function(x){return x.v;}),grl:kn.o?p.ovr:null,pot:kn.pot?[pot,pot]:null,vis:kn.a})
+      +'<div class="ccn">'+(own?'Tu jugador: todos los datos a la vista.':'Jugador rival: ficha para el análisis.')+'</div>'
+      +'<div class="pbt"><button data-can-act="x" title="Cerrar">'+IC_CHK+'</button></div></div>';
+    $('canModal').className='on';
+  }
+  $('tmBody').addEventListener('click',function(e){
+    var el=e.target.closest('[data-pl]');if(!el)return;
+    var t=S.viewTeam||S.team||S.career;if(!t||!t.sq)return;
+    var p=t.sq.pl[+el.getAttribute('data-pl')];if(p)openPlCard(t,p);
+  });
   $('cantBody').addEventListener('click',function(e){
     var el=e.target.closest('[data-cant]');if(!el)return;
     var t=S.cantT||S.viewTeam||S.team,p=(t?acadOf(t):[])[+el.getAttribute('data-cant')];
