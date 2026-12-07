@@ -1285,8 +1285,8 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 #tacBody .pc .h{gap:4px;padding:0 4px}
 #tacBody .pc .h .st{width:44px}
 #brModal .pc .h,.acc .pc .h,#tacBody .pc .h,#rolBody .pc .h{height:42px}
-#brModal .pc .h .pt,.acc .pc .h .pt,#tacBody .pc .h .pt,#rolBody .pc .h .pt{flex-direction:column;gap:2px}
-#brModal .pc .h .pt i,.acc .pc .h .pt i,#tacBody .pc .h .pt i,#rolBody .pc .h .pt i,#brModal .pc .h .pt i.s,.acc .pc .h .pt i.s,#tacBody .pc .h .pt i.s,#rolBody .pc .h .pt i.s{min-width:36px;height:17px;line-height:17px;font-size:11px;opacity:1}
+#brModal .pc .h .pt,.acc .pc .h .pt,#tacBody .pc .h .pt,#rolBody .pc .h .pt{flex-direction:row;flex-wrap:nowrap;gap:3px}
+#brModal .pc .h .pt i,.acc .pc .h .pt i,#tacBody .pc .h .pt i,#rolBody .pc .h .pt i,#brModal .pc .h .pt i.s,.acc .pc .h .pt i.s,#tacBody .pc .h .pt i.s,#rolBody .pc .h .pt i.s{min-width:26px;padding:0 3px;height:17px;line-height:17px;font-size:10px;opacity:1;white-space:nowrap}
 #brModal .pc .g,.acc .pc .g,#rolBody .pc .g{grid-template-columns:106px 106px;gap:0 6px}
 #tacBody .pc .g{grid-template-columns:94px 94px;gap:0 4px}
 #brModal .pc .g i,.acc .pc .g i,#rolBody .pc .g i{width:40px}
@@ -1498,8 +1498,8 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 #canModal .pc .g .cel i,#canModal .pc .g>div.ed i{color:#5c5c6e!important}
 #canModal .pc{width:270px!important;margin:10px auto 6px!important}
 #canModal .pc .h .st2:first-of-type{margin-right:16px}
-#canModal .pc .h .pt{display:flex!important;flex-direction:column!important;gap:2px!important;margin-left:7px}
-#canModal .pc .h .pt i,#canModal .pc .h .pt i.s{min-width:36px!important;height:17px!important;line-height:17px!important;font-size:11px!important;opacity:1!important;padding:0 2px;text-align:center;font-style:normal;font-weight:800;border-radius:3px;display:block}
+#canModal .pc .h .pt{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:3px!important;margin-left:7px}
+#canModal .pc .h .pt i,#canModal .pc .h .pt i.s{min-width:26px!important;height:17px!important;line-height:17px!important;font-size:10px!important;opacity:1!important;padding:0 3px!important;text-align:center;font-style:normal;font-weight:800;border-radius:3px;display:block;white-space:nowrap}
 #canModal .pc .h .st2 b span{font-size:inherit}
 #canModal .pc .h .nf2{margin-left:8px;margin-right:0}
 #sm .acc .pc{zoom:1!important;margin:12px 0 0!important}
@@ -1602,8 +1602,8 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 #sm .acc .pc .g .cel i,#sm .acc .pc .g>div.ed i{color:#5c5c6e!important}
 #sm .acc .pc{width:270px!important;margin:10px auto 6px!important}
 #sm .acc .pc .h .st2:first-of-type{margin-right:16px}
-#sm .acc .pc .h .pt{display:flex!important;flex-direction:column!important;gap:2px!important;margin-left:7px}
-#sm .acc .pc .h .pt i,#sm .acc .pc .h .pt i.s{min-width:36px!important;height:17px!important;line-height:17px!important;font-size:11px!important;opacity:1!important;padding:0 2px;text-align:center;font-style:normal;font-weight:800;border-radius:3px;display:block}
+#sm .acc .pc .h .pt{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:3px!important;margin-left:7px}
+#sm .acc .pc .h .pt i,#sm .acc .pc .h .pt i.s{min-width:26px!important;height:17px!important;line-height:17px!important;font-size:10px!important;opacity:1!important;padding:0 3px!important;white-space:nowrap;text-align:center;font-style:normal;font-weight:800;border-radius:3px;display:block}
 #sm .acc .pc .h .st2 b span{font-size:inherit}
 #sm .acc .pc .h .nf2{margin-left:8px;margin-right:0}
 #sm .acc .pc{position:relative!important;left:auto!important;top:auto!important;margin:0!important;zoom:1!important;flex:none}
@@ -6797,7 +6797,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
           if(cl.esFilialDe){var _pn=NM[cl.esFilialDe],_ps=_pn&&SQn[_pn];if(_ps&&_ps.eq)eqv=_ps.eq;}
           sq={id:id,pr:+cl.presupuesto||0,fp:+cl.fichajes||0,eq:eqv,ci:c.nombre,es:cl.estadio||('Pista de '+nm),af:+cl.aforo>0?Math.round(+cl.aforo):Math.round(clamp(2500+(cr.rating-40)*1100+rg()*3000,1500,95000)/100)*100,fu:fundAnio(cl,code,dvi,h,dv.nombre),c1:cl.c1||'#2a4069',c2:cl.c2||'#ffffff',tt:Object.keys(cl.palmares||{}).reduce(function(a,k){return a+(cl.palmares[k]||0);},0),pal:(function(){var o={},k,pp=cl.palmares||{};for(k in pp)o[k]=pp[k];if(CAT_HIST[nm])o.catcup=CAT_HIST[nm];if(CAT_SC[nm])o.scat=CAT_SC[nm];return o;})(),pal0:JSON.parse(JSON.stringify(cl.palmares||{}))};
           sq.canq=(cl.canteranos||[]).map(function(r){var tk=r.posiciones&&r.posiciones[0],ps=IMPPOS[tk]?tk:(r.pos==='GK'?'POR':r.pos==='DF'?'DFC':r.pos==='FW'?'DC':'MC'),a=r.atributos,q={nom:r.nombre,pos:ps,nac:IMPN[r.nac||code]||r.nac||code,edad:2026-r.nacido,ovr:r.gr,plo:Math.max(r.gr,((r.pot!=null?r.pot:r.potencial)||r.gr)-4),phi:(r.pot!=null?r.pot:r.potencial)||r.gr};
-            if(r.pie)q.pie=r.pie;if(r.avatar)q.av=r.avatar;if(r.valor!=null)q.val=r.valor;if(r.sueldo!=null)q.w=r.sueldo;if(r.dorsal)q.dor=r.dorsal;if(a&&ps!=='POR'&&a.RIT!=null)q.at=[a.RIT,a.TIR,a.PAS,a.REG,a.DEF,a['FÍS']];if(a&&ps==='POR'&&a.REF!=null)q.at=[a.REF,a.COL,a.MAN,a.SAL,a.SAQ,a.PIE];return q;});
+            if(r.posiciones&&/^(CIE|ALA|PIV)$/.test(r.posiciones[0]))q.sec=r.posiciones.slice(1).map(function(x){return {CIE:'DFC',ALA:'MC',PIV:'DC'}[x];}).filter(Boolean);if(r.pie)q.pie=r.pie;if(r.avatar)q.av=r.avatar;if(r.valor!=null)q.val=r.valor;if(r.sueldo!=null)q.w=r.sueldo;if(r.dorsal)q.dor=r.dorsal;if(a&&ps!=='POR'&&a.RIT!=null)q.at=[a.RIT,a.TIR,a.PAS,a.REG,a.DEF,a['FÍS']];if(a&&ps==='POR'&&a.REF!=null)q.at=[a.REF,a.COL,a.MAN,a.SAL,a.SAQ,a.PIE];return q;});
           impBuild(sq,pl);
           NM[cl.id]=nm;BUILT.push({cl:cl,sq:sq,code:code});
           EXT[id]={n:nm,p:code,c:c.nombre,c1:sq.c1,c2:sq.c2,f:IMPF[h%IMPF.length],s:IMPS[(h>>3)%IMPS.length],logo:cl.logo||null,sg:cl.corto||null,full:cl.nombre};
@@ -12557,7 +12557,7 @@ var GRACIA_BANDS = [
     for(i=0;i<n;i++){
       C.seq=(C.seq||0)+1;
       var cq=t.sq.canq&&t.sq.canq[C.seq-1];
-      if(cq&&!used[cq.nom]){var q0=JSON.parse(JSON.stringify(cq));used[q0.nom]=1;if(!q0.at)q0.at=atributosCore({nom:q0.nom,nac:q0.nac,n:0,pos:q0.pos,ovr:q0.ovr},[]);q0.sec=posSec({nom:q0.nom,nac:q0.nac,n:0,pos:q0.pos,ovr:q0.ovr,edad:q0.edad,at:q0.at})[0]||null;out.push(q0);continue;}
+      if(cq&&!used[cq.nom]){var q0=JSON.parse(JSON.stringify(cq));used[q0.nom]=1;if(!q0.at)q0.at=atributosCore({nom:q0.nom,nac:q0.nac,n:0,pos:q0.pos,ovr:q0.ovr},[]);q0.sec=(q0.sec&&q0.sec.length)?q0.sec:(posSec({nom:q0.nom,nac:q0.nac,n:0,pos:q0.pos,ovr:q0.ovr,edad:q0.edad,at:q0.at})[0]||null);out.push(q0);continue;}
       var sd=t.name+'|c'+C.seq,nom,k=0;
       do{nom=nm.f[hash(sd+'f'+k)%nm.f.length]+' '+nm.l[hash(sd+'l'+k)%nm.l.length];k++;}while(used[nom]&&k<30);
       used[nom]=1;
@@ -12697,7 +12697,7 @@ var GRACIA_BANDS = [
     var labs=o.labs||(p.pos==='POR'?ATR_POR.map(function(x){return x[0];}):['RIT','TIR','PAS','REG','DEF','FÍS']),
         vals=o.vals||p.at||[0,0,0,0,0,0],
         vis=o.vis||[1,1,1,1,1,1],
-        secs=p.sec?[p.sec]:posSec(p),
+        secs=p.sec?(Array.isArray(p.sec)?p.sec.slice(0,2):[p.sec]):posSec(p).slice(0,2),
         num=o.num!=null?o.num:((p.n>0)?p.n:''),
         cc=function(x){return x==='FB'?LINEAS[1].col:lineaDe(x).col;},
         grl=(o.grl===undefined?p.ovr:o.grl), pot=o.pot,
