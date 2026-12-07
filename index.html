@@ -1609,6 +1609,8 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 /* Botones de aceptar/rechazar: mismo tamaño que en "Volver al menú principal" (46x46) */
 #canModal .cpk{gap:20px}
 #canModal .cpk button{width:46px!important;height:46px!important;padding:9px!important;border-radius:6px!important;background:linear-gradient(#2a3fb8,#1a2a90)!important}
+#canModal .cpk button[data-can-act="door"]{background:linear-gradient(#8a5a1f,#5a3a10)!important}
+#canModal .cpk button[data-can-act="x"]{background:linear-gradient(#5a5f7a,#3a3e52)!important}
 .smb b:not(.sm),.smb.bqs b:not(.sm){flex:0 0 46px!important;width:46px!important;min-width:46px!important;max-width:46px!important;height:46px!important;border-radius:6px!important;background:linear-gradient(#2a3fb8,#1a2a90)!important}
 .smb b:not(.sm) svg,.smb.bqs b:not(.sm) svg{width:28px!important;height:28px!important}
 .smb:not(.bqs){gap:20px}
@@ -11707,15 +11709,14 @@ var GRACIA_BANDS = [
     });
     return h;
   }
-  function canRowHtml(p,i,sq,bg,acts){
+  function canRowHtml(p,i,sq,bg,isNew){
     var gb=function(v,left,w){return '<div class="gb" style="background:'+grlC(v)+';color:'+grlTxt(v)+';left:'+left+'px;width:'+w+'px">'+v+'</div>';};
-    var h='<div class="dr" '+(acts?'':'data-promo="'+i+'" ')+'style="background:'+bg+';cursor:pointer"><div class="ps" style="background:'+lineaDe(p.pos).col+';left:24px'+'">'+posTx(p.pos)+'</div>'+'<div class="fc" style="left:66px">'+faceOf(p,31,{id:sq.id,c1:sq.c1,c2:sq.c2})+'</div><div class="fg" style="left:102px">'+flagSVG(p.nac,24)+'</div><div class="na" style="left:136px">'+esc(p.nom)+'</div>'
+    var h='<div class="dr" data-can-open="'+(isNew?'n':'l')+':'+i+'" style="background:'+bg+';cursor:pointer"><div class="ps" style="background:'+lineaDe(p.pos).col+';left:24px'+'">'+posTx(p.pos)+'</div>'+'<div class="fc" style="left:66px">'+faceOf(p,31,{id:sq.id,c1:sq.c1,c2:sq.c2})+'</div><div class="fg" style="left:102px">'+flagSVG(p.nac,24)+'</div><div class="na" style="left:136px">'+esc(p.nom)+'</div>'
       +'<div style="left:396px;width:46px;justify-content:center;font-weight:700;font-size:17px">'+p.edad+'</div>';
     if(!p.at)p.at=atributosCore({nom:p.nom,nac:p.nac,n:0,pos:p.pos,ovr:p.ovr},[]);
     for(var k=0;k<6;k++)h+=gb(p.at[k],456+k*46,42);
     h+=gb(p.ovr,742,48)+'<div class="gb" style="background:none;left:812px;width:104px;color:#1a1a6e"><span style="color:'+atCl(p.plo)+'">'+p.plo+'</span> - <span style="color:'+atCl(p.phi)+'">'+p.phi+'</span></div>';
     h+='</div>';
-    if(acts)h='<div style="position:relative">'+h+'<button data-nuevo="ok:'+i+'" class="cnb ok">'+IC_CHK+'</button><button data-nuevo="no:'+i+'" class="cnb no">'+IC_X+'</button></div>';
     return h;
   }
   function renderCan(){
@@ -11741,37 +11742,45 @@ var GRACIA_BANDS = [
       if((S.money||0)<c){toast('No tienes suficiente dinero');return;}
       upDlg('NIVEL DE CANTERA','la cantera',c,l,function(){S.money=Math.round((S.money-c)*1000)/1000;chipMoney(S.money);t.sq.cantl=l+1;canSave();renderCan();toast('Cantera en nivel '+(l+1));});return;
     }
-    var nb=e.target.closest('[data-nuevo]');
-    if(nb){
-      if(!t.sq.can)return;
-      var parts=nb.getAttribute('data-nuevo').split(':'),C=t.sq.can,p=C.nuevos[+parts[1]];if(!p)return;
-      if(parts[0]==='ok'){
-        if(C.list.length>=CAN_MAX){toast('Cantera llena: asciende o rechaza a alguien antes');return;}
-        C.nuevos.splice(+parts[1],1);C.list.push(p);canSort(C);toast(p.nom+' se queda en la cantera');
-      }else{C.nuevos.splice(+parts[1],1);}
-      canSave();renderCan();return;
-    }
-    var pb=e.target.closest('[data-promo]');if(!pb)return;
-    var C2=t.sq.can;if(!C2)return;
-    if(C2.promo<1){toast('No te quedan promociones esta temporada');return;}
-    var q=C2.list[+pb.getAttribute('data-promo')];if(!q)return;
-    CANSEL=q;
-    var gb=function(v,w){return '<span class="gb" style="background:'+grlC(v)+';color:'+grlTxt(v)+';width:'+(w||46)+'px">'+v+'</span>';},at=q.pos==='POR'?ATR_POR.map(function(x){return x[0];}):['RIT','TIR','PAS','REG','DEF','FÍS'];
-    if(!q.at)q.at=atributosCore({nom:q.nom,nac:q.nac,n:0,pos:q.pos,ovr:q.ovr},[]);
-    $('canModal').innerHTML='<div class="dbx"><h2>¿SUBIR A PRIMERA?</h2><div class="pc"><div class="n">'+esc(q.nom)+'</div><div class="h">'+faceOf(q,34,{id:t.sq.id,c1:t.sq.c1,c2:t.sq.c2})+'<span class="pt"><i style="background:'+lineaDe(q.pos).col+'">'+posTx(q.pos)+'</i>'+(q.sec?'<i class="s" style="background:'+lineaDe(q.sec).col+'">'+posTx(q.sec)+'</i>':'')+'</span><span class="nf2">'+flagSVG(q.nac,24)+'</span><span class="st2" style="margin-left:auto"><small>GRL</small><b style="color:'+atC(q.ovr)+'">'+q.ovr+'</b></span><span class="st2"><small>POT</small><b style="font-size:24px;white-space:nowrap"><span style="color:'+atC(q.plo)+'">'+q.plo+'</span><span style="color:#5c5c6e">-</span><span style="color:'+atC(q.phi)+'">'+q.phi+'</span></b></span></div><div class="g"><div class="ed info"><span class="cel"><i>EDAD</i><b>'+q.edad+'</b></span><span class="cel"><i>VALOR</i><b>'+fmtM(valorDe(q))+'</b></span><span class="cel"><i>SUELDO</i><b>'+sueldoDe(q)+'</b></span><span class="cel"><i>PIE</i><b>Derecho</b></span></div>'+at.map(function(a,k){return '<div class="at"><i>'+a+'</i><b style="color:'+atC(q.at[k])+'">'+q.at[k]+'</b></div>';}).join('')+'</div></div>'
-      +'<div class="cpk"><button data-can-act="ok">'+IC_CHK+'</button><button data-can-act="x">'+IC_X+'</button></div></div>';
-    $('canModal').className='on';
+    var ob=e.target.closest('[data-can-open]');if(!ob)return;
+    var pr=ob.getAttribute('data-can-open').split(':');
+    canCard(pr[0],+pr[1]);return;
   });
+  function canCard(kind,ix){
+    var t=S.career;if(!t||!t.sq||!t.sq.can)return;
+    var C=t.sq.can,arr=kind==='n'?C.nuevos:C.list,p=arr[ix];if(!p)return;
+    CANSEL={kind:kind,p:p};
+    var at=p.pos==='POR'?ATR_POR.map(function(x){return x[0];}):['RIT','TIR','PAS','REG','DEF','FÍS'];
+    if(!p.at)p.at=atributosCore({nom:p.nom,nac:p.nac,n:0,pos:p.pos,ovr:p.ovr},[]);
+    $('canModal').innerHTML='<div class="dbx"><h2>'+(kind==='n'?'NUEVO CANTERANO':'CANTERANO')+'</h2><div class="pc"><div class="n">'+esc(p.nom)+'</div><div class="h">'+faceOf(p,34,{id:t.sq.id,c1:t.sq.c1,c2:t.sq.c2})+'<span class="pt"><i style="background:'+lineaDe(p.pos).col+'">'+posTx(p.pos)+'</i>'+(p.sec?'<i class="s" style="background:'+lineaDe(p.sec).col+'">'+posTx(p.sec)+'</i>':'')+'</span><span class="nf2">'+flagSVG(p.nac,24)+'</span><span class="st2" style="margin-left:auto"><small>GRL</small><b style="color:'+atC(p.ovr)+'">'+p.ovr+'</b></span><span class="st2"><small>POT</small><b style="font-size:24px;white-space:nowrap"><span style="color:'+atC(p.plo)+'">'+p.plo+'</span><span style="color:#5c5c6e">-</span><span style="color:'+atC(p.phi)+'">'+p.phi+'</span></b></span></div><div class="g"><div class="ed info"><span class="cel"><i>EDAD</i><b>'+p.edad+'</b></span><span class="cel"><i>VALOR</i><b>'+fmtM(valorDe(p))+'</b></span><span class="cel"><i>SUELDO</i><b>'+sueldoDe(p)+'</b></span><span class="cel"><i>PIE</i><b>Derecho</b></span></div>'+at.map(function(a,k){return '<div class="at"><i>'+a+'</i><b style="color:'+atC(p.at[k])+'">'+p.at[k]+'</b></div>';}).join('')+'</div></div>'
+      +'<div class="cpk"><button data-can-act="ok" title="'+(kind==='n'?'Quedárselo en la cantera':'Subir al primer equipo')+'">'+IC_CHK+'</button>'
+      +'<button data-can-act="door" title="'+(kind==='n'?'No quedárselo':'Salir de la cantera')+'" style="background:linear-gradient(135deg,#6a4a1f,#3a2a10)">'+IC_DOOR+'</button>'
+      +'<button data-can-act="x" title="Cerrar">'+IC_X+'</button></div></div>';
+    $('canModal').className='on';
+  }
   $('canModal').addEventListener('click',function(e){
-    var b=e.target.closest('[data-can-act]'),t=S.career;
+    var b=e.target.closest('[data-can-act]'),N=CANSEL,t=S.career;
     if(!b){if(e.target===$('canModal')){$('canModal').className='';CANSEL=null;}return;}
-    var p=CANSEL;$('canModal').className='';CANSEL=null;
-    if(b.getAttribute('data-can-act')!=='ok'||!p||!t||!t.sq)return;
-    var C=t.sq.can,ix=C?C.list.indexOf(p):-1;if(ix<0||C.promo<1)return;
-    subeCanterano(t,p);
-    C.list.splice(ix,1);C.promo--;canSave();renderCan();
-    S.hubCan=(S.hubCan||[]).concat([{nom:p.nom,pos:p.pos,ovr:p.ovr}]);
-    setTimeout(showCan,120);
+    var act=b.getAttribute('data-can-act');
+    if(act==='x'||!N||!t||!t.sq||!t.sq.can){$('canModal').className='';CANSEL=null;return;}
+    var C=t.sq.can,p=N.p,kind=N.kind;
+    if(act==='ok'){
+      if(kind==='n'){
+        if(C.list.length>=CAN_MAX){toast('Cantera llena: asciende o rechaza a alguien antes');return;}
+        var i1=C.nuevos.indexOf(p);if(i1<0)return;
+        C.nuevos.splice(i1,1);C.list.push(p);canSort(C);toast(p.nom+' se queda en la cantera');
+      }else{
+        if(C.promo<1){toast('No te quedan promociones esta temporada');return;}
+        var i2=C.list.indexOf(p);if(i2<0)return;
+        subeCanterano(t,p);C.list.splice(i2,1);C.promo--;canSave();
+        S.hubCan=(S.hubCan||[]).concat([{nom:p.nom,pos:p.pos,ovr:p.ovr}]);
+        setTimeout(showCan,120);
+      }
+    }else if(act==='door'){
+      var arr2=kind==='n'?C.nuevos:C.list,i3=arr2.indexOf(p);if(i3<0)return;
+      arr2.splice(i3,1);toast(kind==='n'?p.nom+' no se queda en la cantera':p.nom+' sale de la cantera');
+    }
+    $('canModal').className='';CANSEL=null;canSave();renderCan();
   });
   var DN=null;
   function dnSur(nm){var w=nm.split(' '),k=w.length-1;if(k>0&&['de','da','del','di','van','von','le','la','dos','ter','el'].indexOf(w[k-1].toLowerCase())>=0)k--;return w.slice(k).join(' ');}
@@ -14347,6 +14356,7 @@ var GRACIA_BANDS = [
   function posShort(p){return posTx(p.pos);}
   var IC_CHK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>';
   var IC_X='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+  var IC_DOOR='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 21V3.6h8.2V21"/><path d="M3.4 21h16.2"/><circle cx="11.9" cy="12.6" r="1.15"/><path d="M17.4 9.5L20 12l-2.6 2.5M19.6 12h-4.4"/></svg>';
   var IC_USD='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><text x="12" y="17.5" font-size="16" font-weight="800" fill="#2a3a8f" text-anchor="middle" font-family="Arial">$</text></svg>';
   var IC_UP='<svg viewBox="0 0 24 20" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l9-9 9 9"/></svg>';
   var IC_DN='<svg viewBox="0 0 24 20" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l9 9 9-9"/></svg>';
