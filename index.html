@@ -9660,6 +9660,19 @@ var GRACIA_BANDS = [
     if(dh.length===3&&catT.length===2){
       var dUp=[],seg=[],needT={},vac={};
       dh.forEach(function(g){var ind=T[g].filter(function(n){return !esFilial(n);});if(ind[0])dUp.push({n:ind[0],g:g});if(ind[1])seg.push({n:ind[1],g:g});vac[g]=0;});
+      /* si jugo (y gano) el playoff generico de ascenso, tambien sube: el objetivo era ascender */
+      try{
+        var yoP=S.career&&S.career.ci===ci?S.career:null;
+        if(yoP&&dh.indexOf(yoP.d)>=0&&!dUp.some(function(x){return x.n===yoP.name;})){
+          var gano=curRes().some(function(r){
+            var n=String(r.n||'');if(!/^Playoff de ascenso/.test(n)||/DH|Preferente/.test(n))return false;
+            if(r.h===yoP.name)return difRes(r)>0;
+            if(r.a===yoP.name)return difRes(r)<0;
+            return false;
+          });
+          if(gano)dUp.push({n:yoP.name,g:yoP.d});
+        }
+      }catch(e){console.error(e);}
       if(seg.length===3){var po1=catPlayoff(ci,'dh'),wn1=po1&&po1.winner?po1.winner.name:null,src1=null;
         if(wn1)src1=seg.filter(function(x){return x.n===wn1;})[0];
         if(!src1){var wA=lgWin(seg[0].n,seg[1].n,'dhA'),wB=lgWin(wA,seg[2].n,'dhB');src1=seg.filter(function(x){return x.n===wB;})[0];}
@@ -10633,7 +10646,7 @@ var GRACIA_BANDS = [
       }else if(scm)rows.push({w:euro().sc[0].w,c:'copa',n:euroName('sce','Supercopa de Europa')});
     }
     if(!t.nat&&S.career&&S.career.name===t.name){try{rows=rows.concat(euroRows(t));}catch(e){console.error(e);}}
-    if(!t.nat&&S.career&&S.career.name===t.name&&S.career.d>=1&&!esPT2(t.ci)&&(S.week||1)>=ligaFin(sc.length)){
+    if(!t.nat&&S.career&&S.career.name===t.name&&S.career.d>=1&&!esPT2(t.ci)&&!copaSala(t.ci)&&(S.week||1)>=ligaFin(sc.length)){
       var ppo=poRun(t.ci,S.career.d-1,false);
       if(ppo&&ppo.pl.indexOf(t.name)>=0){
         var PW=poIni(sc.length),us=ppo.sa.indexOf(t.name)>=0?ppo.sa:ppo.sb,uo=us[0]===t.name?us[1]:us[0];
