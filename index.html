@@ -134,7 +134,7 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 .pn.l{width:474px}
 .pn.r{width:302px;text-align:right}
 .pn div{margin-bottom:22px;white-space:nowrap}
-.pn div.pav{white-space:normal;line-height:1.22;overflow-wrap:anywhere}
+.pn div.pav{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pn div.pav .af{white-space:nowrap}
 .pn .fl{display:flex;align-items:center;gap:12px}
 .pn .fl .pl-n{min-width:0;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
@@ -474,7 +474,14 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 #cfmMenu .cb{width:46px;height:46px;border-radius:6px;background:linear-gradient(#2a3fb8,#1a2a90);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s}
 #cfmMenu .cb:active{transform:scale(.94)}
 #modal{position:absolute;inset:0;background:rgba(2,6,40,.7);display:none;align-items:center;justify-content:center;z-index:9}
-#modal.on{display:flex}
+#modal.on{display:flex;animation:mdlIn .22s ease both}
+#modal.on .box{animation:mdlBox .26s cubic-bezier(.2,.9,.3,1.15) both}
+#modal.off{display:flex;animation:mdlOut .2s ease both;pointer-events:none}
+#modal.off .box{animation:mdlBoxOut .2s ease both}
+@keyframes mdlIn{from{opacity:0}to{opacity:1}}
+@keyframes mdlOut{from{opacity:1}to{opacity:0}}
+@keyframes mdlBox{from{opacity:0;transform:translateY(16px) scale(.93)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes mdlBoxOut{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(10px) scale(.97)}}
 #modal .box{width:436px;padding:46px 30px 26px;position:relative;background:linear-gradient(90deg,#f4f4f4,#c9c9c9);border-radius:10px;box-shadow:inset 0 0 0 1px #e2e2e2,0 6px 18px rgba(0,0,0,.4);text-align:center;color:#14145e}
 #modal .box:before{content:'';position:absolute;left:50%;top:-30px;width:70px;height:52px;margin-left:-35px;background:linear-gradient(#e0412a,#b8161e);border-radius:4px 4px 4px 4px;box-shadow:0 3px 6px rgba(0,0,0,.35)}
 #modal .box:after{content:'';position:absolute;left:50%;top:14px;margin-left:-8px;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:9px solid #b8161e}
@@ -7296,12 +7303,15 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var i=+el.closest('.slot').getAttribute('data-i'),act=el.getAttribute('data-act');
     if(act==='open')openSave(i);
     else if(act==='new'){if(window.__BASEPEND){toast('Cargando la base oficial. Espera un momento y vuelve a intentarlo.');return;}ccUndo();lgApply();S.slot=i;try{localStorage.setItem('golazo_slot',String(i));}catch(e){}S.pack=S.pack||'ficticios';renderPacks();go('pack');}
-    else if(act==='del'){pendingDel=i;$('mTxt').textContent='¿Estás seguro que quieres eliminar esta partida?';$('modal').classList.add('on');}
+    else if(act==='del'){pendingDel=i;openModal('¿Estás seguro que quieres eliminar esta partida?');}
     else if(act==='export')exportSave(i);
     else if(act==='import'){pendingImp=i;$('file').value='';$('file').click();}
   });
-  $('mNo').onclick=function(){$('modal').classList.remove('on');pendingDel=-1;};
-  $('mYes').onclick=function(){if(pendingDel>=0){saves[pendingDel]=null;persist();renderList();}pendingDel=-1;$('modal').classList.remove('on');};
+  var mTmr=null;
+  function openModal(txt){var m=$('modal');clearTimeout(mTmr);m.classList.remove('off');$('mTxt').textContent=txt;m.classList.add('on');}
+  function closeModal(cb){var m=$('modal');if(!m.classList.contains('on')){if(cb)cb();return;}m.classList.add('off');clearTimeout(mTmr);mTmr=setTimeout(function(){m.classList.remove('on');m.classList.remove('off');if(cb)cb();},210);}
+  $('mNo').onclick=function(){pendingDel=-1;closeModal();};
+  $('mYes').onclick=function(){closeModal(function(){if(pendingDel>=0){saves[pendingDel]=null;persist();renderList();}pendingDel=-1;});};
   function exportSave(i){
     var s=saves[i];if(!s)return;
     var name='futsal-ranura'+(i+1)+'-'+s.club.replace(/[^\w]+/g,'_')+'.json';
@@ -7534,7 +7544,15 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
         r[g[0]].forEach(function(p,i){h+=prow(p,sq,i);});
       });
     } else h+='<div class="pend">Plantilla pendiente de añadir para este equipo.</div>';
-    $('tmBody').innerHTML=h;
+    $('tmBody').innerHTML=h;fitPav($('tmBody'));
+  }
+  /* el nombre del pabellón se encoge para caber en una línea: la tarjeta no cambia de tamaño */
+  function fitPav(root){
+    var els=root?root.querySelectorAll('.pn .pav'):[];
+    for(var i=0;i<els.length;i++){
+      var el=els[i],fs=19;el.style.fontSize='';
+      while(fs>11.5&&el.scrollWidth>el.clientWidth+1){fs-=.5;el.style.fontSize=fs+'px';}
+    }
   }
   $('tabTrof').onclick=function(){S.troHub=0;S.troMode=0;if(cur==='tro')back();else go('tro');};
   $('trm').addEventListener('click',function(e){
@@ -7728,7 +7746,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     h+='<div class="th2"><span style="left:40px;text-align:left">ÚLTIMOS PARTIDOS EN CASA</span><span style="left:560px;width:110px">ASISTENCIA</span><span style="left:680px;width:100px">INGRESOS</span></div>';
     if(!n)h+='<div class="pend">Aún no has jugado partidos en casa</div>';
     H.slice(-10).reverse().forEach(function(q,k){h+='<div class="pr" style="background:'+(k%2?'#c9c9cd':'#b3b3b8')+'"><span class="na" style="left:40px">vs '+esc(q.a)+(q.n&&!/^Liga/.test(q.n)?' <small style="opacity:.6">'+esc(q.n)+'</small>':'')+'</span><span class="at" style="left:560px;width:110px">'+fmtN(q.att)+'</span><span class="at" style="left:680px;width:100px">'+((q.inc||0)>0?fmtM(q.inc):'€0')+'</span></div>';});
-    $('stdBody').innerHTML=h;
+    $('stdBody').innerHTML=h;fitPav($('stdBody'));
   }
   $('stdBody').addEventListener('click',function(e){
     if(!e.target.closest('[data-std]'))return;var c=S.career,sv=S.slot>=0&&saves[S.slot];if(!c||!c.sq||!sv)return;
