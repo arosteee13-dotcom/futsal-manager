@@ -5561,6 +5561,7 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
     if(s==='taca de portugal de futsal')return 'pttaca';
     if(/optibet virsliga/.test(s))return 'lvliga';
     if(/^latvijas kauss/.test(s))return 'lvtaca';
+    if(/superkauss/.test(s))return 'lvsuk';
     if(s==='liga placard')return 'ptliga';
     if(s==='supertaca de futsal')return 'ptsup';
     if(/liga prime|^primera division|^liga$|^playoffs?/.test(s))return 'liga';
@@ -5725,6 +5726,34 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
       h+=E(100,227,35,4.8,S1,' stroke="'+KB+'" stroke-width=".7"');
       /* peana de madera */
       h+=P('M60 227 H140 L146 238 H54 Z',W)+R(62,226,76,1.8,'#ffffff26')+L('M58 234 H142','#00000055',1.2,.22);
+    }else if(k==='lvsuk'){
+      /* Telpu futbola Superkauss: copa alta acampanada sin asas, gallones en todo el cuerpo, pie escalonado y peana de madera con placa blanca */
+      var KS='#5d646f',i2,xx,fl='',CUP='M28 16 C38 64 62 106 74 148 L126 148 C138 106 162 64 172 16 Z';
+      d=d.replace('</defs>','<clipPath id="'+p+'cup"><path d="'+CUP+'"/></clipPath></defs>');
+      for(i2=-6;i2<=6;i2++){
+        xx=100+i2*11.6;
+        fl+=L('M'+xx+' '+(18+Math.abs(i2)*1.3)+' Q'+(100+i2*15.4)+' 82 '+(100+i2*3.9)+' 150',KS,1.3,.26)
+          +L('M'+(xx-.9)+' '+(18+Math.abs(i2)*1.3)+' Q'+(100+i2*15.4-1.4)+' 82 '+(100+i2*3.9-1)+' 150','#fff',1.1,.45);
+      }
+      h+=P(CUP,S1,' stroke="'+KS+'" stroke-width="1"')
+        +E(100,16,72,8.8,S1,' stroke="'+KS+'" stroke-width=".8"')
+        +E(100,15,64,5,'#79808b',' opacity=".5"')
+        +'<g clip-path="url(#'+p+'cup)">'+fl
+        +L('M42 24 C50 68 68 106 82 144','#fff',5.5,.8)+L('M158 28 C152 70 136 106 122 142','#fff',2.4,.38)+'</g>';
+      /* pie metálico escalonado con anillos */
+      h+=E(100,150,23,5.5,S1,' stroke="'+KS+'" stroke-width=".8"')
+        +P('M79 151 H121 L125 161 H75 Z',S1)
+        +E(100,163,25,5.5,S1,' stroke="'+KS+'" stroke-width=".7"')
+        +P('M73 164 H127 L132 176 H68 Z',S1)
+        +E(100,178,29,6,S1,' stroke="'+KS+'" stroke-width=".7"')
+        +P('M69 179 H131 L136 192 H64 Z',S1)
+        +E(100,194,33,6,S1,' stroke="'+KS+'" stroke-width=".8"');
+      /* peana cuadrada de madera con placa blanca */
+      h+=P('M63 195 H137 L143 214 H57 Z',W)+P('M51 214 H149 L151 232 H49 Z',W)
+        +R(65,197,70,2,'#ffffff22')
+        +'<rect x="71" y="200" width="58" height="12" rx="1.5" fill="#f3f1ec"/>'
+        +'<rect x="75" y="203" width="50" height="1.1" fill="#bdb7ac"/>'
+        +'<rect x="75" y="207.4" width="50" height="1.1" fill="#bdb7ac"/>';
     }else if(k==='ptliga'){
       /* Liga Placard: cuerpo de plata entallado y corona de láminas doradas */
       var K=' stroke="#646b77" stroke-width="1"',Go=' stroke="#7a560c" stroke-width=".9"';
@@ -7291,7 +7320,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     {p:'ES',pn:'España',co:'Europa',l:['Liga Prime Futsal','Torneo Apertura','Torneo Clausura','Segunda División','Segunda División B','Tercera División','División de Honor Catalana','Preferente Catalana','Copa de España','Copa Catalunya','Supercopa de España','Supercopa de Catalunya']},
     {p:'PT',pn:'Portugal',co:'Europa',l:['Liga Placard','2ª Divisão','3ª Divisão','Taça de Portugal de Futsal','Taça da Liga de Futsal','Supertaça de Futsal']},
     {p:'KZ',pn:'Kazajistán',co:'Europa',l:['Kazakhstan Futsal Championship','Kazakhstan Futsal Cup','Kazakhstan Futsal Super Cup']},
-    {p:'LV',pn:'Letonia',co:'Europa',l:['Optibet Virslīga','Latvijas Kauss']}];
+    {p:'LV',pn:'Letonia',co:'Europa',l:['Optibet Virslīga','Latvijas Kauss','Telpu futbola Superkauss']}];
   /* países por orden alfabético; las competiciones de Europa van primero */
   MUS.sort(function(a,b){return (b.p==='EU')-(a.p==='EU')||a.pn.localeCompare(b.pn,'es');});
   var MUSF={p:'',co:'',open:''};
@@ -8584,7 +8613,13 @@ var GRACIA_BANDS = [
     if(window.__BASEPEND){toast('Cargando la base oficial. Espera un momento y vuelve a intentarlo.');return;}
     try{localStorage.removeItem('golazo_slot');}catch(e){}
     if(t.cost>S.bux){toast('No tienes suficientes Bux');return;}
-    if(S.slot>=0){saves[S.slot]={club:t.name,ci:S.country,pack:IMPON?'importada':'ficticios',color:t.color||'#25b5c5',year:1,season:'2026/27',week:1,lg:lgSnap(),custom:S.ccCfg||undefined};persist();}
+    if(S.slot>=0){saves[S.slot]={club:t.name,ci:S.country,pack:IMPON?'importada':'ficticios',color:t.color||'#25b5c5',year:1,season:'2026/27',week:1,lg:lgSnap(),custom:S.ccCfg||undefined};
+      /* palmar\u00e9s hist\u00f3rico de la Supercopa de Letonia (Telpu futbola Superkauss) */
+      try{var _ci0=t.ci!=null?t.ci:S.country,_cy=CTRY[_ci0];if(_cy&&_cy.f==='LV'){var _sv=saves[S.slot];_sv.palHist=_sv.palHist||[];
+        [['2017','FK Nikars'],['2018','FK Nikars'],['2023','Beitar'],['2024','Beitar']].forEach(function(x){
+          if(!_sv.palHist.some(function(h){return h.k==='sc'&&h.a===x[0];}))_sv.palHist.push({k:'sc',a:x[0],n:x[1]});
+        });}}catch(e){}
+      persist();}
     if(t.sq){if(!t.sq.xi0)t.sq.xi0=t.sq.xi.slice();t.sq.tac=null;t.sq.dors=null;t.sq.yel={};t.sq.susp={};t.sq.fit={};t.sq.trn=null;t.sq.cantl=null;t.sq.can=null;t.sq.xi=t.sq.xi0.slice();}
     S.career=t;S.seen=0;S.offFor=null;S.money=null;S.loans=[];S.kit=0;S.week=1;S.oj=null;S.hubKeep=0;S.hubSL=0;S.hubTab=0;
     startLoans(t);
@@ -8905,7 +8940,7 @@ var GRACIA_BANDS = [
   function compsOf(ci){var cy=CTRY[ci];return (cy&&cy.comps)||[];}
   function compDbName(ci,clave,def){var a=compsOf(ci),i;for(i=0;i<a.length;i++)if(a[i]&&a[i].clave===clave&&a[i].nombre)return a[i].nombre;return def;}
   function cupName(ci){if(copaSala(ci))return 'Copa de España';var r=(CTRY[ci]&&CTRY[ci].rules&&CTRY[ci].rules[0])||{};return compDbName(ci,'cup',(r.copa&&r.copa.nombre)||'Copa Nacional');}
-  function isSupName(n){return /supercopa|superta[çc]a|super ?cup|supercoupe|supercoppa|superpuchar|community shield|johan cruyff|schaal|troph[eé]e des champions/i.test(String(n||''));}
+  function isSupName(n){return /supercopa|superta[çc]a|super ?cup|superkauss|supercoupe|supercoppa|superpuchar|community shield|johan cruyff|schaal|troph[eé]e des champions/i.test(String(n||''));}
   function supName(ci){var F=CUPS[(CTRY[ci]||{}).f]||[],d=F.filter(function(n){return isSupName(n);})[0]||null;return compDbName(ci,'sc',d);}
   var EUREN={'Liga de Campeones':'Champions League','Copa Continental':'Europa League','Supercopa Continental':'Supercopa de Europa'};
   /* nombres antiguos de partidas guardadas */
@@ -9968,7 +10003,7 @@ var GRACIA_BANDS = [
       if(supN){
         var SB=supBracket(S.country),me1=null;
         SB.sf.forEach(function(m){if(m.h.name===t.name)me1={o:m.a,h:1};else if(m.a.name===t.name)me1={o:m.h,h:0};});
-        if(me1)rows.push({w:5,c:'copa',n:supSfN(supN,SB),o:me1.o,h:me1.h,neu:CTRY[S.country].f==='PT'?1:0});
+        if(me1)rows.push({w:5,c:'copa',n:supSfN(supN,SB),o:me1.o,h:me1.h,neu:(CTRY[S.country].f==='PT'||CTRY[S.country].f==='LV')?1:0});
         else rows.push({w:5,c:'copa',n:supSfN(supN,SB)});
         if(SB.fi){
           /* la final solo tiene rival cuando has ganado tu semifinal */
@@ -10195,7 +10230,7 @@ var GRACIA_BANDS = [
             'Supercopa de España':'https://cdn.resfu.com/media/img/league_logos/rfef-super-copa-espa%C3%B1a-futbol-.png?size=120x&lossy=1'};
     /* el logo por nombre de competición manda: si no, la copa enseñaría el logo de la liga */
     var _hci=(t&&!t.nat)?(t.ci!=null?t.ci:S.country):null;
-    var lu=ptLogo(nm,_hci)||FB[nm]||compLogoFor(_hci,nm)||(S.wl&&S.wl.ci!=null?compLogoFor(S.wl.ci,nm):null)||compLogo(t);
+    var lu=ptLogo(nm,_hci)||FB[nm]||compLogoFor(_hci,nm)||(S.wl&&S.wl.ci!=null?compLogoFor(S.wl.ci,nm):null)||(!wcup()?compLogo(t):null);
     var li=lu?'<img src="'+esc(lu)+'" onerror="this.remove()" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:'+logoFill(lu)+';background:#fff;padding:'+logoPad(lu,'6px')+';box-sizing:border-box">':'';
     $('tmHead').innerHTML='<div class="cr"><div style="position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff">'+flag(t.flag,t.name,true)+li+'</div></div><div class="nm">'+esc(nm)+'</div>';
   }
@@ -12618,6 +12653,7 @@ var GRACIA_BANDS = [
      Orden para las de 4 equipos: A, C, B, D -> semis A-B y C-D con el cuadro de Golazo. */
   var SC_S1={
     ES:['ElPozo Murcia','Barça','Palma Futsal','Jaén FS'],
+    LV:['Beitar','Nikers'],
     TR:['Galatasaray SK','Fenerbahçe','Trabzonspor','Samsunspor'],
     SA:['Al-Nassr','Al-Qadsiah FC','Al-Ittihad','Al-Ahli SFC'],
     IT:['Napoli','Bologna'], ENG:['Arsenal','Manchester City'], DE:['Borussia Dortmund','Bayern München'],
@@ -12651,7 +12687,9 @@ var GRACIA_BANDS = [
     }
     if(ch){L=findClubByName(ch.liga);C=findClubByName(ch.copa===ch.liga?ch.copaSub:ch.copa);
       /* Portugal: si liga y Taça son del mismo, entra el subcampeón de liga */
-      if(CTRY[ci].f==='PT'&&ch.copa===ch.liga)C=findClubByName((ch.tabla||[]).filter(function(n){return n!==ch.liga;})[0]);}
+      if(CTRY[ci].f==='PT'&&ch.copa===ch.liga)C=findClubByName((ch.tabla||[]).filter(function(n){return n!==ch.liga;})[0]);
+      /* Letonia: mismo criterio, subcampeón de la Virslīga */
+      if(CTRY[ci].f==='LV'&&ch.copa===ch.liga)C=findClubByName((ch.tabla||[]).filter(function(n){return n!==ch.liga;})[0]);}
     clubsOf(ci).forEach(function(dv){dv.forEach(function(c){all.push(c);});});
     all.sort(function(x,y){return y.avg-x.avg;});
     /* primera temporada: participantes reales por país (Mister); si no hay mapa, se usa el criterio anterior */
@@ -14625,7 +14663,7 @@ var GRACIA_BANDS = [
     }else if(f.n===cupName(S.country)+' - Final'){
       var cup=esIng(S.country)?cupName(S.country):wcups(S.country).filter(function(x){return !isSupName(x);})[0];
       if(cup){var w=gf>ga||(gf===ga&&c.avg>=opp.avg);if(w){won=true;name=cup;}}
-    }else if(/^(Supercopa |Supertaça )/.test(f.n||'')&&!/Semifinal/.test(f.n)){
+    }else if(isSupName(f.n||'')&&!/Semifinal/.test(f.n)&&!f.eu){
       if(gf>ga||(gf===ga&&c.avg>=opp.avg)){won=true;name=f.n;}
     }
     if(/^Supertaça /.test(f.n||'')&&!won&&S.money!=null){S.money=Math.round((S.money+.01)*1000)/1000;sv.money=S.money;finMov('pre','Premio: subcampeón Supertaça',.01);persist();}
