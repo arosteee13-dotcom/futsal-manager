@@ -8089,7 +8089,11 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(kn.pot||o.known[key]){toast('Ya conoces a este jugador');return;}
     if(o.hired.some(function(h){return h.busy&&h.busy.k===key;})){toast('Ya hay un ojeador siguiendo a este jugador');return;}
     var sc=null;o.hired.forEach(function(h){if(h.role==='oje'&&!h.busy&&!sc)sc=h;});
-    if(!sc){toast('No tienes ojeadores libres: gestiónalos en Ojeadores');return;}
+    if(!sc){
+      $('canModal').className='';CANSEL=null;
+      smShow('<div class="smc w2 top" style="width:560px"><div class="smq">?</div><h2>Sin ojeadores</h2><div class="smt">Todos tus ojeadores están ocupados.<br>¿Deseas gestionar los ojeadores del club?</div><div class="smb"><b data-sm="scgo">'+IC_CHK+'</b><b data-sm="scx">'+IC_X+'</b></div></div>');
+      return;
+    }
     var w=Math.max(1,6-sc.q);
     sc.busy={k:key,nom:p.nom,club:t.name,end:(S.week||1)+w};
     saveOj();
