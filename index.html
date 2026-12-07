@@ -8546,7 +8546,9 @@ var GRACIA_BANDS = [
     (sq.cedIn||[]).forEach(function(c){var p=sq.pl.filter(function(q){return q.nom===c.nom;})[0];if(p)sv.bought.push({p:JSON.parse(JSON.stringify(p)),from:c.de,loan:1,endW:seasonLen()});});
     persist();
   }
-  function crestOf(t,sz){if(t.hist)return t.logo?'<span class="cw" style="width:'+sz+'px;height:'+sz+'px"><img src="'+t.logo+'" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain"></span>':badge({name:t.name,init:t.name.slice(0,2).toUpperCase(),color:'#55556a'},sz+6);return t.sq?clubCrest(t.sq.id,sz):badge(t,sz+6);}
+  /* escudo generico para clubes sin logo (historicos, etc.) */
+  var HIST_BADGE='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZmlsbD0iI0FGQUZCOSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMjQuMDE1LjAzYTMuNTA1IDMuNTA1IDAgMDAtLjkxNyAwTDcuMTY1IDQuNDU4QTIuOTg0IDIuOTg0IDAgMDA0LjgwMSA3LjQ1djEzLjgyNGMwIDEyLjc0NiA2Ljk0NiAyMC4yNTYgMTcuNDcgMjYuMjdhMy41MSAzLjUxIDAgMDAzLjQ1OCAwQzM2LjI1MyA0MS41NiA0My4yIDMzLjk5IDQzLjIgMjEuMjc0VjcuMzZjLjAzLTEuNDQ1LS45NjYtMi43MDQtMi4zNjQtMi45OTJMMjQuOTMuMDNhMy41MDQgMy41MDQgMCAwMC0uOTE2IDB6IiBjbGlwLXJ1bGU9ImV2ZW5vZGQiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjMuMDg0LjAzYTMuNSAzLjUgMCAwMS45MTYgMEwyMy45ODUgNDhzLTEuMTktLjE1Mi0xLjcyOC0uNDU2QzExLjc0MiA0MS41MyA0LjgwMSAzNC4wMiA0LjgwMSAyMS4yNzRWNy40NWMtLjAzLTEuNDQ0Ljk2NS0yLjcwMyAyLjM2My0yLjk5MkwyMy4wODQuMDN6IiBvcGFjaXR5PSIuMyIvPjwvc3ZnPg==';
+  function crestOf(t,sz){if(t.hist)return '<span class="cw" style="width:'+sz+'px;height:'+sz+'px"><img src="'+(t.logo||HIST_BADGE)+'" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain"></span>';return t.sq?clubCrest(t.sq.id,sz):badge(t,sz+6);}
   function setBlueHead(t){
     $('tmHead').innerHTML='<div class="cr">'+crestOf(t,t===S.career?56:52)+'</div><div class="nm">'+esc(abr(t.name))+'</div>';
   }
