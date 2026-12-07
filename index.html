@@ -2418,11 +2418,7 @@ const PFPais = (() => {
     if (oscura) { hw.afro = (hw.afro || 0) + 7; hw.twists = (hw.twists || 0) + 4; hw.rizado = (hw.rizado || 0) + 3; hw.atras *= .3; hw.lado *= .3; hw.caido *= .3; }
     else if (media) { hw.rizado = (hw.rizado || 0) + 2; hw.afro = (hw.afro || 0) + 1.5; }
     else { hw.afro = Math.min(hw.afro || 0, .3); hw.twists = Math.min(hw.twists || 0, .3); }
-    /* peinados "modernos" raros: solo jóvenes, minoría */
-    if (edad > 27) { hw.cresta = 0; hw.cortotenido = 0; hw.rizoscortos = (hw.rizoscortos || 0) * .3; }
-    if (edad <= 19) { hw.calvo = 0; hw.cinta = 0; }
-    if (edad >= 34) hw.calvo = (hw.calvo || 0) + 14; else if (edad >= 30) hw.calvo = (hw.calvo || 0) + 5;
-    if (edad >= 31) { hw.largo = 0; hw.cinta = (hw.cinta || 0) * .4; }
+    /* el peinado se sortea SIEMPRE igual (no depende de la edad): solo cambian las canas y la barba */
     const pelo = wkey(hw, rng);
     /* color de pelo */
     let cw = (CP[nac] || C[rg] || C.base).slice();
@@ -3963,7 +3959,7 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
     else base = PIEL_NAC[nac] || PIEL_NAC.DEF;
     var d = base.slice();
     if(PIEL_NOM[o]) for(var i = 0; i < 6; i++) d[i] = base[i] * .3 + PIEL_NOM[o][i] * .7;
-    var rr = extRng(semilla('sk|' + nac + '|' + o + '|' + (p.nom || '') + '|' + (p.n || '')))(), acc = 0;
+    var rr = extRng(semilla('sk|' + nac + '|' + o + '|' + (p.nom || '')))(), acc = 0;
     for(var j = 0; j < 6; j++){ acc += d[j]; if(rr <= acc) return j; }
     return 0;
   }
@@ -4086,7 +4082,8 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
     if(p && p.av) return avatarSVG(p, size, club);
     var line = lineaDe(posDe(p)).col, c1 = club ? club.c1 : line, c2 = club ? club.c2 : '#ffffff';
     /* jugador: busto vectorial, sin fondo, misma cara que en el editor de diseno */
-    var key = (p.nom || '') + '|' + (p.n || '') + '|' + (p.nac || '') + '|' + (p.edad || '') + '|' + (p.moral != null ? p.moral : '');
+    /* semilla estable: la cara no cambia nunca (ni con la edad, ni con el dorsal, ni al cambiar de club) */
+    var key = (p.nom || '') + '|' + (p.nac || '');
     var pi = pielDe(p); if(!(pi >= 0 && pi <= 5)) pi = 1;
     var o = {rng: extRng(semilla('pfv|' + key)), key: 'pfv|' + key, piel: Math.round(pi), c1: c1, c2: c2, bg: null};
     if(typeof PFVPais !== 'undefined') return PFVPais.svg(p, size, o);
@@ -4097,7 +4094,7 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
   function retratoSVGViejo(p, size, club){
     if(p && p.av) return avatarSVG(p, size, club);
     var cl = club || null, line = lineaDe(posDe(p)).col;
-    var r = extRng(semilla('pv|' + (cl ? cl.id : '') + '|' + p.n + '|' + p.nom));
+    var r = extRng(semilla('pv|' + (cl ? cl.id : '') + '|' + p.nom));
     var piel = pielDe(p), skin = PV_SKIN[piel], skinD = tmix(skin, .2, 'k'); r(); /* mantiene el resto de rasgos */
     var hs = Math.floor(r() * 7), beard = Math.floor(r() * 4), mouth = Math.floor(r() * 3), ceño = r() > .5;
     var hair = PV_HAIR[Math.floor(r() * PV_HAIR.length)];
@@ -4118,11 +4115,7 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
       hair = tmix(hair, gris, edad >= 36 ? '#e4e1da' : '#b9b6ae');
     }
     var facial = tinte ? natural : hair;
-    /* calvicie por edades: entradas, luego coronilla y al final calvo; cada año se vuelve a tirar */
-    var ra = extRng(semilla('age|' + (p.nom || '') + '|' + (p.n || '') + '|' + edad));
-    if(edad >= 34 && hs !== 5 && ra() < .38) hs = 5;
-    else if(edad >= 31 && hs !== 5 && ra() < .22) hs = 7;
-    else if(edad >= 28 && hs === 0 && ra() < .18) hs = 2;
+    /* el peinado no cambia con la edad */
     var c1 = cl ? cl.c1 : line, c2 = cl ? cl.c2 : '#ffffff';
     var bg = tmix(c1, .7, 'k'), s = '';
     s += '<rect width="48" height="48" rx="12" fill="'+bg+'"/>';
@@ -7000,7 +6993,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   /* avatar editable que reproduce exactamente la cara automatica del jugador (misma semilla) */
   function autoVAvatar(p,club){
     var cl=club||null,line=lineaDe(posDe(p)).col,c1=cl?cl.c1:line,c2=cl?cl.c2:'#ffffff';
-    var key=(p.nom||'')+'|'+(p.n||'')+'|'+(p.nac||'')+'|'+(p.edad||'')+'|'+(p.moral!=null?p.moral:'');
+    var key=(p.nom||'')+'|'+(p.nac||'');
     var cfg=PFPais.cfg(p.nac||'ES',extRng(semilla('pfv|'+key)),{piel:pielDe(p),edad:p.edad,c1:c1,c2:c2});
     return {piel:cfg.piel,pelo:cfg.pelo,colorPelo:cfg.peloColor,barba:cfg.barba,colorBarba:cfg.barbaColor||null,
       colorOjos:cfg.ojosColor,cejasColor:cfg.cejasColor||null,puntas:null,c1:c1,c2:null,boca:0,cejas:0,
