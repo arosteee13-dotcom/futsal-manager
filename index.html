@@ -10193,7 +10193,9 @@ var GRACIA_BANDS = [
     var FB={'Primera División':'https://cdn.resfu.com/media/img/league_logos/primera-division-futbolsala.png?size=120x&lossy=1',
             'Copa de España':'https://cdn.resfu.com/media/img/league_logos/copa-espana-futsal.png?size=120x&lossy=1',
             'Supercopa de España':'https://cdn.resfu.com/media/img/league_logos/rfef-super-copa-espa%C3%B1a-futbol-.png?size=120x&lossy=1'};
-    var lu=ptLogo(nm,t&&!t.nat?(t.ci!=null?t.ci:S.country):null)||FB[nm]||compLogo(t)||compLogoFor(t&&t.ci!=null?t.ci:null,nm,t?t.d:null);
+    /* el logo por nombre de competición manda: si no, la copa enseñaría el logo de la liga */
+    var _hci=(t&&!t.nat)?(t.ci!=null?t.ci:S.country):null;
+    var lu=ptLogo(nm,_hci)||FB[nm]||compLogoFor(_hci,nm)||(S.wl&&S.wl.ci!=null?compLogoFor(S.wl.ci,nm):null)||compLogo(t);
     var li=lu?'<img src="'+esc(lu)+'" onerror="this.remove()" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:'+logoFill(lu)+';background:#fff;padding:'+logoPad(lu,'6px')+';box-sizing:border-box">':'';
     $('tmHead').innerHTML='<div class="cr"><div style="position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff">'+flag(t.flag,t.name,true)+li+'</div></div><div class="nm">'+esc(nm)+'</div>';
   }
