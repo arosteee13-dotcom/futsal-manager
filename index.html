@@ -5810,7 +5810,7 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
       h+='<circle cx="100" cy="70" r="10" fill="none" stroke="#2c5c48" stroke-width="2.4" opacity=".8"/>'
         +L('M96 64v12M100 64v12M104 64v12','#2c5c48',1.3,.55)
         +'<text x="100" y="108" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.4" font-weight="700" fill="#1f4a3a" letter-spacing=".7">SIEGER</text>'
-        +'<text x="100" y="119" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.4" font-weight="700" fill="#3a6b58" letter-spacing=".35">DFB-FUTSAL-CUP</text>';
+        +'<text x="100" y="119" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.4" font-weight="700" fill="#3a6b58" letter-spacing=".35">DFB-FUTSAL-POKAL</text>';
       /* peana verde */
       h+=E(100,175,20,4,S1,' opacity=".9"')
         +'<path d="M60 176H140L150 186H50Z" fill="'+GL+'"/>'
@@ -7512,7 +7512,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     {p:'PT',pn:'Portugal',co:'Europa',l:['Liga Placard','2ª Divisão','3ª Divisão','Taça de Portugal de Futsal','Taça da Liga de Futsal','Supertaça de Futsal']},
     {p:'KZ',pn:'Kazajistán',co:'Europa',l:['Kazakhstan Futsal Championship','Kazakhstan Futsal Cup','Kazakhstan Futsal Super Cup']},
     {p:'LV',pn:'Letonia',co:'Europa',l:['Optibet Virslīga','Latvijas Kauss','Telpu futbola Superkauss']},
-    {p:'DE',pn:'Alemania',co:'Europa',l:['Futsal-Bundesliga','DFB-Futsal-Cup']}];
+    {p:'DE',pn:'Alemania',co:'Europa',l:['Futsal-Bundesliga','DFB-Futsal-Pokal']}];
   /* países por orden alfabético; las competiciones de Europa van primero */
   MUS.sort(function(a,b){return (b.p==='EU')-(a.p==='EU')||a.pn.localeCompare(b.pn,'es');});
   var MUSF={p:'',co:'',open:''};
@@ -10105,9 +10105,62 @@ var GRACIA_BANDS = [
     CAT_LAST4=alive;
     CAT_C={k:ck,r:rounds,l4:alive};return rounds;
   }
+  /* Copa con cruces por clasificacion (Alemania): previa con los 4 ultimos, cuartos con el peor en casa y Final Four */
+  var CUPT_C={};
+  function posLiga(ci,week){
+    var d0=clubsOf(ci)[0]||[],map={},w0=S.week,tb=null;
+    if(!d0.length)return map;
+    S.week=week;
+    try{tb=tableOf(d0[0]);}catch(e){tb=null;}finally{S.week=w0;S._tbK=null;S._tb=null;}
+    (tb||[]).forEach(function(r,i){map[r.t.name]=i+1;});
+    return map;
+  }
+  function cupTabla(ci){
+    var r0=((CTRY[ci]||{}).rules||[])[0]||{},cp=r0.copa||{},d0=clubsOf(ci)[0]||[],sv=S.slot>=0&&saves[S.slot],
+        se=(sv&&sv.season)||'2026/27',label=cupName(ci),res=curRes(),cn=(S.career&&S.career.ci===ci)?S.career.name:'',mp={},teams=[];
+    d0.forEach(function(c){if(c&&c.sq)mp[c.name]=c;});
+    (cp.participantes||[]).forEach(function(n){var c=mp[n]||mp[String(n).replace(/ \([A-Z]{2,3}\)$/,'')];if(c&&teams.indexOf(c)<0)teams.push(c);});
+    if(cn&&mp[cn]&&teams.indexOf(mp[cn])<0)teams.push(mp[cn]);
+    if(teams.length<8)return [];
+    var ws=cp.semanas||[],wP=ws[0]||14,wC=ws[1]||20,wS=ws[2]||25,wF=ws[3]||25;
+    var pP=posLiga(ci,wP),pC=posLiga(ci,wC),ord=function(p){return p||99;};
+    var key=ci+'|'+label+'|'+se+'|'+cn+'|'+res.length+'|'+teams.map(function(c){return c.name+':'+ord(pP[c.name])+':'+ord(pC[c.name]);}).join(',');
+    if(CUPT_C.k===key)return CUPT_C.r;
+    var rounds=[];
+    function jugar(nom,w,pares,neu){
+      var ms=[];
+      pares.forEach(function(pr){
+        var h=pr[0],a=pr[1];if(!h||!a)return;
+        var g=miniSim(h,a,rngOf(hash('decu|'+se+'|'+nom+'|'+h.name+'|'+a.name))),
+            win=g[0]>g[1]?h:g[1]>g[0]?a:(rngOf(hash('decupk|'+se+'|'+nom+'|'+h.name+'|'+a.name))()<.5?h:a);
+        if(cn&&(h.name===cn||a.name===cn)){
+          var q=res.filter(function(r){return r.n===label+' - '+nom&&((r.h===h.name&&r.a===a.name)||(r.h===a.name&&r.a===h.name));})[0];
+          if(q){var inv=q.h!==h.name;g=inv?[q.ga,q.gh]:[q.gh,q.ga];win=(difRes(q)*(inv?-1:1))>0?h:a;}
+          else win=h.name===cn?h:a;
+        }
+        ms.push({h:h,a:a,gh:g[0],ga:g[1],win:win});
+      });
+      rounds.push({w:w,n:nom,ms:ms,neu:!!neu});
+      return ms.map(function(m){return m.win;});
+    }
+    /* ronda preliminar: los 4 ultimos de la liga, a partido unico */
+    var byRank=teams.slice().sort(function(a,b){return ord(pP[a.name])-ord(pP[b.name])||hash(a.name+'#t')-hash(b.name+'#t');}),
+        exentos=byRank.slice(0,byRank.length-4),cola=byRank.slice(byRank.length-4),
+        w1=jugar('Ronda preliminar',wP,[[cola[0],cola[3]],[cola[1],cola[2]]],false);
+    /* cuartos: los 6 exentos + 2 ganadores, el de peor puesto en casa */
+    var ocho=exentos.concat(w1).sort(function(a,b){return ord(pC[a.name])-ord(pC[b.name])||hash(a.name+'#c')-hash(b.name+'#c');}),pares=[],i;
+    for(i=0;i<4;i++)pares.push([ocho[7-i],ocho[i]]);
+    var w2=jugar('Cuartos de final',wC,pares,false);
+    /* Final Four en sede unica */
+    var cuatro=w2.slice().sort(function(a,b){return ord(pC[a.name])-ord(pC[b.name])||hash(a.name+'#s')-hash(b.name+'#s');}),
+        w3=jugar('Semifinales',wS,[[cuatro[0],cuatro[3]],[cuatro[1],cuatro[2]]],true);
+    jugar('Final',wF,[[w3[0],w3[1]]],true);
+    CUPT_C={k:key,r:rounds};return rounds;
+  }
   function cupOf(ci,k){
     if(k===1&&copaSala(ci))return cupCat(ci);
     if(!k&&copaSala(ci))return cupSala(ci);
+    if(!k&&((((CTRY[ci]||{}).rules||[])[0]||{}).copa||{}).cruces==='tabla')return cupTabla(ci);
     k=k||0;if(k){var cx=(((CTRY[ci]&&CTRY[ci].rules&&CTRY[ci].rules[0])||{}).copas2||[])[k-1];if(cx&&cx.corte)return cupCorte(ci,k,cx);}
     if(esIng(ci))return ingCup(ci,k);var dvs=clubsOf(ci),cn=(!k&&S.career)?S.career.name:'',r0=(CTRY[ci]&&CTRY[ci].rules&&CTRY[ci].rules[0])||{},cp=k?((r0.copas2||[])[k-1]||null):(r0.copa||null),teams=[],spec=false,bye=[];
     if(cp&&cp.participantes&&cp.participantes.length>=4){
@@ -13579,7 +13632,14 @@ var GRACIA_BANDS = [
   }
   function acabarPartido(){S.mode='final';lvEnd();saveRes();renderMv();}
   /* las supercopas van directas a penaltis; el resto de eliminatorias juega antes la prórroga */
-  function soloPenaltis(){return /supercopa| - (Previa \d|Cuartos de final|Semifinales)$/i.test((S.fix&&S.fix.n)||'')&&!/playoff|catalunya/i.test((S.fix&&S.fix.n)||'');}
+  function soloPenaltis(){
+    var n=(S.fix&&S.fix.n)||'';
+    try{
+      var ci=(S.career&&S.career.ci!=null)?S.career.ci:S.country,cp=((((CTRY[ci]||{}).rules||[])[0]||{}).copa)||{};
+      if(cp.desempate==='prorroga'&&n.indexOf(cupName(ci))===0)return false;
+    }catch(e){}
+    return /supercopa| - (Previa \d|Cuartos de final|Semifinales)$/i.test(n)&&!/playoff|catalunya/i.test(n);
+  }
   /* tanda: 5 cada uno, se corta si ya no hay remontada posible; después, muerte súbita */
   function sorteaTanda(R){
     var k=[],g=[0,0],n=[0,0],t,i;
