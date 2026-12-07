@@ -13282,20 +13282,20 @@ var GRACIA_BANDS = [
   }
   function showInj(){
     if(!S.hubInj||!S.hubInj.length)return;
-    if($('sm').className==='on'){setTimeout(showInj,600);return;}
+    if(smBusy()){smQueue(showInj);return;}
     var r=S.hubInj.shift();
     smShow('<div class="smc w2 top" style="width:560px"><div class="smq" style="background:#fff"><svg width="40" height="40" viewBox="-12 -12 24 24"><circle cx="0" cy="0" r="10" fill="#e0412a"/><path d="M0 -5v10M-5 0h10" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg></div><h2 style="font-size:23px">ALERTA DE LESI\u00d3N DEL JUGADOR</h2><div class="smt">'+esc(r.nom)+' es baja por '+r.w+' '+(r.w===1?'semana':'semanas')+' debido a una lesi\u00f3n.</div><div class="smb"><b data-sm="injok">'+IC_CHK+'</b></div></div>');
   }
   function showCan(){
     if(!S.hubCan||!S.hubCan.length)return;
-    if($('sm').className==='on'){setTimeout(showCan,600);return;}
+    if(smBusy()){smQueue(showCan);return;}
     var r=S.hubCan.shift();
     smShow('<div class="smc w2 top" style="width:560px"><div class="smq smq-can" style="background:#fff"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#12925a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6"/><path d="M6 12l6-6 6 6"/></svg></div><h2 style="font-size:23px">CANTERANO AL PRIMER EQUIPO</h2><div class="smt">'+esc(r.nom)+' ha subido al primer equipo'+(r.cov?' para cubrir las bajas':'')+'.</div><div class="smb"><b data-sm="canok">'+IC_CHK+'</b></div></div>');
   }
   /* evolucion de la plantilla: barra que sube (o baja) del GRL anterior al nuevo */
   function showUp(){
     if(!S.hubUp||!S.hubUp.length)return;
-    if($('sm').className==='on'){setTimeout(showUp,600);return;}
+    if(smBusy()){smQueue(showUp);return;}
     var L=S.hubUp.slice(0,6),more=S.hubUp.length-6,cols={'1':'#2e9e5b','-1':'#c0392b'};
     S.hubUp=[];S.hubPot=0;
     function pct(v){return Math.max(0,Math.min(100,(v-40)/59*100));}
@@ -13331,7 +13331,7 @@ var GRACIA_BANDS = [
   /* nueva hornada de la cantera en su propio modal */
   function showHorn(){
     var h=S.hubHorn;if(!h)return;
-    if($('sm').className==='on'){setTimeout(showHorn,600);return;}
+    if(smBusy()){smQueue(showHorn);return;}
     S.hubHorn=null;
     var L=(h.list||[]).slice(0,6),rows=L.map(function(p){
       return '<div style="display:flex;align-items:center;gap:10px;margin:7px 0">'
@@ -13344,12 +13344,12 @@ var GRACIA_BANDS = [
   }
   function showNovedades(ms){
     if(!ms||!ms.length)return;
-    if($('sm').className==='on'){setTimeout(function(){showNovedades(ms);},600);return;}
+    if(smBusy()){smQueue(function(){showNovedades(ms);});return;}
     smShow('<div class="smc w2 top" style="width:560px"><div class="smq" style="background:#fff"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2a3a8f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg></div><h2>Novedades</h2><div class="smt">'+ms.map(function(m){return '<div style="margin-bottom:8px">'+esc(m)+'</div>';}).join('')+'</div><div class="smb"><b data-sm="close">'+IC_CHK+'</b></div></div>');
   }
   function showSan(){
     if(!S.hubSan||!S.hubSan.length)return;
-    if($('sm').className==='on'){setTimeout(showSan,600);return;}
+    if(smBusy()){smQueue(showSan);return;}
     var r=S.hubSan.shift();
     smShow('<div class="smc w2 top" style="width:560px"><div class="smq" style="background:#5aa65a"><svg width="34" height="40" viewBox="0 0 34 40"><rect x="8" y="2" width="18" height="26" rx="2" fill="#f7d90a" transform="rotate(8 17 15)"/></svg></div><h2>Jugador sancionado</h2><div class="smt">'+esc(r.nom)+' fue sancionado con un partido en '+esc(r.comp)+(r.red?', tras ver tarjeta roja directa.':', tras recibir 5 tarjetas amarillas.')+'</div><div class="smb"><b data-sm="sanok">'+IC_CHK+'</b></div></div>');
   }
@@ -14753,9 +14753,16 @@ var GRACIA_BANDS = [
   var IC_LUP='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6.5 6.5"/></svg>';
   var IC_CLK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M19 2.5v4h-4"/><path d="M12 7v5.5l3.5 2"/></svg>';
   var IC_FROG='<svg class="smfrog" viewBox="0 0 80 80"><ellipse cx="40" cy="44" rx="38" ry="34" fill="#8fc436"/><ellipse cx="40" cy="70" rx="14" ry="6" fill="#74a22a"/><circle cx="26" cy="22" r="14" fill="#8fc436"/><circle cx="54" cy="22" r="14" fill="#8fc436"/><circle cx="26" cy="24" r="10" fill="#fff"/><circle cx="54" cy="24" r="10" fill="#fff"/><circle cx="28" cy="26" r="5" fill="#222"/><circle cx="52" cy="26" r="5" fill="#222"/><path d="M18 46q22 16 44 0" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/></svg>';
+  var SMQ=[],SMP=null;
+  function smBusy(){return $('sm').className==='on'||!!S.smOut;}
+  function smQueue(fn){SMQ.push(fn);smPump();}
+  function smPump(){
+    clearTimeout(SMP);
+    SMP=setTimeout(function(){if(smBusy()||!SMQ.length)return;var f=SMQ.shift();try{f();}catch(e){console.error(e);}},220);
+  }
   function smShow(h){$('sm').innerHTML=h;$('sm').className='on';}
   function smClose(){var c=$('sm').querySelector('.smc');if(!c||S.smOut){smHide();return;}S.smOut=1;c.classList.add('out');setTimeout(function(){S.smOut=0;smHide();},250);}
-  function smHide(){$('sm').className='';$('sm').innerHTML='';S.neg=null;}
+  function smHide(){$('sm').className='';$('sm').innerHTML='';S.neg=null;if(SMQ.length)smPump();}
   function pctOf(price,off){return price<=off?100:Math.max(0,Math.min(100,Math.round(100-(price-off)/(off*.3)*100)));}
   function pctCol(v){return v>=70?'#2e7d1e':v>=35?'#c77a00':'#c0392b';}
   function accCard(p,sq,q,at){
@@ -15151,6 +15158,7 @@ var GRACIA_BANDS = [
       if(cur==='rs'){
         if(S.evt){S.evq.shift();S.evt=null;}
         if(S.evq&&S.evq.length){S.evt=S.evq[0];go('mtch');return;}
+        if(S.fix&&S.fix.eu==='cl'&&S.career&&/Fase de grupos/i.test(S.fix.n||'')){S.cmpB={n:euroNames().cl,kind:'cup',ci:null};S.postRes=1;go('clas');return;}
         if(S.fix&&S.fix.eu==='cc'){var P=icPhase();
           if(P>=0&&P<5){S.fix.snap=null;S._calK=null;
             S.fix.n='Copa Intercontinental Futsal - '+IC_FASES[P+1];
