@@ -16473,9 +16473,16 @@ var GRACIA_BANDS = [
     var L=t.sq.pl.map(function(q){return q.ovr;}).sort(function(a,b){return b-a;}).slice(0,11);if(!L.length)return '';
     var xi=L.reduce(function(a,b){return a+b;},0)/L.length,gap=p.ovr-xi,europa=false;
     try{europa=calOf(t).some(function(r){return r.eu==='cl';});}catch(e){}
-    var tol=(europa?2:0)+((p.edad||25)>=33?4:0);
-    if(gap>8+tol)return esc(p.nom)+' no quiere fichar por tu club: busca un equipo de mayor nivel.';
-    if(gap>5+tol){
+    /* nivel del club en el que está ahora: si el suyo es peor que el tuyo, no tiene motivo para decir que no */
+    var suyo=xi;
+    try{
+      var H=(from&&from.sq&&from.sq.pl)?from.sq.pl.map(function(q){return q.ovr;}).sort(function(a,b){return b-a;}).slice(0,11):[];
+      if(H.length)suyo=H.reduce(function(a,b){return a+b;},0)/H.length;
+    }catch(e){}
+    var baja=suyo-xi,tol=(europa?2:0)+((p.edad||25)>=33?4:0);
+    /* solo se niega si ademas baja de nivel (su club actual es mejor que el tuyo) */
+    if(gap>8+tol&&baja>0)return esc(p.nom)+' no quiere fichar por tu club: busca un equipo de mayor nivel.';
+    if(gap>5+tol&&baja>1){
       if(cesion)return esc(p.nom)+' no quiere venir cedido a un equipo de este nivel.';
       if(price<val*1.2-.0001)return esc(p.nom)+' solo vendría con una oferta mucho mayor (al menos '+fmtM(rnd2(val*1.2))+').';
     }
