@@ -1642,8 +1642,16 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 #upModal .cpk{display:flex;gap:20px;justify-content:center;margin-top:18px}
 #upModal .cpk button{width:46px;height:46px;padding:9px;border:0;border-radius:6px;background:linear-gradient(#2a3fb8,#1a2a90);cursor:pointer}
 #upModal .cpk button svg{width:100%;height:100%}
-#canModal{display:none;position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:30;align-items:center;justify-content:center}
-#canModal.on{display:flex}
+#canModal{display:none;position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:55;align-items:center;justify-content:center}
+#canModal.on{display:flex;animation:canIn .18s ease both}
+#canModal.on .dbx{animation:canPop .26s cubic-bezier(.2,1.05,.3,1) both}
+#canModal.off{display:flex;animation:canOut .15s ease both;pointer-events:none}
+#canModal.off .dbx{animation:canPopOut .15s ease both}
+@keyframes canIn{from{opacity:0}to{opacity:1}}
+@keyframes canOut{from{opacity:1}to{opacity:0}}
+@keyframes canPop{from{opacity:0;transform:translateY(16px) scale(.93)}to{opacity:1;transform:none}}
+@keyframes canPopOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(10px) scale(.97)}}
+@media (prefers-reduced-motion:reduce){#canModal.on,#canModal.on .dbx,#canModal.off,#canModal.off .dbx{animation:none}}
 #canModal .dbx{width:430px;padding:22px 24px 20px;border-radius:8px;background:linear-gradient(#f4f4f8,#d8d8e2);color:#1a1a40;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 #canModal h2{margin:0 0 14px;font-size:23px;font-weight:800;color:#2b2a7a}
 #canModal .cpn{background:#9a9ab0;border-radius:2px;overflow:hidden;color:#17173a}
@@ -8090,7 +8098,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(o.hired.some(function(h){return h.busy&&h.busy.k===key;})){toast('Ya hay un ojeador siguiendo a este jugador');return;}
     var sc=null;o.hired.forEach(function(h){if(h.role==='oje'&&!h.busy&&!sc)sc=h;});
     if(!sc){
-      $('canModal').className='';CANSEL=null;
+      canClose();
       smShow('<div class="smc w2 top" style="width:560px"><div class="smq">?</div><h2>Sin ojeadores</h2><div class="smt">Todos tus ojeadores están ocupados.<br>¿Deseas gestionar los ojeadores del club?</div><div class="smb"><b data-sm="scgo">'+IC_CHK+'</b><b data-sm="scx">'+IC_X+'</b></div></div>');
       return;
     }
@@ -8098,14 +8106,14 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     sc.busy={k:key,nom:p.nom,club:t.name,end:(S.week||1)+w};
     saveOj();
     toast('Ojeador '+sc.nom+' asignado a '+p.nom+': informe en '+w+' semana(s)');
-    $('canModal').className='';CANSEL=null;
+    canClose();
   }
   function openPlCard(t,p){
     if(!t||!p)return;
     var myN=(S.slot>=0&&saves[S.slot]&&saves[S.slot].club)||(S.career&&S.career.name)||'',own=!!(myN&&t.name===myN),kn,pot=potOf(p),at;
     try{kn=own?{a:[1,1,1,1,1,1],o:1,pot:1}:know(p,S.team||t);}catch(e){kn={a:[0,0,0,0,0,0],o:0,pot:0};}
     at=atributosDe({n:p.n,nom:p.nom,pos:p.pos,nac:p.nac,edad:p.edad,ovr:p.ovr,at:p.at},true);
-    S.plCard={t:t,p:p};
+    S.plCard={t:t,p:p};CANSEL=null;
     $('canModal').innerHTML='<div class="dbx"><span class="pcl" data-can-act="x" title="Cerrar">&times;</span><h2>'+esc(t.name)+'</h2>'
       +plcHTML(p,t.sq,{labs:at.map(function(x){return x.k;}),vals:at.map(function(x){return x.v;}),grl:kn.o?p.ovr:null,pot:kn.pot?[pot,pot]:null,vis:kn.a})
       +'<div class="ccn">'+(own?'Tu jugador: todos los datos a la vista.':(kn.pot?'Jugador rival: ya lo tienes ojeado.':'Jugador rival: pulsa la lupa para enviar a un ojeador.'))+'</div>'
@@ -8113,6 +8121,26 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       +(own||kn.pot?'':'<button data-can-act="plscout" title="Ojear jugador">'+IC_LUP+'</button>')+'</div></div>';
     $('canModal').className='on';
   }
+  /* cierre suave del modal: mantiene la clase .off hasta que acaba la animación */
+  function canClose(){
+    var m=$('canModal');
+    CANSEL=null;S.plCard=null;
+    if(!m.className||m.className==='off')return;
+    m.className='off';
+    clearTimeout(S.canT);
+    S.canT=setTimeout(function(){if(m.className==='off')m.className='';},170);
+  }
+  /* los botones de la ficha de jugador se activan al pulsar: si la pantalla se redibuja
+     entre el pulsar y el soltar, el clic se perdía y parecía que el botón no hacía nada */
+  var canPd=0;
+  $('canModal').addEventListener('pointerdown',function(e){
+    var b=e.target.closest&&e.target.closest('[data-can-act]');
+    if(!b||!S.plCard)return;
+    var a=b.getAttribute('data-can-act');
+    if(a!=='x'&&a!=='plscout')return;
+    canPd=Date.now();
+    b.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+  });
   $('tmBody').addEventListener('click',function(e){
     var el=e.target.closest('[data-pl]');if(!el)return;
     var t=S.viewTeam||S.team||S.career;if(!t||!t.sq)return;
@@ -12703,8 +12731,9 @@ var GRACIA_BANDS = [
     $('canModal').className='on';
   }
   $('canModal').addEventListener('click',function(e){
+    if(e.isTrusted&&Date.now()-canPd<600)return;
     var b=e.target.closest('[data-can-act]'),N=CANSEL,t=S.career;
-    if(!b){if(e.target===$('canModal')){$('canModal').className='';CANSEL=null;}return;}
+    if(!b){if(e.target===$('canModal')){canClose();}return;}
     var act=b.getAttribute('data-can-act');
     if(act==='plscout'){var pc=S.plCard;if(pc)ojearJug(pc.t,pc.p);return;}
     /* ficha de canterano de otro club (pestaña Cantera de la ficha) */
@@ -12715,9 +12744,9 @@ var GRACIA_BANDS = [
         var sv2=S.slot>=0?saves[S.slot]:null;if(sv2){sv2.cant=sv2.cant||{};sv2.cant[kk]=1;persist();}
         cantReport(N.t,N.p);return;
       }
-      $('canModal').className='';CANSEL=null;if(cur==='cant')renderCantTeam(S.cantT);return;
+      canClose();if(cur==='cant')renderCantTeam(S.cantT);return;
     }
-    if(act==='x'||!N||!t||!t.sq||!t.sq.can){$('canModal').className='';CANSEL=null;return;}
+    if(act==='x'||!N||!t||!t.sq||!t.sq.can){canClose();return;}
     var C=t.sq.can,p=N.p,kind=N.kind;
     if(act==='ok'){
       if(kind==='n'){
@@ -12736,7 +12765,7 @@ var GRACIA_BANDS = [
       var arr2=kind==='n'?C.nuevos:C.list,i3=arr2.indexOf(p);if(i3<0)return;
       arr2.splice(i3,1);toast(kind==='n'?p.nom+' no se queda en la cantera':p.nom+' sale de la cantera');
     }
-    $('canModal').className='';CANSEL=null;canSave();renderCan();
+    canClose();canSave();renderCan();
   });
   var DN=null;
   function dnSur(nm){var w=nm.split(' '),k=w.length-1;if(k>0&&['de','da','del','di','van','von','le','la','dos','ter','el'].indexOf(w[k-1].toLowerCase())>=0)k--;return w.slice(k).join(' ');}
