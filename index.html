@@ -8899,7 +8899,10 @@ var GRACIA_BANDS = [
     if(dh.length===3&&catT.length===2){
       var dUp=[],seg=[],needT={},vac={};
       dh.forEach(function(g){var ind=T[g].filter(function(n){return !esFilial(n);});if(ind[0])dUp.push({n:ind[0],g:g});if(ind[1])seg.push({n:ind[1],g:g});vac[g]=0;});
-      if(seg.length===3){var wA=lgWin(seg[0].n,seg[1].n,'dhA'),wB=lgWin(wA,seg[2].n,'dhB');dUp.push(seg.filter(function(x){return x.n===wB;})[0]);}
+      if(seg.length===3){var po1=catPlayoff(ci,'dh'),wn1=po1&&po1.winner?po1.winner.name:null,src1=null;
+        if(wn1)src1=seg.filter(function(x){return x.n===wn1;})[0];
+        if(!src1){var wA=lgWin(seg[0].n,seg[1].n,'dhA'),wB=lgWin(wA,seg[2].n,'dhB');src1=seg.filter(function(x){return x.n===wB;})[0];}
+        if(src1)dUp.push(src1);}
       catT.forEach(function(g){needT[g]=2;});
       dUp.forEach(function(x){vac[x.g]++;var pref=x.g===dh[2]?catT[1]:catT[0],g=needT[pref]>0?pref:catT.filter(function(q){return needT[q]>0;})[0];if(g==null)g=catT[0];needT[g]--;add(x.n,g);});
       catT.forEach(function(g){T[g].slice(-2).forEach(function(n){
@@ -8911,7 +8914,9 @@ var GRACIA_BANDS = [
     if(dh.length===3&&pf.length){
       var pU=[],pS=[],pi2;
       pf.forEach(function(g){if(T[g][0])pU.push(T[g][0]);if(T[g][1])pS.push(T[g][1]);});
-      if(pf.length>=2&&pS.length>=2){var pw=pS[0];for(pi2=1;pi2<pS.length;pi2++)pw=lgWin(pw,pS[pi2],'prP'+pi2);pU.push(pw);}
+      if(pf.length>=2&&pS.length>=2){var po2=catPlayoff(ci,'pf'),pw=po2&&po2.winner?po2.winner.name:null;
+        if(!pw){pw=pS[0];for(pi2=1;pi2<pS.length;pi2++)pw=lgWin(pw,pS[pi2],'prP'+pi2);}
+        pU.push(pw);}
       var pD=[],rr,rot=hash(String(pU[0]||''))%3;
       for(rr=1;rr<=2&&pD.length<pU.length;rr++)for(pi2=0;pi2<3&&pD.length<pU.length;pi2++){var gg=dh[(pi2+rot)%3],nn=T[gg][T[gg].length-rr];if(nn&&!M.some(function(m){return m[0]===nn;}))pD.push(nn);}
       pU.forEach(function(n,i){if(!M.some(function(m){return m[0]===n;}))add(n,dh[i%3]);});
@@ -9446,67 +9451,32 @@ var GRACIA_BANDS = [
     return n;
   }
   function cupSala(ci){
-    var orden=copaOrden(ci),prov=!orden;if(prov)orden=(clubsOf(ci)[0]||[]).map(function(c){return c.name;});
-    var dvs=clubsOf(ci),mp={};
+    var dvs=clubsOf(ci),orden=copaOrden(ci),mp={};
     (dvs[0]||[]).forEach(function(c){mp[c.name]=c;});
-    var T=orden.map(function(n){return mp[n];}).filter(Boolean);if(T.length<16)return [];
-    var sv=S.slot>=0&&saves[S.slot],se=(sv&&sv.season)||'2026/27',yo=(S.career&&S.career.name)||(sv&&sv.copaAp&&sv.club),
-      res=curRes(),label=cupName(ci),rounds=[],wk=S.week||1;
-    /* filiales: no juegan la Copa por normativa */
-    function filial(n){return esFilial(n);}
-    function sh(l,suf){return l.slice().sort(function(a,b){return hash(a.name+'|'+suf+'|'+se)-hash(b.name+'|'+suf+'|'+se);});}
-    /* reparte exentos hasta llegar al número de equipos de la ronda siguiente */
-    function empareja(l,target){var x=l.slice(),ps=[],by=[],nb=Math.max(0,2*target-x.length);
-      if(nb){by=x.slice(0,nb);x=x.slice(nb);}
-      for(var q=0;q<x.length/2;q++)ps.push([x[q],x[x.length-1-q]]);
-      return {p:ps,b:by};}
-    function ronda(w,nom,list,target,neu){
-      var e=empareja(sh(list,nom),target),ok=true,gan=[],ms=e.p.map(function(p){
-        var h=p[0],a=p[1],rg=rngOf(hash('copa|'+se+'|'+nom+'|'+h.name+'|'+a.name)),g=miniSim(h,a,rg),
+    if(!orden)orden=(dvs[0]||[]).map(function(c){return c.name;});
+    var T=orden.map(function(n){return mp[n];}).filter(Boolean).slice(0,8);
+    if(T.length<8)return [];
+    var sv=S.slot>=0&&saves[S.slot],se=(sv&&sv.season)||'2026/27',yo=(S.career&&S.career.name)||(sv&&sv.club),
+      res=curRes(),label=cupName(ci),rounds=[];
+    /* Final Eight en una sola semana (30): 1-8, 4-5, 2-7 y 3-6 */
+    var vivos=[0,7,3,4,1,6,2,5].map(function(i){return T[i];});
+    function ronda(nom,list){
+      var ms=[],nx=[],i;
+      for(i=0;i<list.length;i+=2){
+        var h=list[i],a=list[i+1],rg=rngOf(hash('copa|'+se+'|'+nom+'|'+h.name+'|'+a.name)),g=miniSim(h,a,rg),
           win=g[0]>g[1]?h:g[1]>g[0]?a:(rg()<.5?h:a);
-        if(h.name===yo||a.name===yo){
+        if(yo&&(h.name===yo||a.name===yo)){
           var q=res.filter(function(r){return r.n===label+' - '+nom&&((r.h===h.name&&r.a===a.name)||(r.h===a.name&&r.a===h.name));})[0];
           if(q){var inv=q.h!==h.name;g=inv?[q.ga,q.gh]:[q.gh,q.ga];win=(difRes(q)*(inv?-1:1))>0?h:a;}
-          else if(wk<=w){ok=false;g=[null,null];win=null;}
+          else win=h.name===yo?h:a;
         }
-        if(win)gan.push(win);
-        return {h:h,a:a,gh:g[0],ga:g[1],win:win};
-      });
-      (e.b||[]).forEach(function(c){gan.push(c);});
-      rounds.push({w:w,n:nom,ms:ms,neu:neu?1:0,by:e.b||[]});
-      return ok?gan:null;
+        ms.push({h:h,a:a,gh:g[0],ga:g[1],win:win});nx.push(win);
+      }
+      rounds.push({w:30,n:nom,ms:ms,neu:true});vivos=nx;
     }
-    /* 1. Ronda previa (semana 8): Segunda B y Tercera, 65 clubes → 32 eliminatorias y 1 exento */
-    var baja=cupSalaClas(ci);
-    if(baja.length<17){
-      if(prov)return [];
-      /* sin divisiones inferiores en la base: cuadro reducido solo con Primera */
-      var z1=ronda(22,'Primera Ronda',T.slice(6),8);if(!z1)return rounds;
-      var z2=ronda(24,'Segunda Ronda',z1,4);if(!z2)return rounds;
-      var z3=ronda(27,'Tercera Ronda',z2,2);if(!z3)return rounds;
-      var ZF=T.slice(0,6).concat(z3);
-      var zq=ronda(30,'Cuartos de final',ZF,4,true);if(!zq)return rounds;
-      var zs=ronda(30,'Semifinales',zq,2,true);if(zs)ronda(30,'Final',zs,1,true);
-      return rounds;
-    }
-    var g1=ronda(8,'Primera Ronda',sh(baja,'previa').slice(0,65),33);if(!g1)return rounds;
-    /* 2. Primera eliminatoria (semana 12): entran los clubes de Segunda División (sin filiales) */
-    var seg=[];(dvs[1]||[]).forEach(function(c){if(!filial(c.name))seg.push(c);});
-    var g2=ronda(12,'Segunda Ronda',g1.concat(seg),24);if(!g2)return rounds;
-    /* 3. Segunda eliminatoria (semana 16) y 4. Tercera eliminatoria (semana 19) */
-    var g3=ronda(16,'Tercera Ronda',g2,12);if(!g3)return rounds;
-    var g4=ronda(19,'Cuarta Ronda',g3,6);if(!g4)return rounds;
-    if(prov)return rounds;
-    /* 5. Cuarta eliminatoria (semana 22): entran del 7.º al 16.º del Torneo Apertura */
-    var g5=ronda(22,'Quinta Ronda',g4.concat(T.slice(6)),8);if(!g5)return rounds;
-    /* 6. Quinta eliminatoria (semana 24) y 7. Sexta eliminatoria (semana 27) */
-    var g6=ronda(24,'Sexta Ronda',g5,4);if(!g6)return rounds;
-    var g7=ronda(27,'Séptima Ronda',g6,2);if(!g7)return rounds;
-    /* Fase Final a 8 en sede única (semana 30, con parón de liga): 6 primeros del Apertura + 2 clasificados */
-    var FF=T.slice(0,6).concat(g7);
-    var q=ronda(30,'Cuartos de final',FF,4,true);if(!q)return rounds;
-    var sf=ronda(30,'Semifinales',q,2,true);
-    if(sf)ronda(30,'Final',sf,1,true);
+    ronda('Cuartos de final',vivos);
+    ronda('Semifinales',vivos);
+    ronda('Final',vivos);
     return rounds;
   }
   /* copa de los 8 primeros tras la jornada `corte`, a partido único y en una sola semana (Taça da Liga de Futsal) */
@@ -9541,14 +9511,15 @@ var GRACIA_BANDS = [
       if(dh||t3)(dv||[]).forEach(function(c){if(c&&c.name)CAT_SEEN[c.name]=1;});});
     dvs.forEach(function(dv,di){var nm=String(dn[di]||''),tier=/^Divisi.n de Honor Catalana/.test(nm)?4:di===0?0:di===1?1:di<8?2:3;
       (dv||[]).forEach(function(c){if(c&&c.sq&&CAT_SEEN[c.name]&&!esFilial(c.name))G[tier].push(c);});});
-    var rounds=[],alive=[],ix=0,PW=[3,4,5,9,14,18,22,26,29],ORD=['Primera','Segunda','Tercera','Cuarta','Quinta','Sexta','Séptima','Octava','Novena'];
-    function rn(){var n=alive.length;return n>=17||n<=4?(ORD[rounds.filter(function(r){return /Ronda$/.test(r.n);}).length]||'Última')+' Ronda':n>=9?'Octavos de final':'Cuartos de final';}
-    function tier(c){for(var t=0;t<5;t++)if(G[t].indexOf(c)>=0)return t;return 3;}
-    function play(nom,w,neu){
-      var pool=alive.slice().sort(function(a,b){return hash(a.name+'|'+nom+'|'+se)-hash(b.name+'|'+nom+'|'+se);}),by=null,ms=[],nx=[];
-      if(pool.length%2){pool.sort(function(a,b){return tier(a)-tier(b);});by=pool.shift();}
-      for(var q=0;q+1<pool.length;q+=2){
-        var h=pool[q],a=pool[q+1];if(!neu&&tier(a)>tier(h)){var tt=h;h=a;a=tt;}
+    var rounds=[],alive=G[0].concat(G[1],G[2],G[3],G[4]);
+    function tierOf(c){for(var t=0;t<5;t++)if(G[t].indexOf(c)>=0)return t;return 3;}
+    /* una ronda elimina hasta llegar a `target`; los mejores (por division) se llevan los exentos */
+    function play(nom,w,target,neu){
+      var k=Math.max(0,alive.length-target);if(!k)return;
+      var pool=alive.slice().sort(function(a,b){return tierOf(a)-tierOf(b)||hash(a.name+'|'+nom+'|'+se)-hash(b.name+'|'+nom+'|'+se);}),
+          nb=Math.max(0,pool.length-2*k),by=pool.slice(0,nb),rest=pool.slice(nb),ms=[],nx=[],q;
+      for(q=0;q+1<rest.length;q+=2){
+        var h=rest[q],a=rest[q+1];if(!neu&&tierOf(a)>tierOf(h)){var tt=h;h=a;a=tt;}
         var rg=rngOf(hash('catcup|'+se+'|'+nom+'|'+h.name+'|'+a.name)),g=miniSim(h,a,rg),win=g[0]>g[1]?h:g[1]>g[0]?a:(rg()<.5?h:a);
         if(cn&&(h.name===cn||a.name===cn)){
           var r=res.filter(function(x){return x.n===label+' - '+nom&&((x.h===h.name&&x.a===a.name)||(x.h===a.name&&x.a===h.name));})[0];
@@ -9557,14 +9528,22 @@ var GRACIA_BANDS = [
         }
         ms.push({h:h,a:a,gh:g[0],ga:g[1],win:win});nx.push(win);
       }
-      if(by)nx.push(by);
-      rounds.push({w:w,n:nom,ms:ms,neu:!!neu});alive=nx;
+      alive=by.concat(nx);
+      rounds.push({w:w,n:nom,ms:ms,neu:!!neu,by:by});
     }
-    [4,3,2,1].forEach(function(t){alive=alive.concat(G[t]);if(alive.length>=2){ix++;play(rn(),PW[Math.min(ix-1,PW.length-1)]);}});
-    while(alive.length>2){ix++;play(rn(),PW[Math.min(ix-1,PW.length-1)]);}
-    alive=alive.concat(G[0]);
-    if(alive.length>2)play('Semifinales',32,true);
-    if(alive.length>1)play('Final',34,true);
+    /* 3 rondas previas para dejar 32 vivos, luego dieciseisavos, octavos, cuartos, semifinales y final */
+    var N=alive.length,need=Math.max(0,N-32);
+    if(need>0){
+      var e1=Math.ceil(need*0.55),e2=Math.ceil(need*0.25);
+      play('Primera Ronda',3,N-e1);
+      play('Segunda Ronda',4,N-e1-e2);
+      play('Tercera Ronda',5,32);
+    }
+    play('Dieciseisavos de final',9,16);
+    play('Octavos de final',14,8);
+    play('Cuartos de final',18,4);
+    play('Semifinales',32,2,true);
+    play('Final',34,1,true);
     CAT_C={k:ck,r:rounds};return rounds;
   }
   function cupOf(ci,k){
@@ -9678,13 +9657,16 @@ var GRACIA_BANDS = [
       if(m.h.name===t.name)rows.push({w:rd.w,c:'copa',n:cu.label+' - '+rd.n,o:m.a,h:1,neu:rd.neu});
       else if(m.a.name===t.name)rows.push({w:rd.w,c:'copa',n:cu.label+' - '+rd.n,o:m.h,h:0,neu:rd.neu});
     });});});
-    /* Copa de España: las rondas que te quedan salen aunque aún no haya rival */
-    if(!t.nat&&S.career&&S.career.name===t.name&&cupCi!=null&&copaSala(cupCi)){
-      var clab=cupName(cupCi),cord=copaOrden(cupCi),ci0=cord?cord.indexOf(t.name):-1,
-        fuera=curRes().some(function(q){return String(q.n).indexOf(clab+' - ')===0&&((q.h===t.name&&difRes(q)<0)||(q.a===t.name&&difRes(q)>0));}),
-        pend=[['Cuartos de final',30],['Semifinales',30],['Final',30]];
-      if(ci0>=6)pend=(ci0>=12?[['Primera Ronda',23]]:[]).concat([['Segunda Ronda',25],['Tercera Ronda',27]],pend);
-      if(!fuera)pend.forEach(function(p){var n=clab+' - '+p[0];if(!rows.some(function(x){return x.n===n;}))rows.push({w:p[1],c:'copa',n:n});});
+    /* Playoff de ascenso de los segundos (DH Catalana y Preferente): semanas 32 y 33 */
+    if(!t.nat&&S.career&&S.career.name===t.name&&(S.week||1)>=31&&t.ci!=null&&t.d!=null){
+      var _dn=String(((CTRY[t.ci]||{}).dn||[])[t.d]||''),
+          _k=/^Divisi[o\u00f3]n de Honor Catalana/.test(_dn)?'dh':/^Preferente Catalana/.test(_dn)?'pf':null;
+      if(_k){var _po=catPlayoff(t.ci,_k);
+        if(_po)_po.rounds.forEach(function(rd){rd.ms.forEach(function(m){
+          if(m.h.name===t.name)rows.push({w:rd.w,c:'copa',n:rd.n,o:m.a,h:1});
+          else if(m.a.name===t.name)rows.push({w:rd.w,c:'copa',n:rd.n,o:m.h,h:0});
+        });});
+      }
     }
     if(!t.nat&&S.career&&S.career.name===t.name&&S.country!=null){
       var supN=supName(S.country);
@@ -13226,6 +13208,49 @@ var GRACIA_BANDS = [
       else out=tableOf({name:'__lg'+ci+'_'+d,ci:ci,d:d});
     }finally{S.week=w0;}
     return out.map(function(r){return r.t.name;});
+  }
+  /* Playoff de ascenso de los segundos de grupo (DH Catalana y Preferente): semanas 32 y 33 */
+  var CAT_PO={};
+  function catTabla(ci,g){var w0=S.week;S.week=999;try{return tableOf({name:'__lg'+ci+'_'+g,ci:ci,d:g});}finally{S.week=w0;}}
+  function catPlayoff(ci,kind){
+    var sv=S.slot>=0&&saves[S.slot],se=(sv&&sv.season)||'2026/27',res=curRes(),
+        ck=ci+'|'+kind+'|'+se+'|'+res.length+'|'+(S.week||1);
+    if(CAT_PO.k===ck)return CAT_PO.r;
+    var dvs=clubsOf(ci),dn=(CTRY[ci]&&CTRY[ci].dn)||[],gs=[],i;
+    for(i=0;i<dvs.length;i++){var nm=String(dn[i]||'');
+      if(kind==='dh'?/^Divisi[o\u00f3]n de Honor Catalana/.test(nm):/^Preferente Catalana/.test(nm))gs.push(i);}
+    if(gs.length<2){CAT_PO={k:ck,r:null};return null;}
+    var secs=[];
+    gs.forEach(function(g){
+      var rows=catTabla(ci,g).filter(function(r){return !esFilial(r.t.name);});
+      if(rows[1])secs.push({p:rows[1].t,pts:rows[1].pts,g:g});
+    });
+    if(secs.length<2){CAT_PO={k:ck,r:null};return null;}
+    secs.sort(function(a,b){return b.pts-a.pts||hash(a.p.name)-hash(b.p.name);});
+    var label=kind==='dh'?'Playoff de ascenso DH':'Playoff de ascenso Preferente',
+        yo=(S.career&&S.career.name)||null,rounds=[];
+    function ko(list,nom,w){
+      var ms=[],nx=[],q;
+      for(q=0;q+1<list.length;q+=2){
+        var h=list[q],a=list[q+1],rg=rngOf(hash('po|'+ci+'|'+se+'|'+label+'|'+nom+'|'+h.p.name+'|'+a.p.name)),g=miniSim(h.p,a.p,rg),
+          win=g[0]>g[1]?h:g[1]>g[0]?a:(rg()<.5?h:a);
+        if(yo&&(h.p.name===yo||a.p.name===yo)){
+          var r=res.filter(function(x){return x.n===label+' - '+nom&&((x.h===h.p.name&&x.a===a.p.name)||(x.h===a.p.name&&x.a===h.p.name));})[0];
+          if(r){var inv=r.h!==h.p.name;g=inv?[r.ga,r.gh]:[r.gh,r.ga];win=(difRes(r)*(inv?-1:1))>0?h:a;}
+          else win=h.p.name===yo?h:a;
+        }
+        ms.push({h:h.p,a:a.p,gh:g[0],ga:g[1],win:win.p});nx.push(win);
+      }
+      rounds.push({w:w,n:label+' - '+nom,ms:ms});
+      return nx;
+    }
+    var fin;
+    if(secs.length===2)fin=secs;
+    else if(secs.length===3)fin=ko(secs.slice(1),'Semifinal',32).concat([secs[0]]);
+    else{var f4=[secs[0],secs[3],secs[1],secs[2]];fin=ko(f4,'Semifinal',32);}
+    var gan=ko(fin,'Final',33);
+    var out={rounds:rounds,winner:gan[0]?gan[0].p:null};
+    CAT_PO={k:ck,r:out};return out;
   }
   function lgWin(x,y,key){
     var A=findClubByName(x),B=findClubByName(y),m=miniSim(A,B,rngOf(hash('po|'+key)));
