@@ -12039,7 +12039,8 @@ var GRACIA_BANDS = [
       $('tmHead').innerHTML='<div class="cr"><div style="width:100%;height:100%;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center">'+MUS_GLOBO.replace('viewBox="0 0 30 20"','viewBox="5 0 20 20" width="80%" height="80%"')+'</div></div><div class="nm">Ligas del mundo<small>Elige país</small></div>';
       h+='<div class="cr" style="height:40px;background:#2c2c2c;color:#fff;font-size:15px;cursor:default;margin-bottom:2px"><div style="margin-left:28px;flex:1;font-weight:400">País</div><div style="margin-right:28px;font-weight:400">Top 7 Equipos</div></div>';
       h+='<div class="cr" data-wlu="1" style="cursor:pointer"><div class="cf">'+flag('EU','Europa',true)+'</div><div class="cn">Europa</div><div class="cs">'+stars(euroStars(),20)+'</div></div>';
-      CTRY.map(function(c,i){return {c:c,i:i};}).sort(function(a,b){return coefNow(b.i)-coefNow(a.i);}).forEach(function(x){h+='<div class="cr" data-wlc="'+x.i+'" style="cursor:pointer"><div class="cf">'+flag(x.c.f,x.c.n,true)+'</div><div class="cn">'+esc(x.c.n)+'</div><div class="cs">'+stars(topStars(x.i),20)+'</div></div>';});
+      /* paises ordenados por estrellas (y el coeficiente como desempate) */
+      CTRY.map(function(c,i){return {c:c,i:i};}).sort(function(a,b){return (topStars(b.i)-topStars(a.i))||(coefNow(b.i)-coefNow(a.i));}).forEach(function(x){h+='<div class="cr" data-wlc="'+x.i+'" style="cursor:pointer"><div class="cf">'+flag(x.c.f,x.c.n,true)+'</div><div class="cn">'+esc(x.c.n)+'</div><div class="cs">'+stars(topStars(x.i),20)+'</div></div>';});
       $('clasBody').innerHTML=h;$('clasBody').scrollTop=top;return;
     }
     if(W.view==='divs'){
