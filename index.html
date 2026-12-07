@@ -1781,7 +1781,7 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
   <div class="hb" id="hbSkip" data-nav="skip" style="right:219px;width:148px;display:none">SIMULAR <svg viewBox="0 0 12 14"><polygon points="0,0 0,14 12,7" fill="#fff"/></svg></div>
   <div class="hb" id="hbCont" data-nav="cont" style="right:70px;width:185px;display:none"><span id="hbContT">CONTINUAR</span> <svg viewBox="0 0 12 14"><polygon points="0,0 0,14 12,7" fill="#fff"/></svg></div>
 </div>
-<div id="tabTrof">TROFEOS</div><div id="tabEst">ESTADÍSTICAS</div>
+<div id="tabTrof">TROFEOS</div><div id="tabEst">PLANTILLA</div>
 <div id="strip"><div id="tacTab">MI EQUIPO</div><div id="tabRoles">ROLES</div><div class="st" id="stT"></div><div class="ss" id="stS"></div>
   <div id="hcrown"><svg><use href="#i-crown"/></svg></div>
   <div id="hchips"><div class="hch" id="hcSus" title="Sancionados" style="background:#5a1f1f"><svg width="14" height="20" viewBox="0 0 14 20" style="transform:rotate(8deg)"><rect x="1" y="1" width="12" height="18" rx="2" fill="#e0222a"/></svg><span>0</span></div><div class="hch" id="hcInj" title="Lesionados"><svg width="22" height="18" viewBox="0 0 22 18"><rect x="1" y="4" width="20" height="13" rx="2" fill="#fff"/><rect x="7" y="1" width="8" height="4" rx="1" fill="none" stroke="#fff" stroke-width="2"/><path d="M9.5 7h3v2.5H15v3h-2.5V15h-3v-2.5H7v-3h2.5z" fill="#e0332f"/></svg><span>0</span></div><div class="hch hcm" style="background:#2a4a3a"><svg width="30" height="16" viewBox="0 0 30 16"><rect width="30" height="16" rx="2" fill="#2f9e44"/><circle cx="15" cy="8" r="5" fill="#dff5e0"/><text x="15" y="12" font-size="10" font-weight="800" fill="#2f9e44" text-anchor="middle" font-family="Arial">€</text></svg><span id="hMoney">€0</span></div><div class="hch hcm" id="hcSue" title="Sueldo disponible al año para jugadores" style="background:#23406e"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="5" r="4" fill="#fff"/><path d="M1.5 17c0-4.5 3.4-7 7.5-7s7.5 2.5 7.5 7z" fill="#fff"/></svg><span id="hSue">€0</span></div></div>
@@ -6118,7 +6118,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     team:{team:1,cont:1,contT:'Controlar',bux:1},
     tro:{team:1,cont:1,contT:'Controlar',bux:1,tro:1},
     trm:{t:'Trofeos'},
-    est:{blue:1,hub:1,bk:1,bux:1,t:'Estadísticas jugadores'},
+    est:{team:1,noteam:1,bk:1,bux:1,t:'Plantilla'},
     coef:{blue:1,hub:1,bk:1,bux:1,t:'Clasificación continental de clubes'},
     mgr:{blue:1,hub:1,bk:1,bux:1,t:'Estadísticas de entrenador'},
     leg:{blue:1,hub:1,bk:1,bux:1,t:'Leyendas del club'},
@@ -6190,11 +6190,12 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(id==='rolp'&&ROLN[S.rolK])c=Object.assign({},c,{t:ROLN[S.rolK]});
     $('hdr').className=c.none?'none':c.dark?'dark':c.blue?('blue'+(c.hub?' hub':'')+(c.bk?' hbk':'')+(c.bc?' bc':'')):c.gray?'gray':c.team?'white team':'light';
     clubTheme();
-    $('tabEst').className=(c.team&&!S.troHub&&(S.viewClub||S.rival||S.ofm))?'on':'';$('tabTrof').className=(c.team&&!S.troHub)?'on':'';$('tabTrof').textContent=c.tro?'PLANTILLA':'TROFEOS';
+    var tabOK=c.team&&!S.troHub&&id!=='est';
+    $('tabEst').className=(tabOK&&(S.viewClub||S.rival||S.ofm))?'on':'';$('tabTrof').className=tabOK?'on':'';$('tabTrof').textContent=c.tro?'PLANTILLA':'TROFEOS';
     $('hbContT').textContent=c.contT||(id==='bus'&&S.asgMode?'ASIGNAR':'CONTINUAR');
     var strip=$('strip');
     if(c.hub){strip.className=c.nostrip?'':'on hub'+(c.cal?' cal':c.fin?' cal':c.tac?' tac':c.clas?' clas':c.palm?' palm':(c.bk||c.bc)?' sal':'');$('tacTab').textContent=c.cal?'HISTORIAL':c.clas?'COMPETICIÓN':'MI EQUIPO';$('stT').textContent=c.cal?(seasonTxt().replace(/ \(.*\)/,'')+' - Semana '+(S.week||1)):(c.t||seasonTxt()+' - Semana '+(S.week||1));$('stS').style.display='none';if(c.tac||c.cal||c.clas)$('tacTab').style.display='';}
-    else if(c.team){strip.className='on';$('stT').innerHTML=c.tro?'T\u00edtulos del club':teamStrip(S.team);$('stS').style.display='none';if(c.tac||c.cal||c.clas)$('tacTab').style.display='';}
+    else if(c.team){strip.className='on';$('stT').innerHTML=c.noteam?esc(c.t||''):(c.tro?'T\u00edtulos del club':teamStrip(S.team));$('stS').style.display='none';if(c.tac||c.cal||c.clas)$('tacTab').style.display='';}
     else if(c.t){strip.className='on'+(c.tall?' tall':'');$('stT').textContent=c.t;$('stS').textContent=c.sub||'';$('stS').style.display=c.sub?'block':'none';}
     else strip.className='';
     if(id==='tac'){var tt1=$('tacTab');$('tabRoles').style.left=(tt1.offsetLeft+tt1.offsetWidth+10)+'px';}
