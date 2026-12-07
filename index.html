@@ -9773,8 +9773,8 @@ var GRACIA_BANDS = [
     var pair=scatPair(t.ci);if(pair.length<2)return null;
     var i,mine=-1;
     for(i=0;i<2;i++)if(pair[i].name===t.name)mine=i;
-    if(mine>=0)return {w:3,c:'copa',n:SCAT_N,lbl:SCAT_N,o:pair[1-mine],h:0,neu:1};
-    return {w:3,c:'copa',n:SCAT_N,lbl:SCAT_N};
+    if(mine>=0)return {w:3,c:'copa',n:SCAT_N,lbl:SCAT_N+' - Final',o:pair[1-mine],h:0,neu:1};
+    return {w:3,c:'copa',n:SCAT_N,lbl:SCAT_N+' - Final'};
   }
   function calOf(t){
     var key=t.name+'|'+(S.week||1)+'|'+((S.week||1)>=ligaFin(schedOf(t).length)?'P':'')+'|'+((S.slot>=0&&saves[S.slot]&&saves[S.slot].res)||[]).length;
