@@ -8521,9 +8521,15 @@ var GRACIA_BANDS = [
     return '<div class="cd'+(o.cls?' '+o.cls:'')+'" style="'+(o.st||'')+'" data-hub="'+esc(o.key||title)+'"><div class="ch'+(o.sm?' sm':'')+'"><span>'+(o.head||esc(title))+'</span>'+CHEV+'</div><div class="cbd'+(o.bc?' '+o.bc:'')+'">'+body+'</div></div>';
   }
   function statsHtml(t){tsOf(t);return '<div class="sc"><span>DEF: <b>'+t.def+'</b></span><span>MED: <b>'+t.med+'</b></span><span>ATA: <b>'+t.ata+'</b></span></div>';}
-  var OJ_NAMES=['Rafael Redondo','Antonio Rueda','Saúl Silva','Mateo Ramos','Sam Kuzmin','Ben Reece','Danny Wickson','Florian Lorenz'];
-  var OJ_FL=['ES','ES','ES','ES','RU','ENG','ENG','DE'];
-  function ojPool(){return OJ_NAMES.map(function(n,i){var st=[1+hash(n+'a')%5,1+hash(n+'b')%5,1+hash(n+'e')%5],q=Math.max(1,Math.min(5,Math.round((st[0]+st[1]+st[2])/3)));return {nom:n,fl:OJ_FL[i],q:q,st:st,cost:Math.round([[0.1,0.15],[0.25,0.4],[0.5,1],[2,3.5],[5,10]][q-1][hash(n)%2]*(0.6+(hash(n+'c')%9)/10)*ESC_SALA*1000)/1000};});}
+  /* mercado del cuerpo técnico: [nombre, bandera, estrella 1, 2, 3]. Siempre hay 5 candidatos de 1-1,5★
+     (3K-6K por puesto) para que un club modesto pueda contratar desde la primera temporada */
+  var OJ_POOL=[['Rafael Redondo','ES',1,1,1],['Pau Ferrán','ES',1,1,1],['Sam Kuzmin','RU',1,2,1],['Ben Reece','ENG',2,1,2],['Saúl Silva','PT',1,1,2],['Danny Wickson','ENG',2,2,1],
+    ['Mateo Ramos','ES',3,2,2],['Florian Lorenz','DE',2,3,3],['Antonio Rueda','ES',3,3,2],
+    ['Iker Solana','ES',4,3,3],['Nuno Vilar','PT',3,4,3],['Luca Ferretti','IT',3,3,4],
+    ['Hugo Bastos','BR',5,4,3],['Youssef Amrani','MA',4,5,4],['Sergio Cañizares','ES',3,5,5],
+    ['Marek Nowak','PL',5,5,5],['Tomás Ibarra','AR',5,5,4]];
+  var OJ_NAMES=OJ_POOL.map(function(r){return r[0];}),OJ_FL=OJ_POOL.map(function(r){return r[1];});
+  function ojPool(){return OJ_POOL.map(function(r){var st=[r[2],r[3],r[4]],n=r[0],q=Math.max(1,Math.min(5,Math.round((st[0]+st[1]+st[2])/3)));return {nom:n,fl:r[1],q:q,st:st,cost:Math.round([[0.1,0.15],[0.25,0.4],[0.5,1],[2,3.5],[5,10]][q-1][hash(n)%2]*(0.6+(hash(n+'c')%9)/10)*ESC_SALA*1000)/1000};});}
   function scoutQ(t){
     var o=ojState();
     if(!S.career||!t||(t.name===S.career.name&&t.sq===S.career.sq))return 9;
@@ -9730,6 +9736,17 @@ var GRACIA_BANDS = [
       var E=euro(),EN=euroNames();
       ['cl','cc'].forEach(function(k){
         var c=E[k];if(!c)return;
+        var ic=k==='cc'&&/intercontinental/i.test(EN[k]);
+        if(ic){
+          /* grupos de 3: cada club juega 2 jornadas y descansa 1; si no juegas, una sola fila */
+          var me=(S.career&&!S.career.nat)?S.career.name:null,gi=-1,ti=-1;
+          (c.G||[]).forEach(function(gr,a){(gr.t||[]).forEach(function(x,b){if(x&&x.name===me){gi=a;ti=b;}});});
+          if(gi<0){add(IC_SEM,EN[k]+' - Torneo completo');return;}
+          var restJ=ti===2?1:ti===1?2:3;
+          (c.G||[]).forEach(function(gr){(gr.M||[]).forEach(function(md,j){add(md.w,j+1===restJ?(EN[k]+' - Descanso \u00b7 J'+(j+1)):(EN[k]+' - Fase de grupos - J'+(j+1)));});});
+          (c.KO||[]).forEach(function(rd){add(rd.w,EN[k]+' - '+rd.n);});
+          return;
+        }
         (c.G||[]).forEach(function(gr){(gr.M||[]).forEach(function(md,j){add(md.w,EN[k]+' - Fase de grupos - J'+(j+1));});});
         (c.KO||[]).forEach(function(rd){add(rd.w,EN[k]+' - '+rd.n);});
       });
