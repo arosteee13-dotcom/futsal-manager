@@ -5560,6 +5560,7 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
     if(s==='taca da liga de futsal')return 'ptlc';
     if(s==='taca de portugal de futsal')return 'pttaca';
     if(/optibet virsliga/.test(s))return 'lvliga';
+    if(/^latvijas kauss/.test(s))return 'lvtaca';
     if(s==='liga placard')return 'ptliga';
     if(s==='supertaca de futsal')return 'ptsup';
     if(/liga prime|^primera division|^liga$|^playoffs?/.test(s))return 'liga';
@@ -5697,6 +5698,33 @@ function valorDe(p){ if(p.val!=null)return p.val; var e=p.edad,
         +'<rect x="72" y="206.5" width="56" height="20" rx="2" fill="'+LV+'" stroke="#081a3c" stroke-width="1.2"/>'
         +'<rect x="75" y="209.2" width="50" height="1.4" fill="#ffffff5c"/>'
         +'<text x="100" y="220.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" font-weight="700" letter-spacing=".7" fill="#ffffff">VIRSL\u012aGA</text>';
+    }else if(k==='lvtaca'){
+      /* Latvijas Kauss: copa acampanada de plata, faja dorada con medallones, cuerpo bulboso, asta torneada, base de plata escalonada y peana de madera */
+      var KB='#5d646f',m,mx;
+      /* campana */
+      h+=P('M26 22 C30 70 56 111 72 139 L128 139 C144 111 170 70 174 22 Z',S1,' stroke="'+KB+'" stroke-width="1"')
+        +E(100,22,74,9,S1,' stroke="'+KB+'" stroke-width=".8"')
+        +E(100,21.2,67,5.2,'#79808b',' opacity=".55"');
+      h+=L('M36 34 C40 76 58 110 74 136','#fff',9,.28)+L('M46 34 C50 72 66 106 79 136','#fff',5,.85)
+        +L('M160 36 C154 76 138 108 124 134','#fff',2.6,.42)+L('M168 30 C162 72 146 108 132 136',KB,1.6,.5);
+      /* faja dorada con medallones */
+      h+=P('M71 136 H129 L133 157 H67 Z',G)+R(66,135,68,3.2,G,1.4)+R(66,154,68,3.6,G,1.7);
+      for(m=0;m<4;m++){mx=80+m*13.4;
+        h+='<ellipse cx="'+mx+'" cy="146.5" rx="4.7" ry="6.8" fill="none" stroke="#7a560c" stroke-width="1.4"/>'
+          +'<ellipse cx="'+mx+'" cy="146.5" rx="2.2" ry="3.4" fill="#c9981f" opacity=".6"/>';}
+      /* cuerpo bulboso */
+      h+=P('M67 157 C56 164 54 179 62 189 C69 198 85 202 100 202 C115 202 131 198 138 189 C146 179 144 164 133 157 Z',S1,' stroke="'+KB+'" stroke-width="1"')
+        +L('M75 163 C67 172 69 186 79 193','#fff',4,.8);
+      /* asta torneada y base de plata escalonada */
+      h+=E(100,204,14,4.6,S1,' stroke="'+KB+'" stroke-width=".7"')
+        +R(95.5,205,9,8,S1,1)
+        +E(100,214,19,5.2,S1,' stroke="'+KB+'" stroke-width=".7"')
+        +R(97,217,6,3,S1)
+        +P('M72 220 H128 L135 227 H65 Z',S1,' stroke="'+KB+'" stroke-width=".8"');
+      for(m=0;m<5;m++)h+=L('M'+(78+m*11)+' 222 L'+(76+m*12)+' 226',KB,1.1,.35);
+      h+=E(100,227,35,4.8,S1,' stroke="'+KB+'" stroke-width=".7"');
+      /* peana de madera */
+      h+=P('M60 227 H140 L146 238 H54 Z',W)+R(62,226,76,1.8,'#ffffff26')+L('M58 234 H142','#00000055',1.2,.22);
     }else if(k==='ptliga'){
       /* Liga Placard: cuerpo de plata entallado y corona de láminas doradas */
       var K=' stroke="#646b77" stroke-width="1"',Go=' stroke="#7a560c" stroke-width=".9"';
@@ -7262,7 +7290,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   var MUS=[{p:'EU',pn:'Europa',co:'Europa',l:['UEFA Futsal Champions League','Copa Intercontinental Futsal']},
     {p:'ES',pn:'España',co:'Europa',l:['Liga Prime Futsal','Torneo Apertura','Torneo Clausura','Segunda División','Segunda División B','Tercera División','División de Honor Catalana','Preferente Catalana','Copa de España','Copa Catalunya','Supercopa de España','Supercopa de Catalunya']},
     {p:'PT',pn:'Portugal',co:'Europa',l:['Liga Placard','2ª Divisão','3ª Divisão','Taça de Portugal de Futsal','Taça da Liga de Futsal','Supertaça de Futsal']},
-    {p:'KZ',pn:'Kazajistán',co:'Europa',l:['Kazakhstan Futsal Championship','Kazakhstan Futsal Cup','Kazakhstan Futsal Super Cup']}];
+    {p:'KZ',pn:'Kazajistán',co:'Europa',l:['Kazakhstan Futsal Championship','Kazakhstan Futsal Cup','Kazakhstan Futsal Super Cup']},
+    {p:'LV',pn:'Letonia',co:'Europa',l:['Optibet Virslīga','Latvijas Kauss']}];
   /* países por orden alfabético; las competiciones de Europa van primero */
   MUS.sort(function(a,b){return (b.p==='EU')-(a.p==='EU')||a.pn.localeCompare(b.pn,'es');});
   var MUSF={p:'',co:'',open:''};
@@ -7279,9 +7308,10 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   var MUS_GLOBO='<svg viewBox="0 0 30 20"><g fill="#2f6fd6" stroke="#cfe0ff" stroke-width=".8"><circle cx="15" cy="10" r="9.4"/><g fill="none"><ellipse cx="15" cy="10" rx="4.2" ry="9.4"/><path d="M5.6 10h18.8M7.2 4.8h15.6M7.2 15.2h15.6M15 .6v18.8"/></g></g></svg>';
   function musFl(code,name){return code===''?MUS_GLOBO:/^(SA|NA|AS|OC|AF)$/.test(code)&&MUS_CO.some(function(c){return c[1]===code&&c[0]===name;})?musCF(code):flag(code,name);}
   function musWon(){
-    var won={};
+    var won={},mnames={};
+    MUS.forEach(function(g){g.l.forEach(function(n){mnames[n]=1;});});
     saves.forEach(function(sv){((sv&&sv.carTit)||[]).forEach(function(t){
-      var tc={'1.ª Divisão de Futsal':'Liga Placard','Taça de Portugal':'Taça de Portugal de Futsal','Taça da Liga':'Taça da Liga de Futsal','Supertaça Cândido de Oliveira':'Supertaça de Futsal'}[t.c]||String(t.c).replace(/^3ª Divisão - .*/,'3ª Divisão').replace(/^II Divisão/,'2ª Divisão'),k=/^(UEFA Futsal Champions League|Copa Intercontinental Futsal|Liga Placard|3ª Divisão|2ª Divisão( - .*)?|Taça de Portugal de Futsal|Taça da Liga de Futsal|Supertaça de Futsal|Kazakhstan Futsal Championship|Kazakhstan Futsal Cup|Kazakhstan Futsal Super Cup)$/.test(tc)?tc:/catalunya/i.test(t.c)?t.c:/supercopa/i.test(t.c)?'Supercopa de España':/^Torneo (Apertura|Clausura)$/.test(t.c)||/^Copa de España$/.test(t.c)||/^(Divisi[oó]n de Honor Catalana|Preferente Catalana)$/.test(t.c)?t.c:/^Segunda División( española)?$/.test(t.c)?'Segunda División':/^Segunda División B/.test(t.c)?'Segunda División B':/^Tercera División/.test(t.c)?'Tercera División':'Liga Prime Futsal';
+      var tc={'1.ª Divisão de Futsal':'Liga Placard','Taça de Portugal':'Taça de Portugal de Futsal','Taça da Liga':'Taça da Liga de Futsal','Supertaça Cândido de Oliveira':'Supertaça de Futsal'}[t.c]||String(t.c).replace(/^3ª Divisão - .*/,'3ª Divisão').replace(/^II Divisão/,'2ª Divisão').replace(/ - Final$/,''),k=mnames[tc]?tc:/^(UEFA Futsal Champions League|Copa Intercontinental Futsal|Liga Placard|3ª Divisão|2ª Divisão( - .*)?|Taça de Portugal de Futsal|Taça da Liga de Futsal|Supertaça de Futsal|Kazakhstan Futsal Championship|Kazakhstan Futsal Cup|Kazakhstan Futsal Super Cup)$/.test(tc)?tc:/catalunya/i.test(t.c)?t.c:/supercopa/i.test(t.c)?'Supercopa de España':/^Torneo (Apertura|Clausura)$/.test(t.c)||/^Copa de España$/.test(t.c)||/^(Divisi[oó]n de Honor Catalana|Preferente Catalana)$/.test(t.c)?t.c:/^Segunda División( española)?$/.test(t.c)?'Segunda División':/^Segunda División B/.test(t.c)?'Segunda División B':/^Tercera División/.test(t.c)?'Tercera División':'Liga Prime Futsal';
       won[k]=(won[k]||0)+1;});});
     return won;
   }
