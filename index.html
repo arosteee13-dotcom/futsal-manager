@@ -68,7 +68,8 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 #legBody .er{background:#c4c4cc;margin-bottom:2px;font-size:15px}#legBody .er:nth-child(odd){background:#d6d6dc}
 #legBody .er>span{text-align:center}#legBody .er .nm{text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-left:6px}
 #legBody .er i{font-style:normal;display:inline-block;min-width:30px;padding:1px 0;border-radius:3px;font-size:13px;color:#fff}
-#mgrBody,#legBody,#stdBody{position:absolute;left:50%;margin-left:-330px;top:110px;width:660px;height:475px;overflow-y:auto;overflow-x:hidden;padding:4px 0 24px}
+#mgrBody,#stdBody{position:absolute;left:50%;margin-left:-330px;top:110px;width:660px;height:475px;overflow-y:auto;overflow-x:hidden;padding:4px 0 24px}
+#legBody{position:absolute;left:50%;margin-left:-330px;top:158px;width:660px;height:427px;overflow-y:auto;overflow-x:hidden;padding:0 0 24px}
 #stdBody{left:226px;margin-left:0;top:128px;width:804px;height:457px;padding:16px 0 24px}
 #stdBody .stdUp{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:13px;width:789px;box-sizing:border-box;padding:8px 8px 8px 24px;background:rgba(88,88,128,.78);color:#fff;font-size:19px}
 #stdBody .th2,#stdBody .pr,#stdBody .pend{width:789px;box-sizing:border-box;margin-left:0;margin-right:0}
@@ -90,6 +91,7 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 #estBody .eh,#coefBody .eh,#estBody .er,#coefBody .er{display:grid;grid-template-columns:50px 36px 40px 1fr repeat(8,44px);align-items:center;height:32px;font-size:16px;font-weight:700;color:#1f1f3a;text-align:center}
 #estBody .eh,#coefBody .eh{position:sticky;top:0;z-index:2;background:#444449;color:#fff;font-size:12px;height:30px;margin-bottom:3px}
 #estBody .eh span,#coefBody .eh span{cursor:pointer;user-select:none}
+#estBody .eh>span{display:flex;align-items:center;justify-content:center;gap:3px}
 #estBody .eh span.on,#coefBody .eh span.on{color:#ffd24a}
 #estBody .er,#coefBody .er{background:#c4c4cc;margin-bottom:2px;font-size:15px}
 #estBody .er:nth-child(odd),#coefBody .er:nth-child(odd){background:#d6d6dc}
@@ -1845,7 +1847,7 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 <section id="rs" class="screen sub"><div id="rsBody"></div></section>
 <section id="ln" class="screen sub"><div id="lnBody"></div></section>
 <div id="kitb"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 3 2 6l2 5 3-1v11h10V10l3 1 2-5-6-3c-.5 1.8-2 3-4 3S8.500 4.800 8 3z"/></svg></div>
-<section id="dirv" class="screen sub"><div id="dirvBody" style="position:absolute;left:0;top:130px;width:100%;display:flex;justify-content:center;gap:16px;align-items:stretch;color:#fff"></div></section><section id="dis" class="screen sub"><div id="dsBody"></div></section><section id="ajus" class="screen sub"><div class="card"><div id="bkL"></div><p id="ajS" class="ajs"></p><input type="file" id="impF" multiple style="display:none"></div></section><section id="dbed" class="screen sub"><div id="edT"><div class="e_eb" id="edAp">APLICAR AL JUEGO</div><div class="e_eb e_g" id="edEx">EXPORTAR</div><div class="e_eb e_g" id="edDl">DESCARGAR</div></div><div id="edL"></div><div id="edR"></div><div id="edS"></div></section>
+<section id="dirv" class="screen sub"><div id="dirvBody" style="position:absolute;left:0;top:158px;width:100%;display:flex;justify-content:center;gap:16px;align-items:stretch;color:#fff"></div></section><section id="dis" class="screen sub"><div id="dsBody"></div></section><section id="ajus" class="screen sub"><div class="card"><div id="bkL"></div><p id="ajS" class="ajs"></p><input type="file" id="impF" multiple style="display:none"></div></section><section id="dbed" class="screen sub"><div id="edT"><div class="e_eb" id="edAp">APLICAR AL JUEGO</div><div class="e_eb e_g" id="edEx">EXPORTAR</div><div class="e_eb e_g" id="edDl">DESCARGAR</div></div><div id="edL"></div><div id="edR"></div><div id="edS"></div></section>
 <section id="mus" class="screen sub"><div id="musBody"></div></section>
 <section id="ph" class="screen sub"><div class="card"><h2 id="phT"></h2><p id="phP"></p></div></section>
 
@@ -7623,9 +7625,10 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       return d*(x-y)||(b.nota-a.nota);
     });
     var ic={pj:'<svg viewBox="0 0 24 24" width="20" height="20" fill="#7fd6e8"><path d="M8 3 2 6l2 5 3-1v11h10V10l3 1 2-5-6-3c-1 2-7 2-8 0z"/></svg>',g:'<svg width="20" height="20"><use href="#i-ball"/></svg>',a:'<svg width="28" height="28" viewBox="0 0 34 34"><path d="M4 22l18-8 8 4v6H4z" fill="#e8483c"/><path d="M4 22h26v3H4z" fill="#fff"/></svg>',y:'<svg width="16" height="22" viewBox="0 0 16 22" style="transform:rotate(8deg)"><rect x="1" y="1" width="14" height="20" rx="2" fill="#f5d90a" stroke="#8a7a00" stroke-width="1"/></svg>',r:'<svg width="16" height="22" viewBox="0 0 16 22" style="transform:rotate(8deg)"><rect x="1" y="1" width="14" height="20" rx="2" fill="#e0222a" stroke="#7a0e12" stroke-width="1"/></svg>',mvp:'<span style="color:#ff9f1a;font-size:18px">&#9733;</span>',nota:'<svg width="26" height="26" viewBox="0 0 34 34"><circle cx="17" cy="19" r="10" fill="#d9822b"/><path d="M11 3h12l-4 9h-4z" fill="#d12e2e"/></svg>'},
-      h='<div class="eh"><span data-es="pos" class="'+(k==='pos'?'on':'')+'">POS</span><span></span><span data-es="nac" class="'+(k==='nac'?'on':'')+'">NAC</span><span data-es="nom" class="'+(k==='nom'?'on':'')+'" style="text-align:left;padding-left:6px">JUGADOR'+(k==='nom'?(d>0?' &#9650;':' &#9660;'):'')+'</span>';
-    h+='<span data-es="ovr" class="'+(k==='ovr'?'on':'')+'">GRL</span>';
-    ['pj','g','a','y','r','mvp','nota'].forEach(function(c){h+='<span data-es="'+c+'" class="'+(k===c?'on':'')+'">'+ic[c]+'</span>';});
+      ar=function(c){return k===c?'<i style="font-style:normal;font-size:10px;line-height:1;margin-left:2px;vertical-align:1px">'+(d>0?'&#9650;':'&#9660;')+'</i>':'';},
+      h='<div class="eh"><span data-es="pos" class="'+(k==='pos'?'on':'')+'">POS'+ar('pos')+'</span><span></span><span data-es="nac" class="'+(k==='nac'?'on':'')+'">NAC'+ar('nac')+'</span><span data-es="nom" class="'+(k==='nom'?'on':'')+'" style="text-align:left;padding-left:6px;justify-content:flex-start">JUGADOR'+ar('nom')+'</span>';
+    h+='<span data-es="ovr" class="'+(k==='ovr'?'on':'')+'">GRL'+ar('ovr')+'</span>';
+    ['pj','g','a','y','r','mvp','nota'].forEach(function(c){h+='<span data-es="'+c+'" class="'+(k===c?'on':'')+'">'+ic[c]+ar(c)+'</span>';});
     h+='</div>';
     R.forEach(function(r){
       h+='<div class="er"><span><i style="background:'+lineaDe(r.pos).col+'">'+posTx(r.pos)+'</i></span><span style="line-height:0">'+faceOf(r.p,28,{id:t.sq.id,c1:t.sq.c1,c2:t.sq.c2})+'</span><span class="fa">'+flagSVG(r.nac,24)+'</span><span class="nm">'+esc(r.nom)+'</span><span><i style="background:none;color:'+atCl(r.ovr)+';min-width:30px;font-weight:800;font-size:16px">'+r.ovr+'</i></span><span>'+r.pj+(r.mn?'<small style="display:block;font-size:10px;line-height:10px;opacity:.65;font-weight:600">'+r.mn+'\'</small>':'')+'</span><span>'+r.g+'</span><span>'+r.a+'</span><span>'+r.y+'</span><span>'+r.r+'</span><span>'+r.mvp+'</span><span>'+(r.pj?r.nota.toFixed(1):'-')+'</span></div>';
