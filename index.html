@@ -9696,6 +9696,30 @@ var GRACIA_BANDS = [
     POSP.busy=0;
     POSP={k:k,m:m};return m;
   }
+  /* competiciones oficiales del pais + Champions + Intercontinental como informacion (sin rival) */
+  function calInfoRows(t,rows){
+    var ci=t.ci;if(ci==null)return;
+    var has={},i;
+    rows.forEach(function(r){has[r.w+'|'+r.n]=1;});
+    function add(w,n){var k=w+'|'+n;if(has[k])return;has[k]=1;rows.push({w:w,c:'info',n:n});}
+    try{
+      var dvs=clubsOf(ci),top=dvs[0]||[],inTop=false;
+      top.forEach(function(c){if(c.name===t.name)inTop=true;});
+      if(!inTop&&top.length){
+        var nm=String(((CTRY[ci]||{}).dn||[])[0]||top[0].div||'Primera División'),sc=schedOf(top[0]),n=sc.length;
+        for(i=0;i<n;i++)add(semLiga(i,n),nm+' · Jornada '+(i+1));
+      }
+      cupList(ci).forEach(function(cu){
+        cupOf(ci,cu.k).forEach(function(rd){if(!rd.hide)add(rd.w,cu.label+' - '+rd.n);});
+      });
+      var E=euro(),EN=euroNames();
+      ['cl','cc'].forEach(function(k){
+        var c=E[k];if(!c)return;
+        (c.G||[]).forEach(function(gr){(gr.M||[]).forEach(function(md,j){add(md.w,EN[k]+' - Fase de grupos - J'+(j+1));});});
+        (c.KO||[]).forEach(function(rd){add(rd.w,EN[k]+' - '+rd.n);});
+      });
+    }catch(e){}
+  }
   function calOf(t){
     var key=t.name+'|'+(S.week||1)+'|'+((S.week||1)>=ligaFin(schedOf(t).length)?'P':'')+'|'+((S.slot>=0&&saves[S.slot]&&saves[S.slot].res)||[]).length;
     if(S._calK===key&&S._cal)return S._cal;
@@ -9774,6 +9798,7 @@ var GRACIA_BANDS = [
     }
     if(!t.nat&&S.career&&S.career.name===t.name&&esPO(t)&&ligaAcabada(t))rows=rows.concat(poFilas(t));
     if(!t.nat&&S.career&&S.career.name===t.name&&t.d>=1&&esPT2(t.ci))rows=rows.concat(pt2Filas(t,sc.length));
+    if(!t.nat&&S.career&&S.career.name===t.name)try{calInfoRows(t,rows);}catch(e){}
     rows.sort(function(a,b){return a.w-b.w||(a.c==='copa'?1:0)-(b.c==='copa'?1:0);});
     S._calK=key;S._cal=rows;return rows;
   }
@@ -9794,7 +9819,7 @@ var GRACIA_BANDS = [
   function cmpName(){return S.fix?S.fix.n:'Amistoso';}
   function cmpIcon(t){if(S.fix&&S.fix.eu)return evLogo(euroNames()[S.fix.eu],'EU');return (S.fix&&S.fix.c!=='ami')?'<div style="width:64px;height:64px;border-radius:50%;overflow:hidden;background:#fff">'+flag(t.flag,t.name,true)+'</div>':compIcon();}
   function calCard(t){
-    return calOf(t).filter(function(r){return r.w>=(S.week||1);}).slice(0,5).map(function(r){
+    return calOf(t).filter(function(r){return r.w>=(S.week||1)&&r.o;}).slice(0,5).map(function(r){
       return r.o?'<div><i>S '+r.w+'</i><span class="ci">'+crestOf(r.o,17)+'</span><span>'+esc(abr(r.o.name))+'</span><span class="dim">'+(r.c==='ami'?'Amistoso':(r.neu?'N':r.h?'L':'V')+' &nbsp;'+esc(r.n))+'</span></div>'
         :'<div><i>S '+r.w+'</i><span class="ci"><svg><use href="#i-trophy"/></svg></span><span>'+esc(r.n)+'</span></div>';
     }).join('');
@@ -9817,7 +9842,7 @@ var GRACIA_BANDS = [
     }else rows.forEach(function(r){
       if(r.w<wk)return;
       var ic=r.c==='ami'?compIcon():esEuropea(r.n)?flag('EU','Europa',true):flag(t.flag,t.name,true);
-      h+='<div class="cr'+(r===fx?' now':'')+'"><span class="ks">'+r.w+'</span><span class="ki">'+ic+'</span><span class="kn">'+esc(r.lbl||r.n)+'</span>'
+      h+='<div class="cr'+(r===fx?' now':'')+'"'+(r.o?'':' style="opacity:.5"')+'><span class="ks">'+r.w+'</span><span class="ki">'+ic+'</span><span class="kn">'+esc(r.lbl||r.n)+'</span>'
         +(r.o?'<span class="kl">'+(r.neu?'N':r.h?'L':'V')+'</span><span class="kc">'+crestOf(r.o,28)+'</span><span class="kt">'+esc(abr(r.o.name))+'</span>':'')+'</div>';
     });
     $('calBody').innerHTML=h;$('calBody').scrollTop=top;
@@ -14742,7 +14767,7 @@ var GRACIA_BANDS = [
     else if(act==='canok'){smHide();if(S.hubCan&&S.hubCan.length)setTimeout(showCan,250);}
     else if(act==='rpx'){smHide();if(S.oj&&S.oj.pend&&S.oj.pend.length)setTimeout(showReport,250);}
   });
-  function seasonLen(){var r=calOf(S.career||S.team)||[],m=0;r.forEach(function(x){if(x.w>m)m=x.w;});return m>4?m+1:38;}
+  function seasonLen(){var r=calOf(S.career||S.team)||[],m=0;r.forEach(function(x){if(x.o&&x.w>m)m=x.w;});return m>4?m+1:38;}
   function loanEndW(n){var L=seasonLen(),base=Math.ceil((S.week||1)/L)*L;return base+(n-1)*L;}
   function findClubByName(nm){var out=ACAD[nm]||(uclOn()&&uclClubes()[nm])||null;for(var ci=0;ci<CTRY.length&&!out;ci++)clubsOf(ci).forEach(function(div){div.forEach(function(t){if(!out&&t.name===nm)out=t;});});return out;}
   function checkLoans(){
