@@ -9549,13 +9549,13 @@ var GRACIA_BANDS = [
     var N=alive.length,need=Math.max(0,N-32);
     if(need>0){
       var e1=Math.ceil(need*0.55),e2=Math.ceil(need*0.25);
-      play('Primera Ronda',3,N-e1);
-      play('Segunda Ronda',5,N-e1-e2);
-      play('Tercera Ronda',9,32);
+      play('Primera Ronda',5,N-e1);
+      play('Segunda Ronda',9,N-e1-e2);
+      play('Tercera Ronda',14,32);
     }
-    play('Dieciseisavos de final',14,16);
-    play('Octavos de final',18,8);
-    play('Cuartos de final',22,4);
+    play('Dieciseisavos de final',18,16);
+    play('Octavos de final',22,8);
+    play('Cuartos de final',26,4);
     /* Final Four: se juega al principio de la temporada siguiente (semana 4) */
     var ffT=null;
     if(sv&&sv.catFF&&sv.catFF.se===se)ffT=(sv.catFF.teams||[]).map(findClubByName).filter(Boolean);
