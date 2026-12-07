@@ -3979,6 +3979,14 @@ function valorDe(p){ if(p.val!=null)return Math.round(Math.min(20,p.val*valRat(p
     {k:'UNI', nom:'Universales', col:'#3ddc84', pos:['UNI']}
   ];
   function canonPos(c){return ({CIE:'DFC',MCD:'DFC',ALA:'MC',LI:'MC',LD:'MC',MCO:'MC',MI:'MC',MD:'MC',EI:'MC',ED:'MC',PIV:'DC'})[c]||c;}
+  /* en la partida solo existen POR, CIE(DFC), ALA(MC), PIV(DC) y universal: el resto de siglas se convierten */
+  function posFix(p){if(!p||!p.pos)return p;var c=canonPos(p.pos);if(c!==p.pos){p.pos=c;try{ATR_CACHE.delete(p);}catch(e){}}return p;}
+  function posFixAll(){try{clubsMundo().forEach(function(t){
+    if(!t||!t.sq)return;
+    (t.sq.pl||[]).forEach(posFix);
+    (t.sq.canq||[]).forEach(posFix);
+    var C=t.sq.can;if(C){[(C.list||[]),(C.nuevos||[])].forEach(function(L){L.forEach(posFix);});}
+  });}catch(e){}}
   function lineaDe(pos){ pos=canonPos(pos); for(var i=0;i<LINEAS.length;i++){ if(LINEAS[i].pos.indexOf(pos)>=0) return LINEAS[i]; } return LINEAS[0]; }
   var PV_SKIN = ['#f2cba4','#e6b183','#d29a68','#b8794d','#96603a','#74452a'];
   var PV_HAIR = ['#241812','#3a2418','#55341f','#7a4a24','#b98542'];
@@ -6615,7 +6623,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   var IMPN={EN:'ENG',SC:'SCO',WA:'WAL'};
   var IMPALIAS={'República Checa':'CZ','Chequia':'CZ','Irlanda del Norte':'NIR','Gales':'WAL','Escocia':'SCO','Inglaterra':'ENG'};
   var IMPPOS={UNI:1,POR:1,LI:1,DFC:1,LD:1,MCD:1,MC:1,MCO:1,MI:1,MD:1,EI:1,ED:1,DC:1};
-  var IMPTPL=['POR','POR','LI','LI','DFC','DFC','DFC','LD','LD','MCD','MC','MC','MCO','EI','DC','DC'];
+  var IMPTPL=['POR','POR','MC','MC','DFC','DFC','DFC','MC','MC','DFC','MC','MC','MC','MC','DC','DC'];
   var IMPF=['shield','round','pennant','diamond','arch','clasico','hex','oval','octogono'],IMPS=['ancla','arco','aspa','barco','copa','corona','cruz','espadas','estrella','flor','gaviota','hoja','luna','montana','ola','rayo','sol','torre','tresestrellas'];
   function impScan(t,key){
     var i=t.indexOf('window.'+key+' =');if(i<0)return null;
@@ -6629,6 +6637,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   }
   function impLine(pos){var k=lineaDe(pos).k;return k==='UNI'?'MED':k;}
   function impBuild(sq0,list){
+    (list||[]).forEach(posFix);
     var by={POR:[],DEF:[],MED:[],DEL:[]};
     list.forEach(function(p){by[impLine(p.pos)].push(p);});
     Object.keys(by).forEach(function(k){by[k].sort(function(a,b){return b.ovr-a.ovr;});});
@@ -6853,6 +6862,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
               if(a&&o.pos==='POR'&&a.REF!=null)o.at=[a.REF,a.COL,a.MAN,a.SAL,a.SAQ,a.PIE];
               var _pt=r.pot!=null?r.pot:r.potencial;if(_pt!=null)o.pot=_pt;
               if(r.dorsal)o.dor=r.dorsal;
+              posFix(o);
               return o;
             }).sort(function(a,b){return b.ovr-a.ovr;});
             var gks=pl.filter(function(p){return p.pos==='POR';}),rest=pl.filter(function(p){return p.pos!=='POR';});
@@ -6865,7 +6875,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
           if(cl.esFilialDe){var _pn=NM[cl.esFilialDe],_ps=_pn&&SQn[_pn];if(_ps&&_ps.eq)eqv=_ps.eq;}
           sq={id:id,pr:+cl.presupuesto||0,fp:+cl.fichajes||0,eq:eqv,ci:c.nombre,es:cl.estadio||('Pista de '+nm),af:+cl.aforo>0?Math.round(+cl.aforo):Math.round(clamp(2500+(cr.rating-40)*1100+rg()*3000,1500,95000)/100)*100,fu:fundAnio(cl,code,dvi,h,dv.nombre),c1:cl.c1||'#2a4069',c2:cl.c2||'#ffffff',tt:Object.keys(cl.palmares||{}).reduce(function(a,k){return a+(cl.palmares[k]||0);},0),pal:(function(){var o={},k,pp=cl.palmares||{};for(k in pp)o[k]=pp[k];if(CAT_HIST[nm])o.catcup=CAT_HIST[nm];if(CAT_SC[nm])o.scat=CAT_SC[nm];return o;})(),pal0:JSON.parse(JSON.stringify(cl.palmares||{}))};
           sq.canq=(cl.canteranos||[]).map(function(r){var tk=r.posiciones&&r.posiciones[0],ps=IMPPOS[tk]?tk:(r.pos==='GK'?'POR':r.pos==='DF'?'DFC':r.pos==='FW'?'DC':'MC'),a=r.atributos,q={nom:r.nombre,pos:ps,nac:IMPN[r.nac||code]||r.nac||code,edad:2026-r.nacido,e0:2026-r.nacido,ovr:r.gr,_db:1,_ovr0:r.gr,_at0:null,plo:Math.max(r.gr,((r.pot!=null?r.pot:r.potencial)||r.gr)-4),phi:(r.pot!=null?r.pot:r.potencial)||r.gr};
-            if(r.posiciones&&/^(CIE|ALA|PIV)$/.test(r.posiciones[0]))q.sec=r.posiciones.slice(1).map(function(x){return {CIE:'DFC',ALA:'MC',PIV:'DC'}[x];}).filter(Boolean);if(r.pie)q.pie=r.pie;if(r.avatar)q.av=r.avatar;if(r.valor!=null)q.val=r.valor;if(r.sueldo!=null)q.w=r.sueldo;if(r.dorsal)q.dor=r.dorsal;if(a&&ps!=='POR'&&a.RIT!=null)q.at=[a.RIT,a.TIR,a.PAS,a.REG,a.DEF,a['FÍS']];if(q.at)q._at0=q.at.slice();if(a&&ps==='POR'&&a.REF!=null)q.at=[a.REF,a.COL,a.MAN,a.SAL,a.SAQ,a.PIE];return q;});
+            if(r.posiciones&&/^(CIE|ALA|PIV)$/.test(r.posiciones[0]))q.sec=r.posiciones.slice(1).map(function(x){return {CIE:'DFC',ALA:'MC',PIV:'DC'}[x];}).filter(Boolean);if(r.pie)q.pie=r.pie;if(r.avatar)q.av=r.avatar;if(r.valor!=null)q.val=r.valor;if(r.sueldo!=null)q.w=r.sueldo;if(r.dorsal)q.dor=r.dorsal;if(a&&ps!=='POR'&&a.RIT!=null)q.at=[a.RIT,a.TIR,a.PAS,a.REG,a.DEF,a['FÍS']];if(q.at)q._at0=q.at.slice();if(a&&ps==='POR'&&a.REF!=null)q.at=[a.REF,a.COL,a.MAN,a.SAL,a.SAQ,a.PIE];posFix(q);return q;});
           impBuild(sq,pl);
           NM[cl.id]=nm;BUILT.push({cl:cl,sq:sq,code:code});
           EXT[id]={n:nm,p:code,c:c.nombre,c1:sq.c1,c2:sq.c2,f:IMPF[h%IMPF.length],s:IMPS[(h>>3)%IMPS.length],logo:cl.logo||null,sg:cl.corto||null,full:cl.nombre};
@@ -7743,7 +7753,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     }
     try{localStorage.removeItem('golazo_try');}catch(e){}
     try{aplicaEdad(sv);}catch(e){console.error(e);}
-    S.slot=i;S.country=f.ci;S.team=f.t;S.career=f.t;try{catchUpDB(sv);}catch(e){console.error(e);}S.seen=!!sv.seen;S.offFor=null;S.money=(sv.money!=null?sv.money:null);S.loans=(sv.loan||[]).filter(function(l){return typeof l==='object';});S.kit=sv.kit||0;S.week=sv.week||1;if(S.career&&S.career.sq)S.career.sq.inj=sv.inj||{};S.carTit=sv.carTit||[];try{applySavePals(sv);}catch(e){console.error(e);}S.oj=(sv.oj&&sv.oj.length)?{hired:sv.oj.slice(),pool:ojPool(),known:sv.ojk||{}}:null;
+    S.slot=i;S.country=f.ci;S.team=f.t;S.career=f.t;try{posFixAll();}catch(e){console.error(e);}try{catchUpDB(sv);}catch(e){console.error(e);}S.seen=!!sv.seen;S.offFor=null;S.money=(sv.money!=null?sv.money:null);S.loans=(sv.loan||[]).filter(function(l){return typeof l==='object';});S.kit=sv.kit||0;S.week=sv.week||1;if(S.career&&S.career.sq)S.career.sq.inj=sv.inj||{};S.carTit=sv.carTit||[];try{applySavePals(sv);}catch(e){console.error(e);}S.oj=(sv.oj&&sv.oj.length)?{hired:sv.oj.slice(),pool:ojPool(),known:sv.ojk||{}}:null;
     S.cantSeen=Object.assign({},sv.cant||{});S.cantT=null;
     if(f.t.sq){if(sv.af)f.t.sq.af=sv.af;if(!f.t.sq.xi0)f.t.sq.xi0=f.t.sq.xi.slice();f.t.sq.tac=sv.tac?JSON.parse(JSON.stringify(sv.tac)):null;f.t.sq.dors=sv.dors?JSON.parse(JSON.stringify(sv.dors)):null;f.t.sq.yel=sv.yel||{};f.t.sq.susp=sv.susp||{};f.t.sq.fit=sv.fit||{};f.t.sq.trn=sv.trn||null;f.t.sq.can=sv.can||null;f.t.sq.cantl=sv.cantl!=null?sv.cantl:null;if(!sv.tac)f.t.sq.xi=f.t.sq.xi0.slice();}
     (sv.sold||[]).concat(sv.libres||[]).concat((sv.loan||[]).map(function(l){return typeof l==='object'?l.p[1]:l;})).forEach(function(nm){var q=f.t.sq&&f.t.sq.pl,k;if(!q)return;for(k=0;k<q.length;k++)if(q[k].nom===nm){if((sv.libres||[]).indexOf(nm)>=0){sv.libresD=sv.libresD||{};if(!sv.libresD[nm])sv.libresD[nm]=JSON.parse(JSON.stringify(q[k]));}f.t.sq.xi=f.t.sq.xi.filter(function(x){return x!==q[k].n;});q.splice(k,1);f.t.sq._rows=null;break;}});
@@ -8300,7 +8310,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
           var q=ap.p,r=rec(c,q);
           r.pj++;r.mn=(r.mn||0)+(ap.mn||0);
           r.g+=gN[q.nom]||0;r.a+=aN[q.nom]||0;
-          var yel=ap.st&&(ycL?ycL.indexOf(q.nom)>=0:rc()<(q.pos==='DFC'||q.pos==='LI'||q.pos==='LD'||q.pos==='MCD'||q.pos==='MC'?.08:.04));
+          var yel=ap.st&&(ycL?ycL.indexOf(q.nom)>=0:rc()<(q.pos==='DFC'||q.pos==='MC'?.08:.04));
           if(yel)r.y++;
           if(ap.st&&rc()<.006){r.r++;}
           var nt=6.2+(q.ovr-66)/25+(gN[q.nom]||0)*.7+(aN[q.nom]||0)*.4+res2*.3+(rg()-.5)*.6-(yel?.3:0);
@@ -9157,6 +9167,7 @@ var GRACIA_BANDS = [
     if(window.__BASEPEND){toast('Cargando la base oficial. Espera un momento y vuelve a intentarlo.');return;}
     /* carrera nueva = edades de la base, sin arrastrar los anos de otra partida abierta antes */
     try{aplicaEdad({edadN:0});}catch(e){console.error(e);}
+    try{posFixAll();}catch(e){console.error(e);}
     try{localStorage.removeItem('golazo_slot');}catch(e){}
     if(t.cost>S.bux){toast('No tienes suficientes Bux');return;}
     if(S.slot>=0){saves[S.slot]={club:t.name,ci:S.country,pack:IMPON?'importada':'ficticios',color:t.color||'#25b5c5',year:1,season:'2026/27',week:1,lg:lgSnap(),custom:S.ccCfg||undefined};
@@ -9797,7 +9808,7 @@ var GRACIA_BANDS = [
   /* ===== Dorsales ===== */
   var CANSEL=null;
   var CAN_NAMES={};
-  var CAN_POS=['POR','DFC','DFC','LI','LD','MCD','MC','MC','MCO','MI','MD','EI','ED','DC','DC'];
+  var CAN_POS=['POR','DFC','DFC','MC','MC','DFC','MC','MC','MC','MC','MC','MC','MC','DC','DC'];
   var CAN_MAX=Infinity; /* la cantera no tiene tope */
   /* genera n canteranos nuevos (hornada): edad 15-17, potencial como rango */
   /* canteranos ascendidos al primer equipo: se guardan en la partida (antes solo vivian en memoria) */
@@ -12660,7 +12671,7 @@ var GRACIA_BANDS = [
     if(!fa.length){fa=['Alex','Marc','Leo','Dani'];la=['Ruiz','Costa','Silva','Moreno'];}
     return CAN_NAMES[code]={f:fa,l:la};
   }
-  var CAN_POS=['POR','DFC','DFC','LI','LD','MCD','MC','MC','MCO','MI','MD','EI','ED','DC','DC'];
+  var CAN_POS=['POR','DFC','DFC','MC','MC','DFC','MC','MC','MC','MC','MC','MC','MC','DC','DC'];
   var CAN_MAX=Infinity; /* la cantera no tiene tope */
   /* genera n canteranos nuevos (hornada): edad 15-17, potencial como rango */
   function canNew(t,n){
@@ -13998,7 +14009,7 @@ var GRACIA_BANDS = [
   function lvSuggest(t){
     var L=S.lv,T=tacOf(t),mp={},M=S.m,m=S.mm;t.sq.pl.forEach(function(p){mp[p.n]=p;});
     var homeMe=M.h.name===t.name,gh=M.hg.filter(function(g){return g.min<=m;}).length,ga=M.ag.filter(function(g){return g.min<=m;}).length,dif=homeMe?gh-ga:ga-gh;
-    var ATK=['EI','ED','DC','MCO'],DEF=['LI','DFC','LD','MCD'],c=[];
+    var ATK=['DC'],DEF=['DFC'],c=[];
     T.xi.forEach(function(n,k){
       var p=mp[n];if(!p||L.snap.xi.indexOf(n)<0)return;
       var slot=FORMS[T.f][k][0],fit=lvFitNow(p),cur=effOvr(p,slot)*(0.7+0.3*fit/100);
