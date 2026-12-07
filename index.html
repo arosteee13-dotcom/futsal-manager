@@ -111,6 +111,13 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 #coefInfo h3{margin:0 0 10px;font-size:22px}
 #coefInfo p{margin:0;font-size:15px;line-height:1.4}
 #coefInfo button{margin-top:14px;background:#2b3fa8;color:#fff;border:0;border-radius:6px;width:56px;height:42px;font-size:24px;cursor:pointer}
+#ctrInfo{position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:20;display:flex;align-items:center;justify-content:center;padding-top:96px;box-sizing:border-box;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s}
+#ctrInfo.on{opacity:1;visibility:visible;transition:opacity .25s ease}
+#ctrInfo .ci2{width:440px;background:#f0f0f2;color:#1a1a4a;border-radius:14px;padding:20px 26px;text-align:center;transform:translateY(14px) scale(.92);transition:transform .25s ease}
+#ctrInfo.on .ci2{transform:none}
+#ctrInfo h3{margin:0 0 10px;font-size:22px}
+#ctrInfo p{margin:0;font-size:15px;line-height:1.4}
+#ctrInfo button{margin-top:14px;background:#2b3fa8;color:#fff;border:0;border-radius:6px;width:56px;height:42px;font-size:24px;cursor:pointer}
 #tabTrof:active{transform:scale(.94)}
 .cw{position:relative;display:inline-block;flex:none;vertical-align:middle}
 .cw svg.crest{margin:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
@@ -1814,7 +1821,7 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 <section id="obj" class="screen sub"><div id="objBody"></div></section>
 <section id="hub" class="screen sub"><div id="hubBody"><div class="hg" id="hg"></div></div><div id="hubTabs"></div></section>
 <section id="sal" class="screen sub"><div id="salBody"></div></section>
-<section id="ctr" class="screen sub"><div id="ctrBody"></div></section>
+<section id="ctr" class="screen sub"><div id="ctrBody"></div><div id="ctrInfo"><div class="ci2"><h3>CONTRATOS</h3><p>Quien acaba contrato y no renueva se va gratis al terminar la temporada. A partir de 33 años puede retirarse, aunque renueve.</p><button id="ctrOk">&#10003;</button></div></div></section>
 <section id="oj" class="screen sub"><div id="ojBody"></div></section>
 <section id="bus" class="screen sub"><div id="busBody"></div></section>
 <section id="busRes" class="screen sub"><div id="brBody"></div></section>
@@ -12034,7 +12041,8 @@ var GRACIA_BANDS = [
     if(!sv){el.innerHTML='<div class="sb">Sin datos</div>';return;}
     var y=ctrAno(sv),sq=S.career.sq,L=ctrMios().map(function(p){return {p:p,c:contratoDe(p)};}).sort(function(a,b){return a.c[0]-b.c[0]||b.p.ovr-a.p.ovr;});
     var th=function(l,w,t){return '<span style="left:'+l+'px;width:'+w+'px;font-size:14px">'+t+'</span>';};
-    var h='<div class="sb">Quien acaba contrato y no renueva se va gratis al terminar la temporada. A partir de 33 años puede retirarse, aunque renueve.</div><div class="stb"><div class="th" style="width:596px">'+th(140,190,'JUGADOR')+th(340,36,'GRL')+th(380,60,'HASTA')+th(440,70,'SUELDO')+'</div>';
+    var infoB='<span data-ctrinfo="1" style="position:absolute;right:6px;top:2px;width:24px;height:24px;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="#fff"/><rect x="11.5" y="11" width="3" height="9" fill="#2b3fa8"/><circle cx="13" cy="7.5" r="1.8" fill="#2b3fa8"/></svg></span>';
+    var h='<div class="stb"><div class="th" style="width:596px">'+th(140,190,'JUGADOR')+th(340,36,'GRL')+th(380,60,'HASTA')+th(440,70,'SUELDO')+infoB+'</div>';
     L.forEach(function(x,i){
       var fin=x.c[0]-y+1<=1,no=(sv.ctrNo||{})[x.p.nom]===sv.season;
       h+=srow(x.p,sq,i,'<div style="left:340px;width:36px;text-align:center"><span style="background:'+grlC(x.p.ovr)+';color:'+grlTxt(x.p.ovr)+';padding:0 6px;border-radius:4px;font-weight:800">'+x.p.ovr+'</span></div>'
@@ -12127,7 +12135,8 @@ var GRACIA_BANDS = [
     ctrMsg(sv,'Fin de contrato','Se van libres: '+fuera.join(', ')+'.');
   }
   $('sm').addEventListener('click',function(e){var b=e.target.closest('[data-rn]');if(b){e.stopPropagation();ctrClick(b.getAttribute('data-rn'));}});
-  $('ctrBody').addEventListener('click',function(e){var b=e.target.closest('[data-ren]');if(b)ctrAbrir(b.getAttribute('data-ren'));});
+  $('ctrBody').addEventListener('click',function(e){if(e.target.closest('[data-ctrinfo]')){$('ctrInfo').className='on';return;}var b=e.target.closest('[data-ren]');if(b)ctrAbrir(b.getAttribute('data-ren'));});
+  $('ctrInfo').addEventListener('click',function(e){if(e.target===this||e.target.closest('#ctrOk'))this.className='';});
   function sueldoDe(p){var c=S.career&&S.career.sq&&S.career.sq.pl.indexOf(p)>=0?contratoDe(p):null;return salTx(c?c[1]:ctrBase(p));} /* al año */
   function dltW(v,d){return d?'<span style="position:relative;display:inline-block">'+v+'<span style="position:absolute;left:100%;top:-4px;margin-left:1px;font-weight:800;line-height:11px;white-space:nowrap;font-size:11px;color:'+(d>0?'#15803d':'#dc2626')+'">'+(d>0?'+':'\u2212')+Math.abs(d)+'</span></span>':v;}
   function dOvr(p){return p.ovrAnt==null?0:p.ovr-p.ovrAnt;}
