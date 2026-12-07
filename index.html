@@ -760,7 +760,7 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 #brBody{position:absolute;left:50%;margin-left:-450px;top:118px;width:900px;height:440px;color:#fff}
 #brModal{display:none;position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.55);z-index:50}
 #brModal.on{display:block}
-#brModal .bx{position:absolute;left:50%;top:50%;width:384px;margin-left:-192px;margin-top:-165px;background:#e9e9ec;border-radius:12px;padding:20px 22px 22px;color:#17173a;text-align:center}
+#brModal .bx{position:absolute;left:50%;top:50%;width:404px;margin-left:-202px;margin-top:-190px;background:#e9e9ec;border-radius:12px;padding:20px 22px 22px;color:#17173a;text-align:center}
 #brModal .bx h2{margin:6px 0 16px;font-size:24px}
 #brModal .cl{position:absolute;right:18px;top:12px;font-size:30px;font-weight:700;color:#2b3fa8;cursor:pointer;line-height:1}
 #brModal .pc,#rolBody .pc{width:296px;height:153px;margin:0 auto;zoom:1.14;border-radius:4px;overflow:hidden;background:#8a8aa2;color:#fff;text-align:left;box-shadow:0 3px 9px rgba(0,0,0,.35)}
@@ -1665,20 +1665,38 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 #canModal .cpk button[data-can-act="x"]{background:linear-gradient(#5a5f7a,#3a3e52)!important}
 #canModal .ccn{margin-top:10px;font-size:14px;font-weight:700;color:#3a3a5e;line-height:1.35}
 #canModal .ccn .s{vertical-align:-3px;margin-left:4px}
-/* ficha de canterano ancha: atributos en dos filas de tres (diseño de referencia) */
-#canModal .pc{width:356px!important;padding-bottom:12px!important}
-#canModal .pc .n{font-size:21px;height:30px;line-height:30px}
-#canModal .pc .h{height:42px}
-#canModal .pc .h .nf2{margin-left:6px!important;margin-right:auto!important}
-#canModal .pc .h .st2:first-of-type{margin-right:10px!important}
-#canModal .pc .g{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:5px 4px!important;justify-content:stretch!important;align-items:start!important;padding:8px 14px 2px!important}
-#canModal .pc .g>div.ed{grid-column:1/span 3!important;display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:4px!important;padding:0 0 8px!important;border-bottom:1px solid rgba(26,26,110,.2)!important;margin:0 0 4px!important}
-#canModal .pc .g>div.ed .cel{display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important}
-#canModal .pc .g>div.ed .cel i{width:auto!important;text-align:center!important;font-size:10px!important;font-weight:700!important;color:#5c5c6e!important;font-style:normal!important}
-#canModal .pc .g>div.ed .cel b{font-size:14px!important;color:#1a1a6e!important;white-space:nowrap}
-#canModal .pc .g>div.at{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;height:auto!important;padding:3px 0!important;border:0!important;margin:0!important}
-#canModal .pc .g>div.at i{width:auto!important;text-align:center!important;font-size:10px!important;font-weight:700!important;letter-spacing:.3px;color:#5c5c6e!important;font-style:normal!important}
-#canModal .pc .g>div.at b{font-size:17px!important;font-weight:800!important;line-height:1.05!important}
+/* ficha de jugador unificada (canteranos propios, cantera rival y mercado) */
+#canModal .dbx{position:relative}
+.pcl{position:absolute;right:18px;top:12px;font-size:30px;font-weight:700;color:#2b3fa8;cursor:pointer;line-height:1;z-index:3}
+.plc{position:relative;width:352px;max-width:100%;margin:0 auto;border-radius:8px;overflow:hidden;background:linear-gradient(#f7f7fa,#dbdbe1);box-shadow:0 4px 14px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.10);color:#1a1a6e;text-align:center}
+.plc .n{height:32px;line-height:32px;padding:0 26px;background:linear-gradient(#fff,#e4e4ec);color:#1f1f8a;font-size:22px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid rgba(26,26,110,.14)}
+.plc .h{display:flex;align-items:center;gap:6px;height:48px;padding:0 10px}
+.plc .fa{line-height:0;flex:none}
+.plc .nu{font-size:24px;font-weight:800;color:#1a1a6e;line-height:1;flex:none}
+.plc .pt{display:flex;gap:3px;flex:none}
+.plc .pt i{display:block;min-width:32px;height:22px;line-height:22px;text-align:center;font-style:normal;font-weight:800;font-size:12px;border-radius:4px;color:#fff}
+.plc .pt i.s{opacity:.85;font-size:11px;min-width:28px}
+.plc .fl{line-height:0;flex:none}
+.plc .st{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;flex:none;min-width:44px}
+.plc .st:first-of-type{margin-left:auto}
+.plc .st+.st{margin-left:4px}
+.plc .st small{font-size:10px;font-weight:700;color:#6b6b80;letter-spacing:.3px;margin-bottom:2px}
+.plc .st b{font-size:24px;font-weight:800;line-height:1}
+.plc .st b .dm{color:#8d8d98;font-weight:700}
+.plc .st b.q{color:#8d8d98}
+.plc .g{padding:5px 10px 10px}
+.plc .ed{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:2px 0 8px;border-bottom:1px solid rgba(26,26,110,.16)}
+.plc .cel,.plc .a{display:flex;flex-direction:column;align-items:center;gap:3px}
+.plc .cel i,.plc .a i{font-style:normal;font-size:10px;font-weight:700;color:#6b6b80;letter-spacing:.3px}
+.plc .cel b{font-size:14px;font-weight:800;color:#1a1a6e;white-space:nowrap}
+.plc .ats{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding-top:8px}
+.plc .a b{font-size:17px;font-weight:800;line-height:1}
+.pbt{display:flex;justify-content:center;gap:20px;margin-top:16px}
+.pbt button{width:56px;height:48px;border:0;border-radius:6px;background:linear-gradient(#2a3fb8,#1a2a90);color:#fff;cursor:pointer;padding:10px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.pbt button.alt{background:linear-gradient(#8a5a1f,#5a3a10)}
+.pbt button:disabled{opacity:.4;cursor:default}
+.pbt button svg{width:100%;height:100%}
+.pbt button:active{transform:translateY(1px)}
 .smb b:not(.sm),.smb.bqs b:not(.sm){flex:0 0 46px!important;width:46px!important;min-width:46px!important;max-width:46px!important;height:46px!important;border-radius:6px!important;background:linear-gradient(#2a3fb8,#1a2a90)!important}
 .smb b:not(.sm) svg,.smb.bqs b:not(.sm) svg{width:28px!important;height:28px!important}
 .smb:not(.bqs){gap:20px}
@@ -7758,6 +7776,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       if(q.phi==null)q.phi=Math.max(q.plo,q.ovr+6);
       q.plo=Math.max(q.ovr,Math.min(99,q.plo));q.phi=Math.max(Math.min(99,q.plo+2),Math.min(99,q.phi));
       if(!q.at)q.at=atributosCore({nom:q.nom,nac:q.nac,n:0,pos:q.pos,ovr:q.ovr},[]);
+      if(!q.pie)q.pie=(hash(q.nom+'pi')%100<12?'I':(hash(q.nom+'pa')%100<6?'A':'D'));
       return q;
     });
   }
@@ -7777,7 +7796,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
           plo=Math.min(ovr+hash(sd+'q')%6,96),phi=Math.min(99,plo+9+hash(sd+'h')%9+Math.floor(l/7));
       plo=Math.min(plo,phi-4);
       var nac=hash(sd+'n')%100<88?code:(function(){var o=['BR','AR','FR','PT','ES','IT'].filter(function(c){return c!==code;});return o[hash(sd+'m')%o.length];})();
-      var q={nom:nom,pos:pos,nac:nac,edad:age,ovr:ovr,plo:plo,phi:phi};
+      var q={nom:nom,pos:pos,nac:nac,edad:age,ovr:ovr,plo:plo,phi:phi,pie:(hash(sd+'pi')%100<12?'I':(hash(sd+'pa')%100<6?'A':'D'))};
       q.at=atributosCore({nom:nom,nac:nac,n:0,pos:pos,ovr:ovr},[]);
       out.push(q);
     }
@@ -7857,18 +7876,19 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   }
   function cantReport(t,p){
     if(!t||!p)return;
-    var sq=t.sq,own=acadOwn(t);
-    if(!own){var k=t.name+'|'+p.nom;cantSeen()[k]=1;var sv=S.slot>=0?saves[S.slot]:null;if(sv){sv.cant=sv.cant||{};sv.cant[k]=1;persist();}}
-    var v=acadVis(t,p),est=acadEst(p,v.q),labs=p.pos==='POR'?ATR_POR.map(function(x){return x[0];}):['RIT','TIR','PAS','REG','DEF','FÍS'];
+    var own=acadOwn(t),k=t.name+'|'+p.nom,seen=own||!!cantSeen()[k],v=acadVis(t,p),est=acadEst(p,v.q);
     if(!p.at)p.at=atributosCore({nom:p.nom,nac:p.nac,n:0,pos:p.pos,ovr:p.ovr},[]);
-    CANSEL={rep:1,p:p,t:t};
-    var potB=est?'<b style="font-size:24px;white-space:nowrap"><span style="color:'+atC(est.lo)+'">'+est.lo+'</span><span style="color:#5c5c6e">-</span><span style="color:'+atC(est.hi)+'">'+est.hi+'</span></b>'
-      :'<b style="font-size:24px;color:#8d8d98">?</b>';
-    var nota=own?'Tu cantera: todos los atributos y el potencial exacto.'
-      :(v.q?'Potencial estimado por tu ojeador '+stars(v.q,13):'Sin ojeador no se puede estimar el potencial.');
-    $('canModal').innerHTML='<div class="dbx"><h2>CANTERANO</h2><div class="pc"><div class="n">'+esc(p.nom)+'</div><div class="h">'+faceOf(p,34,{id:sq.id,c1:sq.c1,c2:sq.c2})+'<span class="pt"><i style="background:'+lineaDe(p.pos).col+'">'+posTx(p.pos)+'</i>'+(p.sec?'<i class="s" style="background:'+lineaDe(p.sec).col+'">'+posTx(p.sec)+'</i>':'')+'</span><span class="nf2">'+flagSVG(p.nac,24)+'</span><span class="st2" style="margin-left:auto"><small>GRL</small><b style="color:'+atC(p.ovr)+'">'+p.ovr+'</b></span><span class="st2"><small>POT</small>'+potB+'</span></div><div class="g"><div class="ed info"><span class="cel"><i>EDAD</i><b>'+p.edad+'</b></span><span class="cel"><i>VALOR</i><b>'+fmtM(valorDe(p))+'</b></span><span class="cel"><i>SUELDO</i><b>'+sueldoDe(p)+'</b></span><span class="cel"><i>PIE</i><b>Derecho</b></span></div>'+labs.map(function(a,k){return '<div class="at"><i>'+a+'</i><b style="color:'+(v.a[k]?atC(p.at[k]):'#8d8d98')+'">'+(v.a[k]?p.at[k]:'?')+'</b></div>';}).join('')+'</div></div>'
+    CANSEL={rep:1,p:p,t:t,seen:seen};
+    var pot=own?[p.plo,p.phi]:(seen&&est?[est.lo,est.hi]:null),
+        vis=own?[1,1,1,1,1,1]:(seen?v.a:[0,0,0,0,0,0]),
+        nota=own?'Tu cantera: todos los atributos y el potencial exacto.'
+          :(seen?(v.q?'Potencial estimado por tu ojeador '+stars(v.q,13):'Sin ojeador no se puede estimar el potencial')
+            :'Pulsa la lupa para pedir el informe del ojeador');
+    $('canModal').innerHTML='<div class="dbx"><span class="pcl" data-can-act="x" title="Cerrar">&times;</span><h2>CANTERANO</h2>'
+      +plcHTML(p,t.sq,{grl:seen?p.ovr:null,pot:pot,vis:vis})
       +'<div class="ccn">'+nota+'</div>'
-      +'<div class="cpk"><button data-can-act="ok" title="Cerrar">'+IC_CHK+'</button><button data-can-act="x" title="Cerrar">'+IC_X+'</button></div></div>';
+      +'<div class="pbt"><button data-can-act="ok" title="Cerrar">'+IC_CHK+'</button>'
+      +'<button data-can-act="scout"'+(seen?' disabled':'')+' title="Informe del ojeador">'+IC_LUP+'</button></div></div>';
     $('canModal').className='on';
   }
   $('cantBody').addEventListener('click',function(e){
@@ -9095,10 +9115,10 @@ var GRACIA_BANDS = [
     var pn=potOf(p);
     var cc=function(q){return q==='FB'?LINEAS[1].col:lineaDe(q).col;},secs=posSec(p);
     var bd=function(i){var v=kn.a[i]?at[i].v:'?';return '<div><i>'+ab(at[i])+'</i><b class="a"'+(kn.a[i]?' style="background:none;color:'+atCl(at[i].v)+'"':' style="background:none;color:#6b6b80"')+'>'+v+'</b></div>';};
-    var h='<div class="bx"><span class="cl" data-bm="x">&times;</span><h2>¿NEGOCIAR JUGADOR?</h2><div class="pc"><div class="n"><span class="nf">'+flagSVG(p.nac,22)+'</span>'+esc(p.nom)+'</div><div class="h">'+faceOf(p,34,{id:t.sq.id,c1:t.sq.c1,c2:t.sq.c2})+'<span>'+p.edad+'</span><span class="pt"><i style="background:'+cc(p.pos)+'">'+posTx(p.pos)+'</i>'+secs.slice(0,2).map(function(q){return '<i class="s" style="background:'+cc(q)+'">'+posTx(q)+'</i>';}).join('')+'</span>'
-      +'<span class="st" style="background:none;color:'+(kn.o?atCl(p.ovr):'#6b6b80')+'"><small>GRL</small><b>'+(kn.o?p.ovr:'?')+'</b></span><span class="st" style="background:none;color:'+(kn.pot?atCl(pn):'#6b6b80')+'"><small>POT</small><b>'+(kn.pot?pn:'?')+'</b></span></div>'
-      +'<div class="g"><div><i>EDAD</i><b>'+p.edad+'</b></div><div><i>VALOR</i><b>'+fmtM(valorDe(p))+'</b></div>'+bd(0)+bd(1)+bd(2)+bd(3)+bd(4)+bd(5)+'</div></div>'+indivHTML(p)
-      +'<div class="bt"><button data-bm="ok">&#10003;</button><button data-bm="scout"'+(kn.pot?' disabled style="opacity:.4"':'')+'>'+IC_LUP+'</button></div></div>';
+    var h='<div class="bx"><span class="cl" data-bm="x">&times;</span><h2>¿NEGOCIAR JUGADOR?</h2>'
+      +plcHTML(p,t.sq,{labs:at.map(function(x){return x.k;}),vals:at.map(function(x){return x.v;}),vis:kn.a.map(function(x){return x?1:0;}),grl:kn.o?p.ovr:null,pot:kn.pot?[pn,pn]:null,num:p.n})
+      +indivHTML(p)
+      +'<div class="pbt"><button data-bm="ok">&#10003;</button><button data-bm="scout"'+(kn.pot?' disabled':'')+'>'+IC_LUP+'</button></div></div>';
     $('brModal').innerHTML=h;$('brModal').style.zIndex='';$('brModal').className='on';
   }
   var BP_XY={PIV:[50,18],ALA:[50,42.7],CIE:[50,67.3],POR:[50,92]};
@@ -12233,7 +12253,7 @@ var GRACIA_BANDS = [
           ovr=clamp(Math.round(38+l*1.45+r*r*14-2),30,85),plo=ovr+hash(sd+'q')%5,phi=Math.min(99,plo+10+hash(sd+'h')%8+Math.floor(l/6));
       plo=Math.min(plo,phi-4);
       var nac=hash(sd+'n')%100<85?code:(function(){var o=['BR','AR','FR','PT','ENG','ES'].filter(function(c){return c!==code;});return o[hash(sd+'m')%o.length];})();
-      var q={nom:nom,pos:pos,nac:nac,edad:age,ovr:ovr,plo:plo,phi:phi};
+      var q={nom:nom,pos:pos,nac:nac,edad:age,ovr:ovr,plo:plo,phi:phi,pie:(hash(sd+'pi')%100<12?'I':(hash(sd+'pa')%100<6?'A':'D'))};
       q.at=atributosCore({nom:nom,nac:nac,n:0,pos:pos,ovr:ovr},[]);
       q.sec=posSec({nom:nom,nac:nac,n:0,pos:pos,ovr:ovr,edad:age,at:q.at})[0]||null;
       out.push(q);
@@ -12337,24 +12357,59 @@ var GRACIA_BANDS = [
     var pr=ob.getAttribute('data-can-open').split(':');
     canCard(pr[0],+pr[1]);return;
   });
+  /* ===== Ficha de jugador unificada (canteranos propios, cantera rival y mercado) ===== */
+  function plcHTML(p,sq,o){
+    o=o||{};
+    var labs=o.labs||(p.pos==='POR'?ATR_POR.map(function(x){return x[0];}):['RIT','TIR','PAS','REG','DEF','FÍS']),
+        vals=o.vals||p.at||[0,0,0,0,0,0],
+        vis=o.vis||[1,1,1,1,1,1],
+        secs=p.sec?[p.sec]:posSec(p),
+        num=o.num!=null?o.num:((p.n>0)?p.n:''),
+        cc=function(x){return x==='FB'?LINEAS[1].col:lineaDe(x).col;},
+        grl=(o.grl===undefined?p.ovr:o.grl), pot=o.pot,
+        grlH=(grl==null)?'<b class="q">?</b>':'<b style="color:'+atC(grl)+'">'+grl+'</b>',
+        potH=!pot?'<b class="q">?</b>':(pot[0]===pot[1]?'<b style="color:'+atC(pot[0])+'">'+pot[0]+'</b>'
+          :'<b><span style="color:'+atC(pot[0])+'">'+pot[0]+'</span><span class="dm">-</span><span style="color:'+atC(pot[1])+'">'+pot[1]+'</span></b>');
+    return '<div class="plc"><div class="n">'+esc(p.nom)+'</div><div class="h">'
+      +'<span class="fa">'+faceOf(p,34,{id:sq.id,c1:sq.c1,c2:sq.c2})+'</span>'
+      +(num!==''?'<span class="nu">'+num+'</span>':'')
+      +'<span class="pt"><i style="background:'+cc(p.pos)+'">'+posTx(p.pos)+'</i>'+(secs[0]?'<i class="s" style="background:'+cc(secs[0])+'">'+posTx(secs[0])+'</i>':'')+'</span>'
+      +'<span class="fl">'+flagSVG(p.nac,24)+'</span>'
+      +'<span class="st"><small>GRL</small>'+grlH+'</span>'
+      +'<span class="st"><small>POT</small>'+potH+'</span></div>'
+      +'<div class="g"><div class="ed">'
+      +'<span class="cel"><i>EDAD</i><b>'+p.edad+'</b></span>'
+      +'<span class="cel"><i>VALOR</i><b>'+fmtM(valorDe(p))+'</b></span>'
+      +'<span class="cel"><i>SUELDO</i><b>'+sueldoDe(p)+'</b></span>'
+      +'<span class="cel"><i>PIE</i><b>'+(p.pie==='I'?'Zurdo':p.pie==='A'?'Ambidiestro':'Derecho')+'</b></span></div>'
+      +'<div class="ats">'+labs.map(function(l,k){return '<div class="a"><i>'+l+'</i><b style="color:'+(vis[k]?atC(vals[k]):'#8d8d98')+'">'+(vis[k]?vals[k]:'?')+'</b></div>';}).join('')+'</div>'
+      +'</div></div>';
+  }
   function canCard(kind,ix){
     var t=S.career;if(!t||!t.sq||!t.sq.can)return;
     var C=t.sq.can,arr=kind==='n'?C.nuevos:C.list,p=arr[ix];if(!p)return;
     CANSEL={kind:kind,p:p};
-    var at=p.pos==='POR'?ATR_POR.map(function(x){return x[0];}):['RIT','TIR','PAS','REG','DEF','FÍS'];
     if(!p.at)p.at=atributosCore({nom:p.nom,nac:p.nac,n:0,pos:p.pos,ovr:p.ovr},[]);
-    $('canModal').innerHTML='<div class="dbx"><h2>'+(kind==='n'?'NUEVO CANTERANO':'CANTERANO')+'</h2><div class="pc"><div class="n">'+esc(p.nom)+'</div><div class="h">'+faceOf(p,34,{id:t.sq.id,c1:t.sq.c1,c2:t.sq.c2})+'<span class="pt"><i style="background:'+lineaDe(p.pos).col+'">'+posTx(p.pos)+'</i>'+(p.sec?'<i class="s" style="background:'+lineaDe(p.sec).col+'">'+posTx(p.sec)+'</i>':'')+'</span><span class="nf2">'+flagSVG(p.nac,24)+'</span><span class="st2" style="margin-left:auto"><small>GRL</small><b style="color:'+atC(p.ovr)+'">'+p.ovr+'</b></span><span class="st2"><small>POT</small><b style="font-size:24px;white-space:nowrap"><span style="color:'+atC(p.plo)+'">'+p.plo+'</span><span style="color:#5c5c6e">-</span><span style="color:'+atC(p.phi)+'">'+p.phi+'</span></b></span></div><div class="g"><div class="ed info"><span class="cel"><i>EDAD</i><b>'+p.edad+'</b></span><span class="cel"><i>VALOR</i><b>'+fmtM(valorDe(p))+'</b></span><span class="cel"><i>SUELDO</i><b>'+sueldoDe(p)+'</b></span><span class="cel"><i>PIE</i><b>Derecho</b></span></div>'+at.map(function(a,k){return '<div class="at"><i>'+a+'</i><b style="color:'+atC(p.at[k])+'">'+p.at[k]+'</b></div>';}).join('')+'</div></div>'
-      +'<div class="cpk"><button data-can-act="ok" title="'+(kind==='n'?'Quedárselo en la cantera':'Subir al primer equipo')+'">'+IC_CHK+'</button>'
-      +'<button data-can-act="door" title="'+(kind==='n'?'No quedárselo':'Salir de la cantera')+'" style="background:linear-gradient(135deg,#6a4a1f,#3a2a10)">'+IC_DOOR+'</button>'
-      +'<button data-can-act="x" title="Cerrar">'+IC_X+'</button></div></div>';
+    $('canModal').innerHTML='<div class="dbx"><span class="pcl" data-can-act="x" title="Cerrar">&times;</span><h2>'+(kind==='n'?'NUEVO CANTERANO':'CANTERANO')+'</h2>'
+      +plcHTML(p,t.sq,{pot:[p.plo,p.phi]})
+      +'<div class="pbt"><button data-can-act="ok" title="'+(kind==='n'?'Quedárselo en la cantera':'Subir al primer equipo')+'">'+IC_CHK+'</button>'
+      +'<button data-can-act="door" class="alt" title="'+(kind==='n'?'No quedárselo':'Salir de la cantera')+'">'+IC_DOOR+'</button></div></div>';
     $('canModal').className='on';
   }
   $('canModal').addEventListener('click',function(e){
     var b=e.target.closest('[data-can-act]'),N=CANSEL,t=S.career;
     if(!b){if(e.target===$('canModal')){$('canModal').className='';CANSEL=null;}return;}
     var act=b.getAttribute('data-can-act');
-    /* ficha de canterano de otro club (pestaña Cantera de la ficha): solo se cierra */
-    if(N&&N.rep){$('canModal').className='';CANSEL=null;if(cur==='cant')renderCantTeam(S.cantT);return;}
+    /* ficha de canterano de otro club (pestaña Cantera de la ficha) */
+    if(N&&N.rep){
+      if(act==='scout'){
+        if(N.seen)return;
+        var kk=N.t.name+'|'+N.p.nom;cantSeen()[kk]=1;
+        var sv2=S.slot>=0?saves[S.slot]:null;if(sv2){sv2.cant=sv2.cant||{};sv2.cant[kk]=1;persist();}
+        cantReport(N.t,N.p);return;
+      }
+      $('canModal').className='';CANSEL=null;if(cur==='cant')renderCantTeam(S.cantT);return;
+    }
     if(act==='x'||!N||!t||!t.sq||!t.sq.can){$('canModal').className='';CANSEL=null;return;}
     var C=t.sq.can,p=N.p,kind=N.kind;
     if(act==='ok'){
