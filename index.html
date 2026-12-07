@@ -9824,6 +9824,24 @@ var GRACIA_BANDS = [
         :'<div><i>S '+r.w+'</i><span class="ci"><svg><use href="#i-trophy"/></svg></span><span>'+esc(r.n)+'</span></div>';
     }).join('');
   }
+  /* icono de la competicion para el calendario: logo si existe, bandera si no */
+  function calCompIcon(t,nm){
+    var n=String(nm||''),ci=t.ci!=null?t.ci:S.country,clean=n.replace(/ · Jornada \d+$/,''),u=null;
+    if(!n||/^Amistoso/i.test(n))return compIcon();
+    if(esEuropea(clean)){
+      if(/intercontinental/i.test(clean))return trofeo(IC_N).replace('<svg ','<svg style="width:100%;height:100%;display:block" ');
+      u=COMP_IMG['UEFA Futsal Champions League']||null;
+      if(!u){var k=Object.keys(COMP_IMG).filter(function(x){return clean.toLowerCase().indexOf(x.toLowerCase())>=0;})[0];if(k)u=COMP_IMG[k];}
+    }else{
+      u=compLogoFor(ci,clean)||null;
+      if(!u&&/^Copa Catalunya$/i.test(clean)){
+        var _c=CTRY[ci],_D=(_c&&(_c.dnames||_c.dn))||[],_L=(_c&&_c.dlogo)||[];
+        for(var _i=0;_i<_D.length;_i++)if(/^Divisi[oó]n de Honor Catalana/.test(_D[_i])&&_L[_i]){u=_L[_i];break;}
+      }
+    }
+    if(u)return '<img src="'+esc(u)+'" onerror="this.remove()" style="width:100%;height:100%;object-fit:contain;background:#fff;padding:2px;box-sizing:border-box">';
+    return esEuropea(clean)?flag('EU','Europa',true):flag(t.flag,t.name,true);
+  }
   function esEuropea(n){n=String(n||'');var E=euroNames();return n.indexOf(E.sc)===0||n.indexOf(E.cl)===0||n.indexOf(E.cc)===0||/continental|de europa|europa league|champions|conference league|liga de campeones|uefa/i.test(n);}
   function renderCal(t){
     if(!t)return;
@@ -9835,13 +9853,13 @@ var GRACIA_BANDS = [
       rows.forEach(function(r){if(r.o)mp[r.o.name]=r.o;});
       if(!res.length)h+='<div class="cr"><span class="kn" style="left:30px">Aún no has jugado ningún partido</span></div>';
       res.slice().reverse().forEach(function(x){
-        var o=mp[x.a],ic=(x.n&&x.n!=='Amistoso')?(esEuropea(x.n)?flag('EU','Europa',true):flag(t.flag,t.name,true)):compIcon();
+        var o=mp[x.a],ic=calCompIcon(t,x.n||'Amistoso');
         h+='<div class="cr"><span class="ks">'+(x.w||'-')+'</span><span class="ki">'+ic+'</span><span class="kn">'+esc(x.n||'Amistoso')+'</span><span class="kl" style="left:510px;width:44px">'+x.gh+'-'+x.ga+'</span>'
           +(o?'<span class="kc">'+crestOf(o,28)+'</span>':'')+'<span class="kt">'+esc(abr(x.a))+'</span></div>';
       });
     }else rows.forEach(function(r){
       if(r.w<wk)return;
-      var ic=r.c==='ami'?compIcon():esEuropea(r.n)?flag('EU','Europa',true):flag(t.flag,t.name,true);
+      var ic=calCompIcon(t,r.n);
       h+='<div class="cr'+(r===fx?' now':'')+'"'+(r.o?'':' style="opacity:.5"')+'><span class="ks">'+r.w+'</span><span class="ki">'+ic+'</span><span class="kn">'+esc(r.lbl||r.n)+'</span>'
         +(r.o?'<span class="kl">'+(r.neu?'N':r.h?'L':'V')+'</span><span class="kc">'+crestOf(r.o,28)+'</span><span class="kt">'+esc(abr(r.o.name))+'</span>':'')+'</div>';
     });
@@ -9940,7 +9958,8 @@ var GRACIA_BANDS = [
     var L=c.comps||[],code=c.f||c.code;
     for(i=0;i<L.length;i++){n=L[i]&&L[i].nombre;if(n&&L[i].logo&&(n===nm||(nm&&nm.length>4&&(nm.indexOf(n)>=0||n.indexOf(nm)>=0))))return L[i].logo;}
     if(code==='ES'&&nm){var lges=esCompLogo(nm);if(lges)return lges;}
-    if(nm&&c.dnames)for(i=0;i<c.dnames.length;i++)if(c.dnames[i]===nm)return (c.dlogo&&c.dlogo[i])||null;
+    var DNS=c.dnames||c.dn;
+    if(nm&&DNS)for(i=0;i<DNS.length;i++)if(DNS[i]===nm)return (c.dlogo&&c.dlogo[i])||null;
     if(d!=null&&c.dlogo&&c.dlogo[d])return c.dlogo[d];
     return null;
   }
