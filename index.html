@@ -1194,7 +1194,7 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 .smc h2{font-size:26px;font-weight:700;color:#1c1760;text-transform:uppercase;margin:6px 0 8px}
 .smc .sms{font-size:19px;font-weight:700;margin-bottom:16px}
 .smc .smt{font-size:21px;line-height:1.3;margin:0 8px 20px}
-.smx{position:absolute;right:16px;top:14px;width:30px;height:30px;cursor:pointer}
+.smx{position:absolute;right:4px;top:2px;width:54px;height:54px;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .smx svg{width:30px;height:30px;stroke:#2a3a8f}
 .smcr{position:absolute;left:50%;top:-40px;margin-left:-40px;width:80px;height:80px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
 .smc.top{padding-top:56px}
@@ -1729,7 +1729,7 @@ html,body{width:100%;height:100%;background:#020726;overflow:hidden;font-family:
 #canModal .ccn .s{vertical-align:-3px;margin-left:4px}
 /* ficha de jugador unificada (canteranos propios, cantera rival y mercado) */
 #canModal .dbx{position:relative}
-.pcl{position:absolute;right:18px;top:12px;font-size:30px;font-weight:700;color:#2b3fa8;cursor:pointer;line-height:1;z-index:3}
+.pcl{position:absolute;right:8px;top:4px;min-width:46px;min-height:46px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;color:#2b3fa8;cursor:pointer;line-height:1;z-index:3}
 .plc{position:relative;width:352px;max-width:100%;margin:0 auto;border-radius:10px;overflow:hidden;background:linear-gradient(#f4f6fa,#e2e6ee);box-shadow:0 6px 18px rgba(0,0,0,.42),0 0 0 1px rgba(255,255,255,.5) inset}
 .plc .n{height:32px;line-height:32px;padding:0 26px;background:linear-gradient(#fff,#e4e4ec);color:#1b2a63;font-size:22px;font-weight:800;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid rgba(26,26,110,.10)}
 .plc .h{display:flex;align-items:center;gap:6px;height:48px;padding:0 10px}
@@ -7961,9 +7961,21 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     CTRY.forEach(function(cy,ci){if(found)return;clubsOf(ci).forEach(function(dv){dv.forEach(function(t){if(!found&&t.sq&&((nm&&(t.name===nm||abr(t.name)===nm))||(key&&String(t.sq.id)===key)))found=t;});});});
     return found;
   }
+  /* con un modal abierto encima, nada de lo que hay detras se puede pulsar */
+  /* la X de cualquier dialogo sm cierra siempre, aunque se pulse en el borde de la zona ampliada */
+  $('sm').addEventListener('click',function(e){
+    var x=e.target.closest&&e.target.closest('.smx');
+    if(x){e.stopPropagation();smClose();}
+  },true);
+  function modalAbierto(){
+    var ids=['sm','canModal','upModal','dnModal','brModal','modal','cfmMenu','troMod'];
+    for(var i=0;i<ids.length;i++){var n=$(ids[i]);if(n&&/(^|\s)(on|off)(\s|$)/.test(n.className||''))return true;}
+    return !!($('trofeoOv')||$('tempOv'));
+  }
   document.addEventListener('click',function(e){
     var el=e.target&&e.target.nodeType===1?e.target:null;
     if(!el||FICHA_NO[cur]||el.closest('#mfich,#fich,#trm,#dirm'))return;
+    if(modalAbierto())return;
     var t=fichaClub(el);if(!t)return;
     e.stopPropagation();e.preventDefault();
     var sc=[];[].forEach.call(document.querySelectorAll('.screen.on, .screen.on *'),function(n){if(n.scrollTop||n.scrollLeft)sc.push([n.id,n,n.scrollTop,n.scrollLeft]);});
