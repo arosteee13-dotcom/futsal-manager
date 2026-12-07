@@ -8049,11 +8049,19 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
           +'<div class="chR">'+(own?'Información completa<br><span class="dim">Tu cantera, sin secretos</span>'
             :(q?'Ojeador: '+esc(oj?oj.nom:'—')+'<br>Precisión '+stars(q,13)+'<span class="dim"> · potencial ±'+acadErr(q)+'</span>'
               :'Sin ojeador<br><span class="dim">No hay quien evalúe el potencial</span>'))+'</div></div>';
-    h+='<div class="th2"><span style="left:130px;width:40px">#</span><span style="left:172px;text-align:left">JUGADOR</span><span style="left:340px;width:44px">EDAD</span>';
-    CANT_LBL.forEach(function(x,k){h+='<span style="left:'+(ACX[k]-22)+'px;width:44px">'+x+'</span>';});
-    h+='<span style="left:670px;width:48px">GRL</span><span style="left:716px;width:90px">POTENCIAL</span></div>';
+    function cantHead(title,labs){
+      var x='<div class="th2"><span style="left:130px;width:40px">#</span><span style="left:172px;text-align:left">'+title+'</span><span style="left:340px;width:44px">EDAD</span>';
+      labs.forEach(function(k,j){x+='<span style="left:'+(ACX[j]-22)+'px;width:44px">'+k+'</span>';});
+      return x+'<span style="left:670px;width:48px">GRL</span><span style="left:716px;width:90px">POTENCIAL</span></div>';
+    }
     if(!L.length)h+='<div class="pend">Este club no tiene canteranos ahora mismo.</div>';
-    L.forEach(function(p,i){h+=cantRow(t,p,i,i%2?'#c9c9cd':'#b3b3b8');});
+    CAN_LIN.forEach(function(g){
+      var it=[];L.forEach(function(p,i){if(g[1].indexOf(p.pos)>=0)it.push({p:p,i:i});});
+      if(!it.length)return;
+      it.sort(function(a,b){return POSORD.indexOf(a.p.pos)-POSORD.indexOf(b.p.pos)||(b.p.phi||0)-(a.p.phi||0)||(b.p.ovr||0)-(a.p.ovr||0);});
+      h+=cantHead(g[0],g[1][0]==='POR'?CANT_LBLP:CANT_LBL);
+      it.forEach(function(o,r){h+=cantRow(t,o.p,o.i,r%2?'#c9c9cd':'#b3b3b8');});
+    });
     h+='<div class="ft">Toca un canterano para ver su informe. '+(own?'Los puedes subir al primer equipo desde <b>Mi equipo · Cantera</b>.':'Cuanto mejor sea el ojeador, más exactos serán los atributos y el potencial que te muestre.')+'</div>';
     B.innerHTML=h;B.scrollTop=0;
   }
