@@ -12240,7 +12240,12 @@ var GRACIA_BANDS = [
   function dPot(p){return p.potAnt==null?0:potOf(p)-p.potAnt;}
   function gcol(p){var d=p.ovrAnt==null?0:p.ovr-p.ovrAnt;return d>0?'#3ddc6b':d<0?'#ff5a5a':'inherit';}
   var POS_PEN={0:0,1:4,2:7,3:10,6:18,9:40};
-  function effOvr(p,sp){return sp?Math.max(1,p.ovr-(POS_PEN[posScore(sp,p)]||0)):p.ovr;}
+  /* GRL seguro: si el jugador no trae valoracion (0 o vacia) se calcula con sus atributos */
+  function ovrReal(p){
+    var v=p&&+p.ovr;if(v>0&&!isNaN(v))return v;
+    try{var a=atributosDe(p,true),s=0,i;for(i=0;i<a.length;i++)s+=a[i].v;return Math.max(1,Math.round(s/a.length));}catch(e){return 1;}
+  }
+  function effOvr(p,sp){var b=ovrReal(p);return sp?Math.max(1,b-(POS_PEN[posScore(sp,p)]||0)):b;}
   var TKSQ=null;
   function tkNota(p){
     var o=lvOn()&&S.m?mvDe(p.nom):null;if(!o||!o.r)return '';
@@ -12293,7 +12298,7 @@ var GRACIA_BANDS = [
       if(wb||mb)bdg='<span title="'+(wb?'Lesionado':'Sancionado')+'" style="float:right;display:inline-flex;align-items:center;gap:2px;background:#fff;color:#222;border-radius:3px;padding:0 3px;height:20px;font-size:12px;font-weight:800;margin-top:2px">'+(wb?'<svg width="16" height="16" viewBox="-12 -10 24 25"><circle cx="0" cy="0" r="10" fill="#e0412a" stroke="#fff" stroke-width="1"/><path d="M0 -4.5v9M-4.5 0h9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>':'<svg width="11" height="15" viewBox="0 0 34 40"><rect x="8" y="2" width="18" height="26" rx="2" fill="#e0412a" transform="rotate(8 17 15)"/></svg>')+(wb||mb)+(wb?'S':'P')+'</span>';
       if(vivo&&vivo.r)bdg+='<span style="float:right;background:#ffd400;color:#101040;border-radius:3px;padding:0 5px;height:20px;line-height:20px;font-size:12px;font-weight:800;margin:2px 3px 0 0">NOTA '+vivo.r.toFixed(1)+'</span>';
       return '<div class="pc" style="left:'+left+'px"><div class="n">'+bdg+indivMini(cp)+esc(cp.nom)+'</div><div class="h">'+faceOf(cp,34,{id:t.sq.id,c1:t.sq.c1,c2:t.sq.c2})+'<span>'+cp.n+'</span><span class="pt"><i style="background:'+cc(cp.pos)+'">'+posTx(cp.pos)+'</i>'+secs.slice(0,2).map(function(q){return '<i class="s" style="background:'+cc(q)+'">'+posTx(q)+'</i>';}).join('')+'</span><span class="nf2">'+flagSVG(cp.nac,24)+'</span>'+nodisp(t.sq,cp)
-        +'<span class="st2" style="margin-left:auto"><small>GRL</small><b style="color:'+atC(cp.ovr)+'">'+dltW(cp.ovr,dOvr(cp))+'</b></span><span class="st2"><small>POT</small><b style="color:'+atC(potOf(cp))+'">'+dltW(potOf(cp),dPot(cp))+'</b></span></div>'
+        +'<span class="st2" style="margin-left:auto"><small>GRL</small><b style="color:'+atC(ovrReal(cp))+'">'+dltW(ovrReal(cp),dOvr(cp))+'</b></span><span class="st2"><small>POT</small><b style="color:'+atC(potOf(cp))+'">'+dltW(potOf(cp),dPot(cp))+'</b></span></div>'
         +'<div class="g"><div class="ed info"><span class="cel"><i>EDAD</i><b>'+cp.edad+'</b></span><span class="cel"><i>VALOR</i><b>'+fmtM(valorDe(cp))+'</b></span><span class="cel"><i>SUELDO</i><b>'+sueldoDe(cp)+'</b></span><span class="cel"><i>PIE</i><b>'+(cp.pie==='I'?'Zurdo':cp.pie==='A'?'Ambidiestro':'Derecho')+'</b></span></div>'+at.map(function(x,i){return '<div class="at"><i>'+x.k+'</i><b style="color:'+atC(x.v)+'">'+dltW(x.v,(cp.at&&cp.atAnt&&typeof cp.at[i]==='number')?cp.at[i]-cp.atAnt[i]:0)+'</b></div>';}).join('')+'</div></div>';
     }
     if(TSEL)h+=pcard(TSEL,712);
