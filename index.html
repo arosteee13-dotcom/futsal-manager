@@ -9798,7 +9798,7 @@ var GRACIA_BANDS = [
   var CANSEL=null;
   var CAN_NAMES={};
   var CAN_POS=['POR','DFC','DFC','LI','LD','MCD','MC','MC','MCO','MI','MD','EI','ED','DC','DC'];
-  var CAN_MAX=12;
+  var CAN_MAX=Infinity; /* la cantera no tiene tope */
   /* genera n canteranos nuevos (hornada): edad 15-17, potencial como rango */
   /* canteranos ascendidos al primer equipo: se guardan en la partida (antes solo vivian en memoria) */
   /* un canterano que sube al primer equipo firma 3 temporadas: nunca se va libre en la misma temporada */
@@ -12661,7 +12661,7 @@ var GRACIA_BANDS = [
     return CAN_NAMES[code]={f:fa,l:la};
   }
   var CAN_POS=['POR','DFC','DFC','LI','LD','MCD','MC','MC','MCO','MI','MD','EI','ED','DC','DC'];
-  var CAN_MAX=12;
+  var CAN_MAX=Infinity; /* la cantera no tiene tope */
   /* genera n canteranos nuevos (hornada): edad 15-17, potencial como rango */
   function canNew(t,n){
     var C=t.sq.can,l=canLvl(t),cy=CTRY[S.country],code=(cy&&cy.f)||'ES',nm=canNames(code),used={},out=[],i;
@@ -12731,14 +12731,6 @@ var GRACIA_BANDS = [
       C.list.push(c);return true;
     }
     (t.sq.canq||[]).forEach(canAddQ);
-    /* si el que sobra es un generado, se va el de menos potencial */
-    var qn={}; (t.sq.canq||[]).forEach(function(q){if(q&&q.nom)qn[q.nom]=1;});
-    while(C.list.length>CAN_MAX){
-      var out=null;
-      C.list.forEach(function(p){if(qn[p.nom])return;if(!out||(p.phi||0)<(out.phi||0))out=p;});
-      if(!out)break;
-      C.list.splice(C.list.indexOf(out),1);
-    }
     canSort(C);
     canSave();
   }
@@ -12884,7 +12876,6 @@ var GRACIA_BANDS = [
     var C=t.sq.can,p=N.p,kind=N.kind;
     if(act==='ok'){
       if(kind==='n'){
-        if(C.list.length>=CAN_MAX){toast('Cantera llena: asciende o rechaza a alguien antes');return;}
         var i1=C.nuevos.indexOf(p);if(i1<0)return;
         C.nuevos.splice(i1,1);C.list.push(p);canSort(C);toast(p.nom+' se queda en la cantera');
       }else{
