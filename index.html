@@ -9766,7 +9766,7 @@ var GRACIA_BANDS = [
       }
       if(by)nx.push(by);
       if(spec&&k===0&&bye.length)nx=nx.concat(bye);
-      rounds.push({w:spec?ws[k]:CUP_W[e],n:CUP_N[e],ms:ms});
+      rounds.push({w:spec?ws[k]:CUP_W[e],n:(k===0&&ms.length===1&&bye.length)?'Ronda previa':CUP_N[e],ms:ms});
       alive=nx;k++;
     }
     if(gS)rounds=gS.rs.map(function(ms,j){return {w:gS.ws[j],n:'Fase de grupos - J'+(j+1),ms:ms};}).concat(rounds);
@@ -10627,21 +10627,27 @@ var GRACIA_BANDS = [
   /* todos los clubes por nombre */
   function euroBY(){var B={};CTRY.forEach(function(cy,ci){clubsOf(ci).forEach(function(dv){dv.forEach(function(c){if(!B[c.name])B[c.name]=c;});});});return B;}
   /* participantes y grupos de la temporada: se sortean una vez y quedan fijos (con la media de ese momento) */
+  var UCL_PLAZAS={LV:1};
   function euroSorteo(sv,se){
     var pool=[],ep=(sv&&sv.euPos)||[];
     CTRY.forEach(function(cy,ci){
       if(!esUefa(ci))return;
       var d1=(clubsOf(ci)[0]||[]).slice().sort(function(a,b){return b.avg-a.avg;}),pr=ep[ci];
       if(pr&&pr.length)d1.sort(function(a,b){var x=pr.indexOf(a.name),y=pr.indexOf(b.name);return (x<0?99:x)-(y<0?99:y);});
+      /* el campeon de la liga (incluido el de los playoffs) entra el primero */
+      var chn=sv&&sv.champ&&sv.champ[ci]&&sv.champ[ci].liga,i0=-1,k;
+      if(chn){for(k=0;k<d1.length;k++)if(d1[k].name===chn){i0=k;break;}}
+      if(i0>0)d1.unshift(d1.splice(i0,1)[0]);
       d1.forEach(function(c,j){pool.push({c:c,ci:ci,j:j,sc:coefNow(ci)-j*9+c.avg*.15});});
     });
     pool.sort(function(a,b){return b.sc-a.sc;});
     var rk=CTRY.map(function(cy,ci){return ci;}).filter(esUefa).sort(function(a,b){return coefNow(b)-coefNow(a)||CTRY[b].coef-CTRY[a].coef;}),
         CLQ=[4,4,4,4,3,3,3,2,2,1,1,1],clT=[],used={};
     rk.forEach(function(ci,r){
-      pool.filter(function(x){return x.ci===ci;}).sort(function(a,b){return a.j-b.j;}).slice(0,CLQ[r]||0).forEach(function(x){if(!used[x.c.name]){clT.push(x);used[x.c.name]=1;}});
+      var lim=UCL_PLAZAS[(CTRY[ci]||{}).f];
+      pool.filter(function(x){return x.ci===ci;}).sort(function(a,b){return a.j-b.j;}).slice(0,lim||CLQ[r]||0).forEach(function(x){if(!used[x.c.name]){clT.push(x);used[x.c.name]=1;}});
     });
-    pool.forEach(function(x){if(clT.length<32&&!used[x.c.name]){clT.push(x);used[x.c.name]=1;}});
+    pool.forEach(function(x){if(clT.length<32&&!used[x.c.name]&&!UCL_PLAZAS[(CTRY[x.ci]||{}).f]){clT.push(x);used[x.c.name]=1;}});
     var rest=pool.filter(function(x){return !used[x.c.name];}),T={se:se,av:{}};
     [['cl',clT],['cc',rest.slice(0,32)],['ec',rest.slice(32,64)]].forEach(function(q){
       var rg=rngOf(hash(q[0]+'|'+se)+3),L=q[1].map(function(x){return x.c;}).sort(function(a,b){return b.avg-a.avg;}),
@@ -10973,7 +10979,7 @@ var GRACIA_BANDS = [
     return UCL_EQ;
   }
   /* la Champions real de 32 se mantiene mientras solo haya España y Portugal */
-  function uclOn(){return CTRY.length<2||CTRY.every(function(c){return c.f==='ES'||c.f==='PT'||c.f==='KZ';});}
+  function uclOn(){return CTRY.length<2||CTRY.every(function(c){return c.f==='ES'||c.f==='PT'||c.f==='KZ'||c.f==='LV';});}
   function ptClubes(){var out=[];CTRY.forEach(function(c,ci){if(c.f==='PT')out=clubsOf(ci)[0]||[];});return out;}
   function uclPais(){for(var i=0;i<CTRY.length;i++)if(CTRY[i].f==='ES')return i;return 0;}
   /* grupos reales de la primera temporada */
@@ -11556,6 +11562,8 @@ var GRACIA_BANDS = [
     T.forEach(function(r,i){
       var col=n>=16?(i<4?'#8686d0':i===4?'#a8a860':i===5?'#5f9a6c':i>=n-3?'#c26060':'#8a8a99'):(i===0?'#8686d0':i>=n-2?'#c26060':'#8a8a99'),zr=(CTRY[S.country]&&CTRY[S.country].rules)?CTRY[S.country].rules[t.d]:null;
       if(zr&&zr.zones){col='#8a8a99';zr.zones.forEach(function(z){if(i+1>=z[0]&&i+1<=z[1])col=z[3];});}
+      else if(zr&&(zr.playoffs||zr.descensos!=null)){var poEq=(zr.playoffs&&(zr.playoffs.equipos||8))||0,desc=(zr.descensos!=null?zr.descensos:0);
+        col=(poEq&&i<poEq)?'#8686d0':(desc&&i>=n-desc?'#c26060':'#8a8a99');}
       var v=[r.j,r.g,r.e,r.p,r.gf,r.gc,r.gf-r.gc,r.pts];
       h+='<div class="zr'+(r.t.name===t0.name?' me':'')+'"><i class="zn" style="background:'+col+'"></i><div class="zb"></div><span style="left:40px;width:40px;margin-left:-20px">'+(i+1)+'</span><span class="zk">'+crestOf(r.t,32)+'</span><span class="zt">'+esc(abr(r.t.name))+'</span>';
       v.forEach(function(x,k){h+='<span class="zv" style="left:'+cols[k]+'px;'+(k===7?'font-weight:700':'')+'">'+x+'</span>';});
@@ -13730,6 +13738,10 @@ var GRACIA_BANDS = [
       }
       if(copaSala(ci)){var dnL=c.dn||[],dhG=0;T.forEach(function(tb,di){var dnx=String(dnL[di]||'');if(/^Divisi[o\u00f3]n de Honor Catalana/.test(dnx)&&tb&&tb[0]){dhTitulo(sv,tb[0]);dhG++;}else if(/^Preferente Catalana/.test(dnx)&&tb&&tb[0]){dhTitulo(sv,tb[0],'precat');dhG++;}});if(dhG)applySavePals(sv);}
       lg[ci]=mem;if(T[0]&&T[0].length)ep[ci]=T[0].slice();
+      /* ligas con playoff: el campeon es el ganador del playoff (tambien para los paises que no juegas) */
+      if(c.rules&&c.rules[0]&&c.rules[0].playoffs&&!(champ[ci]&&champ[ci].liga)){
+        try{var b0=(clubsOf(ci)[0]||[])[0];if(b0&&b0.sq){var pr0=playoffRun(b0);if(pr0&&pr0.champ){champ[ci]=champ[ci]||{};champ[ci].liga=pr0.champ.name;}}}catch(e){}
+      }
       if(T[0]&&T[0][0]&&wcups(ci).some(function(n){return isSupName(n);})){
         var cf=cupFin(ci);champ[ci]={liga:T[0][0],copa:cf.win,copaSub:cf.lose};champ[ci].tabla=T[0].slice(0,3);
         if(S.career&&S.career.ci===ci&&S.career.d===0&&esPO(S.career)){var pf=playoffRun(S.career).champ;if(pf)champ[ci].liga=pf.name;}
