@@ -9542,8 +9542,8 @@ var GRACIA_BANDS = [
     play('Dieciseisavos de final',9,16);
     play('Octavos de final',14,8);
     play('Cuartos de final',18,4);
-    play('Semifinales',32,2,true);
-    play('Final',34,1,true);
+    play('Semifinales',35,2,true);
+    play('Final',35,1,true);
     CAT_C={k:ck,r:rounds};return rounds;
   }
   function cupOf(ci,k){
@@ -13247,8 +13247,12 @@ var GRACIA_BANDS = [
     var fin;
     if(secs.length===2)fin=secs;
     else if(secs.length===3)fin=ko(secs.slice(1),'Semifinal',32).concat([secs[0]]);
-    else{var f4=[secs[0],secs[3],secs[1],secs[2]];fin=ko(f4,'Semifinal',32);}
-    var gan=ko(fin,'Final',33);
+    else{
+      var four4=secs.slice(0,4);
+      if(secs.length>=5){var pin=ko([secs[3],secs[4]],'Ronda previa',32);four4=[secs[0],secs[1],secs[2],pin[0]];}
+      fin=ko([four4[0],four4[3],four4[1],four4[2]],'Semifinal',33);
+    }
+    var gan=ko(fin,'Final',34);
     var out={rounds:rounds,winner:gan[0]?gan[0].p:null};
     CAT_PO={k:ck,r:out};return out;
   }
