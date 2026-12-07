@@ -6724,7 +6724,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     'Kairat Almaty':1956,'Sporting CP':1906,'SL Benfica':1904,'SC Braga':1921,'FC Porto':1893,'Rio Ave FC':1939,'Portimonense SC':1914,'FC Famalicão':1931,'SCU Torreense':1913,'CF Belenenses':1919,
     'HOT 05 Futsal':1905,'Preussen Munster':1906,'Hamburg Panthers':2013,'UFC Münster':2014
   };
-  function fundAnio(cl,code,di,h){
+  function fundAnio(cl,code,di,h,dvn){
     var nm=String((cl&&cl.nombre)||''),v=+((cl&&cl.fundacion)||0);
     if(v>=1880&&v<=2026)return v;                 /* año puesto en la base */
     if(FUND_REAL[nm])return FUND_REAL[nm];        /* club conocido */
@@ -6736,7 +6736,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       if(di===0){lo=1975;hi=2010;}
       else if(di===1){lo=1982;hi=1999;}
       else if(di<=7){lo=1982;hi=2018;}
-      else{lo=1995;hi=2016;}
+      else if(/Catalana/.test(String(dvn||''))){lo=1995;hi=2016;}
+      else{lo=1988;hi=2016;}
     }else if(code==='PT'){
       if(di===0){lo=1975;hi=2012;}else{lo=1995;hi=2016;}
     }else if(code==='KZ'){lo=1995;hi=2016;}
@@ -6786,7 +6787,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
           /* los filiales visten la misma equipación que su primer equipo */
           var eqv=cl.equipaciones||null;
           if(cl.esFilialDe){var _pn=NM[cl.esFilialDe],_ps=_pn&&SQn[_pn];if(_ps&&_ps.eq)eqv=_ps.eq;}
-          sq={id:id,pr:+cl.presupuesto||0,fp:+cl.fichajes||0,eq:eqv,ci:c.nombre,es:cl.estadio||('Pista de '+nm),af:+cl.aforo>0?Math.round(+cl.aforo):Math.round(clamp(2500+(cr.rating-40)*1100+rg()*3000,1500,95000)/100)*100,fu:fundAnio(cl,code,dvi,h),c1:cl.c1||'#2a4069',c2:cl.c2||'#ffffff',tt:Object.keys(cl.palmares||{}).reduce(function(a,k){return a+(cl.palmares[k]||0);},0),pal:(function(){var o={},k,pp=cl.palmares||{};for(k in pp)o[k]=pp[k];if(CAT_HIST[nm])o.catcup=CAT_HIST[nm];if(CAT_SC[nm])o.scat=CAT_SC[nm];return o;})(),pal0:JSON.parse(JSON.stringify(cl.palmares||{}))};
+          sq={id:id,pr:+cl.presupuesto||0,fp:+cl.fichajes||0,eq:eqv,ci:c.nombre,es:cl.estadio||('Pista de '+nm),af:+cl.aforo>0?Math.round(+cl.aforo):Math.round(clamp(2500+(cr.rating-40)*1100+rg()*3000,1500,95000)/100)*100,fu:fundAnio(cl,code,dvi,h,dv.nombre),c1:cl.c1||'#2a4069',c2:cl.c2||'#ffffff',tt:Object.keys(cl.palmares||{}).reduce(function(a,k){return a+(cl.palmares[k]||0);},0),pal:(function(){var o={},k,pp=cl.palmares||{};for(k in pp)o[k]=pp[k];if(CAT_HIST[nm])o.catcup=CAT_HIST[nm];if(CAT_SC[nm])o.scat=CAT_SC[nm];return o;})(),pal0:JSON.parse(JSON.stringify(cl.palmares||{}))};
           sq.canq=(cl.canteranos||[]).map(function(r){var tk=r.posiciones&&r.posiciones[0],ps=IMPPOS[tk]?tk:(r.pos==='GK'?'POR':r.pos==='DF'?'DFC':r.pos==='FW'?'DC':'MC'),a=r.atributos,q={nom:r.nombre,pos:ps,nac:IMPN[r.nac||code]||r.nac||code,edad:2026-r.nacido,ovr:r.gr,plo:Math.max(r.gr,((r.pot!=null?r.pot:r.potencial)||r.gr)-4),phi:(r.pot!=null?r.pot:r.potencial)||r.gr};
             if(r.pie)q.pie=r.pie;if(r.avatar)q.av=r.avatar;if(r.valor!=null)q.val=r.valor;if(r.sueldo!=null)q.w=r.sueldo;if(r.dorsal)q.dor=r.dorsal;if(a&&ps!=='POR'&&a.RIT!=null)q.at=[a.RIT,a.TIR,a.PAS,a.REG,a.DEF,a['FÍS']];if(a&&ps==='POR'&&a.REF!=null)q.at=[a.REF,a.COL,a.MAN,a.SAL,a.SAQ,a.PIE];return q;});
           impBuild(sq,pl);
