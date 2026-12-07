@@ -16437,8 +16437,23 @@ var GRACIA_BANDS = [
     sv.bought=keep;persist();
   }
   /* un jugador muy superior al equipo no quiere venir. Devuelve '' si acepta escuchar, o el motivo */
-  function noQuiere(p,price,val,cesion){
+  /* un chaval de la cantera o un jugador que no juega no se niega a bajar de nivel */
+  function juegaPoco(p,from){
+    if(!p)return false;
+    if(p.canq||p.sy)return true;
+    if(p.edad<=21&&p.ovr<62)return true;
+    try{
+      var sq=from&&from.sq;if(!sq)return false;
+      var C=sq.can;
+      if(C&&[(C.list||[]),(C.nuevos||[])].some(function(L){return (L||[]).some(function(q){return q&&q.nom===p.nom;});}))return true;
+      if((sq.canq||[]).some(function(q){return q&&q.nom===p.nom;}))return true;
+      if((sq.xi||[]).indexOf(p.n)<0)return true;   /* no es titular */
+    }catch(e){}
+    return false;
+  }
+  function noQuiere(p,price,val,cesion,from){
     var t=S.career;if(!t||t.nat||!t.sq)return '';
+    if(juegaPoco(p,from))return '';
     var L=t.sq.pl.map(function(q){return q.ovr;}).sort(function(a,b){return b-a;}).slice(0,11);if(!L.length)return '';
     var xi=L.reduce(function(a,b){return a+b;},0)/L.length,gap=p.ovr-xi,europa=false;
     try{europa=calOf(t).some(function(r){return r.eu==='cl';});}catch(e){}
@@ -16465,7 +16480,7 @@ var GRACIA_BANDS = [
     else if(act==='bydn'){b.price=Math.max(.001,rnd2(b.price-pDn(b.price)));buySync();}
     else if(act==='byok'){
       if(b.price>(S.money||0)){toast('No tienes presupuesto suficiente');return;}
-      var nq=noQuiere(p,b.price,b.val,0);if(nq){buyInfo('Oferta rechazada',nq,cl);return;}
+      var nq=noQuiere(p,b.price,b.val,0,cl);if(nq){buyInfo('Oferta rechazada',nq,cl);return;}
       var r=buyDecide(b.price,b.val);
       if(r==='yes'){S.buyStep=1;buyInfo('Oferta de traspaso',esc(cl.name)+' aceptó su oferta por<br>'+esc(p.nom)+'. Ahora negocia su sueldo.',cl,1);}
       else buyInfo('Oferta rechazada',r==='no'?esc(cl.name)+' no está interesado en vender a '+esc(p.nom)+'.':esc(cl.name)+' rechazó su oferta por '+esc(p.nom)+'.',cl);
@@ -16478,7 +16493,7 @@ var GRACIA_BANDS = [
     else if(act==='byl1'||act==='byl2'){
       var fee=act==='byl1'?b.f1:b.f2;
       if(fee>(S.money||0)){toast('No tienes presupuesto suficiente');return;}
-      var nq2=noQuiere(p,0,b.val,1);if(nq2){buyInfo('Oferta rechazada',nq2,cl);return;}
+      var nq2=noQuiere(p,0,b.val,1,cl);if(nq2){buyInfo('Oferta rechazada',nq2,cl);return;}
       var r2=buyDecide(1,1,b.lvl>=2?85:70);
       if(r2==='yes'){addPlayer(p,cl,fee,act==='byl1'?1:2);S.buyP=p;S.buyL=1;buyInfo('Oferta de cesión','Su oferta de cesión por<br>'+esc(p.nom)+' ha sido aceptada.',cl,1);S.buyDone=1;}
       else buyInfo('Oferta rechazada',r2==='no'?esc(cl.name)+' no está interesado en ceder a '+esc(p.nom)+'.':esc(cl.name)+' rechazó ceder a '+esc(p.nom)+'.',cl);
