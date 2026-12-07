@@ -8736,7 +8736,7 @@ var GRACIA_BANDS = [
       +'<div class="bt"><button data-bm="ok">&#10003;</button><button data-bm="scout"'+(kn.pot?' disabled style="opacity:.4"':'')+'>'+IC_LUP+'</button></div></div>';
     $('brModal').innerHTML=h;$('brModal').style.zIndex='';$('brModal').className='on';
   }
-  var BP_XY={PIV:[50,18],ALA:[50,46],CIE:[50,68],POR:[50,92]};
+  var BP_XY={PIV:[50,18],ALA:[50,42.7],CIE:[50,67.3],POR:[50,92]};
   $('hubBody').addEventListener('click',function(e){
     var c=e.target.closest('[data-hub]');if(!c)return;
     var wl0=e.target.closest('[data-wl]');if(wl0&&+wl0.getAttribute('data-wl')>=0){S.wl={ci:+wl0.getAttribute('data-wl'),d:0,tab:'liga',view:'tabla'};go('clas');return;}
@@ -9186,7 +9186,7 @@ var GRACIA_BANDS = [
   $('busBody').addEventListener('input',function(e){
     if(e.target.id==='busNom'){S.bus.nom=e.target.value;busList();}
   });
-  var BP_XY={PIV:[50,18],ALA:[50,46],CIE:[50,68],POR:[50,92]};
+  var BP_XY={PIV:[50,18],ALA:[50,42.7],CIE:[50,67.3],POR:[50,92]};
   function renderBusPos(){
     var cur0=S.bus?BUS_POS[S.bus.pos]:'Cualquiera',i,h='';
     h+='<svg class="fld" width="1266" height="585" viewBox="0 0 1266 585"><polygon points="113,508 711,508 711,520 113,520" fill="#123a66"/>'
