@@ -9128,6 +9128,9 @@ var GRACIA_BANDS = [
   function parPT(){var ci=S.career&&S.career.ci!=null?S.career.ci:S.country,cy=CTRY[ci];return !!(cy&&cy.f==='PT'&&((cy.rules&&cy.rules[0]&&cy.rules[0].copas2)||[]).some(function(c){return c.corte;}));}
   function ligaFin(n){return semLiga(n-1,n)+1;}
   function poIni(n){return n===30?39:ligaFin(n);}
+  /* semana de cada ronda del playoff (reglas.playoffs.semanas permite fijarlas) */
+  function poWeek(t,k,off){var r=(reglasDe(t)||{}).playoffs||{},ws=r.semanas;return (ws&&ws[k]!=null?ws[k]:poIni(schedOf(t).length)+k*2)+(off||0);}
+  function poStart(t){return poWeek(t,0,0);}
   function amiRivals(t){
     var oth=listOf(t).filter(function(x){return x.name!==t.name;});
     if(!t||t.nat||!oth.length)return [oth[0]||t,oth[1]||oth[0]||t];
@@ -9796,9 +9799,11 @@ var GRACIA_BANDS = [
       var SZ=1,ws=[],m=cp.semanas||[],n1=dvs[0].length,n2=dvs[1]?dvs[1].length:n1,nn=Math.min(n1,n2||n1),lastW=4+2*(nn%2?nn:nn-1);
       while(SZ<teams.length)SZ*=2;
       R=Math.round(Math.log2(SZ));var nb=SZ-teams.length;bye=teams.slice(0,nb);alive=teams.slice(nb);
-      for(i=0;i<R;i++){var j=i-(R-m.length),w=m.length?(j>=0?m[j]:Math.max(0,m[0]+3*j)):CUP_W[Math.max(0,Math.min(CUP_W.length-1,R-1-i))];ws.push(Math.max(3,i&&w<=ws[i-1]?ws[i-1]+1:w));}
+      var exact=m.length>=R; /* semanas explícitas: se respetan (permite Final Four en la misma semana) */
+      for(i=0;i<R;i++){var j=i-(R-m.length),w=m.length?(j>=0?m[j]:Math.max(0,m[0]+3*j)):CUP_W[Math.max(0,Math.min(CUP_W.length-1,R-1-i))];
+        ws.push(exact?Math.max(3,w):Math.max(3,i&&w<=ws[i-1]?ws[i-1]+1:w));}
       lastW=Math.max(lastW,5+R+(gS?gS.rs.length:0));
-      for(i=R-1;i>=0;i--)ws[i]=Math.min(ws[i],lastW-(R-1-i));
+      if(!exact)for(i=R-1;i>=0;i--)ws[i]=Math.min(ws[i],lastW-(R-1-i));
       if(gS){var nj2=gS.rs.length,gs=[],j2,ov;for(j2=0;j2<nj2;j2++){var w3=gS.gw[j2];gs.push(Math.max(3,j2&&w3<=gs[j2-1]?gs[j2-1]+1:w3));}
         ov=gs[nj2-1]-(ws[0]-1);if(ov>0)gs=gs.map(function(x){return x-ov;});
         if(gs[0]<3)gs=gs.map(function(x,ix){return 3+ix;});
@@ -9822,7 +9827,7 @@ var GRACIA_BANDS = [
       }
       if(by)nx.push(by);
       if(spec&&k===0&&bye.length)nx=nx.concat(bye);
-      rounds.push({w:spec?ws[k]:CUP_W[e],n:(k===0&&ms.length===1&&bye.length)?'Ronda previa':CUP_N[e],ms:ms});
+      rounds.push({w:spec?ws[k]:CUP_W[e],n:(k===0&&ms.length===1&&bye.length)?'Ronda previa':CUP_N[e],ms:ms,neu:(spec&&cp&&cp.final4&&k>=R-2)?1:0});
       alive=nx;k++;
     }
     if(gS)rounds=gS.rs.map(function(ms,j){return {w:gS.ws[j],n:'Fase de grupos - J'+(j+1),ms:ms};}).concat(rounds);
@@ -9994,7 +9999,7 @@ var GRACIA_BANDS = [
         if(poP)poP.rondas.forEach(function(rd){rd.series.forEach(function(x){if((x.a.name===t.name||x.b.name===t.name)&&x.win&&x.win.name!==t.name)poLost=true;});});
         if(!poLost)for(poK=0;poK<3;poK++){
           var poHas=poP&&poP.rondas[poK]&&poP.rondas[poK].series.some(function(x){return x.a.name===t.name||x.b.name===t.name;});
-          if(!poHas)poQ.push({w:poIni(sc.length)+poK*2,c:'copa',n:'Playoff por el título - '+['Cuartos de final','Semifinal','Final'][poK]});
+          if(!poHas)poQ.push({w:poWeek(t,poK,0),c:'copa',n:'Playoff por el título - '+['Cuartos de final','Semifinal','Final'][poK]});
         }
       }
       rows=rows.concat(poQ);
@@ -10042,6 +10047,11 @@ var GRACIA_BANDS = [
         var _c=CTRY[ci],_D=(_c&&(_c.dnames||_c.dn))||[],_L=(_c&&_c.dlogo)||[];
         for(var _i=0;_i<_D.length;_i++)if(/^Divisi[oó]n de Honor Catalana/.test(_D[_i])&&_L[_i]){u=_L[_i];break;}
       }
+    }
+    if(!u&&!esEuropea(clean)){
+      /* sin logo propio: si la competición tiene trofeo dibujado, se usa como icono */
+      var cb=clean.split(' - ')[0];
+      if(tfsKind(cb))return '<span style="display:block;width:100%;height:100%;box-sizing:border-box;padding:1px">'+trofeo(cb).replace('<svg ','<svg style="width:100%;height:100%;display:block" ')+'</span>';
     }
     if(u)return '<img src="'+esc(u)+'" onerror="this.remove()" style="width:100%;height:100%;object-fit:contain;background:#fff;padding:2px;box-sizing:border-box">';
     return esEuropea(clean)?flag('EU','Europa',true):flag(t.flag,t.name,true);
@@ -11513,11 +11523,11 @@ var GRACIA_BANDS = [
     if(seeds.length<8)return {seeds:seeds,rondas:rondas,champ:null};
     var cur=[[0,7],[3,4],[1,6],[2,5]].map(function(p){return [seeds[p[0]],seeds[p[1]]];});
     ['Cuartos de final','Semifinales','Final'].every(function(nom,k){
-      var need=(k===2&&reglasDe(t).playoffs&&reglasDe(t).playoffs.final_al_mejor_de===5)?3:2;
+      var _pp0=reglasDe(t).playoffs||{},_bo=(k===2?(_pp0.final_al_mejor_de||_pp0.al_mejor_de):_pp0.al_mejor_de)||3,need=Math.max(1,Math.ceil(_bo/2));
       var series=cur.map(function(p){
         var a=p[0],b=p[1],mine=a.name===t.name||b.name===t.name,s={a:a,b:b,ga:0,gb:0,g:[],win:null},i;
         for(i=0;i<need*2-1&&s.ga<need&&s.gb<need;i++){
-          var hm=i%2?b:a,aw=i%2?a:b,w=PW+k*2+(need===3?Math.floor(i/2):(i>1?1:0)),n='Playoff por el título - '+nom+' (partido '+(i+1)+')',m={h:hm,a:aw,w:w,n:n,gh:null,ga:null,win:null};
+          var hm=i%2?b:a,aw=i%2?a:b,off=need<=1?0:need>2?Math.floor(i/2):(i>1?1:0),w=poWeek(t,k,off),n='Playoff por el título - '+nom+(need>1?' (partido '+(i+1)+')':''),m={h:hm,a:aw,w:w,n:n,gh:null,ga:null,win:null};
           s.g.push(m);
           if(mine){
             var q=res.filter(function(r){return r.n===n&&((r.h===hm.name&&r.a===aw.name)||(r.h===aw.name&&r.a===hm.name));})[0];
@@ -11545,7 +11555,7 @@ var GRACIA_BANDS = [
   }
   function ligaAcabada(t){
     var n=schedOf(t).length;
-    return (S.week||1)>=ligaFin(n)||curRes().some(function(r){return r.r===n-1;});
+    return (S.week||1)>=poStart(t)||curRes().some(function(r){return r.r===n-1;});
   }
   function poFilas(t){
     var out=[];
@@ -11561,7 +11571,7 @@ var GRACIA_BANDS = [
     var P=playoffRun(t);
     var PW=poIni(schedOf(t).length);
     P.rondas.forEach(function(rd,k){
-      if(k&&(S.week||1)<PW+k*2&&!rd.series.some(function(s){return s.a.name===me||s.b.name===me;}))return;
+      if(k&&(S.week||1)<poWeek(t,k,0)&&!rd.series.some(function(s){return s.a.name===me||s.b.name===me;}))return;
       h+='<div style="color:#fff;font-weight:700;padding:8px 4px 2px">'+rd.n.toUpperCase()+'</div>';
       rd.series.forEach(function(s){
         /* solo lo ya disputado: no se adelantan resultados de semanas que no han llegado */
@@ -11572,7 +11582,7 @@ var GRACIA_BANDS = [
           crestOf(s.b,24)+'<span style="width:170px">'+(P.seeds.indexOf(s.b)+1)+'. '+esc(abr(s.b.name))+'</span><span style="font-size:12px">'+det+'</span></div>';
       });
     });
-    if(P.champ&&((S.week||1)>PW+5||P.champ.name===me))h+='<div style="color:#fff;font-weight:700;text-align:center;padding:10px">CAMPEÓN: '+esc(P.champ.name)+'</div>';
+    if(P.champ&&((S.week||1)>=poWeek(t,2,0)||P.champ.name===me))h+='<div style="color:#fff;font-weight:700;text-align:center;padding:10px">CAMPEÓN: '+esc(P.champ.name)+'</div>';
     return h;
   }
   function renderApCl(t,t0){
