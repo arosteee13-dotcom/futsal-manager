@@ -9728,7 +9728,7 @@ var GRACIA_BANDS = [
       rd.forEach(function(pr){
         var w=semLiga(r,sc.length),pa=_pp[pr[0].name],pb=_pp[pr[1].name];
         if(pa&&pa.r===r)w=pa.w;else if(pb&&pb.r===r)w=pb.w;
-        var lbl=_liga+' · Jornada '+(r+1);
+        var lbl=_liga+' · J'+(r+1);
         if(pr[0].name===t.name)rows.push({w:w,c:'liga',n:cn,lbl:lbl,o:pr[1],h:1,r:r});
         else if(pr[1].name===t.name)rows.push({w:w,c:'liga',n:cn,lbl:lbl,o:pr[0],h:0,r:r});
       });
@@ -9823,7 +9823,7 @@ var GRACIA_BANDS = [
   window.__icFB=function(im){try{im.outerHTML='<span style="display:block;width:100%;height:100%;background:#12203c;border-radius:50%;padding:3px;box-sizing:border-box">'+trofeo(IC_N).replace('<svg ','<svg style="width:100%;height:100%;display:block" ')+'</span>';}catch(e){im.remove();}};
   /* icono de la competicion para el calendario: logo si existe, bandera si no */
   function calCompIcon(t,nm){
-    var n=String(nm||''),ci=t.ci!=null?t.ci:S.country,clean=n.replace(/ · Jornada \d+$/,''),u=null;
+    var n=String(nm||''),ci=t.ci!=null?t.ci:S.country,clean=n.replace(/ · Jornada \d+$/,'').replace(/ · J\d+$/,''),u=null;
     if(!n||/^Amistoso/i.test(n))return compIcon();
     if(esEuropea(clean)){
       if(/intercontinental/i.test(clean))return '<img src="'+esc(COMP_IMG[IC_N])+'" onerror="__icFB(this)" style="width:100%;height:100%;object-fit:contain;background:#fff;padding:2px;box-sizing:border-box">';
@@ -12819,7 +12819,7 @@ var GRACIA_BANDS = [
   }
   function rondaPartido(){
     var f=S.fix;if(!f)return 'Amistoso';
-    if(f.c==='liga'&&f.r!=null)return 'Jornada '+(f.r+1);
+    if(f.c==='liga'&&f.r!=null)return 'J'+(f.r+1);
     if(f.c!=='copa')return f.n;
     var i=f.n.indexOf(' - ');return i>=0?f.n.slice(i+3):'Final';
   }
