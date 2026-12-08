@@ -6555,7 +6555,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     team:{team:1,cont:1,contT:'Controlar',bux:1},
     tro:{team:1,cont:1,contT:'Controlar',bux:1,tro:1},
     trm:{t:'Trofeos'},
-    est:{team:1,noteam:1,bk:1,bux:1,t:'Plantilla'},
+    est:{team:1,noteam:1,bk:1,bux:1,t:'Estadísticas'},
     cant:{team:1,bk:1,bux:1,t:'Cantera'},
     coef:{blue:1,hub:1,bk:1,bux:1,t:'Clasificación continental de clubes'},
     mgr:{blue:1,hub:1,bk:1,bux:1,t:'Estadísticas de entrenador'},
@@ -6610,6 +6610,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   }
   setTimeout(function(){var o=new MutationObserver(temaEuro);o.observe($('tmHead'),{childList:true,subtree:true,characterData:true});o.observe($('hdr'),{attributes:true,attributeFilter:['class']});},0);
   function apply(id){
+    if(id!=='est')S.estHub=0;
     if(S.wl)S.cmpB=null;
     if(id==='hub'||id==='menu')S.cmpB=null;
     if(id!=='mv'&&id!=='ln')normWeek();
@@ -6628,7 +6629,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(id==='rolp'&&ROLN[S.rolK])c=Object.assign({},c,{t:ROLN[S.rolK]});
     $('hdr').className=c.none?'none':c.dark?'dark':c.blue?('blue'+(c.hub?' hub':'')+(c.bk?' hbk':'')+(c.bc?' bc':'')):c.gray?'gray':c.team?'white team':'light';
     clubTheme();
-    var tabOK=c.team&&!S.troHub,tabClub=!!(S.viewClub||S.rival||S.ofm||id==='est'||id==='cant');
+    var tabOK=c.team&&!S.troHub&&!S.estHub,tabClub=!!(S.viewClub||S.rival||S.ofm||id==='est'||id==='cant');
     $('tabEst').className=(tabOK&&tabClub)?'on':'';$('tabTrof').className=tabOK?'on':'';$('tabTrof').textContent=c.tro?'PLANTILLA':'TROFEOS';
     $('tabEst').textContent=id==='est'?'PLANTILLA':'ESTADÍSTICAS';
     var tcan=S.cantT||S.estT||S.viewTeam||S.team;
@@ -9621,7 +9622,7 @@ var GRACIA_BANDS = [
     if(c.getAttribute('data-hub')==='Pista'){go('std');return;}
     if(c.getAttribute('data-hub')==='Coeficientes'){go('coef');return;}
     if(c.getAttribute('data-hub')==='Estad. entrenador'){go('mgr');return;}
-    if(c.getAttribute('data-hub')==='Estad. jugadores'){var te0=S.career||S.team;if(te0&&te0.sq){S.estT=te0;$('tmHead').innerHTML='<div class="cr">'+(te0.sq?clubCrest(te0.sq.id,52):badge(te0,58))+'</div><div class="nm">'+esc(abr(te0.name))+'</div>';go('est');}return;}
+    if(c.getAttribute('data-hub')==='Estad. jugadores'){var te0=S.career||S.team;if(te0&&te0.sq){S.estT=te0;S.estHub=1;$('tmHead').innerHTML='<div class="cr">'+(te0.sq?clubCrest(te0.sq.id,52):badge(te0,58))+'</div><div class="nm">'+esc(abr(te0.name))+'</div>';go('est');}return;}
     if(c.getAttribute('data-hub')==='Calendario'){S.calH=0;go('cal');return;}
     if(c.getAttribute('data-hub')==='Gestión del equipo'){TSEL=null;TSEL2=null;go('tac');return;}
     toast('Pantalla pendiente de construir');
@@ -10226,7 +10227,7 @@ var GRACIA_BANDS = [
     if(c.getAttribute('data-hub')==='Pista'){go('std');return;}
     if(c.getAttribute('data-hub')==='Coeficientes'){go('coef');return;}
     if(c.getAttribute('data-hub')==='Estad. entrenador'){go('mgr');return;}
-    if(c.getAttribute('data-hub')==='Estad. jugadores'){var te0=S.career||S.team;if(te0&&te0.sq){S.estT=te0;$('tmHead').innerHTML='<div class="cr">'+(te0.sq?clubCrest(te0.sq.id,52):badge(te0,58))+'</div><div class="nm">'+esc(abr(te0.name))+'</div>';go('est');}return;}
+    if(c.getAttribute('data-hub')==='Estad. jugadores'){var te0=S.career||S.team;if(te0&&te0.sq){S.estT=te0;S.estHub=1;$('tmHead').innerHTML='<div class="cr">'+(te0.sq?clubCrest(te0.sq.id,52):badge(te0,58))+'</div><div class="nm">'+esc(abr(te0.name))+'</div>';go('est');}return;}
     if(c.getAttribute('data-hub')==='Calendario'){S.calH=0;go('cal');return;}
     if(c.getAttribute('data-hub')==='Gestión del equipo'){TSEL=null;TSEL2=null;go('tac');return;}
     toast('Pantalla pendiente de construir');
