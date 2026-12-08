@@ -13186,8 +13186,13 @@ var GRACIA_BANDS = [
         p.edad++;
         if(p.edad>=21){gone++;return false;}
         if(p.phi>p.ovr){
-          var crece=p.phi-p.ovr>=6?0.9:0.95;
-          if(Math.random()<crece||(p.phi-p.ovr>=2&&p.edad<=18)){p.ovr=Math.min(p.phi,p.ovr+1);p.at=atributosCore({nom:p.nom,nac:p.nac,n:0,pos:p.pos,ovr:p.ovr},[]);}
+          /* la cantera progresa con la misma curva que la primera plantilla (y un 15% más por entrenar
+             a diario): un chaval de 15 años con margen sube 3-4 puntos por temporada, no 1 */
+          var roomC=p.phi-p.ovr,ptsC=Math.min(roomC,growRoll(growExp(p.edad,roomC)*1.15));
+          for(var gc=0;gc<ptsC;gc++){
+            p.ovr=Math.min(p.phi,p.ovr+1);
+            p.at=atributosCore({nom:p.nom,nac:p.nac,n:0,pos:p.pos,ovr:p.ovr},[]);
+          }
         }
         return true;
       });
