@@ -10876,14 +10876,18 @@ var GRACIA_BANDS = [
     try{
       var hg=$('hg');
       if(hg&&!hg.querySelector('[data-natcard]')){
-        var ref=null,ch=hg.children;
-        for(var i=0;i<ch.length;i++){if(/COEFICIENTES/i.test(ch[i].textContent||'')){ref=ch[i];break;}}
+        var ref=null,all=hg.querySelectorAll('div,span'),k,el,tx;
+        for(k=0;k<all.length;k++){el=all[k];tx=(el.textContent||'').replace(/\s+/g,' ').trim().toUpperCase();
+          if(tx==='COEFICIENTES'){ref=el;break;}}
         if(ref){
-          var d=document.createElement('div');d.className=ref.className;d.setAttribute('data-natcard','1');
-          d.innerHTML='<div class="ch"><span>SELECCIONES DEL MUNDO</span></div><div class="cbd">'+natHubBody(t)+'</div>';
-          d.addEventListener('click',function(){natOpen();});
-          ref.parentNode.insertBefore(d,ref);
+          while(ref&&!(ref.className&&/\b(cd|hc)\b/.test(ref.className))&&ref!==hg)ref=ref.parentNode;
+          if(ref===hg)ref=null;
         }
+        var d=document.createElement('div');d.setAttribute('data-natcard','1');
+        d.className=ref?ref.className:'cd';
+        d.innerHTML='<div class="ch"><span>SELECCIONES DEL MUNDO</span></div><div class="cbd">'+natHubBody(t)+'</div>';
+        d.addEventListener('click',function(){natOpen();});
+        if(ref&&ref.parentNode)ref.parentNode.insertBefore(d,ref);else hg.appendChild(d);
       }
     }catch(e){console.error(e);}}
   $('hubBody').addEventListener('click',function(e){
