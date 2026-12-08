@@ -8879,13 +8879,31 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(L>=17)g+='<rect x="'+(w/2-30)+'" y="'+(topY-46)+'" width="60" height="26" rx="4" fill="'+c2+'" stroke="#000" stroke-opacity=".4"/><rect x="'+(w/2-22)+'" y="'+(topY-40)+'" width="44" height="14" rx="2" fill="'+c1+'"/>';
     return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" style="display:block;border-radius:3px;margin-bottom:12px">'+g+'</svg>';
   }
+  /* listado completo de equipos que juegan en la misma pista */
+  function pavModal(c){
+    var list=[c].concat(pavClubs(c)),h='';
+    h+='<div class="smc w2 top" style="width:640px">'
+      +'<div class="smx" data-sm="close">'+IC_X.replace('stroke="#fff"','stroke="#2a3a8f"')+'</div>'
+      +'<h2 style="font-size:22px;margin-bottom:2px">'+esc(c.sq.es||'Pista')+'</h2>'
+      +'<div style="font-size:15px;opacity:.75;margin-bottom:12px">'+list.length+(list.length===1?' equipo juega aquí':' equipos juegan aquí')+'</div>'
+      +'<div style="max-height:340px;overflow-y:auto;text-align:left;padding:0 26px 24px">';
+    list.forEach(function(t){
+      h+='<div style="display:flex;align-items:center;gap:12px;height:44px;border-bottom:1px solid rgba(0,0,0,.12)">'
+        +'<div style="flex:none;width:32px;height:32px;border-radius:6px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center">'+crestOf(t,32)+'</div>'
+        +'<div style="min-width:0;flex:1;font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#161616">'+esc(t.name)+(t===c?' <span style="font-size:13px;opacity:.6;font-weight:600">· tu equipo</span>':'')+'</div>'
+        +'<div style="flex:none;font-size:14px;font-weight:700;opacity:.7;color:#161616">'+esc(String(t.div||'').replace(/ - Grupo .*$/,''))+'</div>'
+        +'</div>';
+    });
+    h+='</div></div>';
+    smShow(h);
+  }
   function renderStd(){
     var c=S.career;if(!c||!c.sq)return;var sq=c.sq,sv=S.slot>=0&&saves[S.slot]||{},H=myRes().filter(function(q){return q.h===c.name&&q.att!=null;});
     var L=stdLvl(c),mx20=L>=20,cost=mx20?0:canCost(L),can=!mx20&&(S.money==null||S.money>=cost),otrasPistas=pavClubs(c);
     var n=H.length,tot=0,mx=null,mn=null,inc=0;
     H.forEach(function(q){tot+=q.att;inc+=q.inc||0;if(!mx||q.att>mx.att)mx=q;if(!mn||q.att<mn.att)mn=q;});
     var avg=n?Math.round(tot/n):0,fmtN=function(v){return Math.round(v).toLocaleString('es-ES');};
-    var h='<div class="pn-row"><div class="pn l"><div class="pav"><b>'+esc(sq.es||'Pista')+'</b></div><div>Aforo: '+fmtN(sq.af||0)+'</div><div class="rt" style="gap:3px">Nivel:&nbsp;'+stars(L/4,20)+'<span style="margin-left:10px">'+L+'/20</span></div><div>Ingresos por entrada: +'+(L-1)*6+'%</div>'+(otrasPistas.length?'<div style="font-size:15px;opacity:.8;line-height:20px">Comparten pista: '+esc(otrasPistas.map(function(t){return t.name;}).join(', '))+'</div>':'')+'</div>';
+    var h='<div class="pn-row"><div class="pn l"><div class="pav"><b>'+esc(sq.es||'Pista')+'</b></div><div>Aforo: '+fmtN(sq.af||0)+'</div><div class="rt" style="gap:3px">Nivel:&nbsp;'+stars(L/4,20)+'<span style="margin-left:10px">'+L+'/20</span></div><div>Ingresos por entrada: +'+(L-1)*6+'%</div>'+(otrasPistas.length?'<div style="display:flex;align-items:center;gap:8px;margin-top:4px;min-width:0"><div style="font-size:15px;opacity:.8;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1">Comparten pista: '+esc(otrasPistas.map(function(t){return t.name;}).join(', '))+'</div><button data-pavlist="1" style="flex:none;cursor:pointer;border:0;border-radius:4px;background:rgba(255,255,255,.18);color:#fff;font-size:13px;font-weight:800;letter-spacing:.3px;padding:4px 10px">VER TODOS</button></div>':'')+'</div>';
     h+='<div class="pn r"><div>Asistencia media: '+(n?fmtN(avg):'-')+'</div><div>Récord de público: '+(mx?fmtN(mx.att):'-')+'</div><div>Menor asistencia: '+(mn?fmtN(mn.att):'-')+'</div><div>Taquilla total: '+(inc>0?fmtM(inc):'€0')+'</div></div></div>';
     h+='<div class="stdUp"><span>'+(mx20?'Nivel máximo':'Mejorar sube el aforo y los ingresos'+(cost?' · '+fmtM(cost):''))+'</span><div class="enB'+(can?'':' off')+'" data-std="up">MEJORAR</div></div>';
     h+='<div class="th2"><span style="left:40px;text-align:left">ÚLTIMOS PARTIDOS EN CASA</span><span style="left:560px;width:110px">ASISTENCIA</span><span style="left:680px;width:100px">INGRESOS</span></div>';
@@ -8894,6 +8912,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     $('stdBody').innerHTML=h;fitPav($('stdBody'));
   }
   $('stdBody').addEventListener('click',function(e){
+    if(e.target.closest('[data-pavlist]')){var _c=S.career;if(_c&&_c.sq)pavModal(_c);return;}
     if(!e.target.closest('[data-std]'))return;var c=S.career,sv=S.slot>=0&&saves[S.slot];if(!c||!c.sq||!sv)return;
     var L=stdLvl(c);if(L>=20){toast('Nivel máximo alcanzado');return;}
     var cost=canCost(L);if(S.money!=null&&S.money<cost){toast('No tienes suficiente dinero');return;}
