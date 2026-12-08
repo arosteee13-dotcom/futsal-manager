@@ -10095,12 +10095,14 @@ var GRACIA_BANDS = [
       pU.forEach(function(n){if(!M.some(function(m){return m[0]===n;}))add(n,slot());});
       pD.forEach(function(n,i){if(!M.some(function(m){return m[0]===n;}))add(n,pf[i%pf.length]);});
     }
-    /* Primera Catalana (justo debajo de Preferente): baja el último de cada grupo de Preferente (5) y
-       suben los 5 primeros de su grupo. En Primera no hay categoría debajo: la zona roja es virtual. */
+    /* Primera Catalana (justo debajo de Preferente): suben los 5 primeros de cada grupo de Primera y
+       bajan tantos por grupo de Preferente como grupos de Primera haya (1 -> el último, 2 -> los dos últimos).
+       Así el balance cuadra: 5 x nGrupos de Primera = nGrupos de Preferente x nGrupos de Primera.
+       En Primera no hay categoría debajo: la zona roja es virtual. */
     var pc=[];for(d=0;d<T.length;d++)if(/^Primera Catalana/.test(String(dnm[d]||'')))pc.push(d);
     if(pf.length&&pc.length){
-      var pcDown=[],pcUp=[];
-      pf.forEach(function(g){var tt=T[g];if(tt&&tt.length)pcDown.push(tt[tt.length-1]);});
+      var pcDown=[],pcUp=[],pcK=Math.max(1,Math.min(5,pc.length));
+      pf.forEach(function(g){var tt=T[g]||[];for(var j=0;j<pcK;j++){var n0=tt[tt.length-1-j];if(n0)pcDown.push(n0);}});
       pc.forEach(function(g){(T[g]||[]).slice(0,5).forEach(function(n){if(n)pcUp.push(n);});});
       pcDown.forEach(function(n,i){var g=pc[i%pc.length];if(n&&g!=null&&!M.some(function(m){return m[0]===n;}))add(n,g);});
       pcUp.forEach(function(n,i){var g=pf[i%pf.length];if(n&&g!=null&&!M.some(function(m){return m[0]===n;}))add(n,g);});
