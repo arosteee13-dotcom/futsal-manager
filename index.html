@@ -6957,7 +6957,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   var FZONA;/* club -> zona geográfica */
   FZONA=FZONA||{};
   /* clubes que han cambiado de nombre: los nombres antiguos se siguen reconociendo en partidas guardadas */
-  var RENOM={'Polaris Classic':'Futsal Polaris','Montsant FS':'Montsant CFS','CFS La Unión Futsal B':'Rayo de Santa Coloma'};
+  var RENOM={'Polaris Classic':'Futsal Polaris','Montsant FS':'Montsant CFS','CFS La Unión Futsal B':'Rayo de Santa Coloma','FS Castelldefels':'XBuyer Team','FS Castelldefels B':'FS Castelldefels'};
   function renom(n){return RENOM[n]||n;}
   function renomViejo(n){for(var _k in RENOM)if(RENOM[_k]===n)return _k;return null;}
   var FILDEP;/* filial -> primer equipo */
@@ -8135,7 +8135,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     return null;
   }
   function openSave(i){
-    var sv=saves[i];ccSet(sv&&sv.custom);lgApply(sv&&sv.lg,sv&&sv.lgn);var f=findClub(sv);
+    var sv=saves[i],migra=!!(sv&&!sv.ren);ccSet(sv&&sv.custom);LGMIGRA=migra?1:0;lgApply(sv&&sv.lg,sv&&sv.lgn);LGMIGRA=0;if(migra&&sv){try{sv.lg=lgSnap();}catch(e){}sv.ren=1;}var f=findClub(sv);
     if(!f){
       var want=sv.pack||(IMPON?'ficticios':'importada'),tried=null;try{tried=localStorage.getItem('golazo_try');}catch(e){}
       if(want!==(IMPON?'importada':'ficticios')&&!tried){try{localStorage.setItem('golazo_pack',want);localStorage.setItem('golazo_open',String(i));localStorage.setItem('golazo_try','1');}catch(e){}location.reload();return;}
@@ -8903,7 +8903,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var n=H.length,tot=0,mx=null,mn=null,inc=0;
     H.forEach(function(q){tot+=q.att;inc+=q.inc||0;if(!mx||q.att>mx.att)mx=q;if(!mn||q.att<mn.att)mn=q;});
     var avg=n?Math.round(tot/n):0,fmtN=function(v){return Math.round(v).toLocaleString('es-ES');};
-    var h='<div class="pn-row"><div class="pn l"><div class="pav"><b>'+esc(sq.es||'Pista')+'</b></div><div>Aforo: '+fmtN(sq.af||0)+'</div><div class="rt" style="gap:3px">Nivel:&nbsp;'+stars(L/4,20)+'<span style="margin-left:10px">'+L+'/20</span></div><div>Ingresos por entrada: +'+(L-1)*6+'%</div>'+(otrasPistas.length?'<div style="display:flex;align-items:center;gap:8px;margin-top:4px;min-width:0"><div style="font-size:15px;opacity:.8;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1">Comparten pista: '+esc(otrasPistas.map(function(t){return t.name;}).join(', '))+'</div><button data-pavlist="1" style="flex:none;cursor:pointer;border:0;border-radius:4px;background:rgba(255,255,255,.18);color:#fff;font-size:13px;font-weight:800;letter-spacing:.3px;padding:4px 10px">VER TODOS</button></div>':'')+'</div>';
+    var h='<div class="pn-row"><div class="pn l"><div class="pav"><b>'+esc(sq.es||'Pista')+'</b></div><div>Aforo: '+fmtN(sq.af||0)+'</div><div class="rt" style="gap:3px">Nivel:&nbsp;'+stars(L/4,20)+'<span style="margin-left:10px">'+L+'/20</span></div><div>Ingresos por entrada: +'+(L-1)*6+'%</div>'+(otrasPistas.length?'<div style="display:flex;align-items:center;gap:8px;margin-top:4px;min-width:0"><div style="font-size:19px;color:#fff;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1">Comparten pista: '+esc(otrasPistas.map(function(t){return t.name;}).join(', '))+'</div><button data-pavlist="1" style="flex:none;cursor:pointer;border:0;border-radius:4px;background:rgba(255,255,255,.22);color:#fff;font-size:12px;font-weight:800;letter-spacing:.2px;padding:5px 9px;line-height:1">VER TODOS</button></div>':'')+'</div>';
     h+='<div class="pn r"><div>Asistencia media: '+(n?fmtN(avg):'-')+'</div><div>Récord de público: '+(mx?fmtN(mx.att):'-')+'</div><div>Menor asistencia: '+(mn?fmtN(mn.att):'-')+'</div><div>Taquilla total: '+(inc>0?fmtM(inc):'€0')+'</div></div></div>';
     h+='<div class="stdUp"><span>'+(mx20?'Nivel máximo':'Mejorar sube el aforo y los ingresos'+(cost?' · '+fmtM(cost):''))+'</span><div class="enB'+(can?'':' off')+'" data-std="up">MEJORAR</div></div>';
     h+='<div class="th2"><span style="left:40px;text-align:left">ÚLTIMOS PARTIDOS EN CASA</span><span style="left:560px;width:110px">ASISTENCIA</span><span style="left:680px;width:100px">INGRESOS</span></div>';
@@ -9663,7 +9663,7 @@ var GRACIA_BANDS = [
     try{posFixAll();}catch(e){console.error(e);}
     try{localStorage.removeItem('golazo_slot');}catch(e){}
     if(t.cost>S.bux){toast('No tienes suficientes Bux');return;}
-    if(S.slot>=0){saves[S.slot]={club:t.name,ci:S.country,pack:IMPON?'importada':'ficticios',color:t.color||'#25b5c5',year:1,season:'2026/27',week:1,lg:lgSnap(),lgn:lgNombres(),custom:S.ccCfg||undefined};
+    if(S.slot>=0){saves[S.slot]={club:t.name,ci:S.country,pack:IMPON?'importada':'ficticios',color:t.color||'#25b5c5',year:1,season:'2026/27',week:1,lg:lgSnap(),lgn:lgNombres(),ren:1,custom:S.ccCfg||undefined};
       /* palmar\u00e9s hist\u00f3rico de la Supercopa de Letonia (Telpu futbola Superkauss) */
       try{var _ci0=t.ci!=null?t.ci:S.country,_cy=CTRY[_ci0];if(_cy&&_cy.f==='LV'){var _sv=saves[S.slot];_sv.palHist=_sv.palHist||[];
         [['2017','FK Nikars'],['2018','FK Nikars'],['2023','Beitar'],['2024','Beitar']].forEach(function(x){
@@ -15442,6 +15442,7 @@ var GRACIA_BANDS = [
     try{startCareer(t);}finally{S.ccCfg=null;}
   }
   function lgNombres(){return CTRY.map(function(c){return (c.dn||[]).slice();});}
+  var LGMIGRA=0;/* 1 mientras se abre una partida antigua: mandan los nombres antiguos */
   function lgApply(lg,lgn){
     CTRY.forEach(function(c,ci){
       c.raw=LG0[ci];c.divs=null;
@@ -15450,7 +15451,7 @@ var GRACIA_BANDS = [
       G.forEach(function(a,i){
         var j=old&&old[i]!=null?dn.indexOf(old[i]):i;
         if(j<0||j>=out.length||!a)return;
-        out[j]=a.map(function(n){return LGMAP[n]||LGMAP[renom(n)];}).filter(function(x){if(!x||used[x.n])return false;used[x.n]=1;return true;});
+        out[j]=a.map(function(n){return (LGMIGRA?LGMAP[renom(n)]:null)||LGMAP[n];}).filter(function(x){if(!x||used[x.n])return false;used[x.n]=1;return true;});
       });
       /* divisiones nuevas en la base o clubes renombrados: se completan con los de la base que falten */
       LG0[ci].forEach(function(a,d){
@@ -17480,7 +17481,14 @@ var GRACIA_BANDS = [
   });
   function seasonLen(){var r=calOf(S.career||S.team)||[],m=0;r.forEach(function(x){if(x.o&&x.w>m)m=x.w;});return m>4?m+1:38;}
   function loanEndW(n){var L=seasonLen(),base=Math.ceil((S.week||1)/L)*L;return base+(n-1)*L;}
-  function findClubByName(nm){nm=renom(nm);var out=ACAD[nm]||(uclOn()&&uclClubes()[nm])||null;for(var ci=0;ci<CTRY.length&&!out;ci++)clubsOf(ci).forEach(function(div){div.forEach(function(t){if(!out&&t.name===nm)out=t;});});return out;}
+  function findClubByName(nm){
+    var out=ACAD[nm]||(uclOn()&&uclClubes()[nm])||null,ci,dn;
+    for(ci=0;ci<CTRY.length&&!out;ci++)clubsOf(ci).forEach(function(div){div.forEach(function(t){if(!out&&t.name===nm)out=t;});});
+    if(out)return out;
+    dn=renom(nm);if(dn===nm)return null;
+    out=ACAD[dn]||(uclOn()&&uclClubes()[dn])||null;
+    for(ci=0;ci<CTRY.length&&!out;ci++)clubsOf(ci).forEach(function(div){div.forEach(function(t){if(!out&&t.name===dn)out=t;});});
+    return out;}
   function checkLoans(){
     if(S.slot<0||!saves[S.slot])return;
     var sv=saves[S.slot],list=sv.bought||[],keep=[],own=S.career||S.team,back=[];
