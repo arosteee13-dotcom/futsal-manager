@@ -6957,7 +6957,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   var FZONA;/* club -> zona geográfica */
   FZONA=FZONA||{};
   /* clubes que han cambiado de nombre: los nombres antiguos se siguen reconociendo en partidas guardadas */
-  var RENOM={'Polaris Classic':'Futsal Polaris','Montsant FS':'Montsant CFS'};
+  var RENOM={'Polaris Classic':'Futsal Polaris','Montsant FS':'Montsant CFS','CFS La Unión Futsal B':'Rayo de Santa Coloma'};
   function renom(n){return RENOM[n]||n;}
   function renomViejo(n){for(var _k in RENOM)if(RENOM[_k]===n)return _k;return null;}
   var FILDEP;/* filial -> primer equipo */
@@ -8145,7 +8145,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     try{localStorage.removeItem('golazo_try');}catch(e){}
     try{if(ascRepara(sv)){f=findClub(sv)||f;}}catch(e){console.error(e);}
     try{aplicaEdad(sv);}catch(e){console.error(e);}
-    S.slot=i;S.country=f.ci;S.team=f.t;S.career=f.t;try{posFixAll();}catch(e){console.error(e);}try{catchUpDB(sv);}catch(e){console.error(e);}S.seen=!!sv.seen;S.offFor=null;S.money=(sv.money!=null?sv.money:null);S.loans=(sv.loan||[]).filter(function(l){return typeof l==='object';});S.kit=sv.kit||0;S.week=sv.week||1;if(S.career&&S.career.sq)S.career.sq.inj=sv.inj||{};S.carTit=sv.carTit||[];try{applySavePals(sv);}catch(e){console.error(e);}try{Object.keys(sv.pav||{}).forEach(function(_k){var _P=sv.pav[_k];if(_P&&_P.L)pavAplica(_k,_P.L,_P.L0,_P.af0,null);});}catch(e){console.error(e);}S.oj=(sv.oj&&sv.oj.length)?{hired:sv.oj.slice(),pool:ojPool(),known:sv.ojk||{}}:null;
+    S.slot=i;S.country=f.ci;S.team=f.t;S.career=f.t;try{posFixAll();}catch(e){console.error(e);}try{catchUpDB(sv);}catch(e){console.error(e);}S.seen=!!sv.seen;S.offFor=null;S.money=(sv.money!=null?sv.money:null);S.loans=(sv.loan||[]).filter(function(l){return typeof l==='object';});S.kit=sv.kit||0;S.week=sv.week||1;if(S.career&&S.career.sq)S.career.sq.inj=sv.inj||{};S.carTit=sv.carTit||[];try{applySavePals(sv);}catch(e){console.error(e);}try{Object.keys(sv.pav||{}).forEach(function(_k){var _P=sv.pav[_k];if(_P&&_P.L)pavAplica(_k,_P.L,_P.L0,_P.af0,null);});}catch(e){console.error(e);}
+    try{filAjusta();}catch(e){console.error(e);}S.oj=(sv.oj&&sv.oj.length)?{hired:sv.oj.slice(),pool:ojPool(),known:sv.ojk||{}}:null;
     S.cantSeen=Object.assign({},sv.cant||{});S.cantT=null;
     if(f.t.sq){if(sv.af)f.t.sq.af=sv.af;if(!f.t.sq.xi0)f.t.sq.xi0=f.t.sq.xi.slice();f.t.sq.tac=sv.tac?JSON.parse(JSON.stringify(sv.tac)):null;f.t.sq.dors=sv.dors?JSON.parse(JSON.stringify(sv.dors)):null;f.t.sq.yel=sv.yel||{};f.t.sq.susp=sv.susp||{};f.t.sq.fit=sv.fit||{};f.t.sq.trn=sv.trn||null;f.t.sq.can=sv.can||null;f.t.sq.cantl=sv.cantl!=null?sv.cantl:null;if(!sv.tac)f.t.sq.xi=f.t.sq.xi0.slice();}
     (sv.sold||[]).concat(sv.libres||[]).concat((sv.loan||[]).map(function(l){return typeof l==='object'?l.p[1]:l;})).forEach(function(nm){var q=f.t.sq&&f.t.sq.pl,k;if(!q)return;for(k=0;k<q.length;k++)if(q[k].nom===nm){if((sv.libres||[]).indexOf(nm)>=0){sv.libresD=sv.libresD||{};if(!sv.libresD[nm])sv.libresD[nm]=JSON.parse(JSON.stringify(q[k]));}f.t.sq.xi=f.t.sq.xi.filter(function(x){return x!==q[k].n;});q.splice(k,1);f.t.sq._rows=null;break;}});
@@ -9648,6 +9649,7 @@ var GRACIA_BANDS = [
       persist();}
     if(t.sq){t.sq.acad=null;t.sq.acadK=null;if(!t.sq.xi0)t.sq.xi0=t.sq.xi.slice();t.sq.tac=null;t.sq.dors=null;t.sq.yel={};t.sq.susp={};t.sq.fit={};t.sq.trn=null;t.sq.cantl=null;t.sq.can=null;t.sq.xi=t.sq.xi0.slice();}
     S.career=t;S.seen=0;S.offFor=null;S.money=null;S.loans=[];S.kit=0;S.week=1;S.oj=null;S.hubKeep=0;S.hubSL=0;S.hubTab=0;S.cantSeen={};S.cantT=null;
+    try{filAjusta();}catch(e){console.error(e);}
     startLoans(t);
     showMgrFich(t,function(){setBlueHead(t);renderObj(t);reset('obj');});
   }
@@ -15563,6 +15565,33 @@ var GRACIA_BANDS = [
       try{setTimeout(function(){try{trofeoCel();}catch(e){}},1200);}catch(e){}
     }
   }
+  /* Un filial nunca puede ser mejor que su primer equipo: si lo supera, se le baja el nivel hasta quedar por debajo */
+  function sqAvg(t){
+    var q=(t&&t.sq&&t.sq.pl)||[];if(!q.length)return 0;
+    var s=0;q.forEach(function(p){s+=(p.ovr||0);});return s/q.length;
+  }
+  function filAjusta(){
+    try{
+      var pares=[],vistos={};
+      Object.keys(FILDEP).forEach(function(k){
+        var pn=FILDEP[k];if(!pn||pn===k)return;
+        var f=findClubByName(k),p=findClubByName(pn);
+        if(!f||!p||!f.sq||!p.sq||f===p)return;
+        pares.push([f,p]);
+      });
+      for(var pass=0;pass<5&&pares.length;pass++){
+        var cam=0;
+        pares.forEach(function(pr){
+          var f=pr[0],p=pr[1],af=sqAvg(f),ap=sqAvg(p);
+          if(af<ap-0.5)return;
+          var d=Math.min(18,Math.ceil(af-ap)+1);
+          (f.sq.pl||[]).forEach(function(q){q.ovr=Math.max(18,(q.ovr||30)-d);});
+          cam++;
+        });
+        if(!cam)break;
+      }
+    }catch(e){console.error(e);}
+  }
   /* Un filial nunca puede jugar en la misma competición que su primer equipo ni en una categoría superior.
      Sí puede estar en el mismo nivel si es otro grupo (como en la vida real). Si el reparto de ascensos y
      descensos lo deja mal, se intercambia con un equipo de otro grupo: ningún grupo cambia de tamaño. */
@@ -15721,6 +15750,7 @@ var GRACIA_BANDS = [
     });
     S.week=w0;
     sv.champ=champ;sv.euPos=ep;
+    try{filAjusta();}catch(e){console.error(e);}
     if(!moved)return;
     sv.lgn=lgNombres();lgApply(lg,sv.lgn);sv.lg=lg;
     if(S.career){
