@@ -177,7 +177,7 @@ input,select,textarea,button{font-family:inherit}
 .pr .fc{left:68px;top:-1px}
 .pr .fg{left:104px;top:5px}
 .pr .nu{left:130px;width:40px;text-align:center;line-height:30px;font-size:19px}
-.pr .na{left:172px;line-height:30px;font-size:19px;font-weight:700;white-space:nowrap}
+.pr .na{left:172px;line-height:30px;font-size:19px;font-weight:700;white-space:nowrap;max-width:196px;overflow:hidden;text-overflow:ellipsis}
 .pr .ps{left:28px;top:6px;width:36px;height:18px;border-radius:3px;text-align:center;line-height:18px;font-size:11px;font-weight:700;color:#111}
 .pr .at{width:44px;text-align:center;line-height:30px;font-size:19px;font-weight:500}
 .pr .sr{left:670px;height:30px;display:flex;align-items:center}
@@ -7062,6 +7062,18 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
             var gks=pl.filter(function(p){return p.pos==='POR';}),rest=pl.filter(function(p){return p.pos!=='POR';});
             pl=gks.concat(rest);
             if(!gks.length)pl=pl.concat(impGen(cr,code,rg).slice(0,2));
+            /* si la base solo trae unos pocos jugadores reales, la plantilla se completa sola */
+            var _falta=12-pl.length;
+            if(_falta>0){
+              var _ya={},_ex=impGen(cr,code,rg),_por=pl.filter(function(p){return p.pos==='POR';}).length,_add=[];
+              pl.forEach(function(p){_ya[p.nom]=1;});
+              for(var _i=0;_i<_ex.length&&_add.length<_falta;_i++){
+                var _p=_ex[_i];if(_ya[_p.nom])continue;
+                if(_p.pos==='POR'){if(_por>=2)continue;_por++;}
+                _ya[_p.nom]=1;_add.push(_p);
+              }
+              pl=pl.concat(_add);
+            }
           }else{pl=impGen(cr,code,rg);nG++;}
           nC++;
           /* los filiales visten la misma equipación que su primer equipo */
