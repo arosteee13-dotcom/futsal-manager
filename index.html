@@ -372,7 +372,7 @@ input,select,textarea,button{font-family:inherit}
 #dbed .e_er.e_a{height:40px;margin:10px 14px;border-radius:4px;background:linear-gradient(90deg,#2b4aa8,#12225e);justify-content:center;font-weight:700;font-size:15px;letter-spacing:.3px;border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
 #dbed .e_er.e_a:hover{filter:brightness(1.1)}
 #dbed .e_er.e_sel{background:linear-gradient(90deg,rgba(77,68,255,.6),rgba(77,68,255,.12));box-shadow:inset 4px 0 0 #a9a4ff}
-#dbed .e_lg{position:relative;display:inline-block;border-radius:50%;overflow:hidden;flex:none;border:1px solid rgba(255,255,255,.25)}
+#dbed .e_lg{position:relative;display:inline-block;border-radius:50%;overflow:hidden;flex:none;border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}
 #dbed .e_lg img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain}
 #dbed .e_ic{width:34px;height:34px;border-radius:50%;background:#3a3a8c;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700}
 #dbed .e_es{display:block;width:calc(100% - 28px);margin:12px 14px 12px;height:38px;font-size:16px;border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:0 16px;background:#08083a;color:#fff;-webkit-user-select:text;user-select:text;outline:0;transition:border-color .15s,box-shadow .15s}
@@ -7368,7 +7368,9 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       mood:(typeof PF!=='undefined'&&PF.moodFromMoral&&p.moral!=null)?PF.moodFromMoral(p.moral):'normal'};
   }
   function edLogo(u,c1,c2,size){
-    return '<span class="e_lg" style="width:'+size+'px;height:'+size+'px;background:linear-gradient(135deg,'+edEsc(c1||'#2a4069')+' 50%,'+edEsc(c2||'#ffffff')+' 50%)">'+(u?'<img referrerpolicy="no-referrer" src="'+edEsc(u)+'" onerror="this.style.display=\'none\'">':'')+'</span>';
+    /* con escudo, fondo blanco (como en el resto del juego); los colores del club solo rellenan el hueco cuando no hay escudo */
+    var bg=u?'#ffffff':'linear-gradient(135deg,'+edEsc(c1||'#2a4069')+' 50%,'+edEsc(c2||'#ffffff')+' 50%)';
+    return '<span class="e_lg" style="width:'+size+'px;height:'+size+'px;background:'+bg+'">'+(u?'<img referrerpolicy="no-referrer" src="'+edEsc(u)+'" onerror="this.style.display=\'none\'">':'')+'</span>';
   }
   function edHex(v){return /^#[0-9a-f]{6}$/i.test(v||'')?v:'#3a2fd0';}
   function edRender(keep){
