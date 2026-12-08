@@ -9445,11 +9445,11 @@ var GRACIA_BANDS = [
     }
     else if(k.pat==='gasifred1'||k.pat==='gasifred2'){
       /* Gasifred: paneles laterales curvos blancos y cuello polo con V */
-      var gaCuff='M18 52L36 102M182 52L164 102';
-      o+='<path d="M54 96C51 126 50 158 50 190H64C64 158 64 128 68 100Z" fill="#ffffff"/>'
-        +'<path d="M146 96c3 30 4 62 4 94h-14c0-32 0-62-4-90z" fill="#ffffff"/>'
-        +'<path d="M72 31Q58 60 54 96M128 31Q142 60 146 96" fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".9"/>'
-        +'<path d="'+gaCuff+'" stroke="#ffffff" stroke-width="17"/><path d="'+gaCuff+'" stroke="'+k.s+'" stroke-width="3.2"/>';
+      var gaCuff='M18 52L36 102M182 52L164 102',gaP=k.d||'#ffffff';
+      o+='<path d="M54 96C51 126 50 158 50 190H64C64 158 64 128 68 100Z" fill="'+gaP+'"/>'
+        +'<path d="M146 96c3 30 4 62 4 94h-14c0-32 0-62-4-90z" fill="'+gaP+'"/>'
+        +'<path d="M72 31Q58 60 54 96M128 31Q142 60 146 96" fill="none" stroke="'+gaP+'" stroke-width="1.2" opacity=".9"/>'
+        +'<path d="'+gaCuff+'" stroke="'+gaP+'" stroke-width="17"/><path d="'+gaCuff+'" stroke="'+k.s+'" stroke-width="3.2"/>';
     }
     else if(k.pat==='zambu1'||k.pat==='zambu2'){
       /* Zambú: mangas a contraste con filete turquesa */
