@@ -9918,6 +9918,16 @@ var GRACIA_BANDS = [
       pU.forEach(function(n){if(!M.some(function(m){return m[0]===n;}))add(n,slot());});
       pD.forEach(function(n,i){if(!M.some(function(m){return m[0]===n;}))add(n,pf[i%pf.length]);});
     }
+    /* Primera Catalana (justo debajo de Preferente): baja el último de cada grupo de Preferente (5) y
+       suben los 5 primeros de su grupo. En Primera no hay categoría debajo: la zona roja es virtual. */
+    var pc=[];for(d=0;d<T.length;d++)if(/^Primera Catalana/.test(String(dnm[d]||'')))pc.push(d);
+    if(pf.length&&pc.length){
+      var pcDown=[],pcUp=[];
+      pf.forEach(function(g){var tt=T[g];if(tt&&tt.length)pcDown.push(tt[tt.length-1]);});
+      pc.forEach(function(g){(T[g]||[]).slice(0,5).forEach(function(n){if(n)pcUp.push(n);});});
+      pcDown.forEach(function(n,i){var g=pc[i%pc.length];if(n&&g!=null&&!M.some(function(m){return m[0]===n;}))add(n,g);});
+      pcUp.forEach(function(n,i){var g=pf[i%pf.length];if(n&&g!=null&&!M.some(function(m){return m[0]===n;}))add(n,g);});
+    }
     /* cascada: un filial nunca puede estar en la misma división que su primer equipo ni por encima */
     var fin={},orig={};
     for(d=0;d<T.length;d++)T[d].forEach(function(n){fin[n]=d;orig[n]=d;});
