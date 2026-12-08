@@ -162,8 +162,8 @@ input,select,textarea,button{font-family:inherit}
 .pn-row{display:flex;gap:13px;min-height:182px}
 .pn{background:rgba(88,88,128,.78);color:#fff;font-size:19px;padding:22px 24px;line-height:1}
 .pn.l{width:474px;position:relative}
-.pn .kits{position:absolute;right:14px;bottom:10px;display:flex;gap:4px;margin:0;line-height:0;height:74px;align-items:flex-end}
-.pn .kits svg{display:block;overflow:visible;width:48px;height:auto}
+.pn .kits{position:absolute;right:14px;bottom:12px;display:flex;gap:7px;margin:0;line-height:0;height:64px;align-items:flex-end}
+.pn .kits svg{display:block;overflow:visible;width:58px;height:auto}
 .pn.r{width:302px;text-align:right}
 .pn div{margin-bottom:22px;white-space:nowrap}
 .pn div.pav{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -8441,7 +8441,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var sq=t.sq,cn=t.nat?t.conf:t.div===UCL_N?nacName(t.flag):((CTRY[t.ci!=null?t.ci:S.country]||{}).n||''),div=t.nat?'Selección':IC_PL[t.name]?IC_N:String(t.div||'').replace(/(Tercera (?:Federaci[oó]n|RFEF).*?Grupo\s+[IVXL0-9]+).*$/i,'$1');
     var code=t.flag,h='<div class="pn-row"><div class="pn l"><div class="fl">'+(code?flagSVG(code,34):'')+'<span class="pl-n">'+esc(cn)+' - '+esc(div)+'</span><span class="chv"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></div>';
     if(sq)h+='<div class="pav">'+esc(sq.es)+' <span class="af">('+sq.af.toLocaleString('es-ES')+')</span></div><div>Fundado en: '+sq.fu+'</div><div>Títulos del club: '+sq.tt+'</div>'
-      +'<div class="kits"><span title="Primera equipación">'+kitIcon(kitOf(t,0),48)+'</span><span title="Segunda equipación">'+kitIcon(kitOf(t,1),48)+'</span></div>';
+      +'<div class="kits"><span title="Primera equipación">'+kitIcon(kitOf(t,0),66)+'</span><span title="Segunda equipación">'+kitIcon(kitOf(t,1),66)+'</span></div>';
     h+='</div><div class="pn r">';
     if(sq){
       var ed=0,ex=0,val=0;sq.pl.forEach(function(p){ed+=p.edad;if(p.nac!==(t.flag||'ES'))ex++;val+=valorDe(p);});
@@ -9145,9 +9145,25 @@ var GRACIA_BANDS = [
       for(i=0;i<7;i++)o+='<rect x="0" y="'+(56+i*21)+'" width="200" height="10" fill="#3a3e47"/>';
       o+='<path d="M18 52L36 102M182 52L164 102" stroke="'+k.t+'" stroke-width="13"/>';
     }
-    else if(k.pat==='xbuyer1'||k.pat==='xbuyer2'){
-      /* XBuyer: llamas azules que caen de los hombros y mangas enteras del mismo azul */
-      var xbA=k.pat==='xbuyer1',xbC=xbA?'#1b4392':'#1e4b94',xbY=xbA?52:70,xbT=xbA?40:34,xbW=[1,.72,.94,.6,.88,.68],xbz='M54 26H146V'+xbY;
+    else if(k.pat==='xbuyer2'){
+      /* XBuyer negra: manchas azules moteadas en hombros y mangas, con vivos amarillos */
+      var xr=20240501,xrd=function(){xr=(xr*16807)%2147483647;return xr/2147483647;},xi,xg='xb'+String(k.id||'0');
+      o+='<defs><radialGradient id="'+xg+'"><stop offset="0" stop-color="'+k.t+'"/><stop offset=".5" stop-color="'+k.t+'" stop-opacity=".72"/><stop offset="1" stop-color="'+k.t+'" stop-opacity="0"/></radialGradient></defs>'
+        +'<path d="M70 30L18 52 0 102 36 102 54 96zM130 30l52 22 18 50h-36l-18-6z" fill="'+k.t+'"/>'
+        +'<ellipse cx="62" cy="48" rx="56" ry="42" fill="url(#'+xg+')"/><ellipse cx="138" cy="48" rx="56" ry="42" fill="url(#'+xg+')"/>'
+        +'<ellipse cx="100" cy="40" rx="52" ry="26" fill="url(#'+xg+')"/>';
+      for(xi=0;xi<130;xi++){
+        var xs=(4+xrd()*192).toFixed(1),ys=(28+xrd()*108).toFixed(1),xz=(.7+xrd()*2.6).toFixed(1);
+        o+='<rect x="'+xs+'" y="'+ys+'" width="'+xz+'" height="'+xz+'" fill="#5aa8ff" opacity="'+(.14+xrd()*.5).toFixed(2)+'" transform="rotate('+Math.round(xrd()*45)+' '+xs+' '+ys+')"/>';
+      }
+      for(xi=0;xi<24;xi++)o+='<circle cx="'+(8+xrd()*184).toFixed(1)+'" cy="'+(36+xrd()*112).toFixed(1)+'" r="'+(.5+xrd()*1.1).toFixed(1)+'" fill="#9ed4ff" opacity="'+(.25+xrd()*.5).toFixed(2)+'"/>';
+      o+='<path d="M18 52L36 102M182 52L164 102" stroke="#f5c518" stroke-width="2.6" opacity=".95"/>'
+        +'<path d="M50 187h100" stroke="#f5c518" stroke-width="1.8" opacity=".9"/>'
+        +'<path d="M54 96l8 30-4 64M146 96l-8 30 4 64" fill="none" stroke="#000000" stroke-width="1" opacity=".45"/>';
+    }
+    else if(k.pat==='xbuyer1'){
+      /* XBuyer amarilla: llamas azules que caen de los hombros, mangas del mismo azul */
+      var xbC='#1b4392',xbY=52,xbT=40,xbW=[1,.72,.94,.6,.88,.68],xbz='M54 26H146V'+xbY;
       for(var xbi=xbW.length-1;xbi>=0;xbi--){
         var xbs=92/xbW.length,xbl=54+xbi*xbs;
         xbz+='L'+(xbl+xbs/2).toFixed(1)+' '+(xbY+xbT*xbW[xbi]).toFixed(1)+'L'+xbl.toFixed(1)+' '+xbY;
@@ -14299,8 +14315,10 @@ var GRACIA_BANDS = [
   function kitIcon(k,w){
     var h=mfShirt(Object.assign({},k,{id:'ki'+Math.random().toString(36).slice(2,7)}));
     return h.replace(/<ellipse cx="100" cy="18"[^>]*\/>/,'').replace(/<rect x="82" y="16"[^>]*\/>/,'')
-      .replace(/<rect x="96" y="262"[^>]*\/>/,'').replace(/<foreignObject[\s\S]*?<\/foreignObject>/g,'')
-      .replace('width="210" height="315"','width="'+w+'" height="'+Math.round(w*1.5)+'"');
+      .replace(/<rect x="96" y="262"[^>]*\/>/,'').replace(/<path d="M56 190h88[^>]*\/>/,'')
+      .replace(/<foreignObject[\s\S]*?<\/foreignObject>/g,'')
+      .replace('viewBox="0 0 200 300"','viewBox="0 26 200 186"')
+      .replace('width="210" height="315"','width="'+w+'" height="'+Math.round(w*0.93)+'"');
   }
   function gkCol(t,otros,def){
     var l=(t.sq&&t.sq.eq&&t.sq.eq.portero)||[def],lejos=function(c){return Math.min.apply(null,otros.map(function(o){return cDist(c,o);}));};
