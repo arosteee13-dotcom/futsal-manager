@@ -1968,7 +1968,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
+  <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
 <section id="play" class="screen sub"><div id="list"></div></section>
@@ -7866,10 +7866,10 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   var AV_AROMAN={piel:2,pelo:'corto',colorPelo:'#241610',barba:'ninguna',colorBarba:null,colorOjos:'#20365e',cejasColor:'#1b110b',c1:'#2a2a38',c2:null,gafas:null,arrugas:0,mood:'normal'};
   var AV_LLOVAGE={piel:0,pelo:'corto',colorPelo:'#1a120d',barba:'ninguna',colorBarba:null,colorOjos:'#5a3b24',cejasColor:null,c1:'#ffd100',c2:null,gafas:null,arrugas:0,mood:'normal'};
   var SUCESOS=[
-    {id:'cvila',who:'Carlos Vila',when:'any',av:AV_CVILA,txt:'ha publicado en Instagram por 14ª vez que se necesita portero para el Acció Sant Martí.'},
-    {id:'promero',who:'Paco Romero',when:'post',av:AV_PROMERO,txt:'ha hecho las fotos de los jugadores en el partido. Ninguna ha salido derecha.'},
-    {id:'aroman',who:'Andrés Román',when:'pre',av:AV_AROMAN,txt:'no puede jugar este partido: todavía tiene los macarrones en la barriga.'},
-    {id:'llovage',who:'Lautaro Lovage',when:'pre',av:AV_LLOVAGE,txt:'ha comentado antes del partido que ganará el equipo que marque más goles.'}
+    {id:'cvila',who:'Carlos Vila',when:'any',kind:'news',av:AV_CVILA,txt:'ha publicado en Instagram por 14ª vez que se necesita portero para el Acció Sant Martí.'},
+    {id:'promero',kind:'vest',who:'Paco Romero',when:'post',av:AV_PROMERO,txt:'ha hecho las fotos de los jugadores en el partido. Ninguna ha salido derecha.'},
+    {id:'aroman',kind:'vest',who:'Andrés Román',when:'pre',av:AV_AROMAN,txt:'no puede jugar este partido: todavía tiene los macarrones en la barriga.'},
+    {id:'llovage',kind:'vest',who:'Lautaro Lovage',when:'pre',av:AV_LLOVAGE,txt:'ha comentado antes del partido que ganará el equipo que marque más goles.'}
   ];
   function sucPersona(n){
     var t=S.career;if(!t||!t.sq)return null;
@@ -7939,13 +7939,16 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   function evtUnlock(id){
     try{var l=evtLista();if(l.indexOf(id)<0){l.push(id);localStorage.setItem('golazo_sucesos',JSON.stringify(l));}}catch(e){}
   }
-  function renderSuc(){
-    var got=evtLista(),h='';
-    h+='<div style="width:880px;margin:0 auto 14px;display:flex;align-items:baseline;justify-content:space-between">'
-      +'<span style="font-size:20px;font-weight:700">SUCESOS DEL VESTUARIO</span>'
-      +'<span style="font-size:16px;opacity:.85">'+got.filter(function(id){return SUCESOS.some(function(e){return e.id===id;});}).length+' / '+SUCESOS.length+' desbloqueados</span></div>';
+  function renderSuc(tab){
+    if(tab)S.sucTab=tab;
+    if(!S.sucTab)S.sucTab='vest';
+    var got=evtLista(),h='',tk=function(t,l){return '<button data-stab="'+t+'" style="cursor:pointer;border:0;padding:9px 20px;font-size:16px;font-weight:800;letter-spacing:.4px;border-radius:4px 4px 0 0;background:'+(S.sucTab===t?'#e8e8e8':'rgba(255,255,255,.16)')+';color:'+(S.sucTab===t?'#2a1a8a':'#fff')+'">'+l+'</button>';};
+    var lista=SUCESOS.filter(function(e){return (e.kind||'vest')===S.sucTab;});
+    h+='<div style="width:880px;margin:0 auto 12px;display:flex;align-items:flex-end;justify-content:space-between;border-bottom:2px solid rgba(255,255,255,.25)">'
+      +'<div style="display:flex;gap:6px">'+tk('vest','SUCESOS DEL VESTUARIO')+tk('news','NOTICIAS')+'</div>'
+      +'<span style="font-size:15px;opacity:.85;padding-bottom:8px">'+lista.filter(function(e){return got.indexOf(e.id)>=0;}).length+' / '+lista.length+' desbloqueados</span></div>';
     h+='<div style="width:880px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:16px">';
-    SUCESOS.forEach(function(e){
+    lista.forEach(function(e){
       var ok=got.indexOf(e.id)>=0;
       var cara=e.av?faceOf({av:e.av,nom:e.who,nac:'ES'},96,null):'';
       h+='<div style="background:#f4f1ea;border-radius:8px;padding:16px 18px;display:flex;gap:16px;align-items:flex-start;box-shadow:0 3px 10px rgba(0,0,0,.35);'+(ok?'':'opacity:.72')+'">'
@@ -7959,6 +7962,9 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     });
     h+='</div>';
     $('sucBody').innerHTML=h;
+    [].forEach.call($('sucBody').querySelectorAll('[data-stab]'),function(b){
+      b.onclick=function(ev){ev.stopPropagation();renderSuc(b.getAttribute('data-stab'));};
+    });
   }
   function sucesoShow(){
     if(S.sucOpen||!S.sucQ||!S.sucQ.length)return;
