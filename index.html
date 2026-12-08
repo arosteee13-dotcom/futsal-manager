@@ -7919,11 +7919,13 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     {id:'multa2',kind:'vest',who:'La grada',when:'any',fine:0.00005,txt:'alguien de la grada le ha soltado al árbitro «pasa por General Óptica, que la primera visita es gratis». Multa de 50 € al club por los insultos desde la grada.'}
   ];
   function sucCap(s){s=String(s||'');return s.charAt(0).toUpperCase()+s.slice(1);}
+  /* nombres de personas: se comparan sin tildes ni mayúsculas (el editor de la base guarda "Andres Roman") */
+  function sucNorm(n){try{return String(n||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();}catch(e){return String(n||'').toLowerCase().trim();}}
   function sucPersona(n){
     var t=S.career;if(!t||!t.sq)return null;
-    var f=(t.sq.pl||[]).filter(function(p){return p.nom===n;})[0];if(f)return f;
-    var C=t.sq.can;if(C&&C.list)f=C.list.filter(function(p){return p.nom===n;})[0];
-    if(!f&&t.sq.canq)f=(t.sq.canq||[]).filter(function(p){return p.nom===n;})[0];
+    var k=sucNorm(n),f=(t.sq.pl||[]).filter(function(p){return sucNorm(p.nom)===k;})[0];if(f)return f;
+    var C=t.sq.can;if(C&&C.list)f=C.list.filter(function(p){return sucNorm(p.nom)===k;})[0];
+    if(!f&&t.sq.canq)f=(t.sq.canq||[]).filter(function(p){return sucNorm(p.nom)===k;})[0];
     return f||null;
   }
   var ACCIO_RE=/acci[oó] sant mart/i;
@@ -7933,7 +7935,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(e.id==='promero')return ACCIO_RE.test(t.name||'')||!!(S.opp&&ACCIO_RE.test(S.opp.name||''));
     if(e.who==='La grada')return true;          /* las multas de la grada valen en cualquier club */
     /* Lautaro y Andrés: solo cuando están en el primer equipo (la cantera no vale) */
-    return !!(t.sq&&(t.sq.pl||[]).some(function(p){return p.nom===e.who;}));
+    return !!(t.sq&&(t.sq.pl||[]).some(function(p){return sucNorm(p.nom)===sucNorm(e.who);}));
   }
   function sucesoTrig(kind){
     try{
@@ -8061,7 +8063,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       +'<h2 style="font-size:23px">SUCESO EN EL VESTUARIO</h2>'
       +'<div style="display:flex;gap:16px;align-items:flex-start;padding:4px 32px 26px;text-align:left">'
       +'<div style="flex:none;width:64px;height:64px;border-radius:8px;overflow:hidden;background:#e9e9ef;display:flex;align-items:center;justify-content:center">'+cara+'</div>'
-      +'<div style="min-width:0"><b style="font-size:21px;display:block;margin-bottom:4px">'+esc(e.who)+'</b>'
+      +'<div style="min-width:0"><b style="font-size:21px;display:block;margin-bottom:4px">'+esc(p?p.nom:e.who)+'</b>'
       +'<span style="font-size:19px;line-height:26px;display:block">'+esc(sucCap(e.txt))+'</span>'
       +(e.fine?'<span style="display:inline-block;margin-top:10px;padding:4px 10px;border-radius:4px;background:#fde2e2;color:#a11;font-size:15px;font-weight:700">Multa: -'+fmtM(e.fine)+'</span>':'')
       +'</div></div></div>');
