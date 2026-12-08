@@ -7850,10 +7850,12 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(!f&&t.sq.canq)f=(t.sq.canq||[]).filter(function(p){return p.nom===n;})[0];
     return f||null;
   }
+  var ACCIO_RE=/acci[oó] sant mart/i;
   function sucElegible(e){
     var t=S.career;if(!t)return false;
-    if(sucPersona(e.who))return true;
-    return /acci[oó] sant mart/i.test(t.name||'');
+    if(e.id==='cvila')return true;              /* la noticia del portero vale en cualquier equipo */
+    if(e.id==='promero')return ACCIO_RE.test(t.name||'')||!!(S.opp&&ACCIO_RE.test(S.opp.name||''));
+    return !!sucPersona(e.who);                 /* Lautaro y Andrés: solo si están en tu equipo */
   }
   function sucesoTrig(kind){
     try{
@@ -7872,11 +7874,42 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       sucesoShow();
     }catch(err){console.error(err);}
   }
+  /* noticia de periodico (solo el suceso de Carlos Vila) */
+  function sucesoPeriodico(e){
+    if(S.sucOpen)return;
+    var t=S.career,sv=S.slot>=0?saves[S.slot]:null,wk=S.week||1,yr=(sv&&sv.year)||S.year||1;
+    S.sucOpen=1;
+    var o=document.createElement('div');
+    o.id='diarioOv';
+    o.style.cssText='position:absolute;left:0;top:0;width:1266px;height:585px;z-index:90;background:radial-gradient(ellipse at 50% 40%,#1b1b46 0%,#0a0a24 70%);display:flex;align-items:center;justify-content:center;cursor:pointer';
+    o.innerHTML='<div style="position:relative;width:820px;height:536px;background:#f7f5ee;box-shadow:0 24px 50px rgba(0,0,0,.55),0 2px 0 #ded9cd inset;transform:rotate(-.6deg);padding:26px 40px;box-sizing:border-box;color:#141414;font-family:Georgia,\'Times New Roman\',serif">'
+      +'<div style="position:absolute;left:6px;right:6px;top:6px;bottom:6px;border:1px solid #e4dfd3"></div>'
+      +'<div style="text-align:center;font-size:64px;font-weight:800;letter-spacing:-1px;line-height:1;font-family:\'Arial Black\',Arial,sans-serif">CHAMPS NEWS</div>'
+      +'<div style="display:flex;justify-content:space-between;font-size:15px;border-top:2px solid #111;border-bottom:2px solid #111;margin-top:10px;padding:4px 6px 5px;font-weight:700;letter-spacing:.5px">'
+      +'<span>Semana '+wk+'</span><span>'+esc((sv&&sv.season)||'')+' · Año '+yr+'</span></div>'
+      +'<div style="font-size:33px;font-weight:800;line-height:1.12;margin:16px 0 6px">Carlos Vila busca portero (otra vez)</div>'
+      +'<div style="font-size:17px;font-style:italic;color:#3a3a3a;margin-bottom:12px">El cartel del vestuario cumple su decimocuarta aparición en redes</div>'
+      +'<div style="display:flex;gap:22px;align-items:flex-start">'
+      +'<div style="flex:1;column-count:2;column-gap:20px;font-size:14.4px;line-height:1.38;text-align:justify;color:#1b1b1b">'
+      +'Por decimocuarta vez en lo que va de temporada, <b>Carlos Vila</b> ha utilizado su Instagram para recordar que el Acció Sant Martí necesita portero. La publicación, que ya acumula más comentarios que entradas el último partido en casa, incluye una foto del cartel pegado en la puerta del vestuario con la frase «se necesita portero, urgente».<br><br>'
+      +'Fuentes del club aseguran que el mensaje se ha convertido en un clásico del vestuario y que algunos jugadores lo leen antes de cada partido como si fuera la charla técnica. El cuerpo técnico, consultado por este periódico, se ha limitado a sonreír.</div>'
+      +'<div style="flex:none;width:220px;height:220px;background:radial-gradient(circle at 50% 45%,#d9d9d9 0%,#b9b9b9 60%,#8f8f8f 100%);overflow:hidden;position:relative">'
+      +'<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:150px;opacity:.92">'+clubCrest((function(){var a=findClubByName('Acció Sant Martí');return a&&a.sq?a.sq.id:t.sq.id;})(),150)+'</div></div>'
+      +'</div>'
+      +'<div style="position:absolute;left:40px;right:40px;bottom:18px;font-size:10px;line-height:1.3;color:#2a2a2a;text-align:justify;columns:2;column-gap:20px;border-top:1px solid #cfcabc;padding-top:6px;opacity:.85">El Acció Sant Martí sigue trabajando en la búsqueda de un portero que cubra las bajas del primer equipo. La directiva estudia tres opciones y podría cerrar la incorporación en las próximas semanas. Mientras tanto, el cartel continúa en la puerta del vestuario.</div>'
+      +'</div>';
+    o.addEventListener('click',function(){
+      o.remove();S.sucOpen=0;if(S.sucQ)S.sucQ.shift();setTimeout(sucesoShow,300);
+    });
+    $('upModal').parentNode.appendChild(o);
+  }
   function sucesoShow(){
     if(S.sucOpen||!S.sucQ||!S.sucQ.length)return;
     if($('sm')&&$('sm').className==='on'){setTimeout(sucesoShow,700);return;}
     var t=S.career;if(!t||!t.sq){S.sucQ=[];return;}
-    var e=S.sucQ[0],p=sucPersona(e.who),cara;
+    var e=S.sucQ[0];
+    if(e.id==='cvila'){sucesoPeriodico(e);return;}
+    var p=sucPersona(e.who),cara;
     cara=p?faceOf(p,64,t.sq):'<div style="width:64px;height:64px">'+clubCrest(t.sq.id,64)+'</div>';
     S.sucOpen=1;
     smShow('<div class="smc w2 top" style="width:560px">'
