@@ -164,9 +164,9 @@ input,select,textarea,button{font-family:inherit}
 .pn.l{width:474px;position:relative}
 .pn .kits{position:absolute;right:14px;bottom:12px;display:flex;gap:7px;margin:0;line-height:0;height:64px;align-items:flex-end}
 .pn .kits svg{display:block;overflow:visible;width:58px;height:auto}
-.natW{padding:140px 0 40px;overflow-y:auto;height:100%;width:960px;max-width:95%;margin:0 auto}
+.natW{padding:120px 0 24px;width:760px;margin:0 auto}
 .natH{margin:14px 0 0;padding:10px 16px;background:rgba(74,74,116,.92);border-radius:6px 6px 0 0;color:#fff;font-weight:700;font-size:15px;letter-spacing:.05em;text-transform:uppercase}
-.natList{background:rgba(88,88,128,.78);border-radius:0 0 6px 6px;overflow:hidden}
+.natList{background:rgba(88,88,128,.78);overflow:hidden}
 .natR{display:flex;align-items:center;gap:8px;height:32px;padding:0 14px;font-size:15px;color:#fff;border-bottom:1px solid rgba(255,255,255,.07);white-space:nowrap}
 .natR:nth-child(even){background:rgba(255,255,255,.05)}
 .natR .nrk{width:22px;text-align:right;opacity:.7;font-weight:700;font-size:14px}
@@ -18346,6 +18346,22 @@ var GRACIA_BANDS = [
     s2+='<div class="dim" style="margin-top:6px">'+(me?('Diriges a '+esc(natName(me))):(off.length?(off.length+' ofertas pendientes'):('Prestigio '+mgrPrestige().toFixed(1)+'★')))+'</div></div>';
     return s2;
   }
+  function natTeam(code){
+    var info=natBy(code),sq=natSquad(code),pl=[];
+    sq.forEach(function(p,i){
+      var pos=p.pos==='POR'?'POR':p.pos==='DF'?'DFC':p.pos==='MF'?'MC':'DC';
+      var o={nom:p.nom,pos:pos,n:i+1,nac:p.nac||code,edad:p.edad||26,ovr:p.ovr,pot:p.ovr+3,dor:i+1};
+      try{o.at=atributosCore({nom:p.nom,nac:p.nac,n:0,pos:pos,ovr:p.ovr},[]);}catch(e){o.at=[p.ovr,p.ovr,p.ovr,p.ovr,p.ovr,p.ovr];}
+      pl.push(o);
+    });
+    var ci=null;
+    for(var k=0;k<CTRY.length;k++)if(CTRY[k].f===code){ci=k;break;}
+    return {name:info?info.n:code,nat:1,flag:code,ci:ci,conf:info?info.conf:'',
+      color:'#2b3fa8',fg:'#ffffff',
+      sq:{id:'nat_'+code,pl:pl,xi:pl.slice(0,5).map(function(x){return x.n;}),es:'Estadio nacional',
+        af:20000,c1:'#2b3fa8',c2:'#ffffff',fu:1930,tt:0,pal:{},pal0:{},canq:[]}};
+  }
+  function natFicha(code){var t=natTeam(code);try{openTeam(t);}catch(e){console.error(e);}}
   function natOpen(){renderNat();go('nat');}
   window.__NAT=natOpen;
   function natTrophy(k){return {euro:'UEFA Futsal Euro',copa:'Copa América de Futsal',world:'FIFA Futsal World Cup'}[k]||k;}
@@ -18430,7 +18446,7 @@ var GRACIA_BANDS = [
       var t=ev.target;if(!t||!t.getAttribute)return;
       if(t.getAttribute('data-natback')){S.natView=null;renderNat();return;}
       var c=t.getAttribute('data-natask');if(c){natAccept(c);S.natView=null;renderNat();return;}
-      var ns=t.closest?t.closest('[data-natsel]'):null;if(ns){S.natView=ns.getAttribute('data-natsel');renderNat();return;}
+      var ns=t.closest?t.closest('[data-natsel]'):null;if(ns){natFicha(ns.getAttribute('data-natsel'));return;}
       c=t.getAttribute('data-natyes');if(c){natAccept(c);return;}
       if(t.getAttribute('data-natquit'))natQuit();
     };
