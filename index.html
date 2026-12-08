@@ -8568,7 +8568,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     return est.lo+' - '+est.hi;
   }
   function cantRow(t,p,i,bg){
-    var sq=t.sq,v=acadVis(t,p),pt=cantPotTxt(p,v);
+    var sq=t.sq,v=acadVis(t,p),pt=cantPotTxt(p,v),estP=v.pot?acadEst(p,v.q):null;
+    if(estP)pt='<span style="color:'+atCl(estP.lo)+';font-weight:700">'+estP.lo+'</span><span style="color:#6b6b80"> - </span><span style="color:'+atCl(estP.hi)+';font-weight:700">'+estP.hi+'</span>';
     if(!p.at)p.at=atributosCore({nom:p.nom,nac:p.nac,n:0,pos:p.pos,ovr:p.ovr},[]);
     var h='<div class="pr" data-cant="'+i+'" style="background:'+bg+';cursor:pointer">'
       +'<div class="fc">'+faceOf(p,31,sq)+'</div><div class="fg">'+flagSVG(p.nac,24)+'</div>'
@@ -8578,7 +8579,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     for(var k=0;k<6;k++)h+='<div class="at" style="left:'+(ACX[k]-22)+'px"><span class="ab" style="background:none;color:'+(v.a[k]?atCl(p.at[k]):'#6b6b80')+'">'+(v.a[k]?p.at[k]:'?')+'</span></div>';
     h+=v.grl?'<div class="gb" style="left:672px;background:none;color:'+atCl(p.ovr)+'">'+p.ovr+'</div>'
            :'<div class="gb" style="left:672px;background:none;color:#6b6b80">?</div>';
-    h+='<div class="gb" style="left:716px;width:auto;background:none;color:'+(v.pot?'#1a1a6e':'#6b6b80')+'">'+pt+'</div></div>';
+    h+='<div class="gb" style="left:716px;width:90px;text-align:center;background:none;color:'+(v.pot?'#1a1a6e':'#6b6b80')+'">'+pt+'</div></div>';
     return h;
   }
   function renderCantTeam(t){
