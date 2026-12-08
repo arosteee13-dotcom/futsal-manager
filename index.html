@@ -6946,6 +6946,10 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   }
   var FZONA;/* club -> zona geográfica */
   FZONA=FZONA||{};
+  /* clubes que han cambiado de nombre: los nombres antiguos se siguen reconociendo en partidas guardadas */
+  var RENOM={'Polaris Classic':'Futsal Polaris'};
+  function renom(n){return RENOM[n]||n;}
+  function renomViejo(n){for(var _k in RENOM)if(RENOM[_k]===n)return _k;return null;}
   var FILDEP;/* filial -> primer equipo */
   FILDEP=FILDEP||{};
   /* Filiales: se revisan los enlaces de la base y, si falta, se deduce el primer equipo por el nombre:
@@ -11679,7 +11683,7 @@ var GRACIA_BANDS = [
           for(k in base)pal[k]=base[k];
           if(CAT_HIST[c.name])pal.catcup=CAT_HIST[c.name];
           if(CAT_SC[c.name])pal.scat=CAT_SC[c.name];
-          var a=add[c.name]||{};
+          var a=add[c.name]||(renomViejo(c.name)?add[renomViejo(c.name)]:null)||{};
           for(k in a)pal[k]=(pal[k]||0)+a[k];
           c.sq.pal=pal;
           c.sq.tt=Object.keys(pal).reduce(function(x,y){return x+(pal[y]||0);},0);
@@ -15230,7 +15234,7 @@ var GRACIA_BANDS = [
   function lgApply(lg){
     CTRY.forEach(function(c,ci){
       c.raw=LG0[ci];c.divs=null;
-      if(lg&&lg[ci]&&lg[ci].length===LG0[ci].length)c.raw=lg[ci].map(function(a){return a.map(function(n){return LGMAP[n];}).filter(Boolean);});
+      if(lg&&lg[ci]&&lg[ci].length===LG0[ci].length)c.raw=lg[ci].map(function(a){return a.map(function(n){return LGMAP[n]||LGMAP[renom(n)];}).filter(Boolean);});
     });
   }
   function lgSnap(){return CTRY.map(function(c,ci){return clubsOf(ci).map(function(a){return a.map(function(x){return x.name;});});});}
@@ -17164,7 +17168,7 @@ var GRACIA_BANDS = [
   });
   function seasonLen(){var r=calOf(S.career||S.team)||[],m=0;r.forEach(function(x){if(x.o&&x.w>m)m=x.w;});return m>4?m+1:38;}
   function loanEndW(n){var L=seasonLen(),base=Math.ceil((S.week||1)/L)*L;return base+(n-1)*L;}
-  function findClubByName(nm){var out=ACAD[nm]||(uclOn()&&uclClubes()[nm])||null;for(var ci=0;ci<CTRY.length&&!out;ci++)clubsOf(ci).forEach(function(div){div.forEach(function(t){if(!out&&t.name===nm)out=t;});});return out;}
+  function findClubByName(nm){nm=renom(nm);var out=ACAD[nm]||(uclOn()&&uclClubes()[nm])||null;for(var ci=0;ci<CTRY.length&&!out;ci++)clubsOf(ci).forEach(function(div){div.forEach(function(t){if(!out&&t.name===nm)out=t;});});return out;}
   function checkLoans(){
     if(S.slot<0||!saves[S.slot])return;
     var sv=saves[S.slot],list=sv.bought||[],keep=[],own=S.career||S.team,back=[];
