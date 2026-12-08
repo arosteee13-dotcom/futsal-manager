@@ -18354,7 +18354,7 @@ var GRACIA_BANDS = [
     var sv=(S.slot>=0)?saves[S.slot]:null,res=(sv&&sv.natRes)||[],pal=(sv&&sv.natPal)||{};
     var me=S.natTeam||(sv&&sv.natTeam)||null;
     var h='<div class="natW">';
-    h+='<div class="natH">PRESTIGIO DEL ENTRENADOR · '+mgrPrestige().toFixed(1)+'★ · '+(me?('DIRIGES A '+esc(natName(me)).toUpperCase()):'SIN SELECCIÓN')+'</div>';
+
     if(sv&&sv.natOffers&&sv.natOffers.length&&!me){
       h+='<div class="natList" style="border-radius:0 0 6px 6px;margin-bottom:4px">';
       sv.natOffers.forEach(function(c){
@@ -18372,6 +18372,16 @@ var GRACIA_BANDS = [
     }
     var q=(S.natQ||'').toLowerCase();
     var list=NATS.filter(function(x){return !q||x.n.toLowerCase().indexOf(q)>=0;});
+    if(S.natView){
+      var vc=S.natView,vsq=natSquad(vc),vst=clamp(Math.round((natStr(vc)-40)/9),1,5),vmine=me===vc;
+      h+='<div class="natH" style="display:flex;align-items:center;gap:10px;border-radius:6px 6px 0 0;margin-top:0"><span style="cursor:pointer" data-natback="1">&#8592;</span><span class="fl" style="width:26px;display:flex;justify-content:center">'+flag(vc,natName(vc),true)+'</span>'+esc(natName(vc)).toUpperCase()+'<span style="margin-left:auto;display:flex;align-items:center;gap:10px">'+stars(vst,15)+(vmine?'<button class="natB quit" data-natquit="1">DIMITIR</button>':'<button class="natB" data-natask="'+vc+'">SOLICITAR</button>')+'</span></div>';
+      h+='<div class="natList" style="border-radius:0 0 6px 6px">';
+      vsq.forEach(function(p){
+        var lk=({POR:'POR',DF:'CIE',MF:'ALA',FW:'PIV'})[p.pos]||p.pos;
+        h+='<div class="natR" style="height:28px"><span class="nrk" style="width:34px">'+lk+'</span><span class="nnm">'+esc(p.nom)+(p.gen?' <span style="opacity:.55">(gen)</span>':'')+'</span><span class="npt" style="width:46px">'+p.ovr+'</span><span class="ncf" style="width:150px">'+esc(p.club||'')+'</span></div>';
+      });
+      h+='</div>';
+    }
     h+='<div style="position:sticky;top:0;z-index:4;background:#0a0a43;padding:8px 0;box-sizing:border-box"><input id="natQ" placeholder="Buscar una selección..." autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;background:rgba(88,88,128,.85);border:0;border-radius:6px;color:#fff;font-size:16px;padding:11px 14px;outline:none"></div>';
     h+='<div class="natTh"><span style="left:92px">EQUIPO</span><span style="left:398px;width:46px;text-align:center">DEF</span><span style="left:446px;width:46px;text-align:center">MED</span><span style="left:494px;width:46px;text-align:center">ATA</span><span style="left:628px">BUX</span></div>';
     h+='<div>'+list.map(function(x,k){
@@ -18418,8 +18428,9 @@ var GRACIA_BANDS = [
     if(qq)qq.addEventListener('input',function(){S.natQ=this.value;var pos=this.selectionStart;renderNat();var n2=document.getElementById('natQ');if(n2){n2.focus();try{n2.setSelectionRange(pos,pos);}catch(e){}}});
     b.onclick=function(ev){
       var t=ev.target;if(!t||!t.getAttribute)return;
-      var c=t.getAttribute('data-natask');if(c){natAccept(c);return;}
-      var ns=t.closest?t.closest('[data-natsel]'):null;if(ns){if(S.natTeam===ns.getAttribute('data-natsel')||((S.slot>=0&&saves[S.slot]&&saves[S.slot].natTeam)===ns.getAttribute('data-natsel')))natQuit();else natAccept(ns.getAttribute('data-natsel'));return;}
+      if(t.getAttribute('data-natback')){S.natView=null;renderNat();return;}
+      var c=t.getAttribute('data-natask');if(c){natAccept(c);S.natView=null;renderNat();return;}
+      var ns=t.closest?t.closest('[data-natsel]'):null;if(ns){S.natView=ns.getAttribute('data-natsel');renderNat();return;}
       c=t.getAttribute('data-natyes');if(c){natAccept(c);return;}
       if(t.getAttribute('data-natquit'))natQuit();
     };
