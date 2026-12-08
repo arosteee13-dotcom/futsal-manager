@@ -12295,7 +12295,9 @@ var GRACIA_BANDS = [
   function kgTx(g){return g?'<div class="kg">('+g[0]+' - '+g[1]+')</div>':'';}
   function ajena(){var w=wt();return !!(w&&w!==S.career);}
   function wt(){var W=S.wl;if(!W||W.ci==null||W.view==='ucl')return null;var dv=clubsOf(W.ci),d=Math.max(0,Math.min(dv.length-1,W.d||0));return (S.career&&!S.career.nat&&S.career.ci===W.ci&&S.career.d===d)?S.career:dv[d][0];}
-  var WLCL=null;
+  var WLCL=null,WTC={};
+  /* escala real de la division: Segunda B = D3, Tercera = D4, DH = D5... (wtiers agrupa los grupos) */
+  function dnivel(ci,d){var T=WTC[ci]||(WTC[ci]=wtiers(ci));return wtierOf(T,d)+1;}
   function wlClubes(){
     if(WLCL)return WLCL;
     var out=[];
@@ -12319,7 +12321,7 @@ var GRACIA_BANDS = [
       +'<div class="tb" style="left:40px">'+badge(t,34)+'</div>'
       +'<div class="tn" style="left:92px;font-size:18px;max-width:226px;overflow:hidden;text-overflow:ellipsis">'+esc(nm)+'</div>'
       +'<div style="left:324px;top:11px;width:20px;height:14px;display:flex;border-radius:2px;overflow:hidden">'+flag(cy.f||'',cy.n||'',true)+'</div>'
-      +'<div class="dv" style="left:350px">D'+((t.d||0)+1)+'</div>'
+      +'<div class="dv" style="left:350px">D'+dnivel(x.ci,t.d)+'</div>'
       +'<div class="n3" style="left:400px;width:46px">'+(t.def||0)+'</div>'
       +'<div class="n3" style="left:448px;width:46px">'+(t.med||0)+'</div>'
       +'<div class="n3" style="left:496px;width:46px">'+(t.ata||0)+'</div>'
@@ -16022,7 +16024,7 @@ var GRACIA_BANDS = [
     return n;
   }
   function nextSeason(){
-    WLCL=null;
+    WLCL=null;WTC={};
     var sv=S.slot>=0&&saves[S.slot];if(!sv)return;
     var seasonEnd=sv.season||'';
     var dirA=null;try{dirA=dirAntesFin();}catch(e){}
