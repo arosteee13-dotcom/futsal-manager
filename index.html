@@ -7836,7 +7836,68 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(o){var k=o.getAttribute('data-opt');MUSF[k]=o.getAttribute('data-v');MUSF.open='';renderMus();return;}
     if(d){var k2=d.getAttribute('data-dd');MUSF.open=MUSF.open===k2?'':k2;renderMus();}
   });
-  function go(id){if(cur==='hub'&&id!=='hub'){try{S.hubSL=$('hubBody').scrollLeft;S.hubKeep=1;}catch(e){}}if(cur!==id)hist.push(cur);cur=id;apply(id);}
+  /* ===== Sucesos: guiños internos que salen como modal ===== */
+  var SUCESOS=[
+    {id:'cvila',who:'Carlos Vila',when:'any',txt:'ha publicado en Instagram por 14ª vez que se necesita portero para el Acció Sant Martí.'},
+    {id:'promero',who:'Paco Romero',when:'post',txt:'ha hecho las fotos de los jugadores en el partido. Ninguna ha salido derecha.'},
+    {id:'aroman',who:'Andrés Román',when:'pre',txt:'no puede jugar este partido: todavía tiene los macarrones en la barriga.'},
+    {id:'llovage',who:'Lautaro Lovage',when:'pre',txt:'ha comentado antes del partido que ganará el equipo que marque más goles.'}
+  ];
+  function sucPersona(n){
+    var t=S.career;if(!t||!t.sq)return null;
+    var f=(t.sq.pl||[]).filter(function(p){return p.nom===n;})[0];if(f)return f;
+    var C=t.sq.can;if(C&&C.list)f=C.list.filter(function(p){return p.nom===n;})[0];
+    if(!f&&t.sq.canq)f=(t.sq.canq||[]).filter(function(p){return p.nom===n;})[0];
+    return f||null;
+  }
+  function sucElegible(e){
+    var t=S.career;if(!t)return false;
+    if(sucPersona(e.who))return true;
+    return /acci[oó] sant mart/i.test(t.name||'');
+  }
+  function sucesoTrig(kind){
+    try{
+      var t=S.career,sv=S.slot>=0?saves[S.slot]:null;
+      if(!t||!t.sq||!sv)return;
+      if(S.sucOpen||(S.sucQ&&S.sucQ.length))return;
+      if($('sm')&&$('sm').className==='on')return;
+      if(kind==='any'){if(sv.sucW===S.week)return;sv.sucW=S.week;}
+      var se=sv.season||'',hist=sv.sucHist=sv.sucHist||{};
+      var cand=SUCESOS.filter(function(e){return e.when===kind&&sucElegible(e)&&hist[se+'|'+e.id]!==1;});
+      if(!cand.length)return;
+      if(Math.random()>(kind==='any'?0.06:0.14))return;
+      var e=cand[Math.floor(Math.random()*cand.length)];
+      hist[se+'|'+e.id]=1;
+      S.sucQ=S.sucQ||[];S.sucQ.push(e);
+      sucesoShow();
+    }catch(err){console.error(err);}
+  }
+  function sucesoShow(){
+    if(S.sucOpen||!S.sucQ||!S.sucQ.length)return;
+    if($('sm')&&$('sm').className==='on'){setTimeout(sucesoShow,700);return;}
+    var t=S.career;if(!t||!t.sq){S.sucQ=[];return;}
+    var e=S.sucQ[0],p=sucPersona(e.who),cara;
+    cara=p?faceOf(p,64,t.sq):'<div style="width:64px;height:64px">'+clubCrest(t.sq.id,64)+'</div>';
+    S.sucOpen=1;
+    smShow('<div class="smc w2 top" style="width:560px">'
+      +'<div class="smx" data-sm="close">'+IC_X.replace('stroke="#fff"','stroke="#2a3a8f"')+'</div>'
+      +'<h2 style="font-size:23px">SUCESO EN EL VESTUARIO</h2>'
+      +'<div style="display:flex;gap:16px;align-items:flex-start;padding:4px 24px 12px;text-align:left">'
+      +'<div style="flex:none;width:64px;height:64px;border-radius:8px;overflow:hidden;background:#e9e9ef;display:flex;align-items:center;justify-content:center">'+cara+'</div>'
+      +'<div style="min-width:0"><b style="font-size:21px;display:block;margin-bottom:4px">'+esc(e.who)+'</b>'
+      +'<span style="font-size:19px;line-height:26px;display:block">'+esc(e.txt)+'</span></div></div>'
+      +'<div class="smb"><b data-sm="close">'+IC_CHK+'</b></div></div>');
+    setTimeout(function(){
+      var h=function(ev){
+        if(ev.target!==$('sm')&&!ev.target.closest('[data-sm]'))return;
+        document.removeEventListener('click',h,true);
+        S.sucOpen=0;if(S.sucQ)S.sucQ.shift();
+        setTimeout(sucesoShow,340);
+      };
+      document.addEventListener('click',h,true);
+    },60);
+  }
+  function go(id){if(cur==='hub'&&id!=='hub'){try{S.hubSL=$('hubBody').scrollLeft;S.hubKeep=1;}catch(e){}}if(cur!==id)hist.push(cur);cur=id;apply(id);if(id==='mtch')sucesoTrig('pre');else if(id==='rs')sucesoTrig('post');else if(id==='hub')sucesoTrig('any');}
   function back(){if(S.ofm&&S.ofm.direct&&cur==='team'){ofeSalir();return;}if(S.offV&&cur==='team'){var ov=S.offV;S.offV=null;S.team=ov.team;S.viewClub=ov.view;cur=hist.length?hist.pop():'offers';apply(cur);return;}if(cur==='ccv'&&CC&&CC.step>1){CC.step-=CC.step===3?2:1;ccRender();return;}if(cur==='dbed'&&ED.ccm){ccEdClose();return;}if(S.ofm&&cur==='country'){ofeSalir();return;}if(cur==='team'&&FICHA_RET&&hist[hist.length-1]===FICHA_RET.from){var fr=FICHA_RET;FICHA_RET=null;cur=hist.pop();S.team=fr.team;S.rival=fr.rival;S.viewClub=fr.view;apply(cur);fichaBack(fr);return;}if(cur==='clas'&&S.wl&&S.wl.view&&S.wl.view!=='paises'&&S.wl.view!=='clubes'&&!S.wl.hub&&hist[hist.length-1]!=='comp'){S.wl.view='paises';S.wl.tab='liga';$('clasBody').scrollTop=0;renderWorld();return;}if(cur==='comp'&&S.wl&&!S.wl.hub&&(S.wl.view==='ucl'||S.wl.view==='tabla')&&hist[hist.length-1]==='clas'){cur=hist.pop();S.wl.view='paises';S.wl.tab='liga';S.wl.sub=null;$('clasBody').scrollTop=0;apply(cur);return;}var pv=cur;cur=hist.length?hist.pop():'menu';while(cur===pv&&hist.length)cur=hist.pop();if(cur==='hub')S.wl=null;if(S.rival&&cur==='hub'){S.rival=0;if(S.career)S.team=S.career;}apply(cur);}
   function reset(id){S.offV=null;if(S.ofm&&(id==='menu'||id==='hub')){var om=ofeRestaura();if(om)om.o.remove();}hist=[];cur=id;if(id==='hub'){S.evt=null;S.evq=[];S.cmpB=null;}if(S.rival){S.rival=0;if(S.career)S.team=S.career;}apply(id);}
   function placeholder(title,text){$('phT').textContent=title;$('phP').textContent=text||'Pantalla pendiente de construir.';go('ph');}
@@ -9311,6 +9372,7 @@ var GRACIA_BANDS = [
     el.onclick=function(){if(Date.now()-t0<600)return;el.onclick=null;el.className='';el.innerHTML='';done();};
   }
   function startCareer(t){
+    S.sucQ=[];S.sucOpen=0;
     if(!t)return;
     if(window.__BASEPEND){toast('Cargando la base oficial. Espera un momento y vuelve a intentarlo.');return;}
     /* carrera nueva = edades de la base, sin arrastrar los anos de otra partida abierta antes */
