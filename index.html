@@ -7869,7 +7869,9 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     {id:'cvila',who:'Carlos Vila',when:'any',kind:'news',av:AV_CVILA,txt:'ha publicado en Instagram por 14ª vez que se necesita portero para el Acció Sant Martí.'},
     {id:'promero',kind:'vest',who:'Paco Romero',when:'post',av:AV_PROMERO,txt:'ha hecho las fotos de los jugadores en el partido. Ninguna ha salido derecha.'},
     {id:'aroman',kind:'vest',who:'Andrés Román',when:'pre',av:AV_AROMAN,txt:'no puede jugar este partido: todavía tiene los macarrones en la barriga.'},
-    {id:'llovage',kind:'vest',who:'Lautaro Lovage',when:'pre',av:AV_LLOVAGE,txt:'ha comentado antes del partido que ganará el equipo que marque más goles.'}
+    {id:'llovage',kind:'vest',who:'Lautaro Lovage',when:'pre',av:AV_LLOVAGE,txt:'ha comentado antes del partido que ganará el equipo que marque más goles.'},
+    {id:'multa1',kind:'vest',who:'La grada',when:'any',fine:0.00005,txt:'un aficionado le ha gritado al árbitro «me cago en tu puta raza» desde la grada. El colegiado lo ha puesto en el acta y el club ha sido multado con 50 €.'},
+    {id:'multa2',kind:'vest',who:'La grada',when:'any',fine:0.00005,txt:'alguien de la grada le ha soltado al árbitro «pasa por General Óptica, que la primera visita es gratis». Multa de 50 € al club por los insultos desde la grada.'}
   ];
   function sucCap(s){s=String(s||'');return s.charAt(0).toUpperCase()+s.slice(1);}
   function sucPersona(n){
@@ -7959,6 +7961,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
         +'<div style="min-width:0;color:#161616">'
         +'<b style="font-size:20px;display:block;color:#14145a">'+(ok?esc(e.who):'???')+'</b>'
         +'<span style="font-size:16.5px;line-height:24px;display:block;margin-top:4px">'+(ok?esc(sucCap(e.txt)):'Sigue jugando: se desbloquea cuando te ocurra en una partida.')+'</span>'
+        +(ok&&e.fine?'<span style="display:inline-block;margin-top:8px;padding:3px 9px;border-radius:4px;background:#fde2e2;color:#a11;font-size:13px;font-weight:700">Multa: -'+fmtM(e.fine)+'</span>':'')
         +'</div></div>';
     });
     h+='</div>';
@@ -7967,11 +7970,23 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       b.onclick=function(ev){ev.stopPropagation();renderSuc(b.getAttribute('data-stab'));};
     });
   }
+  /* consecuencias: multa de la grada (50 €) */
+  function sucAplicaMulta(e){
+    if(!e||!e.fine)return;
+    try{
+      if(S.money!=null)S.money=Math.round((S.money-e.fine)*100000)/100000;
+      var sv=S.slot>=0?saves[S.slot]:null;if(sv)sv.money=S.money;
+      try{chipMoney(S.money);}catch(err){}
+      try{finMov('mul','Multa: insultos desde la grada',-e.fine);}catch(err){}
+      try{persist();}catch(err){}
+    }catch(err){console.error(err);}
+  }
   function sucesoShow(){
     if(S.sucOpen||!S.sucQ||!S.sucQ.length)return;
     if($('sm')&&$('sm').className==='on'){setTimeout(sucesoShow,700);return;}
     var t=S.career;if(!t||!t.sq){S.sucQ=[];return;}
     var e=S.sucQ[0];
+    if(e.fine&&!e._paid){e._paid=1;sucAplicaMulta(e);}
     if(e.id==='cvila'){sucesoPeriodico(e);return;}
     var p=sucPersona(e.who),cara;
     cara=p?faceOf(p,64,t.sq):(e.av?faceOf({av:e.av,nom:e.who,nac:'ES'},64,t.sq):'<div style="width:64px;height:64px">'+clubCrest(t.sq.id,64)+'</div>');
@@ -7982,7 +7997,9 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       +'<div style="display:flex;gap:16px;align-items:flex-start;padding:4px 32px 26px;text-align:left">'
       +'<div style="flex:none;width:64px;height:64px;border-radius:8px;overflow:hidden;background:#e9e9ef;display:flex;align-items:center;justify-content:center">'+cara+'</div>'
       +'<div style="min-width:0"><b style="font-size:21px;display:block;margin-bottom:4px">'+esc(e.who)+'</b>'
-      +'<span style="font-size:19px;line-height:26px;display:block">'+esc(sucCap(e.txt))+'</span></div></div></div>');
+      +'<span style="font-size:19px;line-height:26px;display:block">'+esc(sucCap(e.txt))+'</span>'
+      +(e.fine?'<span style="display:inline-block;margin-top:10px;padding:4px 10px;border-radius:4px;background:#fde2e2;color:#a11;font-size:15px;font-weight:700">Multa: -'+fmtM(e.fine)+'</span>':'')
+      +'</div></div></div>');
     setTimeout(function(){
       var h=function(ev){
         if(ev.target!==$('sm')&&!ev.target.closest('[data-sm]'))return;
