@@ -10871,25 +10871,10 @@ var GRACIA_BANDS = [
     var cw5=wlClubes().slice(0,5).map(function(x){var nm=esc(x.cl.name||x.cl.nombre||'');return '<div class="ln"><span class="cwc" style="width:22px;height:22px">'+clubCrest(x.cl.sq.id,22)+'</span><span class="nm2">'+nm+'</span></div>';}).join('');
     h+=hcard('Clubes del mundo','<div class="tight" style="margin-top:0">'+cw5+'</div>',{st:'grid-column:9;grid-row:2',sm:1});
     var cf=lw.map(function(c,i){return '<div class="ln" style="'+(c.f===code?'color:#6fb0ff':'')+'"><i>'+(i+1)+'</i><span class="fl2">'+flag(c.f,c.n,true)+'</span><span class="nm2">'+esc(c.n)+'</span></div>';}).join('');
+    h+=hcard('Selecciones del mundo',natHubBody(t),{sm:1});
     h+=hcard('Coeficientes','<div style="margin-top:2px">'+cf+'</div>',{st:'grid-column:9;grid-row:2'});
     $('hg').innerHTML=h;hubLayout();
-    try{
-      var hg=$('hg');
-      if(hg&&!hg.querySelector('[data-natcard]')){
-        var ref=null,all=hg.querySelectorAll('div,span'),k,el,tx;
-        for(k=0;k<all.length;k++){el=all[k];tx=(el.textContent||'').replace(/\s+/g,' ').trim().toUpperCase();
-          if(tx==='COEFICIENTES'){ref=el;break;}}
-        if(ref){
-          while(ref&&!(ref.className&&/\b(cd|hc)\b/.test(ref.className))&&ref!==hg)ref=ref.parentNode;
-          if(ref===hg)ref=null;
-        }
-        var d=document.createElement('div');d.setAttribute('data-natcard','1');
-        d.className=ref?ref.className:'cd';
-        d.innerHTML='<div class="ch"><span>SELECCIONES DEL MUNDO</span></div><div class="cbd">'+natHubBody(t)+'</div>';
-        d.addEventListener('click',function(){natOpen();});
-        if(ref&&ref.parentNode)ref.parentNode.insertBefore(d,ref);else hg.appendChild(d);
-      }
-    }catch(e){console.error(e);}}
+    }
   $('hubBody').addEventListener('click',function(e){
     var c=e.target.closest('[data-hub]');if(!c)return;
     if(c.getAttribute('data-hub')==='Ligas del mundo'){S.wl={ci:null,d:0,tab:'liga',view:'paises'};go('clas');return;}
