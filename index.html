@@ -8597,7 +8597,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     function cantHead(title,labs){
       var x='<div class="th2"><span style="left:130px;width:40px">#</span><span style="left:172px;text-align:left">'+title+'</span><span style="left:340px;width:44px">EDAD</span>';
       labs.forEach(function(k,j){x+='<span style="left:'+(ACX[j]-22)+'px;width:44px">'+k+'</span>';});
-      return x+'<span style="left:670px;width:48px">GRL</span><span style="left:716px;width:90px">POTENCIAL</span></div>';
+      return x+'<span style="left:670px;width:48px">GRL</span><span style="left:716px;width:90px">POT</span></div>';
     }
     if(!L.length)h+='<div class="pend">Este club no tiene canteranos ahora mismo.</div>';
     CAN_LIN.forEach(function(g){
@@ -13625,7 +13625,7 @@ var GRACIA_BANDS = [
     var sq=t.sq,l=trnLvl(t),mx=l>=20,c=trnCost(l),can=!mx&&(S.money||0)>=c;
     var h='<div class="enT"><div><b>Nivel de Entrenamiento</b><div class="rt" style="margin-top:6px">'+stars(l/4,20)+'<span class="dim" style="margin-left:14px">'+l+'/20</span></div><div class="enC">'+(mx?'Nivel máximo':'Cuanto más alto sea el nivel, más rápido mejorarán tus jugadores.')+'</div></div>'
       +'<div class="enB'+(can?'':' off')+'" data-trn="up">MEJORAR</div></div>';
-    h+='<div class="dh"><span style="left:160px;text-align:left">JUGADOR</span><span style="left:500px;width:46px">GRL</span><span style="left:580px;width:46px">EDAD</span><span style="left:650px;width:46px">PROG.</span><span style="left:710px;width:100px">POTENCIAL</span></div><div id="entRows">';
+    h+='<div class="dh"><span style="left:160px;text-align:left">JUGADOR</span><span style="left:500px;width:46px">GRL</span><span style="left:580px;width:46px">EDAD</span><span style="left:650px;width:46px">PROG.</span><span style="left:710px;width:100px">POT</span></div><div id="entRows">';
     var g=sqRows(sq),i=0,all=[];
     ['POR','DEF','MED','DEL'].forEach(function(k){g[k].forEach(function(p){all.push(p);});});
     var gbn=growBonus(t),tierOf=function(p){if(p.edad>=32&&p.ovr>40)return -1;var q=growPr(p,gbn);return q>=.9?5:q>=.75?4:q>=.6?3:q>=.45?2:q>0?1:0;};
