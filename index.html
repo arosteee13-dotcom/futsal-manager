@@ -15186,7 +15186,13 @@ var GRACIA_BANDS = [
   }
   function loadEvo(sq,m){
     if(!sq||!sq.pl||!m)return;
-    sq.pl.forEach(function(p){var o=m[p.nom];if(!o)return;EVO_K.forEach(function(k){if(o[k]!=null)p[k]=Array.isArray(o[k])?o[k].slice():o[k];});ATR_CACHE.delete(p);});
+    sq.pl.forEach(function(p){
+      var o=m[p.nom];
+      if(o){EVO_K.forEach(function(k){if(o[k]!=null)p[k]=Array.isArray(o[k])?o[k].slice():o[k];});}
+      var a=p.edad||25,piso=p.ovr+(a<=19?12:a<=22?9:a<=25?7:a<=28?4:a<=31?2:1);
+      if(!(p.pot>=piso))p.pot=Math.min(99,piso);
+      ATR_CACHE.delete(p);
+    });
     sq._rows=null;
   }
   function gkF(p){return lineaDe(p.pos).k==='POR'?0.3:1;}
@@ -17393,7 +17399,11 @@ var GRACIA_BANDS = [
   }
   function hideFich(){clearTimeout(S.fichT);if($('fich').className==='on'){$('fich').className='';$('fich').innerHTML='';renderBusRes();}}
   $('fich').addEventListener('click',hideFich);
-  function potOf(p){if(p.pot!=null)return Math.min(99,Math.max(p.ovr,p.pot));return Math.min(99,p.ovr+(p.edad<21?8:p.edad<24?5:p.edad<27?2:0));}
+  function potOf(p){
+    if(p.pot!=null)return Math.min(99,Math.max(p.ovr,p.pot));
+    var a=p.edad||25,ext=a<=19?12:a<=22?9:a<=25?7:a<=28?4:a<=31?2:1;
+    return Math.min(99,p.ovr+ext);
+  }
   function buyStep(v){return v>=.1?[.01,.005]:v>=.02?[.005,.001]:[.001,.0005];}
   function rnd2(v){return Math.round(v*1e6)/1e6;}
   /* ventanas de fichajes: pretemporada (semanas 1-4) y mitad de temporada (semanas 22-25) */
