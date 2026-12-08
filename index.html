@@ -7932,7 +7932,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(e.id==='cvila')return true;              /* la noticia del portero vale en cualquier equipo */
     if(e.id==='promero')return ACCIO_RE.test(t.name||'')||!!(S.opp&&ACCIO_RE.test(S.opp.name||''));
     if(e.who==='La grada')return true;          /* las multas de la grada valen en cualquier club */
-    return !!sucPersona(e.who);                 /* Lautaro y Andrés: solo si están en tu equipo */
+    /* Lautaro y Andrés: solo cuando están en el primer equipo (la cantera no vale) */
+    return !!(t.sq&&(t.sq.pl||[]).some(function(p){return p.nom===e.who;}));
   }
   function sucesoTrig(kind){
     try{
