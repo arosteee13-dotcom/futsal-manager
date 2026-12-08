@@ -7995,7 +7995,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     h+='<div style="width:880px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:16px">';
     lista.forEach(function(e){
       var ok=got.indexOf(e.id)>=0;
-      var cara=e.av?faceOf({av:e.av,nom:e.who,nac:'ES'},96,null):'';
+      var cara=e.av?faceOf({av:e.av,nom:e.who,nac:'ES'},96,null):(e.who==='La grada'?gradaSVG(96):'');
       h+='<div style="background:#f4f1ea;border-radius:8px;padding:16px 18px;display:flex;gap:16px;align-items:flex-start;box-shadow:0 3px 10px rgba(0,0,0,.35);'+(ok?'':'opacity:.72')+'">'
         +'<div style="flex:none;width:96px;height:96px;border-radius:8px;overflow:hidden;background:'+(ok?'#e6e2d8':'#cfcdc9')+';display:flex;align-items:center;justify-content:center">'
         +(ok?cara:'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#4a4a4a" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>')
@@ -8023,6 +8023,24 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       try{persist();}catch(err){}
     }catch(err){console.error(err);}
   }
+  /* la grada: dibujo de aficionados para los sucesos que no son de un jugador (multas, insultos...) */
+  function gradaSVG(sz){
+    sz=sz||64;
+    return '<svg viewBox="0 0 64 64" width="'+sz+'" height="'+sz+'" xmlns="http://www.w3.org/2000/svg">'
+      +'<g fill="#8d97c4">'
+      +'<circle cx="11" cy="29" r="4.2"/><path d="M4 45 v-5 a7 7 0 0 1 14 0 v5 z"/>'
+      +'<circle cx="27" cy="25" r="4.2"/><path d="M20 41 v-5 a7 7 0 0 1 14 0 v5 z"/>'
+      +'<circle cx="43" cy="29" r="4.2"/><path d="M36 45 v-5 a7 7 0 0 1 14 0 v5 z"/>'
+      +'</g>'
+      +'<g fill="#2a3a8f">'
+      +'<circle cx="14" cy="44" r="5.8"/><path d="M4 64 v-6 a10 10 0 0 1 20 0 v6 z"/>'
+      +'<circle cx="32" cy="42" r="5.8"/><path d="M22 64 v-6 a10 10 0 0 1 20 0 v6 z"/>'
+      +'<circle cx="50" cy="47" r="4.8"/><path d="M41 64 v-5 a9 9 0 0 1 18 0 v5 z"/>'
+      +'</g>'
+      +'<rect x="55" y="10" width="1.6" height="18" rx=".8" fill="#2a3a8f"/>'
+      +'<path d="M56.6 10.5 h7.8 l-2.6 3 2.6 3 h-7.8 z" fill="#c26060"/>'
+      +'</svg>';
+  }
   function sucesoShow(){
     if(S.sucOpen||!S.sucQ||!S.sucQ.length)return;
     if($('sm')&&$('sm').className==='on'){setTimeout(sucesoShow,700);return;}
@@ -8031,7 +8049,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(e.fine&&!e._paid){e._paid=1;sucAplicaMulta(e);}
     if(e.id==='cvila'){sucesoPeriodico(e);return;}
     var p=sucPersona(e.who),cara;
-    cara=p?faceOf(p,64,t.sq):(e.av?faceOf({av:e.av,nom:e.who,nac:'ES'},64,t.sq):'<div style="width:64px;height:64px">'+clubCrest(t.sq.id,64)+'</div>');
+    cara=p?faceOf(p,64,t.sq):(e.who==='La grada'?gradaSVG(64):(e.av?faceOf({av:e.av,nom:e.who,nac:'ES'},64,t.sq):'<div style="width:64px;height:64px">'+clubCrest(t.sq.id,64)+'</div>'));
     S.sucOpen=1;
     smShow('<div class="smc w2 top" style="width:560px">'
       +'<div class="smx" data-sm="close">'+IC_X.replace('stroke="#fff"','stroke="#2a3a8f"')+'</div>'
