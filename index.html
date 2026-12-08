@@ -186,6 +186,11 @@ input,select,textarea,button{font-family:inherit}
 .pr .ov{left:737px;width:44px;text-align:center;line-height:30px;font-size:20px;font-weight:700}
 .sep{height:14px;background:#4a4a6a}
 .pend{padding:26px;text-align:center;color:#fff;font-size:17px;background:rgba(88,88,128,.6);margin-top:20px}
+#troBody .troEmp{margin:auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:10px 20px 40px}
+#troBody .troEmp .ic{line-height:0;opacity:.22;margin-bottom:6px}
+#troBody .troEmp b{font-size:26px;color:#fff;letter-spacing:.2px}
+#troBody .troEmp span{font-size:16px;line-height:1.45;color:rgba(255,255,255,.72);max-width:530px}
+#troBody .troEmp em{font-style:normal;margin-top:10px;padding:7px 16px;border-radius:4px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);font-size:14px;font-weight:700;color:#fff}
 
 /* Botones de menu */
 .mb{position:absolute;display:flex;height:46px;width:225px;border-radius:5px;overflow:hidden;background:#e8e8e8;cursor:pointer;
@@ -8590,10 +8595,17 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       troG.push({c:nm,n:q[k],imp:1});
       h+='<div class="tc" data-k="'+i+'"><div class="ic">'+trofeo(nm)+(lg?'<img src="'+lg+'" referrerpolicy="no-referrer" onload="this.parentNode.firstChild.style.visibility=\'hidden\'" onerror="this.remove()" style="position:absolute;left:50%;bottom:0;height:170px;max-width:170px;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))">':'')+'<div class="ct">'+q[k]+'</div></div><div class="nm">'+esc(nm)+'</div></div>';
     });
-    if(!ks.length)h+='<div class="pend" style="width:790px">Todav\u00eda sin t\u00edtulos.</div>';
+    if(!ks.length){$('troBody').innerHTML=troEmpty(t);$('troBody').scrollTop=0;return;}
     $('troBody').innerHTML=h+'</div>';$('troBody').scrollTop=0;
     var sv=$('troBody').querySelectorAll('.tc .ic svg');
     for(var z=0;z<sv.length;z++){try{var bb=sv[z].getBBox();if(bb.width>0){var pd=.4;sv[z].setAttribute('viewBox',(bb.x-pd)+' '+(bb.y-pd)+' '+(bb.width+2*pd)+' '+(bb.height+2*pd));sv[z].setAttribute('preserveAspectRatio','xMidYMax meet');sv[z].style.width=(190*(bb.width+2*pd)/(bb.height+2*pd))+'px';}}catch(e){}}
+  }
+  function troEmpty(t){
+    var dv=(t&&t.div)||'',mio=!!(t&&(t===S.career||t===S.team));
+    return '<div class="troEmp"><div class="ic"><svg width="118" height="118"><use href="#i-trophy"/></svg></div>'
+      +'<b>Todav\u00eda sin t\u00edtulos</b>'
+      +'<span>Aqu\u00ed aparecer\u00e1n la liga, la copa y la supercopa en cuanto '+(mio?'ganes':'este club gane')+' la primera.</span>'
+      +(dv?'<em>Juega en '+esc(dv)+'</em>':'')+'</div>';
   }
   function renderTro(t){
     var car=S.troMode&&S.troHub;
@@ -8606,7 +8618,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
         troG.push({c:x[0],n:x[1],imp:1});
         h+='<div class="tc" data-k="'+(troG.length-1)+'"><div class="ic">'+trofeo(x[0])+'<div class="ct">'+x[1]+'</div></div><div class="nm">'+esc(x[0])+'</div></div>';
       });
-      if(!troG.length)h+='<div class="pend" style="width:790px">Todav\u00eda sin t\u00edtulos.</div>';
+      if(!troG.length){$('troBody').innerHTML=troEmpty(t);$('troBody').scrollTop=0;return;}
       $('troBody').innerHTML=h+'</div>';$('troBody').scrollTop=0;
       var sv2=$('troBody').querySelectorAll('.tc .ic svg');
       for(var z2=0;z2<sv2.length;z2++){try{var bb2=sv2[z2].getBBox();if(bb2.width>0){var pd2=.4;sv2[z2].setAttribute('viewBox',(bb2.x-pd2)+' '+(bb2.y-pd2)+' '+(bb2.width+2*pd2)+' '+(bb2.height+2*pd2));sv2[z2].setAttribute('preserveAspectRatio','xMidYMax meet');sv2[z2].style.width=(190*(bb2.width+2*pd2)/(bb2.height+2*pd2))+'px';}}catch(e){}}
@@ -8614,12 +8626,12 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     }
     if(!P){$('troBody').innerHTML='<div class="pend">Palmar\u00e9s pendiente de a\u00f1adir para este equipo.</div>';return;}
     troG=agruparTitulos({titulos:P.t});
+    if(!troG.length){$('troBody').innerHTML=troEmpty(t);$('troBody').scrollTop=0;return;}
     h='<div class="tg">';
     troG.forEach(function(g,k){
       var col=((TROFEO_DEF[g.c]||tdef(g.c))||{c:'#e0b44a'}).c;
       h+='<div class="tc" data-k="'+k+'" ><div class="ic">'+trofeo(g.c)+'<div class="ct">'+g.items.length+'</div></div><div class="nm">'+esc(g.c)+'</div></div>';
     });
-    if(!troG.length)h+='<div class="pend" style="width:790px">Todav\u00eda sin t\u00edtulos.</div>';
     h+='</div>';
     if(P.tp){
       var nm=['1\u00aa Divisi\u00f3n','2\u00aa Divisi\u00f3n','3\u00aa Divisi\u00f3n','4\u00aa Divisi\u00f3n'];
