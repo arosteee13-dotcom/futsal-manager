@@ -316,6 +316,7 @@ input,select,textarea,button{font-family:inherit}
 #dv .lb{height:33px;background:#6a6a85;color:#fff;font-weight:700;font-size:17px;text-align:center;line-height:33px}
 
 #musBody{position:absolute;left:226px;top:128px;width:804px;height:457px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:16px 0 24px;color:#fff}
+#sucBody{position:absolute;left:226px;top:112px;width:880px;height:470px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:0 0 24px;color:#fff}
 #musBody .fl{display:flex;gap:12px;margin:6px 0 4px}
 #musBody .fl{position:relative;display:flex;gap:12px;margin:6px 0 4px;z-index:2}
 #musBody .dd{position:relative;flex:1}
@@ -1967,7 +1968,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Acerca de..."><div class="ic"><svg><use href="#i-info"/></svg></div><span>ACERCA DE...</span></div>
+  <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
 <section id="play" class="screen sub"><div id="list"></div></section>
@@ -2034,6 +2035,8 @@ input,select,textarea,button{font-family:inherit}
 <div id="kitb"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 3 2 6l2 5 3-1v11h10V10l3 1 2-5-6-3c-.5 1.8-2 3-4 3S8.500 4.800 8 3z"/></svg></div>
 <section id="dirv" class="screen sub"><div id="dirvBody" style="position:absolute;left:0;top:158px;width:100%;display:flex;justify-content:center;gap:16px;align-items:stretch;color:#fff"></div></section><section id="dis" class="screen sub"><div id="dsBody"></div></section><section id="ajus" class="screen sub"><div class="card"><div id="bkL"></div><p id="ajS" class="ajs"></p><input type="file" id="impF" multiple style="display:none"></div></section><section id="dbed" class="screen sub"><div id="edT"><div class="e_eb" id="edAp">APLICAR AL JUEGO</div><div class="e_eb e_g" id="edEx">EXPORTAR</div><div class="e_eb e_g" id="edDl">DESCARGAR</div></div><div id="edL"></div><div id="edR"></div><div id="edS"></div></section>
 <section id="mus" class="screen sub"><div id="musBody"></div></section>
+
+<section id="suc" class="screen sub"><div id="sucBody"></div></section>
 <section id="ph" class="screen sub"><div class="card"><h2 id="phT"></h2><p id="phP"></p></div></section>
 
 <div id="brModal"></div>
@@ -7861,11 +7864,12 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   var AV_CVILA={piel:1,pelo:'rizado',colorPelo:'#e9e6df',barba:'barba',colorBarba:'#e9e6df',colorOjos:'#20365e',c1:'#2a2a38',c2:null,gafas:'normal',arrugas:1,mood:'normal'};
   var AV_PROMERO={piel:2,pelo:'corto',colorPelo:'#d9d6cd',barba:'ninguna',colorBarba:null,colorOjos:'#20365e',c1:'#2a2a38',c2:null,gafas:'normal',arrugas:1,mood:'normal'};
   var AV_AROMAN={piel:2,pelo:'corto',colorPelo:'#241610',barba:'ninguna',colorBarba:null,colorOjos:'#20365e',cejasColor:'#1b110b',c1:'#2a2a38',c2:null,gafas:null,arrugas:0,mood:'normal'};
+  var AV_LLOVAGE={piel:0,pelo:'corto',colorPelo:'#1a120d',barba:'ninguna',colorBarba:null,colorOjos:'#5a3b24',cejasColor:null,c1:'#ffd100',c2:null,gafas:null,arrugas:0,mood:'normal'};
   var SUCESOS=[
     {id:'cvila',who:'Carlos Vila',when:'any',av:AV_CVILA,txt:'ha publicado en Instagram por 14ª vez que se necesita portero para el Acció Sant Martí.'},
     {id:'promero',who:'Paco Romero',when:'post',av:AV_PROMERO,txt:'ha hecho las fotos de los jugadores en el partido. Ninguna ha salido derecha.'},
     {id:'aroman',who:'Andrés Román',when:'pre',av:AV_AROMAN,txt:'no puede jugar este partido: todavía tiene los macarrones en la barriga.'},
-    {id:'llovage',who:'Lautaro Lovage',when:'pre',txt:'ha comentado antes del partido que ganará el equipo que marque más goles.'}
+    {id:'llovage',who:'Lautaro Lovage',when:'pre',av:AV_LLOVAGE,txt:'ha comentado antes del partido que ganará el equipo que marque más goles.'}
   ];
   function sucPersona(n){
     var t=S.career;if(!t||!t.sq)return null;
@@ -7893,7 +7897,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       if(!cand.length)return;
       if(Math.random()>(kind==='any'?0.06:0.14))return;
       var e=cand[Math.floor(Math.random()*cand.length)];
-      hist[se+'|'+e.id]=1;
+      hist[se+'|'+e.id]=1;evtUnlock(e.id);
       S.sucQ=S.sucQ||[];S.sucQ.push(e);
       sucesoShow();
     }catch(err){console.error(err);}
@@ -7927,6 +7931,34 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       o.remove();S.sucOpen=0;if(S.sucQ)S.sucQ.shift();setTimeout(sucesoShow,300);
     });
     $('upModal').parentNode.appendChild(o);
+  }
+  /* ===== colección de sucesos: se desbloquean cuando te ocurren en una partida ===== */
+  function evtLista(){
+    try{var v=JSON.parse(localStorage.getItem('golazo_sucesos')||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}
+  }
+  function evtUnlock(id){
+    try{var l=evtLista();if(l.indexOf(id)<0){l.push(id);localStorage.setItem('golazo_sucesos',JSON.stringify(l));}}catch(e){}
+  }
+  function renderSuc(){
+    var got=evtLista(),h='';
+    h+='<div style="width:880px;margin:0 auto 14px;display:flex;align-items:baseline;justify-content:space-between">'
+      +'<span style="font-size:20px;font-weight:700">SUCESOS DEL VESTUARIO</span>'
+      +'<span style="font-size:16px;opacity:.85">'+got.filter(function(id){return SUCESOS.some(function(e){return e.id===id;});}).length+' / '+SUCESOS.length+' desbloqueados</span></div>';
+    h+='<div style="width:880px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:16px">';
+    SUCESOS.forEach(function(e){
+      var ok=got.indexOf(e.id)>=0;
+      var cara=e.av?faceOf({av:e.av,nom:e.who,nac:'ES'},96,null):'';
+      h+='<div style="background:#f4f1ea;border-radius:8px;padding:16px 18px;display:flex;gap:16px;align-items:flex-start;box-shadow:0 3px 10px rgba(0,0,0,.35);'+(ok?'':'opacity:.72')+'">'
+        +'<div style="flex:none;width:96px;height:96px;border-radius:8px;overflow:hidden;background:'+(ok?'#e6e2d8':'#cfcdc9')+';display:flex;align-items:center;justify-content:center">'
+        +(ok?cara:'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#4a4a4a" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>')
+        +'</div>'
+        +'<div style="min-width:0;color:#161616">'
+        +'<b style="font-size:20px;display:block;color:#14145a">'+(ok?esc(e.who):'???')+'</b>'
+        +'<span style="font-size:16.5px;line-height:24px;display:block;margin-top:4px">'+(ok?esc(e.txt):'Sigue jugando: se desbloquea cuando te ocurra en una partida.')+'</span>'
+        +'</div></div>';
+    });
+    h+='</div>';
+    $('sucBody').innerHTML=h;
   }
   function sucesoShow(){
     if(S.sucOpen||!S.sucQ||!S.sucQ.length)return;
@@ -17169,6 +17201,7 @@ var GRACIA_BANDS = [
       else if(d==='dis'){hist=[];cur='menu';dsOpen(false);}
       else if(d==='Perfil'){hist=[];cur='menu';dsOpen(true);}
       else if(d==='Museo'){hist=[];cur='menu';renderMus();go('mus');}
+      else if(d==='Eventos'){hist=[];cur='menu';renderSuc();go('suc');}
       else{hist=[];cur='menu';placeholder(d);}
       return;
     }
