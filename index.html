@@ -7860,10 +7860,11 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   /* ===== Sucesos: guiños internos que salen como modal ===== */
   var AV_CVILA={piel:1,pelo:'rizado',colorPelo:'#e9e6df',barba:'barba',colorBarba:'#e9e6df',colorOjos:'#20365e',c1:'#2a2a38',c2:null,gafas:'normal',arrugas:1,mood:'normal'};
   var AV_PROMERO={piel:2,pelo:'corto',colorPelo:'#d9d6cd',barba:'ninguna',colorBarba:null,colorOjos:'#20365e',c1:'#2a2a38',c2:null,gafas:'normal',arrugas:1,mood:'normal'};
+  var AV_AROMAN={piel:2,pelo:'corto',colorPelo:'#241610',barba:'ninguna',colorBarba:null,colorOjos:'#20365e',cejasColor:'#1b110b',c1:'#2a2a38',c2:null,gafas:null,arrugas:0,mood:'normal'};
   var SUCESOS=[
     {id:'cvila',who:'Carlos Vila',when:'any',av:AV_CVILA,txt:'ha publicado en Instagram por 14ª vez que se necesita portero para el Acció Sant Martí.'},
     {id:'promero',who:'Paco Romero',when:'post',av:AV_PROMERO,txt:'ha hecho las fotos de los jugadores en el partido. Ninguna ha salido derecha.'},
-    {id:'aroman',who:'Andrés Román',when:'pre',txt:'no puede jugar este partido: todavía tiene los macarrones en la barriga.'},
+    {id:'aroman',who:'Andrés Román',when:'pre',av:AV_AROMAN,txt:'no puede jugar este partido: todavía tiene los macarrones en la barriga.'},
     {id:'llovage',who:'Lautaro Lovage',when:'pre',txt:'ha comentado antes del partido que ganará el equipo que marque más goles.'}
   ];
   function sucPersona(n){
@@ -7907,7 +7908,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     o.style.cssText='position:absolute;left:0;top:0;width:1266px;height:585px;z-index:90;background:radial-gradient(ellipse at 50% 40%,#1b1b46 0%,#0a0a24 70%);display:flex;align-items:center;justify-content:center;cursor:pointer';
     o.innerHTML='<div style="position:relative;width:820px;height:536px;background:#f7f5ee;box-shadow:0 24px 50px rgba(0,0,0,.55),0 2px 0 #ded9cd inset;transform:rotate(-.6deg);padding:26px 40px;box-sizing:border-box;color:#141414;font-family:Georgia,\'Times New Roman\',serif">'
       +'<div style="position:absolute;left:6px;right:6px;top:6px;bottom:6px;border:1px solid #e4dfd3"></div>'
-      +'<div style="text-align:center;font-size:64px;font-weight:800;letter-spacing:-1px;line-height:1;font-family:\'Arial Black\',Arial,sans-serif">CHAMPS NEWS</div>'
+      +'<div style="text-align:center;font-size:74px;font-weight:800;letter-spacing:-2px;line-height:.95;font-family:\'Arial Black\',Arial,sans-serif">EL POSTE</div>'
+      +'<div style="text-align:center;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;margin-top:2px;color:#3a3a3a">el periódico que siempre da en el palo</div>'
       +'<div style="display:flex;justify-content:space-between;font-size:15px;border-top:2px solid #111;border-bottom:2px solid #111;margin-top:10px;padding:4px 6px 5px;font-weight:700;letter-spacing:.5px">'
       +'<span>Semana '+wk+'</span><span>'+esc((sv&&sv.season)||'')+' · Año '+yr+'</span></div>'
       +'<div style="font-size:33px;font-weight:800;line-height:1.12;margin:16px 0 6px">Carlos Vila busca portero (otra vez)</div>'
