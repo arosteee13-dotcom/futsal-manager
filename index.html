@@ -13374,7 +13374,7 @@ var GRACIA_BANDS = [
   function rolXI(all){
     var t=S.career||S.team,T=tacOf(t),mp={};
     t.sq.pl.forEach(function(p){mp[p.n]=p;});
-    return (all?t.sq.pl:T.xi.map(function(n){return mp[n];}).filter(Boolean)).map(function(p){var q={n:p.n,nom:p.nom,pos:p.pos,nac:p.nac,edad:p.edad,ovr:p.ovr};q.at=atributosDe(q,true);return q;});
+    return (all?t.sq.pl:T.xi.map(function(n){return mp[n];}).filter(Boolean)).map(function(p){var q={n:p.n,nom:p.nom,pos:p.pos,nac:p.nac,edad:p.edad,ovr:p.ovr};if(p.cap)q.cap=1;q.at=atributosDe(q,true);return q;});
   }
   function rolSc(k,q){if(q.pos==='POR')return -1;return k==='pen'?q.at[1].v:(q.at[1].v+q.at[2].v)/2;}
   function rolSort(k,xi){
@@ -13391,7 +13391,7 @@ var GRACIA_BANDS = [
       var pool=k==='cap'?all:xi;
       if(T.rol[k]==null||!pool.some(function(q){return q.n===T.rol[k];})){
         var b=null,bs=-1e9;
-        xi.forEach(function(q){var sc=k==='cap'?q.ovr+(q.edad>=26?4:0)+(q.pos==='POR'?-3:0)+(q.cap?60:0):rolSc(k,q)*100+q.ovr;if(sc>bs){bs=sc;b=q;}});
+        (k==='cap'?all:xi).forEach(function(q){var sc=k==='cap'?q.ovr+(q.edad>=26?4:0)+(q.pos==='POR'?-3:0)+(q.cap?60:0):rolSc(k,q)*100+q.ovr;if(sc>bs){bs=sc;b=q;}});
         T.rol[k]=b?b.n:null;
       }
     });
