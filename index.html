@@ -13838,11 +13838,11 @@ var GRACIA_BANDS = [
     var t=S.career;if(!t||!t.sq){$('canBody').innerHTML='';return;}
     if(!t.sq.can)canInit(t);
     var sq=t.sq,l=canLvl(t),mx=l>=20,c=canCost(l),can=!mx&&(S.money||0)>=c,C=sq.can;
-    var h='<div style="width:920px;margin:0 auto"><div class="enT"><div><b>Nivel de Cantera</b><div class="rt" style="margin-top:6px">'+stars(l/4,20)+'<span class="dim" style="margin-left:14px">'+l+'/20</span></div><div class="enC">'+(mx?'Nivel máximo':'Cuanto más alto sea el nivel, mejores serán tus canteranos.')+'</div></div>'
+    var h='<div style="width:820px;margin:0 auto"><div class="enT"><div><b>Nivel de Cantera</b><div class="rt" style="margin-top:6px">'+stars(l/4,20)+'<span class="dim" style="margin-left:14px">'+l+'/20</span></div><div class="enC">'+(mx?'Nivel máximo':'Cuanto más alto sea el nivel, mejores serán tus canteranos.')+'</div></div>'
       +'<div class="enB'+(can?'':' off')+'" data-can="up">MEJORAR</div></div>';
     h+='<div style="display:flex;justify-content:space-between;align-items:baseline;margin:6px 4px 8px;font-size:20px;font-weight:700"><span>CANTERANOS</span><span style="font-size:17px;font-weight:600;opacity:.9">Promociones restantes: '+C.promo+'/2</span></div>';
     h+='<div id="canRows">'+canGroups(C.list,sq,false)+'</div>';
-    if(!C.list.length)h+='<div class="pend" style="width:920px">No quedan canteranos.</div>';
+    if(!C.list.length)h+='<div class="pend" style="width:820px">No quedan canteranos.</div>';
     h+='<div style="display:flex;justify-content:space-between;align-items:baseline;margin:14px 4px 8px;font-size:20px;font-weight:700"><span>NUEVOS</span><span style="font-size:15px;font-weight:600;opacity:.9">'+(C.nuevos.length?'Decide antes de la próxima hornada':'Sin hornada pendiente')+' · Nueva hornada cada 8 semanas · próxima en '+Math.max(0,(C.lastH||0)+8-(S.week||1))+' semana'+(Math.max(0,(C.lastH||0)+8-(S.week||1))===1?'':'s')+' · '+C.list.length+'/'+CAN_MAX+' en cantera</span></div>';
     if(C.nuevos.length)h+='<div>'+canGroups(C.nuevos,sq,true)+'</div>';
     $('canBody').innerHTML=h+'</div>';
