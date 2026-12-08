@@ -283,9 +283,14 @@ input,select,textarea,button{font-family:inherit}
 .cb svg{width:100%;height:100%}
 
 /* Tabla de equipos */
-#thead{position:absolute;left:260px;top:160px;width:721px;height:33px;background:#3c3c3c;color:#fff;font-size:19px;font-weight:700;line-height:33px;clip-path:polygon(0 0,100% 0,100% 100%,24px 100%)}
+#tsrch{position:absolute;left:260px;top:154px;width:721px;height:36px}
+#tsrch input{width:100%;height:36px;box-sizing:border-box;background:#2a2a5a;border:0;border-radius:4px;color:#fff;font-size:18px;padding:0 40px 0 14px;outline:none}
+#tsrch input::placeholder{color:rgba(255,255,255,.55)}
+#tsrch input:focus{box-shadow:inset 0 0 0 2px rgba(140,160,255,.55)}
+#tsrch .mg{position:absolute;right:12px;top:9px;width:18px;height:18px;opacity:.65;pointer-events:none}
+#thead{position:absolute;left:260px;top:198px;width:721px;height:33px;background:#3c3c3c;color:#fff;font-size:19px;font-weight:700;line-height:33px;clip-path:polygon(0 0,100% 0,100% 100%,24px 100%)}
 #thead span{position:absolute;top:0}
-#tlist{position:absolute;left:260px;top:200px;width:721px;height:385px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+#tlist{position:absolute;left:260px;top:238px;width:721px;height:349px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 .tr{position:relative;height:40px;cursor:pointer;color:#17173a;clip-path:polygon(0 0,100% 0,100% 100%,24px 100%);transition:filter .12s;
   background:linear-gradient(var(--c) 0 33px,#5f5f7e 33px 40px)}
 .tr:active{filter:brightness(.88)}
@@ -1990,6 +1995,7 @@ input,select,textarea,button{font-family:inherit}
 <section id="offers" class="screen sub"><div id="ocards"><div id="oin"></div></div></section>
 
 <section id="teams" class="screen sub">
+  <div id="tsrch"><input id="tsq" type="text" placeholder="Buscar equipo del país..." autocomplete="off" spellcheck="false"><svg class="mg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></div>
   <div id="thead"></div>
   <div id="tlist"></div>
   <div id="dv"><div class="ar" id="dvUp"><svg width="16" height="12" viewBox="0 0 16 12"><polygon points="8,0 16,12 0,12" fill="#fff"/></svg></div><div class="lb" id="dvLb">D1</div><div class="ar" id="dvDn"><svg width="16" height="12" viewBox="0 0 16 12"><polygon points="0,0 16,0 8,12" fill="#fff"/></svg></div></div>
@@ -8273,7 +8279,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   function openTeams(){
     var ctx=S.type==='clubs'?'c'+S.country:'n'+S.conf;
     var fresh=(ctx!==S.tctx);
-    if(fresh){S.tctx=ctx;S.div=0;}
+    if(fresh){S.tctx=ctx;S.div=0;S.tsq='';try{if($('tsq'))$('tsq').value='';}catch(e){}}
     renderTeams(fresh);go('teams');
   }
   function abr(n){
@@ -8281,9 +8287,24 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     for(var i=0;i<R.length;i++)if(n.indexOf(R[i][0])===0)return R[i][1]+n.slice(R[i][0].length);
     return n;
   }
+  /* buscador de equipos de la pantalla de clubes: filtra por nombre en todas las divisiones del país */
+  function tsqNorm(x){try{return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}catch(e){return String(x||'').toLowerCase();}}
   function renderTeams(resetScroll){
-    var clubs=S.type==='clubs',arr=clubs?clubsOf(S.country)[S.div]:natOf(S.conf);
-    arr=arr.slice().sort(function(a,b){return (b.cost-a.cost)||(b.avg-a.avg);});
+    var clubs=S.type==='clubs',q=tsqNorm(S.tsq||'').trim(),arr;
+    if(q){
+      var out=[],vistos={};
+      (clubs?clubsOf(S.country):[natOf(S.conf)]).forEach(function(dv){
+        (dv||[]).forEach(function(t){
+          if(!t||!t.name||vistos[t.name])return;
+          if(tsqNorm(t.name).indexOf(q)<0&&tsqNorm(abr(t.name)).indexOf(q)<0)return;
+          vistos[t.name]=1;out.push(t);
+        });
+      });
+      arr=out;
+    }else{
+      arr=clubs?clubsOf(S.country)[S.div]:natOf(S.conf);
+      arr=arr.slice().sort(function(a,b){return (b.cost-a.cost)||(b.avg-a.avg);});
+    }
     tcur=arr;
     var hh='<span style="left:100px">EQUIPO</span>'+(clubs?'':'')+'<span style="left:392px;width:60px;text-align:center">DEF</span><span style="left:440px;width:60px;text-align:center">MED</span><span style="left:488px;width:60px;text-align:center">ATA</span>'+(S.ccPick?'':'<span style="left:624px">Bux</span>');
     $('thead').innerHTML=hh;
@@ -8295,6 +8316,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
         +'<div class="stt">'+stars(t.st,14)+'</div>'
         +'<div class="cs2">'+(t.cost&&!S.ccPick?coin(22)+t.cost:'')+'</div></div>';
     });
+    if(q){$('dv').className='';$('dvg').className='';}
+    if(q&&!arr.length)h='<div class="tr" style="--c:#c9c9cd"><div class="tn" style="left:100px;font-weight:600">Sin resultados para «'+esc(S.tsq||'')+'»</div></div>';
     lst.innerHTML=h;lst.scrollTop=top;
     if(clubs){
       var P=dvPos(S.country,S.div),ng=P.lv[P.li].ix.length;
@@ -8308,6 +8331,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       $('dvgDn').classList.toggle('off',P.gi>=ng-1);
     }
   }
+  $('tsq').addEventListener('input',function(){S.tsq=this.value;renderTeams(false);});
+  $('tsq').addEventListener('keydown',function(e){if(e.key==='Enter'){this.blur();}});
   $('tlist').addEventListener('click',function(e){
     var el=e.target.closest('.tr');if(!el)return;
     var tt=tcur[+el.getAttribute('data-i')];if(S.ccPick&&S.type==='clubs'){if(tt)ccOpen(tt);return;}pick(tt);
