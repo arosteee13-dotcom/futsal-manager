@@ -8037,7 +8037,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       $('dvUp').classList.toggle('off',P.li<=0);
       $('dvDn').classList.toggle('off',P.li>=P.lv.length-1);
       $('dvg').className=ng>1?'on':'';
-      var sr=/S[ée]rie (\S+)$/.exec((CTRY[S.country].dn||[])[S.div]||'');$('dvgLb').textContent=sr?(sr[1]==='Açores'?'AÇ':sr[1]):P.gi+1;
+      var sr=/S[ée]rie (\S+)$/.exec((CTRY[S.country].dn||[])[S.div]||''),derl=/^Futsal-Regionalliga\s+(.+)$/i.exec((CTRY[S.country].dn||[])[S.div]||'');
+      $('dvgLb').textContent=sr?(sr[1]==='Açores'?'AÇ':sr[1]):derl?derl[1]:P.gi+1;
       $('dvgUp').classList.toggle('off',P.gi<=0);
       $('dvgDn').classList.toggle('off',P.gi>=ng-1);
     }
@@ -8052,6 +8053,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var lv=[],dn=C.dn||[],i,prev=null;
     for(i=0;i<C.d;i++){
       var nm=dn[i]||'',m=/^(.*?) - (?:Grupo|S[ée]rie) .+$/.exec(nm),base=m?m[1]:/^Regionalliga /.test(nm)?'Regionalliga':null;
+      if(/^Futsal-Regionalliga\s+/i.test(nm))base='Futsal-Regionalliga';
       if(base&&prev===base)lv[lv.length-1].ix.push(i);else lv.push({ix:[i]});
       prev=base;
     }
@@ -9770,6 +9772,25 @@ var GRACIA_BANDS = [
     for(var k=1;k<rounds.length;k++)if(!decidida(rounds[k-1]))rounds[k].ms=[];
     return rounds;
   }
+  /* Alemania: bajan los 2 últimos de la Futsal-Bundesliga y suben los 2 ganadores del playoff de campeones de
+     grupo (semifinales 1º-4º y 2º-3º y final a partido único). La Regionalliga no tiene descensos: los 2 que
+     bajan ocupan exactamente las plazas que dejan los 2 que suben, así los 4 grupos siguen con 9 equipos. */
+  function deMoves(T,ci){
+    var M=[],FI={},d;
+    if(!T[0]||T.length<5)return M;
+    T.forEach(function(a,dd){a.forEach(function(n){FI[n]=dd;});});
+    var ch=[];
+    for(d=1;d<T.length;d++){var ind=T[d].filter(function(n){return !esFilial(n);});if(ind[0])ch.push({n:ind[0],g:d});}
+    if(ch.length<4)return M;
+    ch=ch.slice(0,4);
+    var wA=lgWin(ch[0].n,ch[3].n,'deRegA'),wB=lgWin(ch[1].n,ch[2].n,'deRegB');
+    lgWin(wA,wB,'deRegF');  /* la final decide el título de la Regionalliga; los dos finalistas ya han subido */
+    var up=[{n:wA,g:(wA===ch[0].n?ch[0]:ch[3]).g},{n:wB,g:(wB===ch[1].n?ch[1]:ch[2]).g}];
+    var down=T[0].slice(-2);
+    down.forEach(function(n,i){M.push([n,0,up[i].g]);});
+    up.forEach(function(u){if(FI[u.n]!=null)M.push([u.n,u.g,0]);});
+    return M;
+  }
   /* ascensos y descensos de la pirámide: 2 de Primera, 3 de Segunda, 3 por grupo de 2ªB y 18 desde Tercera */
   function salaMoves(T,ci){
     var M=[],FI={},d,i;
@@ -10651,7 +10672,8 @@ var GRACIA_BANDS = [
       if(teams.length>=4)spec=true;else teams=[];
     }
     if(!spec&&!k){
-      dvs.forEach(function(dv,di){if(di>1&&!esPT2(ci))return;dv.forEach(function(c){if(c&&c.sq&&!(esPT2(ci)&&esFilial(c.name)))teams.push(c);});});
+      var deCup=CTRY[ci]&&CTRY[ci].f==='DE';
+      dvs.forEach(function(dv,di){if(di>1&&!esPT2(ci)&&!deCup)return;dv.forEach(function(c){if(c&&c.sq&&!(esPT2(ci)&&esFilial(c.name))&&!(deCup&&esFilial(c.name)))teams.push(c);});});
       if(teams.length<8){teams=[];dvs.forEach(function(dv){dv.forEach(function(c){if(c&&c.sq)teams.push(c);});});}
     }
     if(k&&teams.length<2)return [];
@@ -11480,7 +11502,7 @@ var GRACIA_BANDS = [
     return d===t.d?t:c[d][0];
   }
   /* categorías de un país: los "X - Grupo N" cuentan como una sola división con varios grupos */
-  function wtiers(ci){var out=[];clubsOf(ci).forEach(function(dv,d){var m=String(dv[0].div).match(/^(.*?)\s+-\s+(?:Grupo|S[ée]rie)\s+(\d+|[ABC]|Açores)$/i),n=m?m[1]:dv[0].div,l=out[out.length-1];if(!l||l.n!==n)out.push(l={n:n,ds:[],gr:[]});l.ds.push(d);l.gr.push(m?(+m[2]||m[2]):1);});return out;}
+  function wtiers(ci){var out=[];clubsOf(ci).forEach(function(dv,d){var nm=String(dv[0].div),m=nm.match(/^(.*?)\s+-\s+(?:Grupo|S[ée]rie)\s+(\d+|[ABC]|Açores)$/i),n=m?m[1]:nm,g=m?(+m[2]||m[2]):1;var de=/^Futsal-Regionalliga\s+(.+)$/i.exec(nm);if(de){n='Futsal-Regionalliga';g=de[1];}var l=out[out.length-1];if(!l||l.n!==n)out.push(l={n:n,ds:[],gr:[]});l.ds.push(d);l.gr.push(g);});return out;}
   function wtierOf(T,d){for(var i=0;i<T.length;i++)if(T[i].ds.indexOf(d)>=0)return i;return 0;}
   function stepCd(k){
     if(S.wl){var T=wtiers(S.wl.ci),i0=wtierOf(T,S.wl.d),i1=Math.max(0,Math.min(T.length-1,i0+k));if(i1===i0)return;var c0=S.career,mio=c0&&!c0.nat&&c0.ci===S.wl.ci&&T[i1].ds.indexOf(c0.d)>=0;S.wl.d=mio?c0.d:T[i1].ds[0];S.wl.tab='liga';$('clasBody').scrollTop=0;renderWorld();return;}
@@ -15021,6 +15043,7 @@ var GRACIA_BANDS = [
       var mem=T.map(function(a){return a.slice();}),used={},mv=[];
       if(copaSala(ci)&&nd>9)mv=salaMoves(T,ci);
       if(esPT2(ci)){var S0=S.week;S.week=999;try{mv=pt2Moves(ci,T).concat(pt3Moves(ci,T));}finally{S.week=S0;}}
+      if(c.f==='DE'&&nd===5)mv=deMoves(T,ci);
       /* sin movimientos especiales (Portugal/Cataluña), se mueven todas las parejas de divisiones */
       if(!mv.length)for(d=0;d<nd-1;d++){
         var top=T[d],bot=T[d+1];
