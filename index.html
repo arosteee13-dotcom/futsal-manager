@@ -164,17 +164,29 @@ input,select,textarea,button{font-family:inherit}
 .pn.l{width:474px;position:relative}
 .pn .kits{position:absolute;right:14px;bottom:12px;display:flex;gap:7px;margin:0;line-height:0;height:64px;align-items:flex-end}
 .pn .kits svg{display:block;overflow:visible;width:58px;height:auto}
-.natW{padding:148px 0 40px;overflow-y:auto;height:100%;width:900px;max-width:94%;margin:0 auto}
-.natH{margin:16px 0 0;padding:11px 16px;background:rgba(74,74,116,.92);border-radius:6px 6px 0 0;color:#fff;font-weight:700;font-size:15px;letter-spacing:.05em;text-transform:uppercase}
-.natList{background:rgba(88,88,128,.78);border-radius:0 0 6px 6px;overflow:hidden;margin-bottom:4px}
-.natR{display:flex;align-items:center;gap:8px;height:30px;padding:0 14px;font-size:15px;color:#fff;border-bottom:1px solid rgba(255,255,255,.07);white-space:nowrap}
-.natR:last-child{border-bottom:0}
+.natW{padding:140px 0 40px;overflow-y:auto;height:100%;width:960px;max-width:95%;margin:0 auto}
+.natH{margin:14px 0 0;padding:10px 16px;background:rgba(74,74,116,.92);border-radius:6px 6px 0 0;color:#fff;font-weight:700;font-size:15px;letter-spacing:.05em;text-transform:uppercase}
+.natList{background:rgba(88,88,128,.78);border-radius:0 0 6px 6px;overflow:hidden}
+.natR{display:flex;align-items:center;gap:8px;height:32px;padding:0 14px;font-size:15px;color:#fff;border-bottom:1px solid rgba(255,255,255,.07);white-space:nowrap}
 .natR:nth-child(even){background:rgba(255,255,255,.05)}
 .natR .nrk{width:22px;text-align:right;opacity:.7;font-weight:700;font-size:14px}
 .natR .nfl{width:26px;display:flex;justify-content:center;flex:none}
 .natR .nnm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .natR .npt{width:62px;text-align:right;font-weight:700}
-.natR .ncf{width:84px;text-align:right;opacity:.65;font-size:12px;letter-spacing:.03em}
+.natR .ncf{width:84px;text-align:right;opacity:.65;font-size:12px}
+.natSearch{margin:2px 0 10px}
+.natSearch input{width:100%;box-sizing:border-box;background:rgba(88,88,128,.85);border:0;border-radius:6px;color:#fff;font-size:16px;padding:11px 14px;outline:none}
+.natSearch input::placeholder{color:rgba(255,255,255,.55)}
+.natT,.natTr{display:flex;align-items:center;height:32px;padding:0 14px;white-space:nowrap}
+.natT{background:#3c3c3c;color:#fff;font-weight:700;font-size:14px;letter-spacing:.03em;border-radius:6px 6px 0 0}
+.natTr{background:rgba(88,88,128,.78);color:#fff;font-size:16px;border-bottom:1px solid rgba(255,255,255,.07)}
+.natTr:nth-child(even){background:rgba(100,100,142,.78)}
+.natT .c1,.natTr .c1{flex:1;min-width:0;display:flex;align-items:center;gap:9px;overflow:hidden;text-overflow:ellipsis}
+.natT .c2,.natTr .c2,.natT .c3,.natTr .c3,.natT .c4,.natTr .c4{width:58px;text-align:center}
+.natT .c5,.natTr .c5{width:104px;text-align:center;display:flex;justify-content:center}
+.natT .c6,.natTr .c6{width:56px;text-align:right;font-weight:700}
+.natT .c7,.natTr .c7{width:92px;display:flex;justify-content:flex-end}
+.natTr .fl{width:26px;display:flex;justify-content:center;flex:none}
 .natB{flex:none;border:0;border-radius:4px;background:#3a2fd0;color:#fff;font-size:10px;font-weight:800;letter-spacing:.3px;padding:4px 8px;cursor:pointer}
 .natB.ok{background:#1f9d55}
 .natB.quit{background:#b3202a}
@@ -18195,7 +18207,7 @@ var GRACIA_BANDS = [
     var squad=gk.concat(fd);
     var base=Math.max(48,Math.round(78-info.rk*0.95)),rg=rngOf(hash('nat|'+c)),nn=0;
     while(squad.length<14){
-      var pos=nn<2?'POR':(['DF','MF','FW'][nn%3]);
+      var pos=nn<2?'POR':(['DFC','MC','DC'][nn%3]);
       squad.push({nom:NATNOM[Math.floor(rg()*NATNOM.length)]+' '+NATAPE[Math.floor(rg()*NATAPE.length)],
         pos:pos,ovr:Math.max(40,Math.min(99,base+Math.round(rg()*8-4))),nac:c,club:'',gen:1});
       nn++;
@@ -18348,13 +18360,26 @@ var GRACIA_BANDS = [
       });
       h+='</div>';
     }
-    h+='<div class="natH">RANKING FIFA DE SELECCIONES</div><div class="natList">';
-    NATS.forEach(function(x){
-      var mine=me===x.c,need=natNeed(x.c),ok=mgrPrestige()>=need;
-      h+='<div class="natR"><span class="nrk">'+x.rk+'</span><span class="nfl">'+flagSVG(x.c,24)+'</span><span class="nnm">'+esc(x.n)+'</span><span class="npt">'+x.pts+'</span><span class="ncf">'+x.conf+'</span>'
-        +(mine?'<button class="natB quit" data-natquit="1">DIMITIR</button>':'<button class="natB" data-natask="'+x.c+'" title="Prestigio recomendado: '+need.toFixed(1)+'★">SOLICITAR</button>')+'</div>';
+    function natLines(c){
+      var q=natSquad(c),d=[],m=[],a=[];
+      q.forEach(function(p){var o=p.ovr,k=lineaDe(p.pos).k;
+        if(k==='DEF')d.push(o);else if(k==='MED'||k==='UNI')m.push(o);else if(k==='DEL')a.push(o);else if(k==='POR'){m.push(o);}});
+      var tot=0;q.forEach(function(p){tot+=p.ovr;});var all=Math.round(tot/q.length);
+      var av=function(L){if(!L.length)return all;var t=0;L.forEach(function(x){t+=x;});return Math.round(t/L.length);};
+      return [av(d),av(m),av(a)];
+    }
+    var q=(S.natQ||'').toLowerCase();
+    var list=NATS.filter(function(x){return !q||x.n.toLowerCase().indexOf(q)>=0;});
+    h+='<div class="natSearch"><input id="natQ" type="text" placeholder="Buscar una selección..." value="'+esc(S.natQ||'')+'"></div>';
+    h+='<div class="natT"><span class="c1">EQUIPO</span><span class="c2">DEF</span><span class="c3">MED</span><span class="c4">ATA</span><span class="c5">NIVEL</span><span class="c6">BUX</span><span class="c7"></span></div>';
+    list.forEach(function(x){
+      var l=natLines(x.c),st=clamp(Math.round((natStr(x.c)-40)/9),1,5),mine=me===x.c;
+      h+='<div class="natTr"><span class="c1"><span class="fl">'+flag(x.c,x.n,true)+'</span>'+esc(x.n)+'</span>'
+        +'<span class="c2">'+l[0]+'</span><span class="c3">'+l[1]+'</span><span class="c4">'+l[2]+'</span>'
+        +'<span class="c5">'+stars(st,15)+'</span><span class="c6">'+Math.round(x.pts/10)+'</span>'
+        +'<span class="c7">'+(mine?'<button class="natB quit" data-natquit="1">DIMITIR</button>':'<button class="natB" data-natask="'+x.c+'">SOLICITAR</button>')+'</span></div>';
     });
-    h+='</div>';
+    if(!list.length)h+='<div class="natTr"><span class="c1" style="opacity:.7">Sin resultados</span></div>';
     if(S.natCall){
       var names=Object.keys(S.natCall);
       h+='<div class="natH">CONVOCATORIAS EN JUEGO ('+(S.week||1)+')</div><div class="natList">';
@@ -18383,6 +18408,8 @@ var GRACIA_BANDS = [
     palList.forEach(function(x){h+='<div class="natR"><span class="nrk">★</span><span class="nnm">'+esc(x)+'</span></div>';});
     h+='</div></div>';
     b.innerHTML=h;b.scrollTop=0;
+    var qq=document.getElementById('natQ');
+    if(qq)qq.addEventListener('input',function(){S.natQ=this.value;var pos=this.selectionStart;renderNat();var n2=document.getElementById('natQ');if(n2){n2.focus();try{n2.setSelectionRange(pos,pos);}catch(e){}}});
     b.onclick=function(ev){
       var t=ev.target;if(!t||!t.getAttribute)return;
       var c=t.getAttribute('data-natask');if(c){natAccept(c);return;}
