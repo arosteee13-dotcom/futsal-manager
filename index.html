@@ -9803,7 +9803,7 @@ var GRACIA_BANDS = [
     for(d=8;d<T.length;d++){var dn0=String(dnm[d]||'');if(/^Divisi\u00f3n de Honor Catalana/.test(dn0))dh.push(d);else if(/^Tercera Divisi\u00f3n - Grupo [12]$/.test(dn0))catT.push(d);}
     var tEnd=dh.length?dh[0]:T.length,isDH=function(g){return dh.indexOf(g)>=0;};
     for(d=0;d<T.length;d++)T[d].forEach(function(n){FI[n]=d;});
-    function add(n,to){var f=FI[n];if(f==null||f===to)return;M.push([n,f,to]);}
+    function add(n,to){var f=FI[n];if(f==null||f===to)return;if(M.some(function(m){return m[0]===n;}))return;M.push([n,f,to]);}
     var gs=[2,3,4,5,6,7];
     if(!T[0]||!T[1]||!T[2])return M;
     T[0].slice(-2).forEach(function(n){add(n,1);});
@@ -9880,7 +9880,7 @@ var GRACIA_BANDS = [
             if(r.a===yoP.name)return difRes(r)<0;
             return false;
           });
-          if(gano)dUp.push({n:yoP.name,g:yoP.d});
+          if(gano&&dUp.length<4)dUp.push({n:yoP.name,g:yoP.d});
         }
       }catch(e){console.error(e);}
       if(seg.length===3){var po1=catPlayoff(ci,'dh'),wn1=po1&&po1.winner?po1.winner.name:null,src1=null;
@@ -9893,18 +9893,30 @@ var GRACIA_BANDS = [
         var dg=(g===catT[1]&&vac[dh[2]]>0)?dh[2]:dh.filter(function(q){return vac[q]>0;})[0];
         if(dg==null)dg=dh[0];vac[dg]--;add(n,dg);});});
     }
-    /* Preferente Catalana (grupos tras la Divisi\u00f3n de Honor): sube el 1\u00ba de cada grupo y el ganador del playoff de los 2\u00ba; bajan los \u00faltimos de la DH en igual n\u00famero (2 por grupo). Sin descensos en Preferente */
+    /* Preferente Catalana: suben los 2 primeros de cada uno de los 5 grupos (10 ascensos directos) y
+       bajan 10 de la División de Honor: los 3 últimos de cada grupo (9) más el peor 11º de los tres.
+       En Preferente no hay categoría inferior, así que no hay descensos efectivos (la zona roja es virtual). */
     var pf=[];for(d=0;d<T.length;d++)if(/^Preferente Catalana/.test(String(dnm[d]||'')))pf.push(d);
     if(dh.length===3&&pf.length){
-      var pU=[],pS=[],pi2;
-      pf.forEach(function(g){if(T[g][0])pU.push(T[g][0]);if(T[g][1])pS.push(T[g][1]);});
-      if(pf.length>=2&&pS.length>=2){var po2=catPlayoff(ci,'pf'),pw=po2&&po2.winner?po2.winner.name:null;
-        if(!pw){pw=pS[0];for(pi2=1;pi2<pS.length;pi2++)pw=lgWin(pw,pS[pi2],'prP'+pi2);}
-        pU.push(pw);}
-      var pD=[],rr,rot=hash(String(pU[0]||''))%3;
-      for(rr=1;rr<=2&&pD.length<pU.length;rr++)for(pi2=0;pi2<3&&pD.length<pU.length;pi2++){var gg=dh[(pi2+rot)%3],nn=T[gg][T[gg].length-rr];if(nn&&!M.some(function(m){return m[0]===nn;}))pD.push(nn);}
-      pU.forEach(function(n,i){if(!M.some(function(m){return m[0]===n;}))add(n,dh[i%3]);});
-      pD.forEach(function(n,i){add(n,pf[i%pf.length]);});
+      var pU=[];
+      pf.forEach(function(g){(T[g]||[]).slice(0,2).forEach(function(n){if(n&&pU.indexOf(n)<0)pU.push(n);});});
+      var pD=[],c11=[];
+      dh.forEach(function(g){T[g].slice(-3).forEach(function(n){if(n)pD.push(n);});});
+      dh.forEach(function(g){
+        var n=T[g][10];if(!n)return;
+        var t=findClubByName(n),tb=t?tableOf(t):[],row=tb.filter(function(r){return r.t.name===n;})[0];
+        c11.push({n:n,g:g,pts:row?row.pts:0,gd:row?(row.gf-row.gc):0,gf:row?row.gf:0});
+      });
+      if(c11.length){
+        c11.sort(function(a,b){return (a.pts-b.pts)||(a.gd-b.gd)||(a.gf-b.gf)||(a.n<b.n?-1:1);});
+        if(pD.indexOf(c11[0].n)<0)pD.push(c11[0].n);
+      }
+      /* huecos: 3 por grupo de DH y uno más en el grupo del peor 11º */
+      var vacD=dh.map(function(g){return {g:g,n:3};});
+      if(c11.length){var wg=dh[c11[0].g],e2=vacD.filter(function(x){return x.g===wg;})[0];if(e2)e2.n=4;}
+      var slot=function(){for(var i2=0;i2<vacD.length;i2++){if(vacD[i2].n>0){vacD[i2].n--;return vacD[i2].g;}}return dh[0];};
+      pU.forEach(function(n){if(!M.some(function(m){return m[0]===n;}))add(n,slot());});
+      pD.forEach(function(n,i){if(!M.some(function(m){return m[0]===n;}))add(n,pf[i%pf.length]);});
     }
     /* cascada: un filial nunca puede estar en la misma división que su primer equipo ni por encima */
     var fin={},orig={};
@@ -9920,6 +9932,11 @@ var GRACIA_BANDS = [
           if(dest>fin[ch]){
             M=M.filter(function(m){return m[0]!==ch;});
             M.push([ch,orig[ch],dest]);
+            /* intercambio: el último del grupo de destino baja a la plaza que deja el filial,
+               así ningún grupo cambia de tamaño */
+            var Td=T[dest]||[],drop=null,q;
+            for(q=Td.length-1;q>=0;q--){var cand=Td[q];if(cand===ch)continue;if(fin[cand]!==dest)continue;if(M.some(function(m){return m[0]===cand;}))continue;drop=cand;break;}
+            if(drop){M.push([drop,dest,orig[ch]]);fin[drop]=orig[ch];}
             fin[ch]=dest;cambios++;
           }
         }
@@ -9939,10 +9956,13 @@ var GRACIA_BANDS = [
         var cand=T[o.d].slice().reverse().filter(function(n){return pos[n]===o.d&&!mvHas(M,n);});
         var n=cand[0];if(!n)break;
         var z=FZONA[n]||0;
-        var u=under.filter(function(x){return x.n>0&&isDH(x.d)===isDH(o.d);}).sort(function(a,b){
-          var za=(FZONA[T[a.d][0]]===z)?0:1,zb=(FZONA[T[b.d][0]]===z)?0:1;
-          return za-zb||Math.abs(a.d-o.d)-Math.abs(b.d-o.d)||a.d-b.d;
-        })[0];
+        var cands=under.filter(function(x){return x.n>0;});
+        cands.sort(function(a,b){
+          var fa=isDH(a.d)===isDH(o.d)?0:1,fb=isDH(b.d)===isDH(o.d)?0:1,
+              za=(FZONA[T[a.d][0]]===z)?0:1,zb=(FZONA[T[b.d][0]]===z)?0:1;
+          return fa-fb||za-zb||Math.abs(a.d-o.d)-Math.abs(b.d-o.d)||a.d-b.d;
+        });
+        var u=cands[0];
         if(!u)break;
         u.n--;M.push([n,o.d,u.d]);pos[n]=u.d;
       }
@@ -12634,6 +12654,18 @@ var GRACIA_BANDS = [
     $('clasBody').innerHTML=h;$('clasBody').scrollTop=top;
     [].forEach.call($('clasBody').querySelectorAll('[data-fase]'),function(b){b.onclick=function(e){e.stopPropagation();S.clasFase=b.getAttribute('data-fase');renderApCl(t,t0);};});
   }
+  /* el peor 11º de los tres grupos de División de Honor Catalana (baja junto a los 3 últimos) */
+  function dhWorst11(ci){
+    var dnm=(CTRY[ci]&&CTRY[ci].dn)||[],gs=[],i,best=null;
+    for(i=0;i<dnm.length;i++)if(/^Divisi[o\u00f3]n de Honor Catalana/.test(String(dnm[i]||'')))gs.push(i);
+    gs.forEach(function(g){
+      var T=lgTable(ci,g),n=T[10];if(!n)return;
+      var t=findClubByName(n),tb=t?tableOf(t):[],row=tb.filter(function(x){return x.t.name===n;})[0];
+      var o={n:n,pts:row?row.pts:0,gd:row?(row.gf-row.gc):0,gf:row?row.gf:0};
+      if(!best||o.pts<best.pts||(o.pts===best.pts&&(o.gd<best.gd||(o.gd===best.gd&&o.gf<best.gf))))best=o;
+    });
+    return best;
+  }
   function renderClas(t0){
     $('cgv').style.display='none';
     $('tacTab').style.display=(S.wl&&S.wl.view==='paises')?'none':'';
@@ -12657,6 +12689,10 @@ var GRACIA_BANDS = [
       if(zr&&zr.zones){col='#8a8a99';zr.zones.forEach(function(z){if(i+1>=z[0]&&i+1<=z[1])col=z[3];});}
       else if(zr&&(zr.playoffs||zr.descensos!=null)){var poEq=(zr.playoffs&&(zr.playoffs.equipos||8))||0,desc=(zr.descensos!=null?zr.descensos:0);
         col=(poEq&&i<poEq)?'#8686d0':(desc&&i>=n-desc?'#c26060':'#8a8a99');}
+      /* el 11º que acompaña a los 3 últimos de su grupo en el descenso de la División de Honor */
+      if(i===10&&/^Divisi[o\u00f3]n de Honor Catalana/.test(String(t.div||''))){
+        try{var w11=dhWorst11(S.country);col=(w11&&w11.n===r.t.name)?'#c26060':'#8a8a99';}catch(e){}
+      }
       var v=[r.j,r.g,r.e,r.p,r.gf,r.gc,r.gf-r.gc,r.pts];
       h+='<div class="zr'+(r.t.name===t0.name?' me':'')+'"><i class="zn" style="background:'+col+'"></i><div class="zb"></div><span style="left:40px;width:40px;margin-left:-20px">'+(i+1)+'</span><span class="zk">'+crestOf(r.t,32)+'</span><span class="zt">'+esc(abr(r.t.name))+'</span>';
       v.forEach(function(x,k){h+='<span class="zv" style="left:'+cols[k]+'px;'+(k===7?'font-weight:700':'')+'">'+x+'</span>';});
