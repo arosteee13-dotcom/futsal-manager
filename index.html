@@ -6948,6 +6948,43 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   FZONA=FZONA||{};
   var FILDEP;/* filial -> primer equipo */
   FILDEP=FILDEP||{};
+  /* Filiales: se revisan los enlaces de la base y, si falta, se deduce el primer equipo por el nombre:
+     mismo nombre + una letra al final (B, C, D, E...) o U23. Los enlaces rotos se descartan. */
+  function filNorm(){
+    try{
+      var byName={};
+      CTRY.forEach(function(c){(c.raw||[]).forEach(function(dv){dv.forEach(function(t){byName[t.n]=1;});});});
+      Object.keys(FILDEP).forEach(function(ch){
+        var pa=FILDEP[ch];if(!pa||pa===ch){delete FILDEP[ch];return;}
+        if(byName[pa]==null){delete FILDEP[ch];return;}       /* el primer equipo ya no está: enlace roto */
+      });
+      CTRY.forEach(function(c){
+        var names={};
+        (c.raw||[]).forEach(function(dv){dv.forEach(function(t){names[t.n]=1;});});
+        (c.raw||[]).forEach(function(dv){dv.forEach(function(t){
+          var n=t.n;if(FILDEP[n])return;
+          var cands=[],m,parts,k,rest;
+          m=/^(.*\S)\s(?:U-?23)$/i.exec(n);if(m&&m[1])cands.push(m[1]);
+          parts=n.split(' ');
+          for(k=parts.length-1;k>0;k--){
+            var p=parts[k];
+            if(p.length!==1||p<'B'||p>'Z')continue;             /* letra de filial (nunca la A del primer equipo) */
+            rest=parts.slice(0,k).concat(parts.slice(k+1)).join(' ');
+            if(rest)cands.push(rest);
+          }
+          for(var j=0;j<cands.length;j++){
+            var q=cands[j];
+            if(q&&q!==n&&names[q]){FILDEP[n]=q;break;}
+          }
+        });});
+      });
+      Object.keys(FILDEP).forEach(function(ch){
+        var pa=FILDEP[ch],g=0;
+        while(pa&&g++<8){if(pa===ch){delete FILDEP[ch];return;}pa=FILDEP[pa];}
+      });
+    }catch(e){console.error(e);}
+  }
+  filNorm();
   /* ===== Año de fundación: real en clubes conocidos, coherente por categoria en el resto ===== */
   var FUND_REAL={
     'Barça A':1978,'Inter JP Financial':1977,'ElPozo Murcia Costa Cálida':1989,'Illes Balears Palma Futsal':2014,
@@ -6981,6 +7018,9 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   }
   function impConvertDB(db){
     var LC=impLoans(db),NM={},BUILT=[];
+    /* id -> nombre de club, para resolver "esFilialDe" aunque el primer equipo se lea después */
+    (db.paises||[]).forEach(function(c){(c.divisiones||[]).forEach(function(dv){(dv.clubes||[]).forEach(function(cl){
+      var nm=cl.nombre_corto||cl.nombre;if(cl.id&&nm&&NM[cl.id]==null)NM[cl.id]=nm;});});});
     var D=[],SQn={},EXT={},names={},nC=0,nP=0,nG=0;
     db.paises.forEach(function(c){
       var code=c.codigo||PCODE[c.nombre]||c.nombre.slice(0,3).toUpperCase(),tops=[],rules=[],dl=[],dnm=[],divs=[];
@@ -9902,7 +9942,15 @@ var GRACIA_BANDS = [
   var CUP_C={};
   /* ===== Copa de España de sala: previa (7.º-16.º del Apertura) en las semanas 23, 25 y 27; fase final de 8 en la 30 ===== */
   /* ---- pirámide española de futsal: filiales, clasificados a la Copa y movimientos de temporada ---- */
-  function esFilial(n){return !!FILDEP[n]||/(^|\s)B(\s|$)/.test(n)||n==='Barça Atlétic'||/ciudad de murcia/i.test(n);}
+  /* un filial puede llevar B, C, D, E... (nunca la A del primer equipo) o U23; y hay casos con nombre propio */
+  function esFilial(n){
+    n=String(n||'');
+    if(FILDEP[n])return true;
+    if(n==='Barça Atlétic'||/ciudad de murcia/i.test(n))return true;
+    if(/(^|\s)(?:B|C|D|E)(?:\s|$)/.test(n))return true;
+    if(/(^|\s)U-?23$/i.test(n))return true;
+    return false;
+  }
   /* 65 equipos para la eliminatoria previa: 36 de Segunda B (6 por grupo) y 29 de Tercera (campeones + 6 mejores segundos) */
   function cupSalaClas(ci){
     var sv=S.slot>=0&&saves[S.slot],se=(sv&&sv.season)||'',g=sv&&sv.copaQ;
@@ -15295,6 +15343,54 @@ var GRACIA_BANDS = [
       try{setTimeout(function(){try{trofeoCel();}catch(e){}},1200);}catch(e){}
     }
   }
+  /* Un filial nunca puede jugar en la misma competición que su primer equipo ni en una categoría superior.
+     Sí puede estar en el mismo nivel si es otro grupo (como en la vida real). Si el reparto de ascensos y
+     descensos lo deja mal, se intercambia con un equipo de otro grupo: ningún grupo cambia de tamaño. */
+  function filRepair(mem,dn){
+    try{
+      dn=dn||[];
+      var pos={},d,i,pass,t;
+      function base(dd){var s=String(dn[dd]||''),m=/^(.*?)\s+-\s+(?:Grupo|S[ée]rie)\s+.+$/i.exec(s);return m?m[1]:s;}
+      function setPos(){pos={};for(d=0;d<mem.length;d++)mem[d].forEach(function(n){pos[n]=d;});}
+      var tier={},tiers=[],gs=[];
+      for(d=0;d<mem.length;d++){var b=base(d);if(tier[b]==null){tier[b]=tiers.length;tiers.push(b);gs.push([]);}gs[tier[b]].push(d);}
+      function tOf(n){return pos[n]==null?null:tier[base(pos[n])];}
+      var kids={};Object.keys(FILDEP).forEach(function(k){var p=FILDEP[k];(kids[p]=kids[p]||[]).push(k);});
+      setPos();
+      for(pass=0;pass<40;pass++){
+        var ch=null,pa=null;
+        for(var k in FILDEP){
+          var c1=k,p1=FILDEP[k];
+          if(c1===p1||pos[c1]==null||pos[p1]==null)continue;
+          if(tOf(c1)<tOf(p1)||(tOf(c1)===tOf(p1)&&pos[c1]===pos[p1])){ch=c1;pa=p1;break;}
+        }
+        if(!ch)break;
+        var cur=pos[ch],tp=tOf(pa),tch=tOf(ch),cands=[],g;
+        (gs[tch]||[]).forEach(function(x){if(x!==pos[pa]&&x!==cur)cands.push(x);});
+        (gs[tp]||[]).forEach(function(x){if(x!==pos[pa]&&cands.indexOf(x)<0)cands.push(x);});
+        if(tp+1<tiers.length)(gs[tp+1]||[]).forEach(function(x){if(cands.indexOf(x)<0)cands.push(x);});
+        if(tch+1<tiers.length)(gs[tch+1]||[]).forEach(function(x){if(cands.indexOf(x)<0)cands.push(x);});
+        cands.sort(function(a,b){return Math.abs(a-cur)-Math.abs(b-cur)||a-b;});
+        var hecho=false;
+        for(g=0;g<cands.length&&!hecho;g++){
+          var dest=cands[g],grupo=mem[dest]||[],pick=null,q,cand2;
+          for(q=0;q<grupo.length;q++){
+            cand2=grupo[q];
+            if(cand2===ch||FILDEP[cand2])continue;                   /* no subimos a otro filial */
+            var ks=kids[cand2]||[],bad=false;
+            for(i=0;i<ks.length;i++){var qq=pos[ks[i]];if(qq!=null&&(qq===dest||tier[base(qq)]<=tier[base(dest)])){bad=true;break;}}
+            if(bad)continue;                                          /* ni a un primer equipo con filial ahí */
+            pick=cand2;break;
+          }
+          if(!pick)continue;
+          mem[dest]=mem[dest].filter(function(n){return n!==pick;});mem[dest].push(ch);
+          mem[cur]=mem[cur].filter(function(n){return n!==ch;});mem[cur].push(pick);
+          setPos();hecho=true;
+        }
+        if(!hecho)break;
+      }
+    }catch(e){console.error(e);}
+  }
   function lgSeasonEnd(sv){
     var lg=[],moved=false,um=null,upo=null,w0=S.week,champ={},ep=[];
     DE_REG_W=null;
@@ -15322,6 +15418,7 @@ var GRACIA_BANDS = [
         mv.forEach(function(m){if(m[2]>=0&&mem[m[2]])mem[m[2]].push(m[0]);});
         if(S.career&&S.career.ci===ci)mv.forEach(function(m){if(m[0]===S.career.name)um=m;});
       }
+      filRepair(mem,c.dn);
       if(copaSala(ci)){var dnL=c.dn||[],dhG=0;T.forEach(function(tb,di){var dnx=String(dnL[di]||'');if(/^Divisi[o\u00f3]n de Honor Catalana/.test(dnx)&&tb&&tb[0]){dhTitulo(sv,tb[0]);dhG++;}else if(/^Preferente Catalana/.test(dnx)&&tb&&tb[0]){dhTitulo(sv,tb[0],'precat');dhG++;}});if(dhG)applySavePals(sv);}
       /* el campeón de la final de la Regionalliga suma el título a su palmarés */
       if(c.f==='DE'&&DE_REG_W){deTitulo(sv,DE_REG_W);applySavePals(sv);DE_REG_W=null;}
