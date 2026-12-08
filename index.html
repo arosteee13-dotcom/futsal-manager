@@ -164,10 +164,11 @@ input,select,textarea,button{font-family:inherit}
 .pn.l{width:474px;position:relative}
 .pn .kits{position:absolute;right:14px;bottom:12px;display:flex;gap:7px;margin:0;line-height:0;height:64px;align-items:flex-end}
 .pn .kits svg{display:block;overflow:visible;width:58px;height:auto}
-.natW{padding:196px 18px 40px;overflow-y:auto;height:100%}
-.natH{margin:14px 0 8px;font-weight:800;font-size:16px;letter-spacing:.04em;color:#3a2fd0}
-.natList{background:rgba(255,255,255,.06);border-radius:10px;overflow:hidden}
-.natR{display:flex;align-items:center;gap:10px;padding:7px 10px;font-size:16px;color:#eef0ff;border-bottom:1px solid rgba(255,255,255,.07);white-space:nowrap}
+.natW{padding:186px 22px 40px;overflow-y:auto;height:100%}
+.natH{margin:16px 0 7px;font-weight:700;font-size:17px;letter-spacing:.06em;color:#fff;text-transform:uppercase}
+.natList{background:rgba(88,88,128,.78);border-radius:6px;overflow:hidden}
+.natR{display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:17px;color:#fff;border-bottom:1px solid rgba(255,255,255,.10);white-space:nowrap}
+.natR:nth-child(odd){background:rgba(255,255,255,.05)}
 .natR:last-child{border-bottom:0}
 .natR .nrk{width:30px;text-align:right;opacity:.75;font-weight:700}
 .natR .nfl{width:26px;display:flex;justify-content:center}
@@ -10870,9 +10871,8 @@ var GRACIA_BANDS = [
     h+=hcard('Clubes del mundo','<div class="tight" style="margin-top:0">'+cw5+'</div>',{st:'grid-column:9;grid-row:2',sm:1});
     var cf=lw.map(function(c,i){return '<div class="ln" style="'+(c.f===code?'color:#6fb0ff':'')+'"><i>'+(i+1)+'</i><span class="fl2">'+flag(c.f,c.n,true)+'</span><span class="nm2">'+esc(c.n)+'</span></div>';}).join('');
     h+=hcard('Coeficientes','<div style="margin-top:2px">'+cf+'</div>',{st:'grid-column:9;grid-row:2'});
-    try{h+=hcard('Selecciones Nacionales',natHubBody(t),{st:'grid-column:1/span 9;grid-row:3'});}catch(e){}
     $('hg').innerHTML=h;hubLayout();
-    try{var nc=$('hg').querySelector('[data-natopen]');if(nc)nc.addEventListener('click',function(){natOpen();});}catch(e){}}
+    try{natHubMount(t);}catch(e){console.error(e);}}
   $('hubBody').addEventListener('click',function(e){
     var c=e.target.closest('[data-hub]');if(!c)return;
     if(c.getAttribute('data-hub')==='Ligas del mundo'){S.wl={ci:null,d:0,tab:'liga',view:'paises'};go('clas');return;}
@@ -18327,6 +18327,21 @@ var GRACIA_BANDS = [
     s2+='<span class="nm2">'+(me?'Diriges a '+esc(natName(me)):(off.length?off.length+' ofertas pendientes':'Sin selección'))+'</span>';
     s2+='<button data-natopen="1" style="flex:none;cursor:pointer;border:0;border-radius:5px;background:#3a2fd0;color:#fff;font-size:12px;font-weight:800;padding:6px 10px">ABRIR</button></div>';
     return s2;
+  }
+  function natHubMount(t){
+    var hg=$('hg');if(!hg||hg.querySelector('[data-natcard]'))return;
+    var sv=(S.slot>=0)?saves[S.slot]:null,me=sv&&sv.natTeam,off=(sv&&sv.natOffers)||[];
+    var txt=me?('Diriges a '+natName(me)):(off.length?off.length+' ofertas pendientes':'Ranking FIFA, convocatorias y torneos');
+    var d=document.createElement('div');
+    d.className='cd';d.setAttribute('data-natcard','1');
+    d.style.cssText='grid-column:1/-1;cursor:pointer';
+    d.innerHTML='<div class="ch"><span>SELECCIONES NACIONALES</span></div>'
+      +'<div class="cbd" style="display:flex;align-items:center;gap:14px;font-size:17px">'
+      +'<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(txt)+'</span>'
+      +'<span style="flex:none;font-weight:800;color:#6fb0ff">Prestigio '+mgrPrestige().toFixed(1)+'★</span>'
+      +'<span style="flex:none;font-weight:800;color:#3a2fd0">ABRIR</span></div>';
+    d.addEventListener('click',function(){natOpen();});
+    hg.appendChild(d);
   }
   function natOpen(){renderNat();go('nat');}
   window.__NAT=natOpen;
