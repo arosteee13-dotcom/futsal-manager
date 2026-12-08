@@ -10871,9 +10871,10 @@ var GRACIA_BANDS = [
     var cw5=wlClubes().slice(0,5).map(function(x){var nm=esc(x.cl.name||x.cl.nombre||'');return '<div class="ln"><span class="cwc" style="width:22px;height:22px">'+clubCrest(x.cl.sq.id,22)+'</span><span class="nm2">'+nm+'</span></div>';}).join('');
     h+=hcard('Clubes del mundo','<div class="tight" style="margin-top:0">'+cw5+'</div>',{st:'grid-column:9;grid-row:2',sm:1});
     var cf=lw.map(function(c,i){return '<div class="ln" style="'+(c.f===code?'color:#6fb0ff':'')+'"><i>'+(i+1)+'</i><span class="fl2">'+flag(c.f,c.n,true)+'</span><span class="nm2">'+esc(c.n)+'</span></div>';}).join('');
+    h+=hcard('Selecciones del mundo',natHubBody(t),{st:'grid-column:9;grid-row:2',sm:1});
     h+=hcard('Coeficientes','<div style="margin-top:2px">'+cf+'</div>',{st:'grid-column:9;grid-row:2'});
     $('hg').innerHTML=h;hubLayout();
-    try{natHubMount(t);}catch(e){console.error(e);}}
+    try{var nc=$('hg').querySelector('[data-natopen2]');if(nc)nc.addEventListener('click',function(){natOpen();});}catch(e){}}
   $('hubBody').addEventListener('click',function(e){
     var c=e.target.closest('[data-hub]');if(!c)return;
     if(c.getAttribute('data-hub')==='Ligas del mundo'){S.wl={ci:null,d:0,tab:'liga',view:'paises'};go('clas');return;}
@@ -18323,26 +18324,12 @@ var GRACIA_BANDS = [
   }
   function natHubBody(t){
     var sv=(S.slot>=0)?saves[S.slot]:null,me=sv&&sv.natTeam,off=(sv&&sv.natOffers)||[];
-    var s2='<div style="display:flex;align-items:center;gap:12px;margin-top:4px">';
-    s2+='<span class="nm2">Prestigio '+mgrPrestige().toFixed(1)+'★</span>';
-    s2+='<span class="nm2">'+(me?'Diriges a '+esc(natName(me)):(off.length?off.length+' ofertas pendientes':'Sin selección'))+'</span>';
-    s2+='<button data-natopen="1" style="flex:none;cursor:pointer;border:0;border-radius:5px;background:#3a2fd0;color:#fff;font-size:12px;font-weight:800;padding:6px 10px">ABRIR</button></div>';
+    var s2='<div data-natopen2="1" class="tight" style="margin-top:0;cursor:pointer">';
+    NATS.slice(0,5).forEach(function(x){
+      s2+='<div class="ln"><i>'+x.rk+'</i><span class="fl2">'+flagSVG(x.c,22)+'</span><span class="nm2">'+esc(x.n)+'</span></div>';
+    });
+    s2+='<div class="dim" style="margin-top:6px">'+(me?('Diriges a '+esc(natName(me))):(off.length?(off.length+' ofertas pendientes'):('Prestigio '+mgrPrestige().toFixed(1)+'★')))+'</div></div>';
     return s2;
-  }
-  function natHubMount(t){
-    var hg=$('hg');if(!hg||hg.querySelector('[data-natcard]'))return;
-    var sv=(S.slot>=0)?saves[S.slot]:null,me=sv&&sv.natTeam,off=(sv&&sv.natOffers)||[];
-    var txt=me?('Diriges a '+natName(me)):(off.length?off.length+' ofertas pendientes':'Ranking FIFA, convocatorias y torneos');
-    var d=document.createElement('div');
-    d.className='cd';d.setAttribute('data-natcard','1');
-    d.style.cssText='grid-column:1/-1;cursor:pointer';
-    d.innerHTML='<div class="ch"><span>SELECCIONES NACIONALES</span></div>'
-      +'<div class="cbd" style="display:flex;align-items:center;gap:14px;font-size:17px">'
-      +'<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(txt)+'</span>'
-      +'<span style="flex:none;font-weight:800;color:#6fb0ff">Prestigio '+mgrPrestige().toFixed(1)+'★</span>'
-      +'<span style="flex:none;font-weight:800;color:#3a2fd0">ABRIR</span></div>';
-    d.addEventListener('click',function(){natOpen();});
-    hg.appendChild(d);
   }
   function natOpen(){renderNat();go('nat');}
   window.__NAT=natOpen;
