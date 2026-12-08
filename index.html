@@ -7050,6 +7050,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
               if(r.valor!=null)o.val=r.valor;
               if(r.sueldo!=null)o.w=r.sueldo;
               if(r.pie)o.pie=r.pie;
+              if(r.cap)o.cap=1;
               if(r.avatar)o.av=r.avatar;
               if(a&&r.pos!=='GK'&&a.RIT!=null)o.at=[a.RIT,a.TIR,a.PAS,a.REG,a.DEF,a['FÍS']];
               if(o.at)o._at0=o.at.slice();
@@ -13365,7 +13366,7 @@ var GRACIA_BANDS = [
       var pool=k==='cap'?all:xi;
       if(T.rol[k]==null||!pool.some(function(q){return q.n===T.rol[k];})){
         var b=null,bs=-1e9;
-        xi.forEach(function(q){var sc=k==='cap'?q.ovr+(q.edad>=26?4:0)+(q.pos==='POR'?-3:0):rolSc(k,q)*100+q.ovr;if(sc>bs){bs=sc;b=q;}});
+        xi.forEach(function(q){var sc=k==='cap'?q.ovr+(q.edad>=26?4:0)+(q.pos==='POR'?-3:0)+(q.cap?60:0):rolSc(k,q)*100+q.ovr;if(sc>bs){bs=sc;b=q;}});
         T.rol[k]=b?b.n:null;
       }
     });
