@@ -161,7 +161,9 @@ input,select,textarea,button{font-family:inherit}
 #tmBody{position:absolute;left:226px;top:128px;width:804px;height:457px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:16px 0 24px}
 .pn-row{display:flex;gap:13px;min-height:182px}
 .pn{background:rgba(88,88,128,.78);color:#fff;font-size:19px;padding:22px 24px;line-height:1}
-.pn.l{width:474px}
+.pn.l{width:474px;position:relative}
+.pn .kits{position:absolute;right:14px;bottom:10px;display:flex;gap:4px;margin:0;line-height:0;height:74px;align-items:flex-end}
+.pn .kits svg{display:block;overflow:visible;width:48px;height:auto}
 .pn.r{width:302px;text-align:right}
 .pn div{margin-bottom:22px;white-space:nowrap}
 .pn div.pav{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -8438,7 +8440,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   function renderTeam(t){
     var sq=t.sq,cn=t.nat?t.conf:t.div===UCL_N?nacName(t.flag):((CTRY[t.ci!=null?t.ci:S.country]||{}).n||''),div=t.nat?'Selección':IC_PL[t.name]?IC_N:String(t.div||'').replace(/(Tercera (?:Federaci[oó]n|RFEF).*?Grupo\s+[IVXL0-9]+).*$/i,'$1');
     var code=t.flag,h='<div class="pn-row"><div class="pn l"><div class="fl">'+(code?flagSVG(code,34):'')+'<span class="pl-n">'+esc(cn)+' - '+esc(div)+'</span><span class="chv"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></div>';
-    if(sq)h+='<div class="pav">'+esc(sq.es)+' <span class="af">('+sq.af.toLocaleString('es-ES')+')</span></div><div>Fundado en: '+sq.fu+'</div><div>Títulos del club: '+sq.tt+'</div>';
+    if(sq)h+='<div class="pav">'+esc(sq.es)+' <span class="af">('+sq.af.toLocaleString('es-ES')+')</span></div><div>Fundado en: '+sq.fu+'</div><div>Títulos del club: '+sq.tt+'</div>'
+      +'<div class="kits"><span title="Primera equipación">'+kitIcon(kitOf(t,0),48)+'</span><span title="Segunda equipación">'+kitIcon(kitOf(t,1),48)+'</span></div>';
     h+='</div><div class="pn r">';
     if(sq){
       var ed=0,ex=0,val=0;sq.pl.forEach(function(p){ed+=p.edad;if(p.nac!==(t.flag||'ES'))ex++;val+=valorDe(p);});
@@ -9130,6 +9133,17 @@ var GRACIA_BANDS = [
       o+='<path d="M72 30L18 50l12 36q22-34 54-49zM128 30l54 20-12 36q-22-34-54-49z" fill="'+k.t+'"/>'
         +'<path d="M30 86q22-34 54-49M170 86q-22-34-54-49" fill="none" stroke="#f2a08c" stroke-width="7"/>'
         +'<path d="M18 52L36 102M182 52L164 102" stroke="'+k.t+'" stroke-width="6"/>';
+    }
+    else if(k.pat==='santcoloma1'){
+      /* Rayo de Santa Coloma: rayo negro en diagonal sobre amarillo, puños y cuello negros */
+      o+='<path d="M103.3 40.8L70 129.8H93.3L90 189.2L123.3 100.2H100L103.3 40.8Z" fill="'+k.t+'" stroke="'+k.t+'" stroke-width="9" stroke-linejoin="miter" stroke-miterlimit="2"/>'
+        +'<path d="M18 52L36 102M182 52L164 102" stroke="'+k.t+'" stroke-width="14"/><path d="M18 52L36 102M182 52L164 102" stroke="#ffffff" stroke-width="2" opacity=".9"/>'
+        +'<path d="M54 96l6 26-3 68h-3zM146 96l-6 26 3 68h3z" fill="'+k.t+'"/>';
+    }
+    else if(k.pat==='santcoloma2'){
+      /* Rayo de Santa Coloma: negra con aros gris marengo, cuello y puños dorados */
+      for(i=0;i<7;i++)o+='<rect x="0" y="'+(56+i*21)+'" width="200" height="10" fill="#3a3e47"/>';
+      o+='<path d="M18 52L36 102M182 52L164 102" stroke="'+k.t+'" stroke-width="13"/>';
     }
     else if(k.pat==='xbuyer1'||k.pat==='xbuyer2'){
       /* XBuyer: llamas azules que caen de los hombros y mangas enteras del mismo azul */
@@ -14281,6 +14295,13 @@ var GRACIA_BANDS = [
     var c1=(t.sq&&t.sq.c1)||t.color||'#2255aa',c2=(t.sq&&t.sq.c2)||t.fg||'#ffffff',pat=['plain','stripes','hoops','halves','plain'][hash(t.name)%5];
     return w?{s:c2,t:c1,sh:c1,so:c2,pat:pat}:{s:c1,t:c2,sh:c2,so:c1,pat:pat};
   }
+  /* camiseta suelta (sin maniquí) para los iconos pequeños */
+  function kitIcon(k,w){
+    var h=mfShirt(Object.assign({},k,{id:'ki'+Math.random().toString(36).slice(2,7)}));
+    return h.replace(/<ellipse cx="100" cy="18"[^>]*\/>/,'').replace(/<rect x="82" y="16"[^>]*\/>/,'')
+      .replace(/<rect x="96" y="262"[^>]*\/>/,'').replace(/<foreignObject[\s\S]*?<\/foreignObject>/g,'')
+      .replace('width="210" height="315"','width="'+w+'" height="'+Math.round(w*1.5)+'"');
+  }
   function gkCol(t,otros,def){
     var l=(t.sq&&t.sq.eq&&t.sq.eq.portero)||[def],lejos=function(c){return Math.min.apply(null,otros.map(function(o){return cDist(c,o);}));};
     return lejos(l[0])>=90||l.length<2||lejos(l[0])>=lejos(l[1])?l[0]:l[1];
@@ -14298,6 +14319,8 @@ var GRACIA_BANDS = [
     else if(pat==='jamon')o+='<path d="M10 30l5 1-2 4 3 3-3 5-2-5-2-2 2-3z" fill="#c4122f"/>';
     else if(pat==='blaugrana'){for(i=0;i<4;i++)o+='<rect x="'+(11+i*4)+'" y="30" width="2" height="16" fill="'+tr+'"/>';}
     else if(pat==='rayo')o+='<path d="M17 30l-1 3 2 3-2 3 2 3-1 4h12V30z" fill="#6fd8d3"/>';
+    else if(pat==='santcoloma1')o+='<path d="M22.5 30L14 40.5h3.6L12 46.4" fill="none" stroke="'+tr+'" stroke-width="3.4"/>';
+    else if(pat==='santcoloma2'){for(i=0;i<4;i++)o+='<rect x="9" y="'+(31.5+i*4)+'" width="16" height="1.9" fill="'+tr+'"/>';}
     else if(pat==='xbuyer1'||pat==='xbuyer2'){o+='<rect x="9" y="30" width="16" height="3.4" fill="'+tr+'"/>';for(i=0;i<7;i++)o+='<rect x="'+(9.6+i*2.3).toFixed(1)+'" y="33.4" width="1.5" height="'+(2.4+(i%2?1.8:.6)).toFixed(1)+'" fill="'+tr+'"/>';}
     else if(pat==='sqf1')o+='<rect x="15" y="30" width="3" height="16" fill="'+tr+'"/><path d="M9.8 33v13M24.2 33v13" stroke="'+tr+'" stroke-width=".8"/>';
     else if(pat==='sqf2')o+='<path d="M9 30 3 40l4 2 2-4zM25 30l6 10-4 2-2-4z" fill="'+tr+'"/><path d="M9.8 33v13M24.2 33v13" stroke="'+tr+'" stroke-width=".8"/>';
@@ -15357,7 +15380,7 @@ var GRACIA_BANDS = [
     impBuild(sq,pl);
     sq.pl.forEach(function(p){if(sq.xi.length<11&&sq.xi.indexOf(p.n)<0)sq.xi.push(p.n);});
   }
-  var CC_PAT=[['plain','Lisa'],['stripes','Rayas'],['hoops','Aros'],['halves','Mitades'],['fundido','Degradado'],['mangas','Mangas de color'],['rayasm','Rayas y mangas'],['blaugrana','Franjas'],['rayo','Rayo'],['jamon','Jamón'],['ribete','Ribete'],['sqf1','Banda central'],['sqf2','Mangas'],['palma1','Rayas finas'],['palma2','Rayas finas II'],['catgas1','Puños'],['catgas2','Raglán'],['jaen1','Especial 1'],['jaen2','Especial 2'],['jimbee1','Especial 3'],['jimbee2','Especial 4'],['vina1','Especial 5'],['vina2','Especial 6'],['cordoba1','Especial 7'],['cordoba2','Especial 8'],['noia1','Especial 9'],['noia2','Especial 10'],['pen1','Especial 11'],['pen2','Especial 12'],['parrulo1','Especial 13'],['parrulo2','Especial 14'],['osasuna1','Especial 15'],['osasuna2','Especial 16'],['wanapix1','Especial 17'],['wanapix2','Zarpazos'],['melistar1','Melistar local'],['melistar2','Melistar visitante'],['sala51','Sala 5 blanca'],['sala52','Sala 5 roja'],['mostoles1','Móstoles azul'],['mostoles2','Móstoles blanca'],['avanza1','Avanza azul'],['avanza2','Avanza blanca'],['alzira1','Alzira azul'],['alzira2','Alzira blanca'],['entrerrios1','Entrerríos marino'],['entrerrios2','Entrerríos marfil'],['ceuti1','Ceutí blanco'],['ceuti2','Ceutí negro'],['xerez1','Xerez azul'],['xerez2','Xerez blanco'],['ribera1','Ribera naranja'],['ribera2','Ribera amarillo'],['gasifred1','Gasifred azul'],['gasifred2','Gasifred rojo'],['zambu1','Zambú blanco'],['zambu2','Zambú granate'],['burela1','Burela naranja'],['burela2','Burela negro'],['mataro1','Mataró rojo'],['mataro2','Mataró negro'],['leganes1','Leganés blanco'],['leganes2','Leganés verde'],['montsant1','Montsant azul'],['montsant2','Montsant rojo'],['prosperitat1','Prosperitat amarillo'],['prosperitat2','Prosperitat azul'],['arrels1','Arrels amarillo'],['arrels2','Arrels azul'],['launion1','La Unión celeste'],['launion2','La Unión amarillo'],['frederic1','Frederic blanco'],['frederic2','Frederic rojo'],['santmarti1','Sant Martí groc'],['santmarti2','Sant Martí rosa'],['cerdanyola1','Cerdanyola verd'],['cerdanyola2','Cerdanyola taronja'],['badalona1','Badalona Iris verd'],['badalona2','Badalona Iris grana'],['boscosants1','Boscosants blanc'],['boscosants2','Boscosants bordeus'],['lescorts1','Les Corts verd'],['lescorts2','Les Corts gris'],['thotsala1','Thotsala negre'],['thotsala2','Thotsala vermell'],['gracia1','Gràcia taronja'],['gracia2','Gràcia blanc'],['xbuyer1','XBuyer groga'],['xbuyer2','XBuyer negra']];
+  var CC_PAT=[['plain','Lisa'],['stripes','Rayas'],['hoops','Aros'],['halves','Mitades'],['fundido','Degradado'],['mangas','Mangas de color'],['rayasm','Rayas y mangas'],['blaugrana','Franjas'],['rayo','Rayo'],['jamon','Jamón'],['ribete','Ribete'],['sqf1','Banda central'],['sqf2','Mangas'],['palma1','Rayas finas'],['palma2','Rayas finas II'],['catgas1','Puños'],['catgas2','Raglán'],['jaen1','Especial 1'],['jaen2','Especial 2'],['jimbee1','Especial 3'],['jimbee2','Especial 4'],['vina1','Especial 5'],['vina2','Especial 6'],['cordoba1','Especial 7'],['cordoba2','Especial 8'],['noia1','Especial 9'],['noia2','Especial 10'],['pen1','Especial 11'],['pen2','Especial 12'],['parrulo1','Especial 13'],['parrulo2','Especial 14'],['osasuna1','Especial 15'],['osasuna2','Especial 16'],['wanapix1','Especial 17'],['wanapix2','Zarpazos'],['melistar1','Melistar local'],['melistar2','Melistar visitante'],['sala51','Sala 5 blanca'],['sala52','Sala 5 roja'],['mostoles1','Móstoles azul'],['mostoles2','Móstoles blanca'],['avanza1','Avanza azul'],['avanza2','Avanza blanca'],['alzira1','Alzira azul'],['alzira2','Alzira blanca'],['entrerrios1','Entrerríos marino'],['entrerrios2','Entrerríos marfil'],['ceuti1','Ceutí blanco'],['ceuti2','Ceutí negro'],['xerez1','Xerez azul'],['xerez2','Xerez blanco'],['ribera1','Ribera naranja'],['ribera2','Ribera amarillo'],['gasifred1','Gasifred azul'],['gasifred2','Gasifred rojo'],['zambu1','Zambú blanco'],['zambu2','Zambú granate'],['burela1','Burela naranja'],['burela2','Burela negro'],['mataro1','Mataró rojo'],['mataro2','Mataró negro'],['leganes1','Leganés blanco'],['leganes2','Leganés verde'],['montsant1','Montsant azul'],['montsant2','Montsant rojo'],['prosperitat1','Prosperitat amarillo'],['prosperitat2','Prosperitat azul'],['arrels1','Arrels amarillo'],['arrels2','Arrels azul'],['launion1','La Unión celeste'],['launion2','La Unión amarillo'],['frederic1','Frederic blanco'],['frederic2','Frederic rojo'],['santmarti1','Sant Martí groc'],['santmarti2','Sant Martí rosa'],['cerdanyola1','Cerdanyola verd'],['cerdanyola2','Cerdanyola taronja'],['badalona1','Badalona Iris verd'],['badalona2','Badalona Iris grana'],['boscosants1','Boscosants blanc'],['boscosants2','Boscosants bordeus'],['lescorts1','Les Corts verd'],['lescorts2','Les Corts gris'],['thotsala1','Thotsala negre'],['thotsala2','Thotsala vermell'],['gracia1','Gràcia taronja'],['gracia2','Gràcia blanc'],['xbuyer1','XBuyer groga'],['xbuyer2','XBuyer negra'],['santcoloma1','Rayo groga'],['santcoloma2','Rayo negra']];
   function ccKitDef(){var a=CC.c1,b=CC.c2,d=CC.c3;return {a:{s:a,t:b,d:d,sh:b,so:a,pat:'plain'},b:{s:b,t:a,d:d,sh:a,so:b,pat:'plain'},gk:['#f4e22a','#222222']};}
   function ccShirt(k,id,w){return mfShirt({s:k.s,t:k.t,d:k.d,sh:k.sh,so:k.so,pat:k.pat,id:id}).replace('width="210" height="315"','width="'+w+'" height="'+Math.round(w*1.5)+'"');}
   function ccGkKit(){var g=CC.kit.gk;return {s:g[0],t:g[1],sh:g[1],so:g[0],pat:'plain'};}
