@@ -1967,6 +1967,21 @@ input,select,textarea,button{font-family:inherit}
 .natF{display:flex;align-items:center;gap:8px;min-height:30px;padding:0 10px;margin-top:2px;background:#c9c9cd;color:#17173a;font-size:15px;font-weight:700}
 .natF.h{background:#3c3c3c;color:#fff;margin-top:8px}
 .natF .fl3{display:flex;width:26px}
+.natLg{display:inline-block;width:22px;height:22px;border-radius:50%;overflow:hidden;vertical-align:middle;margin-right:6px;flex:none}
+.natLg svg{display:block;width:100%;height:100%;border-radius:0}
+.natHd{width:100%;height:100%;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.natHd .natLg{width:80%;height:80%;margin:0}
+.natTabs{display:flex;gap:4px;margin-bottom:10px}
+.natTabs button{flex:1 1 auto;border:0;border-radius:4px;padding:6px 3px;font-weight:700;font-family:inherit;font-size:13px;color:#fff;cursor:pointer;white-space:nowrap;background:rgba(255,255,255,.16)}
+.natTabs .natLg{width:18px;height:18px;margin-right:4px}
+.natTabs button.on{background:#2b3fa8}
+.natNav{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.natNav>div{flex:1;text-align:center;background:#2b3fa8;border-radius:4px;padding:8px 10px;color:#fff;font-weight:700;font-size:18px}
+.natNav .ar{border:0;background:rgba(255,255,255,.16);color:#fff;width:46px;height:40px;border-radius:4px;font-size:24px;font-weight:700;cursor:pointer}
+.natTit{font-weight:700;color:#fff;margin:12px 0 4px;font-size:16px}
+#clasBody .natFl{top:7px;height:26px;overflow:hidden}
+#clasBody .cf.natGl{background:none;overflow:visible}
+#clasBody .cf.natGl svg{width:100%;height:100%;transform:scale(1.35)}
 .natF .nn{flex:1;text-align:left;white-space:nowrap;overflow:hidden}
 .natF i{width:34px;text-align:center;font-style:normal}
 .natF .p{width:62px;text-align:left}
@@ -13062,11 +13077,13 @@ var GRACIA_BANDS = [
     if(W.view==='paises'){
       $('tmHead').innerHTML='<div class="cr"><div style="width:100%;height:100%;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center">'+MUS_GLOBO.replace('viewBox="0 0 30 20"','viewBox="5 0 20 20" width="80%" height="80%"')+'</div></div><div class="nm">Ligas del mundo<small>Elige país</small></div>';
       h+='<div class="cr" style="height:40px;background:#2c2c2c;color:#fff;font-size:15px;cursor:default;margin-bottom:2px"><div style="margin-left:28px;flex:1;font-weight:400">País</div><div style="margin-right:28px;font-weight:400">Top 7 Equipos</div></div>';
+      h+='<div class="cr" data-wln="1" style="cursor:pointer"><div class="cf natGl">'+MUS_GLOBO.replace('viewBox="0 0 30 20"','viewBox="5 0 20 20"')+'</div><div class="cn">Selecciones</div></div>';
       h+='<div class="cr" data-wlu="1" style="cursor:pointer"><div class="cf">'+flag('EU','Europa',true)+'</div><div class="cn">Europa</div><div class="cs">'+stars(euroStars(),20)+'</div></div>';
       /* paises ordenados por estrellas (y el coeficiente como desempate) */
       CTRY.map(function(c,i){return {c:c,i:i};}).sort(function(a,b){return (topStars(b.i)-topStars(a.i))||(coefNow(b.i)-coefNow(a.i));}).forEach(function(x){h+='<div class="cr" data-wlc="'+x.i+'" style="cursor:pointer"><div class="cf">'+flag(x.c.f,x.c.n,true)+'</div><div class="cn">'+esc(x.c.n)+'</div><div class="cs">'+stars(topStars(x.i),20)+'</div></div>';});
       $('clasBody').innerHTML=h;$('clasBody').scrollTop=top;return;
     }
+    if(W.view==='nat'){natWorld();return;}
     if(W.view==='clubes'){
       $('tmHead').innerHTML='<div class="cr"><div style="width:100%;height:100%;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center">'+MUS_GLOBO.replace('viewBox="0 0 30 20"','viewBox="5 0 20 20" width="80%" height="80%"')+'</div></div><div class="nm">Clubes del mundo</div>';
       $('tacTab').style.display='none';$('cdv').style.display='none';
@@ -13184,6 +13201,8 @@ var GRACIA_BANDS = [
     var sb=e.target.closest('[data-wls]');
     if(sb){W.sub=sb.getAttribute('data-wls');W.rd=null;$('clasBody').scrollTop=0;renderWorld();return;}
     if(tb){W.tab=tb.getAttribute('data-wlt');W.rd=null;$('clasBody').scrollTop=0;renderWorld();return;}
+    if(e.target.closest('[data-wln]')){W.ci=null;W.view='nat';W.tab='world';W.sub=null;$('clasBody').scrollTop=0;renderWorld();return;}
+    var nf=e.target.closest('[data-natf]');if(nf){natFicha(nf.getAttribute('data-natf'));return;}
     var u=e.target.closest('[data-wlu]');
     if(u){W.ci=null;W.view='ucl';W.tab='cl';W.sub=null;W.rd=null;$('clasBody').scrollTop=0;renderWorld();return;}
     var c=e.target.closest('[data-wlc]');
@@ -18230,7 +18249,21 @@ var GRACIA_BANDS = [
     ['UA','Ucrania',848,'UEFA'],['MA','Marruecos',832,'CAF'],['HR','Croacia',816,'UEFA'],['RS','Serbia',800,'UEFA'],
     ['PL','Polonia',784,'UEFA'],['SI','Eslovenia',768,'UEFA'],['FI','Finlandia',752,'UEFA'],['NL','Países Bajos',736,'UEFA'],
     ['DE','Alemania',720,'UEFA'],['BE','Bélgica',704,'UEFA'],['PY','Paraguay',688,'CONMEBOL'],['VE','Venezuela',672,'CONMEBOL'],
-    ['CO','Colombia',656,'CONMEBOL'],['JP','Japón',640,'AFC'],['TH','Tailandia',624,'AFC'],['UZ','Uzbekistán',608,'AFC']]
+    ['CO','Colombia',656,'CONMEBOL'],['JP','Japón',640,'AFC'],['TH','Tailandia',624,'AFC'],['UZ','Uzbekistán',608,'AFC'],
+    ['CZ','Chequia',592,'UEFA'],['GE','Georgia',576,'UEFA'],['TJ','Tayikistán',560,'AFC'],['UY','Uruguay',544,'CONMEBOL'],
+    ['AO','Angola',528,'CAF'],['LY','Libia',512,'CAF'],['PE','Perú',496,'CONMEBOL'],['CL','Chile',480,'CONMEBOL'],
+    ['CR','Costa Rica',464,'CONCACAF'],['PA','Panamá',448,'CONCACAF'],['GT','Guatemala',432,'CONCACAF'],['CU','Cuba',416,'CONCACAF'],
+    ['EC','Ecuador',400,'CONMEBOL'],['BO','Bolivia',384,'CONMEBOL'],['NZ','Nueva Zelanda',368,'OFC'],
+    ['VN','Vietnam',352,'AFC'],['KW','Kuwait',336,'AFC'],['IQ','Irak',320,'AFC'],['EG','Egipto',304,'CAF'],
+    ['ZM','Zambia',288,'CAF'],['NA','Namibia',272,'CAF'],['GH','Ghana',256,'CAF'],['MR','Mauritania',240,'CAF'],
+    ['SE','Suecia',232,'UEFA'],['DK','Dinamarca',224,'UEFA'],['NO','Noruega',216,'UEFA'],['AT','Austria',208,'UEFA'],
+    ['CH','Suiza',200,'UEFA'],['GR','Grecia',192,'UEFA'],['MK','Macedonia del Norte',184,'UEFA'],['LV','Letonia',176,'UEFA'],
+    ['LT','Lituania',168,'UEFA'],['ENG','Inglaterra',160,'UEFA'],['SCO','Escocia',152,'UEFA'],['NIR','Irlanda del Norte',144,'UEFA'],
+    ['TR','Turquía',136,'UEFA'],['BG','Bulgaria',128,'UEFA'],['XK','Kosovo',120,'UEFA'],['ME','Montenegro',112,'UEFA'],
+    ['AL','Albania',104,'UEFA'],['IL','Israel',96,'UEFA'],['EE','Estonia',88,'UEFA'],['CY','Chipre',80,'UEFA'],
+    ['AD','Andorra',72,'UEFA'],['MT','Malta',64,'UEFA'],['GI','Gibraltar',56,'UEFA'],['SM','San Marino',48,'UEFA'],
+    ['HU','Hungría',44,'UEFA'],['AM','Armenia',40,'UEFA'],['MD','Moldavia',36,'UEFA'],['BA','Bosnia y Herzegovina',32,'UEFA'],
+    ['BY','Bielorrusia',28,'UEFA'],['RO','Rumanía',24,'UEFA'],['SK','Eslovaquia',20,'UEFA'],['AZ','Azerbaiyán',16,'UEFA']]
     .map(function(a,i){return {c:a[0],n:a[1],pts:a[2],conf:a[3],rk:i+1};});
   function natBy(c){for(var i=0;i<NATS.length;i++)if(NATS[i].c===c)return NATS[i];return null;}
   function natName(c){var x=natBy(c);return x?x.n:(PAISES[c]||c);}
@@ -18342,6 +18375,101 @@ var GRACIA_BANDS = [
     if(sv.natRes.length>160)sv.natRes=sv.natRes.slice(sv.natRes.length-160);
     return autores;
   }
+  /* ===== clasificación europea al Mundial (formato UEFA, dos temporadas) =====
+     preliminar: 6 grupos de 4 a una vuelta; pasan los 2 primeros.
+     principal: esos 12 más 24 directas, 12 grupos de 3 a doble vuelta; 12 campeones y 4 mejores segundos a la élite.
+     play-offs: los otros 8 segundos, 4 cruces a ida y vuelta por las 4 plazas que faltan.
+     élite: 5 grupos de 4 a doble vuelta; los 5 campeones al Mundial y los 4 mejores segundos juegan 2 cruces por las 2 últimas plazas. */
+  /* cabezas de serie de la principal por grupo y, tras la barra, el hueco previsto para una de la preliminar (primer Mundial) */
+  var NATQ_MAIN=['HU AM|SE','FR MD|ME','HR DE|LT','ES FI|MK','PL BA|NIR','BY KZ|AL','PT RO|DK','NL RS|AD','UA SK|EE','IT GE|XK','BE SI|NO','CZ AZ|LV'];
+  /* grupos de la preliminar del primer Mundial; en los siguientes se sortean */
+  var NATQ_PRE=['AD DK MT SCO','SE NIR ENG CH','MK LT TR BG','XK ME AT GI','LV AL CY SM','NO EE IL GR'];
+  /* sorteo por bombos según el ranking */
+  function natQSorteo(codes,n,seed){
+    var eq=NATS.filter(function(x){return codes.indexOf(x.c)>=0;}).map(function(x){return x.c;}),rg=rngOf(hash(seed)),G=[],i,k;
+    for(i=0;i<n;i++)G.push([]);
+    for(i=0;i<eq.length;i+=n){
+      var bombo=eq.slice(i,i+n);for(k=bombo.length-1;k>0;k--){var r=Math.floor(rg()*(k+1)),t=bombo[k];bombo[k]=bombo[r];bombo[r]=t;}
+      bombo.forEach(function(c,j){G[j].push(c);});
+    }
+    return G;
+  }
+  function natQGrupo(nombre,codes){return {n:nombre,t:codes,m:[],r:0};}
+  function natQNew(y){
+    var fijos=NATQ_PRE.map(function(x){return x.split(' ');});
+    var G=y===2028?fijos:natQSorteo([].concat.apply([],fijos),6,'natqp|'+y);
+    return {v:2,y:y,pre:G.map(function(c,j){return natQGrupo('Grupo '+'ABCDEF'[j],c);}),g:null,po:null,el:null,po2:null,clas:null};
+  }
+  /* grupos de la principal: en el primer Mundial las directas van fijas y cada clasificada ocupa su hueco previsto si lo tiene */
+  function natQPrincipal(y,pasan){
+    var directas=[],huecos=[];
+    NATQ_MAIN.forEach(function(x){var a=x.split('|');directas.push(a[0].split(' '));huecos.push(a[1]);});
+    if(y!==2028)return natQSorteo([].concat.apply([],directas).concat(pasan),12,'natq|'+y);
+    var resto=pasan.filter(function(c){return huecos.indexOf(c)<0;}),rg=rngOf(hash('natqm|'+y)),k;
+    for(k=resto.length-1;k>0;k--){var r=Math.floor(rg()*(k+1)),t=resto[k];resto[k]=resto[r];resto[r]=t;}
+    return directas.map(function(d,i){return d.concat(pasan.indexOf(huecos[i])>=0?huecos[i]:resto.shift());});
+  }
+  /* jornadas de una liga (con descanso si el grupo es impar); vueltas=2 añade la vuelta */
+  function natQRondas(t,vueltas){
+    var a=t.slice(),R=[],r,i;if(a.length%2)a.push(null);
+    for(r=0;r<a.length-1;r++){
+      var j=[];for(i=0;i<a.length/2;i++){var x=a[i],z=a[a.length-1-i];if(x&&z)j.push(r%2?[z,x]:[x,z]);}
+      R.push(j);a.splice(1,0,a.pop());
+    }
+    return vueltas===2?R.concat(R.map(function(j){return j.map(function(x){return [x[1],x[0]];});})):R;
+  }
+  /* mejores segundos por puntos y diferencia de goles */
+  function natQSegundos(grupos){return grupos.map(function(g){return natTabla(g.t,g.m)[1];}).sort(natOrden).map(function(r){return r.c;});}
+  function natQCampeones(grupos){return grupos.map(function(g){return natTabla(g.t,g.m)[0].c;});}
+  /* siguiente Mundial para el que se juega la clasificación en el año y (0 si no toca) */
+  function natQAnio(y){return natToca('world',y+1)?y+1:natToca('world',y+2)?y+2:0;}
+  /* juega lo pendiente hasta la ventana wi: 0 a 3 primera temporada, 4 a 7 la segunda */
+  function natQJuega(sv,y,wi,apunta){
+    if(!sv.natQ||sv.natQ.y!==y||(!sv.natQ.clas&&sv.natQ.v!==2))sv.natQ=natQNew(y);
+    var Q=sv.natQ;if(Q.clas)return;
+    function partido(h,a,fase,rd,seed){
+      var m=natMatch(h,a,'q'+y+seed+h+a),au=natStore(sv,m,{k:'Clasificación Mundial',rd:rd});
+      if(apunta)apunta({h:m.h,a:m.a,gh:m.gh,ga:m.ga},au);
+      return m;
+    }
+    function liga(grupos,fase,vueltas,ventana){
+      grupos.forEach(function(g){
+        var R=natQRondas(g.t,vueltas);
+        while(g.r<R.length&&ventana(g.r)<=wi){
+          R[g.r].forEach(function(x){g.m.push(partido(x[0],x[1],fase,fase+' · '+g.n,fase+g.n+g.r));});
+          g.r++;
+        }
+      });
+      return grupos.every(function(g){return g.r>=natQRondas(g.t,vueltas).length;});
+    }
+    /* cruces a ida y vuelta; con empate global decide la tanda */
+    function cruces(codes,fase){
+      var rg=rngOf(hash('natqx|'+y+fase)),c=codes.slice(),k,out=[];
+      for(k=c.length-1;k>0;k--){var r=Math.floor(rg()*(k+1)),t=c[k];c[k]=c[r];c[r]=t;}
+      for(k=0;k<c.length;k+=2){
+        var a=c[k],b=c[k+1],m1=partido(a,b,fase,fase,fase+'ida'),m2=partido(b,a,fase,fase,fase+'vta'),d=m1.gh+m2.ga-m1.ga-m2.gh;
+        var x={m:[m1,m2],pen:d===0,w:d>0?a:d<0?b:(rg()<.5+(natStr(a)-natStr(b))/80?a:b)};
+        out.push(x);
+      }
+      return out;
+    }
+    liga(Q.pre,'Preliminar',1,function(){return 0;});
+    if(!Q.g){
+      var pasan=[];Q.pre.forEach(function(g){var t=natTabla(g.t,g.m);pasan.push(t[0].c,t[1].c);});
+      Q.g=natQPrincipal(y,pasan).map(function(c,j){return natQGrupo('Grupo '+(j+1),c);});
+    }
+    /* dos jornadas de la principal en cada una de las ventanas 1 a 3 */
+    if(!liga(Q.g,'Principal',2,function(r){return 1+Math.floor(r/2);})||wi<4)return;
+    var segundos=natQSegundos(Q.g);
+    if(!Q.po)Q.po=cruces(segundos.slice(4),'Play-off principal');
+    if(!Q.el){
+      var elite=natQCampeones(Q.g).concat(segundos.slice(0,4),Q.po.map(function(x){return x.w;}));
+      Q.el=natQSorteo(elite,5,'natqe|'+y).map(function(c,j){return natQGrupo('Grupo '+(j+1),c);});
+    }
+    if(!liga(Q.el,'Élite',2,function(r){return 4+Math.floor(r/2);})||wi<7)return;
+    Q.po2=cruces(natQSegundos(Q.el).slice(0,4),'Play-off élite');
+    Q.clas=natQCampeones(Q.el).concat(Q.po2.map(function(x){return x.w;}));
+  }
   /* una ventana FIFA: dos partidos por selección y convocatorias */
   function natWindow(sv,w){
     var fin=(w===22&&natToca('fin',natYear(sv)))?natPlazas('fin'):[];
@@ -18355,6 +18483,12 @@ var GRACIA_BANDS = [
         var nota=6+x.g*.9+(df>0?.6:df<0?-.5:0)+(hash('nota|'+x.k+'|'+w+'|'+v.pj)%11-5)/10;
         v.pj++;v.g+=x.g;v.n+=Math.max(4,Math.min(10,nota));
       });
+    }
+    var yw=natQAnio(natYear(sv));
+    if(yw){
+      var ocupa=[];
+      natQJuega(sv,yw,(yw-natYear(sv)===2?0:4)+FIFA_W.indexOf(w),function(m,au){ocupa.push(m.h,m.a);apunta(m,au);});
+      order=order.filter(function(c){return ocupa.indexOf(c)<0;});
     }
     for(i=0;i+1<order.length;i+=2){
       var m=natMatch(order[i],order[i+1],'w'+w+'i'+i+news.se);apunta(m,natStore(sv,m,{k:'Ventana FIFA',rd:''}));
@@ -18394,14 +18528,19 @@ var GRACIA_BANDS = [
   }
   function natYear(sv){var m=/(\d{4})/.exec(String(sv.season||''));return m?+m[1]:(2026+(sv.year||1)-1);}
   /* ===== competiciones oficiales de selecciones (ciclo de 4 años) ===== */
-  var NAT_COMP=[['world','Mundial',2027],['euro','Eurocopa',2029],['copa','Copa América',2029],['fin','Finalissima',2026]];
+  var NAT_COMP=[['world','Mundial',2028],['euro','Eurocopa',2029],['copa','Copa América',2029],['fin','Finalissima',2026],['asia','Copa Asiática',2028],['africa','Copa África',2028]];
   function natToca(kind,y){var c=NAT_COMP.filter(function(x){return x[0]===kind;})[0];return !!c&&((y-c[2])%4+4)%4===0;}
   function natProxima(kind,sv){var y=sv?natYear(sv):2026,hecha=sv&&sv.natEd&&sv.natEd[kind];while(!natToca(kind,y)||(hecha&&hecha.y>=y))y++;return y+'/'+String(y+1).slice(2);}
-  function natPlazas(kind){
+  function natPlazas(kind,sv,year){
     function de(conf){return NATS.filter(function(x){return x.conf===conf;}).map(function(x){return x.c;});}
-    if(kind==='world')return NATS.slice(0,24).map(function(x){return x.c;});
-    if(kind==='euro')return de('UEFA').slice(0,14);
-    if(kind==='copa')return de('CONMEBOL').slice(0,5);
+    /* ordenados por ranking (sirve de bombos en el sorteo) */
+    var Q=sv&&sv.natQ,europa=(Q&&Q.clas&&Q.y===year)?Q.clas:[];
+    var mundial=europa.concat('BR AR PY VE IR JP UZ TH TJ MA AO LY CR PA GT CU NZ'.split(' '));
+    if(kind==='world')return NATS.filter(function(x){return mundial.indexOf(x.c)>=0;}).map(function(x){return x.c;});
+    if(kind==='euro')return 'ES PT KZ FR IT UA HR RS PL SI FI NL DE BE CZ GE'.split(' ');
+    if(kind==='copa')return de('CONMEBOL');
+    if(kind==='asia')return de('AFC');
+    if(kind==='africa')return de('CAF');
     return de('UEFA').slice(0,2).concat(de('CONMEBOL').slice(0,2));
   }
   function natTabla(codes,ms){
@@ -18416,7 +18555,7 @@ var GRACIA_BANDS = [
   }
   function natOrden(a,b){return b.pts-a.pts||(b.gf-b.gc)-(a.gf-a.gc)||b.gf-a.gf||natStr(b.c)-natStr(a.c);}
   function natTournament(sv,kind,year){
-    var teams=natPlazas(kind),rg=rngOf(hash('nt|'+kind+'|'+year)),gol={};
+    var teams=natPlazas(kind,sv,year),rg=rngOf(hash('nt|'+kind+'|'+year)),gol={};
     var ed={kind:kind,y:year,se:year+'/'+String(year+1).slice(2),groups:[],ko:[]};
     function juega(h,a,rd,elim){
       var m=natMatch(h,a,kind+year+rd+h+a);
@@ -18456,11 +18595,12 @@ var GRACIA_BANDS = [
       var E=reparte(4).map(function(c,i){return grupo('Grupo '+L[i],c);}),P=function(g,n){return E[g].tab[n].c;};
       var cu=ronda('Cuartos',[[P(0,0),P(1,1)],[P(2,0),P(3,1)],[P(1,0),P(0,1)],[P(3,0),P(2,1)]]);
       semis=ronda('Semifinales',[[gana(cu[0]),gana(cu[1])],[gana(cu[2]),gana(cu[3])]]);
-    }else if(kind==='copa'){
-      var liga=grupo('Liguilla',teams).tab;
-      semis=ronda('Semifinales',[[liga[0].c,liga[3].c],[liga[1].c,liga[2].c]]);
+    }else if(kind==='copa'||kind==='asia'||kind==='africa'){
+      var C=reparte(2).map(function(c,i){return grupo('Grupo '+L[i],c);});
+      semis=ronda('Semifinales',[[C[0].tab[0].c,C[1].tab[1].c],[C[1].tab[0].c,C[0].tab[1].c]]);
     }else{
       semis=ronda('Semifinales',[[teams[0],teams[3]],[teams[2],teams[1]]]);
+      ed.third=gana(ronda('3er puesto',[[pierde(semis[0]),pierde(semis[1])]])[0]);
     }
     var f=ronda('Final',[[gana(semis[0]),gana(semis[1])]])[0];
     ed.champ=gana(f);ed.sub=pierde(f);
@@ -18475,7 +18615,8 @@ var GRACIA_BANDS = [
   function natSummer(sv){
     var y=natYear(sv);
     try{natOffersGen(sv);}catch(e){}
-    ['world','euro','copa'].forEach(function(k){if(natToca(k,y))natTournament(sv,k,y);});
+    if(natToca('world',y))natQJuega(sv,y,7);
+    ['world','euro','copa','asia','africa'].forEach(function(k){if(natToca(k,y))natTournament(sv,k,y);});
   }
   /* ===== noticias de la jornada FIFA ===== */
   function natNoticia(){
@@ -18503,43 +18644,84 @@ var GRACIA_BANDS = [
     smShow('<div class="smc w2 top" style="width:540px"><div class="smx" data-sm="close">'+IC_X.replace('stroke="#fff"','stroke="#2a3a8f"')+'</div><h2 style="padding:0 50px">Jornada FIFA · semana '+n.w+'</h2>'
       +'<div style="max-height:300px;overflow-y:auto;margin:6px 14px 16px"><div class="smt">Tus internacionales</div>'+mios+'<div class="smt">Resultados</div>'+res+'</div></div>');
   }
-  /* ===== vista Competiciones dentro de Selecciones ===== */
-  var NAT_SUB=[['grupos','Grupos'],['res','Resultados'],['cuadro','Cuadro'],['gol','Goleadores'],['pal','Palmarés']];
-  function natCompHTML(sv){
-    var k=S.natCk||'world',sub=S.natCs||'grupos',ed=sv&&sv.natEd&&sv.natEd[k],pal=(sv&&sv.natPal&&sv.natPal[k])||[];
-    function chip(attr,val,txt,on){return '<button class="natChip'+(on?' on':'')+'" '+attr+'="'+val+'">'+txt+'</button>';}
-    function eq(c){return '<span class="fl3">'+flagSVG(c,22)+'</span><span class="nn">'+esc(natName(c))+'</span>';}
+  /* ===== torneos de selecciones dentro de Ligas del mundo, con las tablas de la Champions ===== */
+  function natWorld(){
+    var W=S.wl,sv=(S.slot>=0)?saves[S.slot]:null,top=$('clasBody').scrollTop;
+    var k=natTrophy(W.tab)!==W.tab?W.tab:'world',ed=sv&&sv.natEd&&sv.natEd[k],pal=(sv&&sv.natPal&&sv.natPal[k])||[];
+    var VS=(k==='world'?['pre','clas','po','elite','po2']:[]).concat(k==='fin'?[]:['grupos'],['eli','res','gol','pal']);
+    var Qa=sv&&sv.natQ,sub=VS.indexOf(W.sub)>=0?W.sub:ed?(k==='world'?'grupos':VS[0]):(k==='world'&&Qa?(Qa.el?'elite':Qa.g?'clas':'pre'):VS[0]),vi=VS.indexOf(sub);
+    $('tacTab').style.display='none';$('cdv').style.display='none';
+    $('tmHead').innerHTML='<div class="cr"><div class="natHd">'+natLogo(k)+'</div></div><div class="nm">'+natTrophy(k)+'<small>'+(ed?ed.se+' · Campeón: '+esc(natName(ed.champ))+' · ':'')+'Próxima: '+natProxima(k,sv)+'</small></div>';
+    var h='<div class="natTabs">'+NAT_COMP.map(function(c){return '<button data-wlt="'+c[0]+'" class="'+(c[0]===k?'on':'')+'">'+natLogo(c[0])+c[1]+'</button>';}).join('')+'</div>';
+    function ar(d,ch){var ok=!!VS[vi+d];return '<button data-wls="'+(VS[vi+d]||sub)+'" class="ar" style="opacity:'+(ok?1:.3)+'">'+ch+'</button>';}
+    h+='<div class="natNav">'+ar(-1,'&#8249;')+'<div>'+{pre:'Ronda preliminar',clas:'Ronda principal',po:'Play-offs principal',elite:'Ronda élite',po2:'Play-offs élite',grupos:'Fase de grupos',eli:'Eliminatorias',res:'Resultados',gol:'Goleadores',pal:'Palmarés'}[sub]+'</div>'+ar(1,'&#8250;')+'</div>';
+    var cols=[385,425,465,505,545,585,625,665];
+    function fl(c){return '<span class="zk natFl">'+flag(c,natName(c),true)+'</span>';}
+    function fila(c,pos,col,cuerpo){
+      return '<div class="zr" data-natf="'+c+'" style="cursor:pointer"><i class="zn" style="background:'+col+'"></i><div class="zb"></div><span style="left:40px;width:40px;margin-left:-20px">'+pos+'</span>'+fl(c)+cuerpo+'</div>';
+    }
+    function cabeza(txt,nums){
+      var o='<div class="zr hd"><i class="zn"></i><div class="zb"></div><span style="left:40px;width:40px;margin-left:-20px">'+(txt==='AÑO'?'':'#')+'</span><span style="left:132px;text-align:left">'+txt+'</span>';
+      nums.forEach(function(c,i){o+='<span class="zv" style="left:'+cols[cols.length-nums.length+i]+'px">'+c+'</span>';});
+      return o+'</div>';
+    }
+    function titulo(t){return '<div class="natTit">'+t+'</div>';}
+    function grupo(nombre,tab,pasa){
+      return titulo(nombre.toUpperCase())+cabeza('SELECCIÓN',['J','G','E','P','GF','GC','+/-','PTS'])+tab.map(function(r,i){
+        var v=[r.pj,r.g,r.e,r.p,r.gf,r.gc,r.gf-r.gc,r.pts];
+        return fila(r.c,i+1,pasa(r.c,i)?'#8686d0':'#8a8a99','<span class="zt">'+esc(natName(r.c))+'</span>'
+          +v.map(function(x,n){return '<span class="zv" style="left:'+cols[n]+'px;'+(n===7?'font-weight:700':'')+'">'+x+'</span>';}).join(''));
+      }).join('');
+    }
     function partido(m){
       return '<div class="natM"><span class="l">'+esc(natName(m.h))+flagSVG(m.h,22)+'</span><b>'+m.gh+' - '+m.ga+(m.ph!=null?'<small>pen. '+m.ph+'-'+m.pa+'</small>':'')+'</b><span class="r">'+flagSVG(m.a,22)+esc(natName(m.a))+'</span></div>';
     }
-    var h='<div class="natBar"><button class="natChip" data-natmodo="">&#8592;</button>'+NAT_COMP.map(function(c){return chip('data-natck',c[0],c[1],c[0]===k);}).join('')+'</div>'
-      +'<div class="natBar">'+NAT_SUB.map(function(c){return chip('data-natcs',c[0],c[1],c[0]===sub);}).join('')+'</div>'
-      +'<div class="natCap">'+natTrophy(k)+(ed?' · '+ed.se+' · Campeón: '+esc(natName(ed.champ)):'')+' · Próxima: '+natProxima(k,sv)+'</div>';
-    if(sub==='pal'){
-      h+=pal.length?pal.slice().reverse().map(function(x){return '<div class="natF"><span class="p">'+x.a+'</span>'+eq(x.c)+'<span class="x">'+(x.s?'Subcampeón: '+esc(natName(x.s)):'')+'</span></div>';}).join('')
-        :'<div class="natF">Todavía no hay campeones en esta partida.</div>';
+    function pend(t){return '<div class="pend">'+t+'</div>';}
+    if(/^(pre|clas|po|elite|po2)$/.test(sub)){
+      var ya=sv?natYear(sv):2026,prox=natQAnio(ya),Q=sv&&sv.natQ;
+      /* se enseña la clasificación en curso o la última jugada; si no hay, el sorteo */
+      if(!Q||(prox&&Q.y!==prox)){var yq=ya+1;while(!natToca('world',yq))yq++;Q=natQNew(yq);}
+      var nota=function(t){return '<div class="natCap">Mundial '+Q.y+': '+t+'</div>';};
+      var liguillas=function(G,pasa){return G.map(function(g){return grupo(g.n,natTabla(g.t,g.m),pasa);}).join('');};
+      var elim=function(X){return X.map(function(x,i){return titulo('CRUCE '+(i+1)+' · Pasa '+esc(natName(x.w))+(x.pen?' en los penaltis':''))+x.m.map(partido).join('');}).join('');};
+      if(sub==='pre'){
+        h+=nota('los 2 primeros de cada grupo pasan a la ronda principal.')+liguillas(Q.pre||[],function(c,i){return i<2;});
+      }else if(sub==='clas'){
+        var mej=Q.g?natQSegundos(Q.g).slice(0,4):[];
+        h+=nota('van a la élite los 12 campeones y los 4 mejores segundos.')
+          +(Q.g?liguillas(Q.g,function(c,i){return i===0||(i===1&&mej.indexOf(c)>=0);}):pend('Los grupos se sortean al acabar la ronda preliminar.'));
+      }else if(sub==='po'){
+        h+=nota('los otros 8 segundos se juegan 4 plazas de la élite a ida y vuelta.')+(Q.po?elim(Q.po):pend('Todavía no se han disputado.'));
+      }else if(sub==='elite'){
+        var mej2=Q.el?natQSegundos(Q.el).slice(0,4):[];
+        h+=nota('los 5 campeones se clasifican y los 4 mejores segundos van a los play-offs.')
+          +(Q.el?liguillas(Q.el,function(c,i){return Q.clas?Q.clas.indexOf(c)>=0:i===0||(i===1&&mej2.indexOf(c)>=0);}):pend('Los grupos se sortean la temporada anterior al Mundial.'));
+      }else{
+        h+=nota('2 cruces a ida y vuelta por las 2 últimas plazas.')+(Q.po2?elim(Q.po2):pend('Todavía no se han disputado.'));
+      }
+    }else if(sub==='pal'){
+      h+=pal.length?cabeza('AÑO',[])+pal.slice().reverse().map(function(x){return fila(x.c,'','#8686d0','<span class="zt">'+x.a+' · '+esc(natName(x.c))+'</span>');}).join('')
+        :pend('Todavía no hay campeones en esta partida.');
     }else if(!ed){
-      h+='<div class="natF">Aún no se ha disputado. Participantes:</div>'+natPlazas(k).map(function(c){return '<div class="natF">'+eq(c)+'</div>';}).join('');
+      h+=pend('Aún no se ha disputado.'+(k==='world'?' A estas selecciones se unirán 7 europeas del clasificatorio.':''))+cabeza('PARTICIPANTES',[])
+        +natPlazas(k,sv,k==='world'&&sv&&sv.natQ?sv.natQ.y:0).map(function(c,i){return fila(c,i+1,'#8a8a99','<span class="zt">'+esc(natName(c))+'</span>');}).join('');
     }else if(sub==='grupos'){
-      h+=ed.groups.length?ed.groups.map(function(g){
-        return '<div class="natF h"><span class="nn">'+g.n+'</span>'+['PJ','G','E','P','GF','GC','PTS'].map(function(t){return '<i>'+t+'</i>';}).join('')+'</div>'
-          +g.tab.map(function(r){return '<div class="natF">'+eq(r.c)+[r.pj,r.g,r.e,r.p,r.gf,r.gc,r.pts].map(function(v){return '<i>'+v+'</i>';}).join('')+'</div>';}).join('');
-      }).join(''):'<div class="natF">Este torneo no tiene fase de grupos.</div>';
-    }else if(sub==='res'){
-      h+=ed.ko.slice().reverse().concat(ed.groups).map(function(r){return '<div class="natF h">'+(r.rd||r.n)+'</div>'+r.m.map(partido).join('');}).join('');
-    }else if(sub==='cuadro'){
+      var tercero=k==='world'?ed.groups.map(function(g){return g.tab[2];}).sort(natOrden).slice(0,4).map(function(r){return r.c;}):[];
+      h+=ed.groups.map(function(g){return grupo(g.n,g.tab,function(c,i){return i<2||tercero.indexOf(c)>=0;});}).join('');
+    }else if(sub==='eli'){
       h+='<div class="natKo">'+ed.ko.filter(function(r){return r.rd!=='3er puesto';}).map(function(r){
         return '<div class="col"><em>'+r.rd+'</em><div>'+r.m.map(function(m){
           var local=m.gh>m.ga||(m.gh===m.ga&&m.ph>m.pa);
           return '<div class="bx">'+[[m.h,m.gh,m.ph,local],[m.a,m.ga,m.pa,!local]].map(function(x){return '<span class="'+(x[3]?'w':'')+'">'+flagSVG(x[0],18)+'<u>'+esc(natName(x[0]))+'</u>'+x[1]+(x[2]!=null?' ('+x[2]+')':'')+'</span>';}).join('')+'</div>';
         }).join('')+'</div></div>';
       }).join('')+'</div>';
-      ed.ko.forEach(function(r){if(r.rd==='3er puesto')h+='<div class="natF h">3er puesto</div>'+r.m.map(partido).join('');});
+      ed.ko.forEach(function(r){if(r.rd==='3er puesto')h+=titulo('3ER PUESTO')+r.m.map(partido).join('');});
+    }else if(sub==='res'){
+      h+=ed.ko.slice().reverse().concat(ed.groups).map(function(r){return titulo(r.rd||r.n)+r.m.map(partido).join('');}).join('');
     }else{
-      h+='<div class="natF h"><span class="p">#</span><span class="nn">Jugador</span><i>GOL</i></div>'
-        +ed.gol.map(function(x,i){return '<div class="natF"><span class="p">'+(i+1)+'</span><span class="fl3">'+flagSVG(x[1],22)+'</span><span class="nn">'+esc(x[0])+'</span><i>'+x[2]+'</i></div>';}).join('');
+      h+=cabeza('JUGADOR',['GOL'])+ed.gol.map(function(x,i){return fila(x[1],i+1,'#8a8a99','<span class="zt">'+esc(x[0])+'</span><span class="zv" style="left:665px;font-weight:700">'+x[2]+'</span>');}).join('');
     }
-    return h;
+    $('clasBody').innerHTML=h;$('clasBody').scrollTop=top;
   }
   /* prestigio del entrenador (1 a 5 estrellas) */
   function mgrPrestige(){
@@ -18603,15 +18785,22 @@ var GRACIA_BANDS = [
   function natFicha(code){var t=natTeam(code);try{openTeam(t);}catch(e){console.error(e);}}
   function natOpen(){renderNat();go('nat');}
   window.__NAT=natOpen;
-  function natTrophy(k){return {fin:'Futsal Finalissima',euro:'UEFA Futsal Euro',copa:'Copa América de Futsal',world:'FIFA Futsal World Cup'}[k]||k;}
+  /* logo redondo de cada competición: bola del mundo o bandera del continente */
+  function natLogo(k){
+    var svg=k==='euro'?flagSVG('EU',30).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')
+      :k==='copa'?musCF('SA').replace('<svg ','<svg preserveAspectRatio="none" ')
+      :k==='asia'?musCF('AS').replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')
+      :k==='africa'?musCF('AF').replace('<svg ','<svg preserveAspectRatio="none" ')
+      :MUS_GLOBO.replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ');
+    return '<span class="natLg">'+svg+'</span>';
+  }
+  function natTrophy(k){return {fin:'Futsal Finalissima',euro:'UEFA Futsal Euro',copa:'Copa América de Futsal',world:'FIFA Futsal World Cup',asia:'AFC Futsal Asian Cup',africa:'Copa Africana de Futsal'}[k]||k;}
   function renderNat(){
     var b=$('natBody');if(!b)return;
     var sv=(S.slot>=0)?saves[S.slot]:null;
     var me=S.natTeam||(sv&&sv.natTeam)||null;
     var h='<div class="natW">';
-    var comp=S.natModo==='comp';
-    if(comp)h+=natCompHTML(sv);
-    else{
+    {
 
     if(sv&&sv.natOffers&&sv.natOffers.length&&!me){
       h+='<div class="natList" style="border-radius:0 0 6px 6px;margin-bottom:4px">';
@@ -18671,9 +18860,7 @@ var GRACIA_BANDS = [
     if(qq)qq.addEventListener('input',function(){S.natQ=this.value;var pos=this.selectionStart;renderNat();var n2=document.getElementById('natQ');if(n2){n2.focus();try{n2.setSelectionRange(pos,pos);}catch(e){}}});
     b.onclick=function(ev){
       var t=ev.target;if(!t||!t.getAttribute)return;
-      if(t.hasAttribute('data-natmodo')){S.natModo=t.getAttribute('data-natmodo');renderNat();return;}
-      if(t.getAttribute('data-natck')){S.natCk=t.getAttribute('data-natck');renderNat();return;}
-      if(t.getAttribute('data-natcs')){S.natCs=t.getAttribute('data-natcs');renderNat();return;}
+      if(t.hasAttribute('data-natmodo')){S.wl={ci:null,d:0,tab:'world',view:'nat',hub:1};$('clasBody').scrollTop=0;go('clas');return;}
       if(t.getAttribute('data-natback')){S.natView=null;renderNat();return;}
       var c=t.getAttribute('data-natask');if(c){natAccept(c);S.natView=null;renderNat();return;}
       var ns=t.closest?t.closest('[data-natsel]'):null;if(ns){natFicha(ns.getAttribute('data-natsel'));return;}
