@@ -8834,9 +8834,13 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     $('legBody').innerHTML=h;
   }
   /* ===== Pabellones compartidos: el nivel y el aforo los comparten todos los equipos de la misma pista ===== */
-  function pavKeyS(s){
-    try{return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\bmpal\.?\b|\bmun\.?\b|\bmunicipal\b/g,'municipal').replace(/\bpav\.?\b|\bpavell[oó]\b/g,'pavello').replace(/[^a-z0-9]+/g,' ').trim().replace(/^pavello\s+/,'');}
-    catch(e){return String(s||'').toLowerCase();}
+  function pavKeyS(s){ /* misma normalización que la base: fuera "pavelló/municipal/de..." */
+    try{
+      var x=String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(' '),o=[],i;
+      var F={pavello:1,pabellon:1,pabello:1,municipal:1,mpal:1,mun:1,cem:1,centre:1,esportiu:1,de:1,del:1,la:1,el:1,els:1,les:1,i:1,d:1,l:1};
+      for(i=0;i<x.length;i++)if(x[i]&&!F[x[i]])o.push(x[i]);
+      return o.join(' ');
+    }catch(e){return String(s||'').toLowerCase();}
   }
   function pavKey(c){if(!c||!c.sq)return '';if(c.sq.pab)return c.sq.pab;return ((c.sq.ci||'')+'|'+pavKeyS(c.sq.es)).toLowerCase();}
   /* equipos que juegan en la misma pista */
