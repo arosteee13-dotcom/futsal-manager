@@ -7871,6 +7871,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     {id:'aroman',kind:'vest',who:'Andrés Román',when:'pre',av:AV_AROMAN,txt:'no puede jugar este partido: todavía tiene los macarrones en la barriga.'},
     {id:'llovage',kind:'vest',who:'Lautaro Lovage',when:'pre',av:AV_LLOVAGE,txt:'ha comentado antes del partido que ganará el equipo que marque más goles.'}
   ];
+  function sucCap(s){s=String(s||'');return s.charAt(0).toUpperCase()+s.slice(1);}
   function sucPersona(n){
     var t=S.career;if(!t||!t.sq)return null;
     var f=(t.sq.pl||[]).filter(function(p){return p.nom===n;})[0];if(f)return f;
@@ -7957,7 +7958,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
         +'</div>'
         +'<div style="min-width:0;color:#161616">'
         +'<b style="font-size:20px;display:block;color:#14145a">'+(ok?esc(e.who):'???')+'</b>'
-        +'<span style="font-size:16.5px;line-height:24px;display:block;margin-top:4px">'+(ok?esc(e.txt):'Sigue jugando: se desbloquea cuando te ocurra en una partida.')+'</span>'
+        +'<span style="font-size:16.5px;line-height:24px;display:block;margin-top:4px">'+(ok?esc(sucCap(e.txt)):'Sigue jugando: se desbloquea cuando te ocurra en una partida.')+'</span>'
         +'</div></div>';
     });
     h+='</div>';
@@ -7981,7 +7982,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       +'<div style="display:flex;gap:16px;align-items:flex-start;padding:4px 32px 26px;text-align:left">'
       +'<div style="flex:none;width:64px;height:64px;border-radius:8px;overflow:hidden;background:#e9e9ef;display:flex;align-items:center;justify-content:center">'+cara+'</div>'
       +'<div style="min-width:0"><b style="font-size:21px;display:block;margin-bottom:4px">'+esc(e.who)+'</b>'
-      +'<span style="font-size:19px;line-height:26px;display:block">'+esc(e.txt)+'</span></div></div></div>');
+      +'<span style="font-size:19px;line-height:26px;display:block">'+esc(sucCap(e.txt))+'</span></div></div></div>');
     setTimeout(function(){
       var h=function(ev){
         if(ev.target!==$('sm')&&!ev.target.closest('[data-sm]'))return;
