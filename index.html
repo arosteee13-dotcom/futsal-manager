@@ -636,6 +636,9 @@ input,select,textarea,button{font-family:inherit}
 .cd .nm2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cd .ln{display:flex;align-items:center;gap:10px;height:29px;white-space:nowrap;overflow:hidden}
 .cd .ln .fl2{width:22px;height:16px;flex:none;border-radius:2px;overflow:hidden}
+.cwb{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;background:#fff;overflow:hidden}
+#clasBody .wlq{width:100%;height:38px;background:#1a1a3e;border:1px solid rgba(255,255,255,.25);border-radius:4px;color:#fff;font-size:16px;padding:0 12px;outline:none;box-sizing:border-box;-webkit-user-select:text;user-select:text}
+#clasBody .wlq::placeholder{color:rgba(255,255,255,.6)}
 .cd .ln i{font-style:normal;width:26px;text-align:right}
 .cd .rl{display:flex;align-items:center;gap:10px;height:34px}
 .cd .rl em{font-style:normal;width:22px;height:22px;line-height:22px;text-align:center;font-weight:800;font-size:14px;color:#111;flex:none}
@@ -7821,7 +7824,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(d){var k2=d.getAttribute('data-dd');MUSF.open=MUSF.open===k2?'':k2;renderMus();}
   });
   function go(id){if(cur==='hub'&&id!=='hub'){try{S.hubSL=$('hubBody').scrollLeft;S.hubKeep=1;}catch(e){}}if(cur!==id)hist.push(cur);cur=id;apply(id);}
-  function back(){if(S.ofm&&S.ofm.direct&&cur==='team'){ofeSalir();return;}if(S.offV&&cur==='team'){var ov=S.offV;S.offV=null;S.team=ov.team;S.viewClub=ov.view;cur=hist.length?hist.pop():'offers';apply(cur);return;}if(cur==='ccv'&&CC&&CC.step>1){CC.step-=CC.step===3?2:1;ccRender();return;}if(cur==='dbed'&&ED.ccm){ccEdClose();return;}if(S.ofm&&cur==='country'){ofeSalir();return;}if(cur==='team'&&FICHA_RET&&hist[hist.length-1]===FICHA_RET.from){var fr=FICHA_RET;FICHA_RET=null;cur=hist.pop();S.team=fr.team;S.rival=fr.rival;S.viewClub=fr.view;apply(cur);fichaBack(fr);return;}if(cur==='clas'&&S.wl&&S.wl.view&&S.wl.view!=='paises'&&!S.wl.hub&&hist[hist.length-1]!=='comp'){S.wl.view='paises';S.wl.tab='liga';$('clasBody').scrollTop=0;renderWorld();return;}if(cur==='comp'&&S.wl&&!S.wl.hub&&(S.wl.view==='ucl'||S.wl.view==='tabla')&&hist[hist.length-1]==='clas'){cur=hist.pop();S.wl.view='paises';S.wl.tab='liga';S.wl.sub=null;$('clasBody').scrollTop=0;apply(cur);return;}var pv=cur;cur=hist.length?hist.pop():'menu';while(cur===pv&&hist.length)cur=hist.pop();if(cur==='hub')S.wl=null;if(S.rival&&cur==='hub'){S.rival=0;if(S.career)S.team=S.career;}apply(cur);}
+  function back(){if(S.ofm&&S.ofm.direct&&cur==='team'){ofeSalir();return;}if(S.offV&&cur==='team'){var ov=S.offV;S.offV=null;S.team=ov.team;S.viewClub=ov.view;cur=hist.length?hist.pop():'offers';apply(cur);return;}if(cur==='ccv'&&CC&&CC.step>1){CC.step-=CC.step===3?2:1;ccRender();return;}if(cur==='dbed'&&ED.ccm){ccEdClose();return;}if(S.ofm&&cur==='country'){ofeSalir();return;}if(cur==='team'&&FICHA_RET&&hist[hist.length-1]===FICHA_RET.from){var fr=FICHA_RET;FICHA_RET=null;cur=hist.pop();S.team=fr.team;S.rival=fr.rival;S.viewClub=fr.view;apply(cur);fichaBack(fr);return;}if(cur==='clas'&&S.wl&&S.wl.view&&S.wl.view!=='paises'&&S.wl.view!=='clubes'&&!S.wl.hub&&hist[hist.length-1]!=='comp'){S.wl.view='paises';S.wl.tab='liga';$('clasBody').scrollTop=0;renderWorld();return;}if(cur==='comp'&&S.wl&&!S.wl.hub&&(S.wl.view==='ucl'||S.wl.view==='tabla')&&hist[hist.length-1]==='clas'){cur=hist.pop();S.wl.view='paises';S.wl.tab='liga';S.wl.sub=null;$('clasBody').scrollTop=0;apply(cur);return;}var pv=cur;cur=hist.length?hist.pop():'menu';while(cur===pv&&hist.length)cur=hist.pop();if(cur==='hub')S.wl=null;if(S.rival&&cur==='hub'){S.rival=0;if(S.career)S.team=S.career;}apply(cur);}
   function reset(id){S.offV=null;if(S.ofm&&(id==='menu'||id==='hub')){var om=ofeRestaura();if(om)om.o.remove();}hist=[];cur=id;if(id==='hub'){S.evt=null;S.evq=[];S.cmpB=null;}if(S.rival){S.rival=0;if(S.career)S.team=S.career;}apply(id);}
   function placeholder(title,text){$('phT').textContent=title;$('phP').textContent=text||'Pantalla pendiente de construir.';go('ph');}
 
@@ -9618,6 +9621,8 @@ var GRACIA_BANDS = [
     var c=e.target.closest('[data-hub]');if(!c)return;
     var wl0=e.target.closest('[data-wl]');if(wl0&&+wl0.getAttribute('data-wl')>=0){S.wl={ci:+wl0.getAttribute('data-wl'),d:0,tab:'liga',view:'tabla'};go('clas');return;}
     if(c.getAttribute('data-hub')==='Ligas del mundo'){S.wl={ci:null,d:0,tab:'liga',view:'paises'};go('clas');return;}
+    var cw0=e.target.closest('[data-cw]');if(cw0){var cwx=wlClubes()[+cw0.getAttribute('data-cw')];if(cwx&&cwx.cl&&cwx.cl.sq){S.rival=1;S.viewClub=1;openTeam(cwx.cl);}return;}
+    if(c.getAttribute('data-hub')==='Clubes del mundo'){S.wl={ci:null,d:0,tab:'liga',view:'clubes'};go('clas');return;}
     var ahb=e.target.closest('[data-autohub]');if(ahb){var tt=S.career||S.team;if(tt&&tt.sq){tacAuto(tt);tacOf(tt);tacSave(tt);var cd=ahb.parentElement,ib=ahb.firstElementChild,old=ib.innerHTML;
       try{var sc=cd.querySelector('.sc');if(sc)sc.outerHTML=statsHtml(tt);var stx=cd.querySelector('.stx');if(stx)stx.innerHTML=stars(tt.st,18);var fm=cd.querySelector('.fm');if(fm)fm.textContent=tacOf(tt).f+' - Energía: 100%';}catch(e){}if(!xiBad())cd.querySelectorAll('[title="Lesionado en el once"],[title="Sancionado en el once"]').forEach(function(n){n.remove();});xiFade();cd.classList.remove('hcFlash');void cd.offsetWidth;cd.classList.add('hcFlash');for(var q=0;q<10;q++){var sp=document.createElement('i');sp.className='hcSp';var an=Math.PI*(0.5+q/9*1.0),di=60+Math.random()*90;sp.style.setProperty('--dx',(Math.cos(an)*di)+'px');sp.style.setProperty('--dy',(-Math.sin(an)*di)+'px');sp.style.animationDelay=(q*0.02)+'s';cd.appendChild(sp);setTimeout(function(x){x.remove();}.bind(null,sp),1000);}ib.style.background='#1ab76a';ib.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="hcChk"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';setTimeout(function(){cd.classList.remove('hcFlash');ib.style.background='#fff';ib.innerHTML=old;},1500);}return;}
     if(c.getAttribute('data-hub')==='sal'){S.fromSal=1;go('sal');return;}
@@ -10218,12 +10223,16 @@ var GRACIA_BANDS = [
     else lw=CTRY.map(function(c,i){return {n:c.n,f:c.f,coef:coefNow(i)};}).sort(function(a,b){return b.coef-a.coef;}).slice(0,4);
     var lg=CTRY.slice(0,5).map(function(c,wi){var k=c.f;return '<div class="ln" data-wl="'+wi+'" style="cursor:pointer"><span class="fl2">'+flag(k,k,true)+'</span><span class="nm2">'+esc(CTRY[wi].n)+'</span></div>';}).join('');
     h+=hcard('Ligas del mundo','<div class="tight" style="margin-top:0">'+lg+'</div>',{st:'grid-column:9;grid-row:1',sm:1});
+    var cw5=wlClubes().slice(0,5).map(function(x,i){var nm=esc(x.cl.name||x.cl.nombre||'');return '<div class="ln" data-cw="'+i+'" style="cursor:pointer"><span class="cwb" style="width:22px;height:22px">'+clubCrest(x.cl.sq.id,22)+'</span><span class="nm2">'+nm+'</span></div>';}).join('');
+    h+=hcard('Clubes del mundo','<div class="tight" style="margin-top:0">'+cw5+'</div>',{st:'grid-column:9;grid-row:2',sm:1});
     var cf=lw.map(function(c,i){return '<div class="ln" style="'+(c.f===code?'color:#6fb0ff':'')+'"><i>'+(i+1)+'</i><span class="fl2">'+flag(c.f,c.n,true)+'</span><span class="nm2">'+esc(c.n)+'</span></div>';}).join('');
     h+=hcard('Coeficientes','<div style="margin-top:2px">'+cf+'</div>',{st:'grid-column:9;grid-row:2'});
     $('hg').innerHTML=h;hubLayout();}
   $('hubBody').addEventListener('click',function(e){
     var c=e.target.closest('[data-hub]');if(!c)return;
     if(c.getAttribute('data-hub')==='Ligas del mundo'){S.wl={ci:null,d:0,tab:'liga',view:'paises'};go('clas');return;}
+    var cw0=e.target.closest('[data-cw]');if(cw0){var cwx=wlClubes()[+cw0.getAttribute('data-cw')];if(cwx&&cwx.cl&&cwx.cl.sq){S.rival=1;S.viewClub=1;openTeam(cwx.cl);}return;}
+    if(c.getAttribute('data-hub')==='Clubes del mundo'){S.wl={ci:null,d:0,tab:'liga',view:'clubes'};go('clas');return;}
     var ahb=e.target.closest('[data-autohub]');if(ahb){var tt=S.career||S.team;if(tt&&tt.sq){tacAuto(tt);tacOf(tt);tacSave(tt);var cd=ahb.parentElement,ib=ahb.firstElementChild,old=ib.innerHTML;if(!xiBad())cd.querySelectorAll('[title="Lesionado en el once"],[title="Sancionado en el once"]').forEach(function(n){n.remove();});xiFade();cd.classList.remove('hcFlash');void cd.offsetWidth;cd.classList.add('hcFlash');for(var q=0;q<10;q++){var sp=document.createElement('i');sp.className='hcSp';var an=Math.PI*(0.5+q/9*1.0),di=60+Math.random()*90;sp.style.setProperty('--dx',(Math.cos(an)*di)+'px');sp.style.setProperty('--dy',(-Math.sin(an)*di)+'px');sp.style.animationDelay=(q*0.02)+'s';cd.appendChild(sp);setTimeout(function(x){x.remove();}.bind(null,sp),1000);}ib.style.background='#1ab76a';ib.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="hcChk"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';setTimeout(function(){cd.classList.remove('hcFlash');ib.style.background='#fff';ib.innerHTML=old;},1500);}return;}
     if(c.getAttribute('data-hub')==='sal'){S.fromSal=1;go('sal');return;}
     if(c.getAttribute('data-hub')==='Próximo partido'&&S.opp&&S.opp.sq){S.rival=1;S.viewClub=1;S.team=S.opp;openTeam(S.opp);return;}
@@ -12281,11 +12290,38 @@ var GRACIA_BANDS = [
   function kgTx(g){return g?'<div class="kg">('+g[0]+' - '+g[1]+')</div>':'';}
   function ajena(){var w=wt();return !!(w&&w!==S.career);}
   function wt(){var W=S.wl;if(!W||W.ci==null||W.view==='ucl')return null;var dv=clubsOf(W.ci),d=Math.max(0,Math.min(dv.length-1,W.d||0));return (S.career&&!S.career.nat&&S.career.ci===W.ci&&S.career.d===d)?S.career:dv[d][0];}
+  var WLCL=null;
+  function wlClubes(){
+    if(WLCL)return WLCL;
+    var out=[];
+    CTRY.forEach(function(c,ci){
+      clubsOf(ci).forEach(function(dv,d){
+        (dv||[]).forEach(function(cl){
+          if(!cl||!cl.sq||!cl.sq.pl||!cl.sq.pl.length)return;
+          var top=cl.sq.pl.map(function(q){return q.ovr||0;}).sort(function(a,b){return b-a;}).slice(0,11);
+          var xi=top.reduce(function(a,b){return a+b;},0)/top.length;
+          out.push({cl:cl,ci:ci,d:d,xi:xi,val:+cl.valoracion||0});
+        });
+      });
+    });
+    out.sort(function(a,b){return (b.xi-a.xi)||String(a.cl.name||'').localeCompare(String(b.cl.name||''),'es');});
+    WLCL=out;return out;
+  }
+  function wlClubRow(x){
+    var nm=x.cl.name||x.cl.nombre||'',cy=CTRY[x.ci]||{};
+    return '<div class="cr" data-tm="'+esc(nm)+'" style="height:44px">'
+      +'<span class="cwb" style="margin-left:20px;width:30px;height:30px">'+clubCrest(x.cl.sq.id,30)+'</span>'
+      +'<div class="cn" style="margin-left:18px;font-size:19px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">'+esc(nm)+'</div>'
+      +'<div style="width:66px;display:flex;align-items:center;justify-content:center"><span style="width:30px;height:20px;display:flex;border-radius:2px;overflow:hidden">'+flag(cy.f||'',cy.n||'',true)+'</span></div>'
+      +'<div style="width:80px;text-align:center;font-size:18px;font-weight:700">'+Math.round(x.xi)+'</div></div>';
+  }
+  function wlClubRows(L){return L.map(wlClubRow).join('');}
   function renderWorld(){
     $('cgv').style.display='none';
+    var _st=$('stT');if(_st&&S.wl)_st.textContent=S.wl.view==='paises'?'Ligas del mundo':S.wl.view==='clubes'?'Clubes del mundo':'Clasificaciones';
     var W=S.wl,top=$('clasBody').scrollTop,h='',cy=W.ci!=null?CTRY[W.ci]:null,divs=cy?clubsOf(W.ci):[];
     if(!W.view)W.view=cy?'tabla':'paises';
-    $('tacTab').style.display=W.view==='paises'?'none':'';
+    $('tacTab').style.display=(W.view==='paises'||W.view==='clubes')?'none':'';
     $('cdv').style.display='none';
     function hd(code,name,sub,logo){$('tmHead').innerHTML='<div class="cr"><div style="position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff">'+flag(code,name,true)+(logo?'<img src="'+esc(logo)+'" onerror="this.remove()" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:'+logoFill(logo)+';background:#fff;padding:'+logoPad(logo,'6px')+';box-sizing:border-box">':'')+'</div></div><div class="nm">'+esc(name)+'</div>';}
     function wst(n){return '<span style="position:absolute;right:12px;top:0;height:40px;display:flex;align-items:center">'+stars(n,16)+'</span>';}
@@ -12299,6 +12335,15 @@ var GRACIA_BANDS = [
       /* paises ordenados por estrellas (y el coeficiente como desempate) */
       CTRY.map(function(c,i){return {c:c,i:i};}).sort(function(a,b){return (topStars(b.i)-topStars(a.i))||(coefNow(b.i)-coefNow(a.i));}).forEach(function(x){h+='<div class="cr" data-wlc="'+x.i+'" style="cursor:pointer"><div class="cf">'+flag(x.c.f,x.c.n,true)+'</div><div class="cn">'+esc(x.c.n)+'</div><div class="cs">'+stars(topStars(x.i),20)+'</div></div>';});
       $('clasBody').innerHTML=h;$('clasBody').scrollTop=top;return;
+    }
+    if(W.view==='clubes'){
+      $('tmHead').innerHTML='<div class="cr"><div style="width:100%;height:100%;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center">'+MUS_GLOBO.replace('viewBox="0 0 30 20"','viewBox="5 0 20 20" width="80%" height="80%"')+'</div></div><div class="nm">Clubes del mundo</div>';
+      $('tacTab').style.display='none';$('cdv').style.display='none';
+      var LC=wlClubes();
+      h='<div class="cr" style="position:sticky;top:0;z-index:3;height:48px;background:#2c2c2c;cursor:default;padding:0 12px"><input id="wlQ" class="wlq" placeholder="Buscar un club..." autocomplete="off" spellcheck="false"></div>'
+       +'<div class="cr" style="position:sticky;top:48px;z-index:3;height:28px;background:#2c2c2c;color:#fff;cursor:default;font-size:13px;font-weight:700"><div style="margin-left:22px;flex:1;margin-top:-2px">CLUB</div><div style="width:66px;text-align:center">PA\u00cdS</div><div style="width:80px;text-align:center">NIVEL</div></div>'
+       +'<div id="wlRows">'+wlClubRows(LC.slice(0,WLC_MAX))+'</div>';
+      $('clasBody').innerHTML=h;$('clasBody').scrollTop=0;return;
     }
     if(W.view==='divs'){
       hd(cy.f,cy.n,'Divisiones');
@@ -12389,6 +12434,15 @@ var GRACIA_BANDS = [
     });
     $('clasBody').innerHTML=h;$('clasBody').scrollTop=top;
   }
+  var WLC_MAX=150;
+  $('clasBody').addEventListener('input',function(e){
+    if(e.target.id!=='wlQ')return;
+    var box=document.getElementById('wlRows');if(!box)return;
+    var q=edNorm(e.target.value),L=wlClubes();
+    if(q)L=L.filter(function(x){return edNorm(x.cl.name||x.cl.nombre||'').indexOf(q)>=0;});
+    box.innerHTML=L.length?wlClubRows(L.slice(0,WLC_MAX)):'<div class="pend">Ning\u00fan club con ese nombre.</div>';
+    this.scrollTop=0;
+  });
   $('clasBody').addEventListener('click',function(e){
     if(!S.wl)return;
     var W=S.wl;
@@ -15957,6 +16011,7 @@ var GRACIA_BANDS = [
     return n;
   }
   function nextSeason(){
+    WLCL=null;
     var sv=S.slot>=0&&saves[S.slot];if(!sv)return;
     var seasonEnd=sv.season||'';
     var dirA=null;try{dirA=dirAntesFin();}catch(e){}
@@ -16894,7 +16949,7 @@ var GRACIA_BANDS = [
     [['Próximo partido','1 / span 2',1],['Gestión del equipo','3 / span 2',1],['Calendario','1 / span 2',2],['Estad. jugadores','3 / span 2',2]],
     [['Entrenamiento','1 / span 2',1],['Cuerpo técnico','3 / span 2',1],['Cantera','1 / span 2',2],['Dorsales',3,2],['Contratos',4,2]],
     [['Fichajes',1,1],['sal',2,1],['Noticias & Fichajes','3 / span 2',1],['Pista','1 / span 2',2],['Leyendas',3,2],['Estad. entrenador',4,2]],
-    [['Liga','1 / span 2',1],['Sala de trofeos','3 / span 2',1],['Ligas del mundo','1 / span 2',2],['Coeficientes','3 / span 2',2]]
+    [['Liga','1 / span 2',1],['Sala de trofeos','3 / span 2',1],['Ligas del mundo',1,2],['Clubes del mundo',2,2],['Coeficientes','3 / span 2',2]]
   ];
   /* ===== Directiva (fase 1): objetivo y confianza, calculados con los resultados oficiales de la temporada ===== */
   function dirInfo(){
