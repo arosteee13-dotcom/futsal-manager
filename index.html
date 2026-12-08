@@ -3387,9 +3387,29 @@ const PFV = (() => {
     return o.join('');
   }
 
+  /* gafas y arrugas opcionales, dibujadas encima de la cara */
+  function extras(cfg) {
+    var g = cfg && cfg.gafas, a = cfg && cfg.arrugas, s = '';
+    if (a) {
+      s += '<g fill="none" stroke="rgba(30,15,5,.26)" stroke-width="1.5" stroke-linecap="round">'
+        + '<path d="M36 31.5 Q50 28.4 64 31.5"/><path d="M37.5 34.3 Q50 31.8 62.5 34.3"/>'
+        + '<path d="M30.5 43.4 Q27.6 47 30.5 50.6"/><path d="M69.5 43.4 Q72.4 47 69.5 50.6"/>'
+        + '<path d="M43 57.4 Q45.2 61.6 44 65.2"/><path d="M57 57.4 Q54.8 61.6 56 65.2"/></g>';
+    }
+    if (g) {
+      s += '<g fill="none" stroke="#171717" stroke-width="1.8">'
+        + '<rect x="31.2" y="41.2" width="15.4" height="12.2" rx="4.6"/>'
+        + '<rect x="53.4" y="41.2" width="15.4" height="12.2" rx="4.6"/>'
+        + '<path d="M46.6 46.2 Q50 44.3 53.4 46.2"/>'
+        + '<path d="M31.2 44.8 L27.6 46"/><path d="M68.8 44.8 L72.4 46"/></g>'
+        + '<g fill="#ffffff" opacity=".2"><rect x="33" y="42.6" width="11.8" height="3.6" rx="1.8"/>'
+        + '<rect x="55.2" y="42.6" width="11.8" height="3.6" rx="1.8"/></g>';
+    }
+    return s;
+  }
   function svg(cfg, mood, size, bg) {
     return '<svg class="pv" data-piel="' + ((cfg && cfg.piel) || '') + '" xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '" viewBox="0 0 100 100" aria-hidden="true">' +
-      (bg ? '<rect width="100" height="100" rx="14" fill="' + bg + '"/>' : '') + render(cfg, mood) + '</svg>';
+      (bg ? '<rect width="100" height="100" rx="14" fill="' + bg + '"/>' : '') + render(cfg, mood) + extras(cfg) + '</svg>';
   }
 
   return { render, svg, MOODS, MOOD_KEYS, DEF, HAIR_NATIVE, HAIR_MAP, BEARDS, HAIR_ESTADO, HAIR_DESC, CT };
@@ -4165,7 +4185,8 @@ function valorDe(p){ if(p.val!=null)return Math.round(Math.min(20,p.val*valRat(p
       var cfg0={piel:skin0,pelo:hair0,peloColor:av0.colorPelo||'#3a2418',puntas:av0.puntas||null,mechaColor:null,
         barba:beard0,barbaColor:av0.colorBarba||null,ojosColor:av0.colorOjos||av0.ojos||'#182c55',cejasColor:av0.cejasColor||null,
         camiseta:(cl0&&((cl0.eq&&cl0.eq.primera&&cl0.eq.primera.s)||cl0.c1||(cl0.sq&&((cl0.sq.eq&&cl0.sq.eq.primera&&cl0.sq.eq.primera.s)||cl0.sq.c1))))||av0.c1||'#3a2fd0',
-        camiseta2:(cl0&&((cl0.eq&&cl0.eq.primera&&cl0.eq.primera.t)||cl0.c2||(cl0.sq&&((cl0.sq.eq&&cl0.sq.eq.primera&&cl0.sq.eq.primera.t)||cl0.sq.c2))))||av0.c2||null};
+        camiseta2:(cl0&&((cl0.eq&&cl0.eq.primera&&cl0.eq.primera.t)||cl0.c2||(cl0.sq&&((cl0.sq.eq&&cl0.sq.eq.primera&&cl0.sq.eq.primera.t)||cl0.sq.c2))))||av0.c2||null,
+        gafas:av0.gafas||null,arrugas:av0.arrugas||0};
       return PFV.svg(cfg0,mood0,size,null);
     }
     var a=p.av||{},id='av'+(++AVN),cl=club||null,f=AV_FORMA[a.forma]||AV_FORMA.ovalada,
@@ -7837,9 +7858,11 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(d){var k2=d.getAttribute('data-dd');MUSF.open=MUSF.open===k2?'':k2;renderMus();}
   });
   /* ===== Sucesos: guiños internos que salen como modal ===== */
+  var AV_CVILA={piel:1,pelo:'rizado',colorPelo:'#e9e6df',barba:'barba',colorBarba:'#e9e6df',colorOjos:'#20365e',c1:'#2a2a38',c2:null,gafas:'normal',arrugas:1,mood:'normal'};
+  var AV_PROMERO={piel:2,pelo:'corto',colorPelo:'#d9d6cd',barba:'ninguna',colorBarba:null,colorOjos:'#20365e',c1:'#2a2a38',c2:null,gafas:'normal',arrugas:1,mood:'normal'};
   var SUCESOS=[
-    {id:'cvila',who:'Carlos Vila',when:'any',txt:'ha publicado en Instagram por 14ª vez que se necesita portero para el Acció Sant Martí.'},
-    {id:'promero',who:'Paco Romero',when:'post',txt:'ha hecho las fotos de los jugadores en el partido. Ninguna ha salido derecha.'},
+    {id:'cvila',who:'Carlos Vila',when:'any',av:AV_CVILA,txt:'ha publicado en Instagram por 14ª vez que se necesita portero para el Acció Sant Martí.'},
+    {id:'promero',who:'Paco Romero',when:'post',av:AV_PROMERO,txt:'ha hecho las fotos de los jugadores en el partido. Ninguna ha salido derecha.'},
     {id:'aroman',who:'Andrés Román',when:'pre',txt:'no puede jugar este partido: todavía tiene los macarrones en la barriga.'},
     {id:'llovage',who:'Lautaro Lovage',when:'pre',txt:'ha comentado antes del partido que ganará el equipo que marque más goles.'}
   ];
@@ -7894,7 +7917,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       +'Por decimocuarta vez en lo que va de temporada, <b>Carlos Vila</b> ha utilizado su Instagram para recordar que el Acció Sant Martí necesita portero. La publicación, que ya acumula más comentarios que entradas el último partido en casa, incluye una foto del cartel pegado en la puerta del vestuario con la frase «se necesita portero, urgente».<br><br>'
       +'Fuentes del club aseguran que el mensaje se ha convertido en un clásico del vestuario y que algunos jugadores lo leen antes de cada partido como si fuera la charla técnica. El cuerpo técnico, consultado por este periódico, se ha limitado a sonreír.</div>'
       +'<div style="flex:none;width:220px;height:220px;background:radial-gradient(circle at 50% 45%,#d9d9d9 0%,#b9b9b9 60%,#8f8f8f 100%);overflow:hidden;position:relative">'
-      +'<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:150px;opacity:.92">'+clubCrest((function(){var a=findClubByName('Acció Sant Martí');return a&&a.sq?a.sq.id:t.sq.id;})(),150)+'</div></div>'
+      +'<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:180px;height:180px">'+faceOf({av:AV_CVILA,nom:'Carlos Vila',nac:'ES'},180,null)+'</div></div>'
       +'</div>'
       +'<div style="position:absolute;left:40px;right:40px;bottom:18px;font-size:10px;line-height:1.3;color:#2a2a2a;text-align:justify;columns:2;column-gap:20px;border-top:1px solid #cfcabc;padding-top:6px;opacity:.85">El Acció Sant Martí sigue trabajando en la búsqueda de un portero que cubra las bajas del primer equipo. La directiva estudia tres opciones y podría cerrar la incorporación en las próximas semanas. Mientras tanto, el cartel continúa en la puerta del vestuario.</div>'
       +'</div>';
@@ -7910,7 +7933,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var e=S.sucQ[0];
     if(e.id==='cvila'){sucesoPeriodico(e);return;}
     var p=sucPersona(e.who),cara;
-    cara=p?faceOf(p,64,t.sq):'<div style="width:64px;height:64px">'+clubCrest(t.sq.id,64)+'</div>';
+    cara=p?faceOf(p,64,t.sq):(e.av?faceOf({av:e.av,nom:e.who,nac:'ES'},64,t.sq):'<div style="width:64px;height:64px">'+clubCrest(t.sq.id,64)+'</div>');
     S.sucOpen=1;
     smShow('<div class="smc w2 top" style="width:560px">'
       +'<div class="smx" data-sm="close">'+IC_X.replace('stroke="#fff"','stroke="#2a3a8f"')+'</div>'
