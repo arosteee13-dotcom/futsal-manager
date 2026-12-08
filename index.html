@@ -637,6 +637,10 @@ input,select,textarea,button{font-family:inherit}
 .cd .ln{display:flex;align-items:center;gap:10px;height:29px;white-space:nowrap;overflow:hidden}
 .cd .ln .fl2{width:22px;height:16px;flex:none;border-radius:2px;overflow:hidden}
 .cwb{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;background:#fff;overflow:hidden}
+#clasBody .trh{position:relative;height:33px;background:#3c3c3c;color:#fff;font-size:17px;font-weight:700;line-height:33px;clip-path:polygon(0 0,100% 0,100% 100%,24px 100%)}
+#clasBody .trh span{position:absolute;top:0;text-align:center}
+#clasBody .tr:nth-child(even){--c:#c9c9cd}
+#clasBody .tr:nth-child(odd){--c:#b1b1b5}
 #clasBody .wlq{width:100%;height:38px;background:#1a1a3e;border:1px solid rgba(255,255,255,.25);border-radius:4px;color:#fff;font-size:16px;padding:0 12px;outline:none;box-sizing:border-box;-webkit-user-select:text;user-select:text}
 #clasBody .wlq::placeholder{color:rgba(255,255,255,.6)}
 .cd .ln i{font-style:normal;width:26px;text-align:right}
@@ -12304,18 +12308,24 @@ var GRACIA_BANDS = [
         });
       });
     });
-    out.sort(function(a,b){return (b.xi-a.xi)||String(a.cl.name||'').localeCompare(String(b.cl.name||''),'es');});
+    out.sort(function(a,b){return ((b.cl.cost||0)-(a.cl.cost||0))||(b.xi-a.xi)||String(a.cl.name||'').localeCompare(String(b.cl.name||''),'es');});
     WLCL=out;return out;
   }
-  function wlClubRow(x){
-    var nm=x.cl.name||x.cl.nombre||'',cy=CTRY[x.ci]||{};
-    return '<div class="cr" data-tm="'+esc(nm)+'" style="height:44px">'
-      +'<span class="cwb" style="margin-left:20px;width:30px;height:30px">'+clubCrest(x.cl.sq.id,30)+'</span>'
-      +'<div class="cn" style="margin-left:18px;font-size:19px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">'+esc(nm)+'</div>'
-      +'<div style="width:66px;display:flex;align-items:center;justify-content:center"><span style="width:30px;height:20px;display:flex;border-radius:2px;overflow:hidden">'+flag(cy.f||'',cy.n||'',true)+'</span></div>'
-      +'<div style="width:80px;text-align:center;font-size:18px;font-weight:700">'+Math.round(x.xi)+'</div></div>';
+  function wlClubRow(x,k){
+    var t=x.cl,nm=t.name||t.nombre||'',cy=CTRY[x.ci]||{};
+    try{tsOf(t);}catch(e){}
+    return '<div class="tr" data-tm="'+esc(nm)+'" style="--c:'+(k%2?'#b1b1b5':'#c9c9cd')+'">'
+      +'<div class="tb" style="left:40px">'+badge(t,34)+'</div>'
+      +'<div class="tn" style="left:92px;font-size:18px;max-width:226px;overflow:hidden;text-overflow:ellipsis">'+esc(nm)+'</div>'
+      +'<div style="left:324px;top:11px;width:20px;height:14px;display:flex;border-radius:2px;overflow:hidden">'+flag(cy.f||'',cy.n||'',true)+'</div>'
+      +'<div class="dv" style="left:350px">D'+((t.d||0)+1)+'</div>'
+      +'<div class="n3" style="left:400px;width:46px">'+(t.def||0)+'</div>'
+      +'<div class="n3" style="left:448px;width:46px">'+(t.med||0)+'</div>'
+      +'<div class="n3" style="left:496px;width:46px">'+(t.ata||0)+'</div>'
+      +'<div class="stt" style="left:552px">'+stars(t.st,14)+'</div>'
+      +'<div class="cs2" style="left:630px">'+(t.cost?coin(20)+t.cost:'')+'</div></div>';
   }
-  function wlClubRows(L){return L.map(wlClubRow).join('');}
+  function wlClubRows(L){return L.map(function(x,i){return wlClubRow(x,i);}).join('');}
   function renderWorld(){
     $('cgv').style.display='none';
     var _st=$('stT');if(_st&&S.wl)_st.textContent=S.wl.view==='paises'?'Ligas del mundo':S.wl.view==='clubes'?'Clubes del mundo':'Clasificaciones';
@@ -12340,8 +12350,8 @@ var GRACIA_BANDS = [
       $('tmHead').innerHTML='<div class="cr"><div style="width:100%;height:100%;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center">'+MUS_GLOBO.replace('viewBox="0 0 30 20"','viewBox="5 0 20 20" width="80%" height="80%"')+'</div></div><div class="nm">Clubes del mundo</div>';
       $('tacTab').style.display='none';$('cdv').style.display='none';
       var LC=wlClubes();
-      h='<div class="cr" style="position:sticky;top:0;z-index:3;height:48px;background:#2c2c2c;cursor:default;padding:0 12px"><input id="wlQ" class="wlq" placeholder="Buscar un club..." autocomplete="off" spellcheck="false"></div>'
-       +'<div class="cr" style="position:sticky;top:48px;z-index:3;height:28px;background:#2c2c2c;color:#fff;cursor:default;font-size:13px;font-weight:700"><div style="margin-left:22px;flex:1;margin-top:-2px">CLUB</div><div style="width:66px;text-align:center">PA\u00cdS</div><div style="width:80px;text-align:center">NIVEL</div></div>'
+      h='<div style="position:sticky;top:0;z-index:4;height:46px;background:#0b0b30;padding:5px 10px 5px 0;box-sizing:border-box"><input id="wlQ" class="wlq" placeholder="Buscar un club..." autocomplete="off" spellcheck="false"></div>'
+       +'<div class="trh" style="position:sticky;top:46px;z-index:4"><span style="left:92px">EQUIPO</span><span style="left:330px;width:62px">PA\u00cdS</span><span style="left:400px;width:46px">DEF</span><span style="left:448px;width:46px">MED</span><span style="left:496px;width:46px">ATA</span><span style="left:630px">BUX</span></div>'
        +'<div id="wlRows">'+wlClubRows(LC.slice(0,WLC_MAX))+'</div>';
       $('clasBody').innerHTML=h;$('clasBody').scrollTop=0;return;
     }
