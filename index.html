@@ -2089,7 +2089,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-09g</div>
+  <div id="verTag">versión 2026-12-09i</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -6456,10 +6456,43 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
       +'<path d="M136 68C142 90 144 116 139 140" stroke="#f3f4f6" stroke-width="1.5" opacity=".4"/>'
       +'</svg>');
   }
+  /* Copa América de Futsal: copa plateada con asas curvas, balón dorado y base escalonada */
+  function troCopaAmerica(){
+    return troUnico('<svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">'
+      +'<defs>'
+      +'<linearGradient id="cas" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f96a3"/><stop offset=".25" stop-color="#e8edf3"/><stop offset=".5" stop-color="#ffffff"/><stop offset=".75" stop-color="#cfd6df"/><stop offset="1" stop-color="#7f8794"/></linearGradient>'
+      +'<linearGradient id="cas2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f5f9"/><stop offset="1" stop-color="#a7b0bd"/></linearGradient>'
+      +'<linearGradient id="cag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#f0c33c"/><stop offset="1" stop-color="#a97a12"/></linearGradient>'
+      +'<linearGradient id="cab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2937"/><stop offset="1" stop-color="#0b1120"/></linearGradient>'
+      +'</defs>'
+      +'<ellipse cx="100" cy="252" rx="58" ry="6" fill="#000" opacity=".3"/>'
+      +'<path d="M42 248H158L150 236H50Z" fill="url(#cab)" stroke="#334155" stroke-width=".8"/>'
+      +'<path d="M50 236H150L144 226H56Z" fill="#111827" stroke="#334155" stroke-width=".8"/>'
+      +'<path d="M56 226H144L138 216H62Z" fill="#0b1120" stroke="#334155" stroke-width=".8"/>'
+      +'<rect x="72" y="237" width="56" height="9" rx="1.5" fill="url(#cag)" stroke="#8a6310" stroke-width=".6"/>'
+      +'<path d="M74 216H126L118 200H82Z" fill="url(#cas2)" stroke="#8f96a3" stroke-width=".8"/>'
+      +'<path d="M84 200H116L110 168H90Z" fill="url(#cas)" stroke="#9aa3af" stroke-width=".8"/>'
+      +'<ellipse cx="100" cy="168" rx="12" ry="3" fill="#cbd5e1" stroke="#9aa3af" stroke-width=".7"/>'
+      +'<path d="M62 92H138C138 128 124 156 100 166C76 156 62 128 62 92Z" fill="url(#cas)" stroke="#9aa3af" stroke-width="1"/>'
+      +'<ellipse cx="100" cy="92" rx="38" ry="7" fill="#e8edf3" stroke="#9aa3af" stroke-width=".9"/>'
+      +'<path d="M78 104C80 126 86 142 98 152" fill="none" stroke="#ffffff" stroke-width="2.4" opacity=".6"/>'
+      +'<path d="M62 98C40 100 30 118 38 134C44 146 56 148 66 140" fill="none" stroke="url(#cas2)" stroke-width="7" stroke-linecap="round"/>'
+      +'<path d="M138 98C160 100 170 118 162 134C156 146 144 148 134 140" fill="none" stroke="url(#cas2)" stroke-width="7" stroke-linecap="round"/>'
+      +'<path d="M92 76H108L112 90H88Z" fill="url(#cas2)" stroke="#8f96a3" stroke-width=".6"/>'
+      +'<circle cx="100" cy="52" r="23" fill="url(#cag)" stroke="#8a6310" stroke-width="1"/>'
+      +'<circle cx="100" cy="52" r="23" fill="none" stroke="#fff4bd" stroke-width="1" opacity=".45"/>'
+      +'<path d="M100 44l7 5-3 8h-8l-3-8z" fill="#8a6310" opacity=".8"/>'
+      +'<path d="M84 40l6 4-2 7-7-1-2-6z" fill="#8a6310" opacity=".65"/>'
+      +'<path d="M116 40l-6 4 2 7 7-1 2-6z" fill="#8a6310" opacity=".65"/>'
+      +'<path d="M90 66l5-4 6 2 2 6-5 3-6-2z" fill="#8a6310" opacity=".65"/>'
+      +'<path d="M110 66l-5-4-6 2-2 6 5 3 6-2z" fill="#8a6310" opacity=".65"/>'
+      +'</svg>');
+  }
   function trofeo(nombre){
     if(/finalissima/i.test(nombre))return troFinalissima();
     if(/uefa futsal euro|futsal euro/i.test(nombre))return troEuro();
     if(/fifa futsal world cup|mundial de futsal|mundial de fútbol sala/i.test(nombre))return troMundial();
+    if(/copa am[eé]rica/i.test(nombre)&&/futsal/i.test(nombre))return troCopaAmerica();
     if(/^Futsal-Regionalliga$/i.test(nombre))return troUnico(TRO_REG);
     if(nombre===SCAT_N||/supercopa de catalunya/i.test(nombre))return troUnico(troCatSVG(1,1));
     if(/champions league/i.test(nombre)&&/futsal|uefa/i.test(nombre))return troUnico(TRO_UCL);
@@ -18932,7 +18965,7 @@ var GRACIA_BANDS = [
   }
   function natYear(sv){var m=/(\d{4})/.exec(String(sv.season||''));return m?+m[1]:(2026+(sv.year||1)-1);}
   /* ===== competiciones oficiales de selecciones (ciclo de 4 años) ===== */
-  var NAT_COMP=[['world','Mundial',2028],['euro','Eurocopa',2030],['copa','Copa América',2029],['fin','Finalissima',2026],['asia','Copa Asiática',2028],['africa','Copa África',2028]];
+  var NAT_COMP=[['world','Mundial',2028],['euro','Eurocopa',2030],['copa','Copa América',2026],['fin','Finalissima',2026],['asia','Copa Asiática',2028],['africa','Copa África',2028]];
   /* palmarés histórico real de la FIFA Futsal World Cup (1989-2024) */
   var NAT_WC_HIST=[
     {a:'1989',c:'BR',s:'NL'},{a:'1992',c:'BR',s:'NL'},{a:'1996',c:'BR',s:'ES'},{a:'2000',c:'ES',s:'BR'},
@@ -18948,6 +18981,16 @@ var GRACIA_BANDS = [
     {a:'2014',c:'IT',s:'RU'},{a:'2016',c:'ES',s:'RU'},{a:'2018',c:'PT',s:'ES'},{a:'2022',c:'PT',s:'RU'},
     {a:'2026',c:'ES',s:'PT',f:'5-3'}
   ];
+  /* CONMEBOL Copa América de Futsal: Brasil 12 títulos y Argentina 3 (2003, 2015, 2022); Brasil 2-1 en 2026 */
+  var NAT_COPA_HIST=[
+    {a:'1964',c:'BR',s:'AR'},{a:'1969',c:'BR',s:'AR'},{a:'1971',c:'BR',s:'AR'},{a:'1973',c:'BR',s:'AR'},
+    {a:'1975',c:'BR',s:'AR'},{a:'1977',c:'BR',s:'AR'},{a:'1979',c:'BR',s:'AR'},{a:'1983',c:'BR',s:'AR'},
+    {a:'1986',c:'BR',s:'AR'},{a:'1989',c:'BR',s:'AR'},{a:'1992',c:'BR',s:'AR'},
+    {a:'2003',c:'AR',s:'BR'},{a:'2015',c:'AR',s:'BR'},{a:'2022',c:'AR',s:'BR'},
+    {a:'2026',c:'BR',s:'AR',f:'2-1'}
+  ];
+  /* primera edición del juego: grupos del sorteo oficial */
+  var NAT_COPA_GROUPS=[['PY','AR','UY','PE','EC'],['BR','VE','CL','CO','BO']];
   /* Futsal Finalissima: Portugal 2022 y España 2026 (3-0 a Brasil) */
   var NAT_FIN_HIST=[{a:'2022',c:'PT'},{a:'2026',c:'ES',s:'BR',f:'3-0'}];
   /* mete las ediciones históricas en el palmarés de la partida sin duplicar años */
@@ -18965,6 +19008,7 @@ var GRACIA_BANDS = [
     natPalSeedKind(sv,'world',NAT_WC_HIST);
     natPalSeedKind(sv,'euro',NAT_EURO_HIST);
     natPalSeedKind(sv,'fin',NAT_FIN_HIST);
+    natPalSeedKind(sv,'copa',NAT_COPA_HIST);
     /* la Finalissima de 2026 ya se jugó: queda como edición histórica (España 3-0 Brasil) */
     if(!sv.natEd||!sv.natEd.fin){
       sv.natEd=sv.natEd||{};
@@ -18982,13 +19026,21 @@ var GRACIA_BANDS = [
   function natPlazas(kind,sv,year){
     function de(conf){return NATS.filter(function(x){return x.conf===conf;}).map(function(x){return x.c;});}
     /* ordenados por ranking (sirve de bombos en el sorteo) */
-    var Q=sv&&sv.natQ,europa=(Q&&Q.clas&&Q.y===year)?Q.clas:[];
-    var mundial=europa.concat('BR AR PY VE IR JP UZ TH TJ MA AO LY CR PA GT CU NZ'.split(' '));
+    var Q=sv&&sv.natQ,europa=(Q&&Q.clas&&Q.y===year)?Q.clas:[],
+        cps=(sv&&sv.copaPlazas&&sv.copaPlazas.length===4)?sv.copaPlazas:['BR','AR','PY','VE'];
+    var mundial=europa.concat(cps,'IR JP UZ TH TJ MA AO LY CR PA GT CU NZ'.split(' '));
     if(kind==='world')return NATS.filter(function(x){return mundial.indexOf(x.c)>=0;}).map(function(x){return x.c;});
     if(kind==='euro')return NAT_EURO_GROUPS.reduce(function(a,g){return a.concat(g);},[]);
     if(kind==='copa')return de('CONMEBOL');
     if(kind==='asia')return de('AFC');
     if(kind==='africa')return de('CAF');
+    if(kind==='fin'){
+      /* campeón y subcampeón de la Copa América; en Europa, los dos últimos finalistas de la Eurocopa */
+      var U=de('UEFA'),Cp=de('CONMEBOL'),E=(sv&&sv.natPal&&sv.natPal.euro)||[];
+      var ue=E.length?[E[E.length-1].c,E[E.length-1].s]:U.slice(0,2);
+      var cc=(sv&&sv.copaChamp&&sv.copaSub)?[sv.copaChamp,sv.copaSub]:Cp.slice(0,2);
+      return ue.concat(cc);
+    }
     return de('UEFA').slice(0,2).concat(de('CONMEBOL').slice(0,2));
   }
   function natTabla(codes,ms){
@@ -19060,8 +19112,15 @@ var GRACIA_BANDS = [
       semis=ronda('Semifinales',[[gana(cu[1]),gana(cu[3])],[gana(cu[0]),gana(cu[2])]]);
       ed.third=gana(ronda('3er puesto',[[pierde(semis[0]),pierde(semis[1])]])[0]);
     }else if(kind==='copa'||kind==='asia'||kind==='africa'){
-      var C=reparte(2).map(function(c,i){return grupo('Grupo '+L[i],c);});
+      var C;
+      if(kind==='copa'){
+        /* primera edición del juego con los grupos del sorteo oficial; después, sorteo con Brasil y Argentina separados */
+        var jugada=(sv.natPal&&sv.natPal.copa||[]).some(function(x){return x&&!x.h;});
+        if(!jugada)C=NAT_COPA_GROUPS.map(function(codes,i){return grupo('Grupo '+L[i],codes.slice());});
+        else{teams=teams.slice().sort(function(x,y){return natStr(y)-natStr(x);});C=reparte(2).map(function(c,i){return grupo('Grupo '+L[i],c);});}
+      }else C=reparte(2).map(function(c,i){return grupo('Grupo '+L[i],c);});
       semis=ronda('Semifinales',[[C[0].tab[0].c,C[1].tab[1].c],[C[1].tab[0].c,C[0].tab[1].c]]);
+      if(kind==='copa')ed.third=gana(ronda('3er puesto',[[pierde(semis[0]),pierde(semis[1])]])[0]);
     }else{
       /* Finalissima: semifinales y 3.º puesto con penaltis directos; la final con prórroga */
       semis=ronda('Semifinales',[[teams[0],teams[3]],[teams[2],teams[1]]],true);
@@ -19069,6 +19128,13 @@ var GRACIA_BANDS = [
     }
     var f=ronda('Final',[[gana(semis[0]),gana(semis[1])]])[0];
     ed.champ=gana(f);ed.sub=pierde(f);
+    /* la Copa América da las 4 plazas sudamericanas al Mundial y sus finalistas van a la Finalissima */
+    if(kind==='copa'){
+      try{
+        sv.copaPlazas=[semis[0].h,semis[0].a,semis[1].h,semis[1].a];
+        sv.copaChamp=ed.champ;sv.copaSub=ed.sub;sv.copaYear=year;
+      }catch(e){}
+    }
     ed.gol=Object.keys(gol).map(function(k){return gol[k];}).sort(function(a,b){return b[2]-a[2];}).slice(0,15);
     ed.asi=Object.keys(asi).map(function(k){return asi[k];}).sort(function(a,b){return b[2]-a[2];}).slice(0,15);
     sv.natEd=sv.natEd||{};sv.natEd[kind]=ed;
