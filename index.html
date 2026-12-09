@@ -2121,6 +2121,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="hb" id="hbSmall" data-nav="back" style="right:267px;width:43px;display:none"><svg viewBox="0 0 12 14"><polygon points="12,0 12,14 0,7" fill="#fff"/></svg></div>
   <div class="hb" id="hbSkip" data-nav="skip" style="right:219px;width:148px;display:none">SIMULAR <svg viewBox="0 0 12 14"><polygon points="0,0 0,14 12,7" fill="#fff"/></svg></div>
   <div class="hb" id="hbSim" data-nav="sim" style="right:267px;width:150px;display:none">SIMULAR <svg viewBox="0 0 20 14"><polygon points="0,0 0,14 9,7" fill="#fff"/><polygon points="9,0 9,14 18,7" fill="#fff"/></svg></div>
+  <div class="hb" id="hbBid" data-nav="bids" style="right:427px;width:150px;display:none">OFERTAS <svg viewBox="0 0 12 14"><polygon points="0,0 0,14 12,7" fill="#fff"/></svg></div>
   <div class="hb" id="hbCont" data-nav="cont" style="right:70px;width:185px;display:none"><span id="hbContT">CONTINUAR</span> <svg viewBox="0 0 12 14"><polygon points="0,0 0,14 12,7" fill="#fff"/></svg></div>
 </div>
 <div id="tabTrof">TROFEOS</div><div id="tabEst">ESTADÍSTICAS</div><div id="tabCan">CANTERA</div>
@@ -2137,7 +2138,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-11c</div>
+  <div id="verTag">versión 2026-12-11d</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -7116,7 +7117,11 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     $('hbSkip').style.display=c.skip?'flex':'none';
     $('hbCont').style.width=c.skip?'135px':'185px';
     $('hbCont').style.display=c.cont?'flex':'none';
-    $('hbSim').style.display=(id==='hub'&&S.career&&S.career.sq)?'flex':'none';xiFade(id);
+    $('hbSim').style.display=(id==='hub'&&S.career&&S.career.sq)?'flex':'none';
+    var _svB=S.slot>=0?saves[S.slot]:null,_nb=_svB&&!_svB.natTeam&&((_svB.bids||[]).length)?(_svB.bids||[]).length:0;
+    $('hbBid').style.display=(id==='hub'&&_nb)?'flex':'none';
+    $('hbBid').innerHTML='OFERTAS'+(_nb>1?' ('+_nb+')':'')+' <svg viewBox="0 0 12 14"><polygon points="0,0 0,14 12,7" fill="#fff"/></svg>';
+    xiFade(id);
     if(id==='play')renderList();
     if(id==='ajus'){ajRender();ajMsg('');}
     if(id==='trm')$('trm').innerHTML='<div class="cpb" data-tm2="car" style="top:250px"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 2h8l-1.5 7h-5z"/><circle cx="12" cy="16" r="5"/></svg></div><span>CARRERA</span></div><div class="cpb" data-tm2="club" style="top:324px"><div class="ci"><svg><use href="#i-trophy"/></svg></div><span>CLUB</span></div>';
@@ -11528,6 +11533,18 @@ var GRACIA_BANDS = [
   /* ofertas por tus jugadores: un aviso con avatar, nombre, posicion y la oferta */
   var BID_IK='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 7"/></svg>',
       BID_IX='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+  /* aviso: han llegado ofertas (el listado se abre solo si lo pides) */
+  function bidNotice(){
+    var sv=S.slot>=0?saves[S.slot]:null;if(!sv)return;
+    var n=(sv.bids||[]).length;if(!n)return;
+    if(cur!=='hub')return;
+    if(smBusy()){smQueue(bidNotice);return;}
+    smShow('<div class="smc w2 top" style="width:520px"><div class="smq" style="background:#fff"><svg width="38" height="38"><use href="#i-coin"/></svg></div>'
+      +'<h2 style="font-size:23px">OFERTAS POR TUS JUGADORES</h2>'
+      +'<div class="smt" style="font-size:19px">'+(n===1?'Ha llegado una oferta por uno de tus jugadores.':'Han llegado ofertas por <b>'+n+'</b> de tus jugadores.')+'</div>'
+      +'<div class="smb"><div data-sm="bidview" style="display:flex;align-items:center;justify-content:center;padding:0 18px;height:44px;border-radius:7px;background:linear-gradient(135deg,#1a3a8f,#4a2f8a);color:#fff;font-weight:700;font-size:14px;letter-spacing:.02em;cursor:pointer">VER OFERTAS</div>'
+      +'<div data-sm="bidx" style="width:44px;height:44px;border-radius:7px;background:linear-gradient(135deg,#a83434,#6b1a1a);display:flex;align-items:center;justify-content:center;cursor:pointer">'+IC_X+'</div></div></div>');
+  }
   function bidOpen(){
     var sv=S.slot>=0?saves[S.slot]:null;if(!sv)return;
     var L=bidsPending(sv);
@@ -14336,6 +14353,44 @@ var GRACIA_BANDS = [
     return Math.max(.005,Math.round(.008*t.avg*t.avg*fd*fc*fj*ESC_SALA*1000)/1000);
   }
   function upDlg(tit,what,c,l,ok){var m=$('upModal'),w=1+Math.floor(l/5);if(!m._b){m._b=1;m.addEventListener('click',function(e){var b=e.target.closest('[data-up]');if(!b&&e.target!==m)return;var f=b&&b.getAttribute('data-up')==='ok'?m._ok:null;m.classList.remove('on');m.innerHTML='';m._ok=null;if(f)f();});}m.innerHTML='<div class="dbx"><h2>'+tit+'</h2><p>¿Quieres invertir '+fmtM(c)+' para mejorar '+what+' al nivel '+(l+1)+'? La obra tardará '+w+(w>1?' semanas':' semana')+'.</p><div class="cpk"><button data-up="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button><button data-up="no"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div></div>';m.classList.add('on');m._ok=ok;}
+  /* mejora terminada: modal con la barra de nivel llenandose */
+  function upDone(kind,lvl,prev){
+    var trn=kind==='trn',col=trn?'#1f4a9e':'#0f7a4a',col2=trn?'#4c7bd9':'#2fae74',
+        tit=trn?'INSTALACIONES DE ENTRENAMIENTO MEJORADAS':'CANTERA MEJORADA',
+        txt=trn?'Tus instalaciones de entrenamiento han llegado ahora al':'Tu cantera ha llegado ahora al',
+        ico=trn
+          ?'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1f4a9e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M9.5 20V4M15 20v-6M20.5 20v-9"/></svg>'
+          :'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0f7a4a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>';
+    var N=20,cells='',i;
+    for(i=0;i<N;i++)cells+='<i data-lc="'+i+'" style="display:block;flex:1;height:14px;border-radius:3px;background:#c9c9d6;transition:background .12s linear,transform .12s linear"></i>';
+    smShow('<style>@keyframes upIn{from{opacity:0;transform:scale(.5)}60%{transform:scale(1.12)}to{opacity:1;transform:none}}@keyframes upPop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}</style>'
+      +'<div class="smc w2 top" style="width:640px">'
+      +'<div class="smq" style="background:#fff;animation:upIn .45s cubic-bezier(.2,1.3,.4,1) both">'+ico+'</div>'
+      +'<h2 style="font-size:21px;white-space:nowrap">'+tit+'</h2>'
+      +'<div class="smt" style="font-size:18px">'+txt+' <span style="white-space:nowrap">nivel <b data-lv style="display:inline-block;min-width:0;font-size:30px;line-height:30px;color:'+col+';vertical-align:-4px;text-align:center;animation:upPop .5s .18s cubic-bezier(.2,1.4,.4,1) both">'+prev+'</b>.</span></div>'
+      +'<div style="display:flex;gap:3px;margin:20px 4px 6px">'+cells+'</div>'
+      +'<div style="font-size:13px;color:#555">Nivel '+lvl+' de '+N+'</div>'
+      +'<div class="smb" style="margin-top:10px"><b data-sm="upok">'+IC_CHK+'</b></div></div>');
+    var k0=null,ini=null,last=-1;
+    function step(ts){
+      var bar=document.querySelector('[data-lc="0"]');if(!bar)return;
+      if(ini==null)ini=ts;
+      if(ts-ini<140){requestAnimationFrame(step);return;}
+      if(k0==null)k0=ts;
+      var p=Math.min(1,(ts-k0)/900),e=1-Math.pow(1-p,3),cur=Math.round(prev+(lvl-prev)*e);
+      if(cur!==last){
+        last=cur;
+        var lv=document.querySelector('[data-lv]');if(lv)lv.textContent=cur;
+        document.querySelectorAll('[data-lc]').forEach(function(c,i){
+          var on=i<cur;
+          c.style.background=on?(i<lvl-1?col2:col):'#c9c9d6';
+          c.style.transform=(on&&i===cur-1)?'scaleY(1.45)':'none';
+        });
+      }
+      if(p<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
   function trnCost(l){return canCost(l);}
   function renderEnt(){
     var t=S.career;if(!t||!t.sq){$('entBody').innerHTML='';return;}
@@ -14365,7 +14420,7 @@ var GRACIA_BANDS = [
     if(l>=20){toast('Nivel máximo alcanzado');return;}
     var c=trnCost(l);
     if((S.money||0)<c){toast('No tienes suficiente dinero');return;}
-    upDlg('NIVEL DE ENTRENAMIENTO','las instalaciones de entrenamiento',c,l,function(){S.money=Math.round((S.money-c)*1e6)/1e6;t.sq.trn=l+1;if(S.slot>=0&&saves[S.slot])saves[S.slot].trn=t.sq.trn;persist();renderEnt();toast('Entrenamiento en nivel '+(l+1));});
+    upDlg('NIVEL DE ENTRENAMIENTO','las instalaciones de entrenamiento',c,l,function(){S.money=Math.round((S.money-c)*1e6)/1e6;t.sq.trn=l+1;if(S.slot>=0&&saves[S.slot])saves[S.slot].trn=t.sq.trn;persist();renderEnt();upDone('trn',l+1,l);});
   });
 
   var CANSEL=null;
@@ -14587,7 +14642,7 @@ var GRACIA_BANDS = [
       if(l>=20){toast('Nivel máximo alcanzado');return;}
       var c=canCost(l);
       if((S.money||0)<c){toast('No tienes suficiente dinero');return;}
-      upDlg('NIVEL DE CANTERA','la cantera',c,l,function(){S.money=Math.round((S.money-c)*1e6)/1e6;chipMoney(S.money);t.sq.cantl=l+1;canSave();renderCan();toast('Cantera en nivel '+(l+1));});return;
+      upDlg('NIVEL DE CANTERA','la cantera',c,l,function(){S.money=Math.round((S.money-c)*1e6)/1e6;chipMoney(S.money);t.sq.cantl=l+1;canSave();renderCan();upDone('can',l+1,l);});return;
     }
     var ob=e.target.closest('[data-can-open]');if(!ob)return;
     var pr=ob.getAttribute('data-can-open').split(':');
@@ -16158,14 +16213,7 @@ var GRACIA_BANDS = [
     if(cur!=='hub')return;
     if(smBusy()){smQueue(showHorn);return;}
     S.hubHorn=null;
-    var L=(h.list||[]).slice(0,6),rows=L.map(function(p){
-      return '<div style="display:flex;align-items:center;gap:10px;margin:7px 0">'
-        +'<span style="width:52px;text-align:center;font-size:13px;font-weight:800;border-radius:4px;color:#fff;background:'+lineaDe(p.pos).col+'">'+posTx(p.pos)+'</span>'
-        +'<span style="flex:1;text-align:left;font-weight:700;font-size:17px">'+esc(p.nom)+'</span>'
-        +'<span style="opacity:.75;font-size:15px">'+p.edad+' a\u00f1os</span>'
-        +'<b style="width:40px;text-align:right;font-size:19px;color:'+atCl(p.ovr)+'">'+p.ovr+'</b></div>';
-    }).join('');
-    smShow('<div class="smc w2 top" style="width:600px"><div class="smq" style="background:#fff"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#2a3a8f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg></div><h2 style="font-size:23px">NUEVA HORNADA EN LA CANTERA</h2><div class="smt" style="font-size:17px"><div style="margin-bottom:10px">Han llegado <b>'+h.n+'</b> jugador'+(h.n>1?'es':'')+' a la cantera.</div>'+rows+'</div><div class="smb"><div data-sm="horngo" style="display:flex;align-items:center;justify-content:center;padding:0 24px;height:56px;border-radius:7px;background:linear-gradient(135deg,#1a3a8f,#4a2f8a);color:#fff;font-weight:700;font-size:16px;cursor:pointer">VER CANTERA</div><b data-sm="hornok">'+IC_CHK+'</b></div></div>');
+    smShow('<div class="smc w2 top" style="width:520px"><div class="smq" style="background:#fff"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#2a3a8f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg></div><h2 style="font-size:23px">NUEVA JORNADA EN LA CANTERA</h2><div class="smt" style="font-size:19px">Ha llegado una nueva jornada a la cantera.</div><div class="smb"><div data-sm="horngo" style="display:flex;align-items:center;justify-content:center;padding:0 18px;height:44px;border-radius:7px;background:linear-gradient(135deg,#1a3a8f,#4a2f8a);color:#fff;font-weight:700;font-size:14px;letter-spacing:.02em;cursor:pointer">VER CANTERA</div><div data-sm="hornx" style="width:44px;height:44px;border-radius:7px;background:linear-gradient(135deg,#a83434,#6b1a1a);display:flex;align-items:center;justify-content:center;cursor:pointer">'+IC_X+'</div></div></div>');
   }
   function showNovedades(ms){
     if(!ms||!ms.length)return;
@@ -18222,7 +18270,7 @@ var GRACIA_BANDS = [
       saveLoans();
       sellInfo('Jugador cedido',esc(p2.nom)+' fue cedido a '+esc(cl2.name)+' durante '+durTxt(d)+'.',cl2);S.after=1;
     }
-    else if(act==='ok'){S.after=0;smHide();if(S.bidAfter){S.bidAfter=0;var svB2=S.slot>=0?saves[S.slot]:null;if(svB2&&(svB2.bids||[]).length)bidOpen();else reset('hub');}else renderSal(S.career||S.team,true);}
+    else if(act==='ok'){S.after=0;smHide();if(S.bidAfter){S.bidAfter=0;var svB2=S.slot>=0?saves[S.slot]:null;reset('hub');if(svB2&&(svB2.bids||[]).length)setTimeout(bidNotice,280);}else renderSal(S.career||S.team,true);}
   });
   $('sm').addEventListener('input',function(e){
     var t=e.target||{},id=t.id||'';
@@ -18576,7 +18624,9 @@ var GRACIA_BANDS = [
     else if(act==='injok'){smHide();if(S.hubInj&&S.hubInj.length)setTimeout(showInj,250);}
     else if(act==='canok'){smHide();if(S.hubCan&&S.hubCan.length)setTimeout(showCan,250);}
     else if(act==='upok'){smHide();}
-    else if(act==='hornok'){smHide();}
+    else if(act==='hornok'||act==='hornx'){smHide();}
+    else if(act==='bidview'){smHide();bidOpen();}
+    else if(act==='bidx')smHide();
     else if(act==='horngo'){smHide();go('can');}
     else if(act==='rpx'){smHide();if(S.oj&&S.oj.pend&&S.oj.pend.length)setTimeout(showReport,250);}
     else if(act==='canx'){smHide();if(cur==='cant')renderCantTeam(S.cantT);}
@@ -18740,6 +18790,7 @@ var GRACIA_BANDS = [
       if(cur==='ccv'){if(nv==='back')back();else ccClick({target:{closest:function(){return {getAttribute:function(a){return a==='data-ccn'?'1':null;}};}}});return;}
       if(cur==='tac'&&S.lv&&S.lv.paused){lvResume();return;}
       if(nv==='sim'){if(cur==='hub')simPickShow();return;}
+      if(nv==='bids'){if(cur==='hub')bidOpen();return;}
       if(nv==='back'){if(cur==='oj'&&S.ojHire){S.ojHire=0;renderOj();return;}back();return;}
       if(cur==='nbien'){go('nsel');if(hist[hist.length-1]==='nbien')hist[hist.length-1]=(S.career&&S.career.nat)?'hub':'nat';return;}
       if(cur==='bus'){if(S.asgMode){assignSearch();return;}S.busPage=0;S.repMode=0;go('busRes');return;}
@@ -18886,7 +18937,7 @@ var GRACIA_BANDS = [
     if(!sv.natTeam&&sv.natOffersNew&&(sv.natOffers||[]).length){sv.natOffersNew=0;persist();dirMsg('Ofertas de selección','Hay selecciones que quieren contar contigo.','#1f1060',function(){natOfertas();});return;}
     /* ventana FIFA a la vista: recordar la convocatoria */
     if(natFifaMsg(sv))return;
-    if(sv.bidsNew&&(sv.bids||[]).length){sv.bidsNew=0;persist();dirMsg('Ofertas por tus jugadores',sv.bids.length===1?('Un club quiere a <b>'+esc(sv.bids[0].p)+'</b>.'):('Hay '+sv.bids.length+' ofertas por tus jugadores.'),'#1f1060',function(){bidOpen();});return;}
+    if(sv.bidsNew&&(sv.bids||[]).length){sv.bidsNew=0;persist();bidNotice();return;}
     if(D.ult){
       var x=dirPts(d,D.ult),need=D.ult.need||5;
       if(x.p>=need){D.ult=null;D.bonus=(D.bonus||0)+25;D.warn=0;persist();hubLayout();dirMsg('Ultimátum superado','Has cumplido. La directiva vuelve a darte margen.','#2fc46a');}
