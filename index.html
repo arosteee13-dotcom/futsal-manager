@@ -2089,7 +2089,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-09o</div>
+  <div id="verTag">versión 2026-12-09p</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -10454,6 +10454,9 @@ var GRACIA_BANDS = [
     var wl0=e.target.closest('[data-wl]');if(wl0&&+wl0.getAttribute('data-wl')>=0){S.wl={ci:+wl0.getAttribute('data-wl'),d:0,tab:'liga',view:'tabla'};go('clas');return;}
     if(c.getAttribute('data-hub')==='Ligas del mundo'){S.wl={ci:null,d:0,tab:'liga',view:'paises'};go('clas');return;}
     if(c.getAttribute('data-hub')==='Clubes del mundo'){e.stopImmediatePropagation();S.wl={ci:null,d:0,tab:'liga',view:'clubes'};go('clas');return;}
+    if(c.getAttribute('data-hub')==='Selecciones del mundo'){e.stopImmediatePropagation();natOpen();return;}
+    if(c.getAttribute('data-hub')==='Noticias & Fichajes'){e.stopImmediatePropagation();if(natNoticia())natNoticiaShow();else natOpen();return;}
+    if(c.getAttribute('data-hub')==='Próximo partido'&&!(S.opp&&S.opp.sq)){e.stopImmediatePropagation();S.calH=0;go('cal');return;}
     var ahb=e.target.closest('[data-autohub]');if(ahb){var tt=S.career||S.team;if(tt&&tt.sq){tacAuto(tt);tacOf(tt);tacSave(tt);var cd=ahb.parentElement,ib=ahb.firstElementChild,old=ib.innerHTML;
       try{var sc=cd.querySelector('.sc');if(sc)sc.outerHTML=statsHtml(tt);var stx=cd.querySelector('.stx');if(stx)stx.innerHTML=stars(tt.st,18);var fm=cd.querySelector('.fm');if(fm)fm.textContent=tacOf(tt).f+' - Energía: 100%';}catch(e){}if(!xiBad())cd.querySelectorAll('[title="Lesionado en el once"],[title="Sancionado en el once"]').forEach(function(n){n.remove();});xiFade();cd.classList.remove('hcFlash');void cd.offsetWidth;cd.classList.add('hcFlash');for(var q=0;q<10;q++){var sp=document.createElement('i');sp.className='hcSp';var an=Math.PI*(0.5+q/9*1.0),di=60+Math.random()*90;sp.style.setProperty('--dx',(Math.cos(an)*di)+'px');sp.style.setProperty('--dy',(-Math.sin(an)*di)+'px');sp.style.animationDelay=(q*0.02)+'s';cd.appendChild(sp);setTimeout(function(x){x.remove();}.bind(null,sp),1000);}ib.style.background='#1ab76a';ib.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="hcChk"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';setTimeout(function(){cd.classList.remove('hcFlash');ib.style.background='#fff';ib.innerHTML=old;},1500);}return;}
     if(c.getAttribute('data-hub')==='sal'){S.fromSal=1;go('sal');return;}
@@ -10473,7 +10476,6 @@ var GRACIA_BANDS = [
     if(c.getAttribute('data-hub')==='Estad. jugadores'){var te0=S.career||S.team;if(te0&&te0.sq){S.estT=te0;S.estHub=1;$('tmHead').innerHTML='<div class="cr">'+(te0.sq?clubCrest(te0.sq.id,52):badge(te0,58))+'</div><div class="nm">'+esc(abr(te0.name))+'</div>';go('est');}return;}
     if(c.getAttribute('data-hub')==='Calendario'){S.calH=0;go('cal');return;}
     if(c.getAttribute('data-hub')==='Gestión del equipo'){TSEL=null;TSEL2=null;go('tac');return;}
-    toast('Pantalla pendiente de construir');
   });
   /* ofertas con sentido (como en Míster): solo llama un club de nivel parecido al jugador y con hueco en su puesto */
   /* ===== Calendario ===== */
@@ -11253,7 +11255,6 @@ var GRACIA_BANDS = [
     if(c.getAttribute('data-hub')==='Estad. jugadores'){var te0=S.career||S.team;if(te0&&te0.sq){S.estT=te0;S.estHub=1;$('tmHead').innerHTML='<div class="cr">'+(te0.sq?clubCrest(te0.sq.id,52):badge(te0,58))+'</div><div class="nm">'+esc(abr(te0.name))+'</div>';go('est');}return;}
     if(c.getAttribute('data-hub')==='Calendario'){S.calH=0;go('cal');return;}
     if(c.getAttribute('data-hub')==='Gestión del equipo'){TSEL=null;TSEL2=null;go('tac');return;}
-    toast('Pantalla pendiente de construir');
   });
   function fmtM(v){if(v>=0&&v<0.001)return '\u20ac'+Math.round(v*1000000);if(v<0.01)return '\u20ac'+String(Math.round(v*10000)/10).replace('.',',')+'K';if(v<1)return '\u20ac'+Math.round(v*1000)+'K';return '\u20ac'+(v>=100?Math.round(v):Math.round(v*10)/10)+'M';}
   /* cifra exacta al euro para los chips del hub: 2.487.000 EUR */
@@ -19578,13 +19579,8 @@ var GRACIA_BANDS = [
     var h='<div class="natW">';
     {
 
-    if(sv&&sv.natOffers&&sv.natOffers.length&&!me){
-      h+='<div class="natList" style="border-radius:0 0 6px 6px;margin-bottom:4px">';
-      sv.natOffers.forEach(function(c){
-        h+='<div class="natR"><span class="nrk">!</span><span class="nfl">'+flagSVG(c,22)+'</span><span class="nnm">Oferta para dirigir a '+esc(natName(c))+'</span><span class="npt"></span><span class="ncf"></span><button class="natB ok" data-natyes="'+c+'">ACEPTAR</button></div>';
-      });
-      h+='</div>';
-    }
+    /* las ofertas no se apilan: se marcan en la fila de la selección que te quiere */
+    var natOff=(sv&&sv.natOffers&&!me)?sv.natOffers:[];
     function natLines(c){
       var q=natSquad(c),d=[],m=[],a=[];
       q.forEach(function(p){var o=p.ovr,k=lineaDe(p.pos).k;
@@ -19609,15 +19605,16 @@ var GRACIA_BANDS = [
     h+='<div class="trh" style="position:sticky;top:56px;z-index:4"><span style="left:92px">EQUIPO</span><span style="left:304px;width:92px">ZONA</span><span style="left:400px;width:46px">DEF</span><span style="left:448px;width:46px">MED</span><span style="left:496px;width:46px">ATA</span><span style="left:630px">BUX</span></div>';
     h+='<div>'+list.map(function(x,k){
       var l=natLines(x.c),st=clamp(Math.round((natStr(x.c)-40)/9),1,5),mine=me===x.c;
+      var natOffer=natOff.indexOf(x.c)>=0;
       return '<div class="tr" data-natsel="'+x.c+'" style="--c:'+(k%2?'#b1b1b5':'#c9c9cd')+'">'
         +'<div class="tb" style="left:43px;top:3px"><div style="width:27px;height:27px;border-radius:50%;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center;font-size:0">'+flag(x.c,x.n,true)+'</div></div>'
-        +'<div class="tn" style="left:92px;font-size:18px;max-width:206px;overflow:hidden;text-overflow:ellipsis">'+esc(x.n)+(mine?' ★':'')+'</div>'
+        +'<div class="tn" style="left:92px;font-size:18px;max-width:'+(natOffer?150:206)+'px;overflow:hidden;text-overflow:ellipsis">'+esc(x.n)+(mine?' ★':'')+(natOffer?'<span style="display:inline-block;margin-left:8px;background:#f4c20d;color:#17173a;font-size:11px;font-weight:800;letter-spacing:.3px;padding:3px 6px;border-radius:3px;vertical-align:middle">OFERTA</span>':'')+'</div>'
         +'<div class="dv" style="left:304px;width:92px;font-size:14px">'+x.conf+'</div>'
         +'<div class="n3" style="left:400px;width:46px">'+l[0]+'</div>'
         +'<div class="n3" style="left:448px;width:46px">'+l[1]+'</div>'
         +'<div class="n3" style="left:496px;width:46px">'+l[2]+'</div>'
         +'<div class="stt" style="left:552px">'+stars(st,14)+'</div>'
-        +'<div class="cs2" style="left:630px">'+coin(20)+Math.round(x.pts/10)+'</div></div>';
+        +(natOffer?'<button class="natB ok" data-natyes="'+x.c+'" style="position:absolute;left:626px;top:6px;height:27px;padding:0 12px;font-size:11px;z-index:3">ACEPTAR</button>':'<div class="cs2" style="left:630px">'+coin(20)+Math.round(x.pts/10)+'</div>')+'</div>';
     }).join('')+'</div>';
     if(!list.length)h+='<div class="tr"><div class="tn" style="left:92px;opacity:.7">Sin resultados</div></div>';
     if(S.natCall){
@@ -19639,8 +19636,9 @@ var GRACIA_BANDS = [
       if(t.hasAttribute('data-natmodo')){S.wl={ci:null,d:0,tab:'world',view:'nat',hub:1};$('clasBody').scrollTop=0;go('clas');return;}
       if(t.getAttribute('data-natback')){S.natView=null;renderNat();return;}
       var c=t.getAttribute('data-natask');if(c){natAccept(c);S.natView=null;renderNat();return;}
+      c=t.getAttribute('data-natyes')||(t.closest&&t.closest('[data-natyes]')?t.closest('[data-natyes]').getAttribute('data-natyes'):null);
+      if(c){natAccept(c);return;}
       var ns=t.closest?t.closest('[data-natsel]'):null;if(ns){natFicha(ns.getAttribute('data-natsel'));return;}
-      c=t.getAttribute('data-natyes');if(c){natAccept(c);return;}
       if(t.getAttribute('data-natquit'))natQuit();
     };
   }
