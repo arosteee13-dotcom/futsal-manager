@@ -2089,7 +2089,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-09u</div>
+  <div id="verTag">versión 2026-12-09v</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -6829,6 +6829,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
         t.d=d;t.ci=ci;t.last=(d===c.raw.length-1);t.cost=Math.max(5,Math.round((t.avg-45)*2.5));
         t.div=(c.pt2n?c.pt2n[d]:(c.dn&&c.dn[d])||x.dn||(DIVN[d]+' División'));t.flag=c.f;t.city=x.c;t.init=initials(x.n);t.color=x.a;t.fg=x.b;
         var _dnm=String(((c.dn||[])[d])||'');if(/Catalana/.test(_dnm)||/^Tercera Divisi[oó]n - Grupo [12]$/.test(_dnm))t.cat=1;
+        if(!t.cat&&t.city&&String(t.city).trim().toLowerCase()!=='españa'&&catCities()[String(t.city).trim().toLowerCase()])t.cat=1;
         var sq=SQ[x.n];
         if(sq){
           var q=sqStats(sq);t.def=q.def;t.med=q.med;t.ata=q.ata;t.avg=(q.def+q.med+q.ata)/3;t.st=starsOf(t.avg);
@@ -7348,6 +7349,25 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(anio<1975)anio=1975;
     return Math.round(anio);
   }
+  var CAT_CITIES=null;
+  /* ciudades de los clubes de las divisiones catalanas: sirven para reconocer a los catalanes
+     que juegan en Primera, Segunda, Segunda B o Tercera */
+  function catCities(){
+    if(CAT_CITIES)return CAT_CITIES;
+    CAT_CITIES={};
+    try{
+      var es=null;CTRY.forEach(function(c){if(c&&c.f==='ES')es=c;});
+      if(!es)return CAT_CITIES;
+      (es.raw||[]).forEach(function(arr,d){
+        var nm=String(((es.dn||[])[d])||'');
+        if(!/Catalana/.test(nm)&&!/^Tercera Divisi[oó]n - Grupo [12]$/.test(nm))return;
+        (arr||[]).forEach(function(x){var ciu=String((x&&x.c)||'').trim().toLowerCase();if(ciu&&ciu!=='españa')CAT_CITIES[ciu]=1;});
+      });
+      /* el nombre del pais no es una ciudad */
+      CTRY.forEach(function(c){if(c&&c.n)delete CAT_CITIES[String(c.n).toLowerCase()];});
+    }catch(e){}
+    return CAT_CITIES;
+  }
   function impConvertDB(db){
     var LC=impLoans(db),NM={},BUILT=[];
     /* id -> nombre de club, para resolver "esFilialDe" aunque el primer equipo se lea después */
@@ -7411,7 +7431,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
           NM[cl.id]=nm;BUILT.push({cl:cl,sq:sq,code:code});
           EXT[id]={n:nm,p:code,c:c.nombre,c1:sq.c1,c2:sq.c2,f:IMPF[h%IMPF.length],s:IMPS[(h>>3)%IMPS.length],logo:cl.logo||null,sg:cl.corto||null,full:cl.nombre};
           SQn[nm]=sq;
-          return {n:nm,c:c.nombre,a:sq.c1,b:sq.c2,dn:dv.nombre};
+          return {n:nm,c:cl.ciudad||c.nombre,a:sq.c1,b:sq.c2,dn:dv.nombre};
         }));
       });
       D.push({code:code,n:c.nombre,coef:c.coef||Math.round(clamp((av-40)*1.7+22,20,95)),divs:divs,rules:rules,dlogo:dl,dnames:dnm,comps:c.competiciones});
