@@ -2138,7 +2138,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-11g</div>
+  <div id="verTag">versión 2026-12-12a</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -8641,7 +8641,6 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       q.push(b.p);f.t.sq._rows=null;});
     try{promoAplica(f.t.sq,sv.promo);}catch(e){console.error(e);}
     try{Object.keys(sv.aip||{}).forEach(function(nm){var a=sv.aip[nm],g=a&&findClub({club:nm,ci:a.ci});if(!g&&uclOn()){var U=uclClubes();if(U[nm])g={t:U[nm],ci:U[nm].ci};}if(g&&g.t&&g.t.sq)promoAplica(g.t.sq,a.list);});}catch(e){console.error(e);}
-    try{Object.keys(sv.arch||{}).forEach(function(nm){var a=sv.arch[nm],g;if(!a||nm===sv.club||!a.promo)return;g=findClub({club:nm,ci:a.ci});if(g&&g.t&&g.t.sq)promoAplica(g.t.sq,a.promo);});}catch(e){console.error(e);}
     try{loadEvo(f.t.sq,sv.evo);}catch(e){console.error(e);}
     try{loadEvoMundo(sv);}catch(e){console.error(e);}
     try{ajustaAgregados(sv);}catch(e){console.error(e);}
@@ -8651,6 +8650,50 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     try{compactaSave(sv);}catch(e){console.error(e);}
     try{syncAvataresMundo();}catch(e){console.error(e);}
     try{if(reparaMundo(sv))persist();}catch(e){console.error(e);}
+    try{
+      if(sv.sqFix&&sv.sqFix.club===sv.club&&sv.sqFix.sq&&f.t&&f.t.sq){
+        var _en=(sv.edadN||0);
+        f.t.sq.pl=sv.sqFix.sq.map(function(pp){
+          var q=JSON.parse(JSON.stringify(pp));
+          q.edad=Math.min(60,Math.max(15,(q.e0!=null?q.e0:(pp.edad||25))+(_en-(pp.agN||0))));
+          return q;
+        });
+        if(sv.sqFix.xi&&sv.sqFix.xi.length)f.t.sq.xi=sv.sqFix.xi.filter(function(n){return f.t.sq.pl.some(function(z){return z.n===n;});});
+        if(!f.t.sq.xi||!f.t.sq.xi.length)f.t.sq.xi=f.t.sq.pl.slice(0,5).map(function(z){return z.n;});
+        f.t.sq._rows=null;delete sv.sqFix;
+      }
+    }catch(e){console.error(e);}
+    try{Object.keys(sv.arch||{}).forEach(function(nm){
+      var a=sv.arch[nm],g;if(!a||nm===sv.club)return;
+      g=findClub({club:nm,ci:a.ci});
+      if(!g||!g.t||!g.t.sq||!g.t.sq.pl)return;
+      /* si el club dejo una foto de su plantilla, se restaura tal cual estaba */
+      if(a.sq&&a.sq.length){
+        var edadN2=(sv.edadN||0);
+        g.t.sq.pl=a.sq.map(function(pp){
+          var q=JSON.parse(JSON.stringify(pp));
+          q.edad=Math.min(60,Math.max(15,(q.e0!=null?q.e0:(pp.edad||25))+(edadN2-(pp.agN||0))));
+          return q;
+        });
+        if(a.xi&&a.xi.length)g.t.sq.xi=a.xi.filter(function(n){return g.t.sq.pl.some(function(z){return z.n===n;});});
+        if(!g.t.sq.xi.length)g.t.sq.xi=g.t.sq.pl.slice(0,5).map(function(z){return z.n;});
+        g.t.sq._rows=null;
+        return;
+      }
+      if(a.promo)promoAplica(g.t.sq,a.promo);
+      var sq2=g.t.sq,q2=sq2.pl;
+      function quita(n3){for(var k=0;k<q2.length;k++)if(q2[k].nom===n3){q2.splice(k,1);sq2._rows=null;return;}}
+      (a.sold||[]).forEach(quita);
+      (a.libres||[]).forEach(quita);
+      (a.loan||[]).forEach(function(l){quita(typeof l==='object'&&l.p?l.p[1]:l);});
+      (a.bought||[]).forEach(function(b){
+        if(!b||!b.p)return;
+        var ya=false,k;for(k=0;k<q2.length;k++)if(q2[k].nom===b.p.nom)ya=true;
+        if(!ya){q2.push(JSON.parse(JSON.stringify(b.p)));sq2._rows=null;}
+        try{if(b.from){var o=findClub({club:b.from});if(o&&o.t&&o.t.sq&&o.t!==g.t){o.t.sq.pl=o.t.sq.pl.filter(function(z){return z.nom!==b.p.nom;});o.t.sq._rows=null;}}}catch(e){}
+      });
+    });}catch(e){console.error(e);}
+
     var _bkw=[];try{_bkw=rescueLibres(sv)||[];}catch(e){console.error(e);}
     setBlueHead(f.t);reset('hub');
     if(_bkw.length)setTimeout(function(){toast('Vuelven a la plantilla: '+_bkw.join(', ')+' (contrato prorrogado)');},900);
@@ -19086,11 +19129,46 @@ var GRACIA_BANDS = [
     if(sv.club&&c.name===sv.club){toast('Ya diriges a '+c.name);return;}
     try{promoSave();}catch(e){}
     sv.arch=sv.arch||{};
-    if(sv.club&&(sv.promo||sv.can))sv.arch[sv.club]={ci:sv.ci,promo:sv.promo||null,can:sv.can||null,cantl:sv.cantl!=null?sv.cantl:null};
+    /* el club que dejas conserva sus obras Y sus fichajes/ventas: si no, al recargar parece
+       que hubiera vendido a medio equipo y que tus fichajes han desaparecido */
+    if(sv.club){
+      var a0=sv.arch[sv.club]||{};
+      a0.ci=sv.ci!=null?sv.ci:a0.ci;
+      if(sv.promo)a0.promo=sv.promo;
+      if(sv.can){a0.can=sv.can;a0.cantl=sv.cantl;}
+      if(sv.bought&&sv.bought.length)a0.bought=JSON.parse(JSON.stringify(sv.bought));
+      if(sv.sold&&sv.sold.length)a0.sold=sv.sold.slice();
+      if(sv.libres&&sv.libres.length)a0.libres=sv.libres.slice();
+      if(sv.loan&&sv.loan.length)a0.loan=JSON.parse(JSON.stringify(sv.loan));
+      /* foto de la plantilla tal cual la dejas: al recargar el mundo no se pierde nada */
+      try{
+        var sc=S.career;
+        if(sc&&sc.sq&&sc.sq.pl){
+          var edadN=sv.edadN||0;
+          a0.sq=JSON.parse(JSON.stringify(sc.sq.pl.map(function(pp){
+            var q=Object.assign({},pp);
+            if(q.e0==null)q.e0=Math.max(15,(pp.edad||25)-edadN);
+            delete q._o;delete q._av;
+            return q;
+          })));
+          a0.xi=(sc.sq.xi||[]).slice();
+        }
+      }catch(e){console.error(e);}
+      sv.arch[sv.club]=a0;
+    }
     ['promo','money','bought','loan','sold','tac','dors','yel','susp','fit','trn','can','cantl','inj','oj','ojk','af','kit','stdL','stdL0','seen','finT','euMsg','fin'].forEach(function(k){delete sv[k];});
     if(finT)sv.finT=finT;
     sv.club=c.name;sv.ci=c.ci!=null?c.ci:sv.ci;sv.color=c.color||sv.color;
-    var ar=sv.arch&&sv.arch[c.name];if(ar){if(ar.promo)sv.promo=ar.promo;if(ar.can){sv.can=ar.can;sv.cantl=ar.cantl;}delete sv.arch[c.name];}
+    var ar=sv.arch&&sv.arch[c.name];
+    if(ar){
+      if(ar.promo)sv.promo=ar.promo;if(ar.can){sv.can=ar.can;sv.cantl=ar.cantl;}
+      if(ar.sq&&ar.sq.length)sv.sqFix={club:c.name,sq:ar.sq,xi:ar.xi};
+      if(ar.bought)sv.bought=ar.bought;
+      if(ar.sold)sv.sold=ar.sold;
+      if(ar.libres)sv.libres=ar.libres;
+      if(ar.loan)sv.loan=ar.loan;
+      delete sv.arch[c.name];
+    }
     var v=sv.dir||{};sv.dir={desde:(sv.res||[]).length,clubes:(v.clubes||1)+1,of:sv.season||'2026/27'};persist();
     /* se recarga para que las plantillas vuelvan limpias y la partida se abra ya con el club nuevo */
     showMgrFich(c,function(){try{localStorage.setItem('golazo_open',String(i));}catch(x){}location.reload();});
