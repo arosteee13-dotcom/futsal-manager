@@ -993,6 +993,20 @@ input,select,textarea,button{font-family:inherit}
 #calBody .cr .kc{position:absolute;left:626px;top:2px;width:28px;height:28px}
 #calBody .cr .kt{position:absolute;left:666px;right:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #calBody .cr.now{box-shadow:inset 0 0 0 2px #ffd400}
+#simPick .scl{position:absolute;left:155px;top:168px;width:950px;height:340px;overflow-y:auto;overflow-x:hidden;color:#222}
+#simPick .scl::-webkit-scrollbar{width:0}
+#simPick .scl .cr{position:relative;height:32px;margin-bottom:3px;line-height:32px;font-size:20px;font-weight:700;background:#b4b4c3;clip-path:polygon(24px 0,100% 0,100% 100%,0 100%);cursor:pointer}
+#simPick .scl .cr:nth-child(even){background:#cacad6}
+#simPick .scl .cr.hd{position:sticky;top:0;z-index:2;height:28px;line-height:28px;background:#444449;color:#fff;margin-bottom:4px;cursor:default}
+#simPick .scl .cr .ks{position:absolute;left:25px;width:50px;text-align:center}
+#simPick .scl .cr .ki{position:absolute;left:78px;top:2px;width:28px;height:28px;border-radius:50%;background:#fff;overflow:hidden}
+#simPick .scl .cr .ki svg{display:block;width:100%;height:100%}
+#simPick .scl .cr .kn{position:absolute;left:118px;width:470px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#simPick .scl .cr .kl{position:absolute;left:596px;width:16px;text-align:center;font-size:16px;font-weight:400}
+#simPick .scl .cr .kc{position:absolute;left:626px;top:2px;width:28px;height:28px}
+#simPick .scl .cr .kt{position:absolute;left:666px;right:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#simPick .scl .cr.now{box-shadow:inset 0 0 0 2px #ffd400}
+#simPick .scl .cr:active{filter:brightness(.9)}
 
 #finBody{position:absolute;left:200px;top:138px;width:865px;height:447px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;color:#222}
 #finBody::-webkit-scrollbar{width:0}
@@ -2123,7 +2137,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-10v</div>
+  <div id="verTag">versión 2026-12-10w</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -18853,7 +18867,7 @@ var GRACIA_BANDS = [
     var sv=S.slot>=0&&saves[S.slot],t=S.career;
     if(!sv||!t||cur!=='hub'||$('dirm').className==='on'||$('mfich').className==='on')return;
     /* el resumen de fin de temporada manda: hasta que se cierre no se abre nada más */
-    if($('tempOv')||$('trofeoOv')||$('paronOv'))return;
+    if($('tempOv')||$('trofeoOv')||$('paronOv')||$('simPick')||$('simOv'))return;
     /* dirigir una selección no tiene directiva: solo el aviso de la ventana FIFA */
     if(t.nat){try{natFifaMsg(sv);}catch(e){console.error(e);}return;}
     var D=sv.dir=sv.dir||{};
@@ -19591,18 +19605,16 @@ var GRACIA_BANDS = [
   }
   function simPickHTML(t,L){
     var h=resMarco(t,'Simular hasta un partido');
-    h+='<div style="position:absolute;left:0;top:136px;width:100%;height:26px;line-height:26px;text-align:center;font-size:15px;color:#cfd6ff">Se juega con la misma simulación que si jugaras los partidos uno a uno.</div>';
-    h+='<div style="position:absolute;left:130px;top:170px;width:1006px;height:390px;overflow-y:auto;overflow-x:hidden;text-align:left">';
-    h+='<div data-simpick="-1" style="display:flex;align-items:center;gap:12px;height:44px;margin-top:2px;padding:0 14px;background:#dcdce6;color:#111;cursor:pointer;clip-path:polygon(0 0,100% 0,100% 100%,12px 100%)"><b style="width:74px;text-align:center;font-size:13px">TEMPORADA</b><span style="flex:1;font-weight:800;font-size:17px">Simular hasta el final de la temporada</span><span style="width:96px;text-align:right;font-size:13px;font-weight:800;color:#14246e">SIMULAR ▶</span></div>';
+    h=h.replace(/<button data-rc[^>]*>[\s\S]*?<\/button>/,'<div class="hb" data-simclose="1" style="right:70px;width:136px">ATRÁS <svg viewBox="0 0 12 14"><polygon points="12,0 12,14 0,7" fill="#fff"/></svg></div>');
+    h+='<div style="position:absolute;left:0;top:136px;width:100%;height:26px;line-height:26px;text-align:center;font-size:15px;color:#cfd6ff">Toca un partido para simular hasta él (incluido). Se juega igual que si los jugaras uno a uno.</div>';
+    h+='<div class="scl">';
+    h+='<div class="cr hd"><span class="ks">S</span><span class="kn" style="left:118px">COMPETICIÓN</span><span class="kt" style="left:666px">EQUIPO</span></div>';
+    h+='<div class="cr" data-simpick="-1" style="background:#dcdce6"><span class="ks">&#9733;</span><span class="ki"><svg viewBox="0 0 24 24"><use href="#i-trophy"/></svg></span><span class="kn">Simular hasta el final de la temporada</span><span class="kt">Toda la temporada</span></div>';
     L.forEach(function(r,i){
-      h+='<div data-simpick="'+i+'" style="display:flex;align-items:center;gap:12px;height:44px;margin-top:4px;padding:0 14px;background:'+(i%2?'#c9c9d3':'#b4b4c0')+';color:#111;cursor:pointer;clip-path:polygon(0 0,100% 0,100% 100%,12px 100%)">'
-        +'<b style="width:44px;text-align:center;font-size:15px">S'+r.w+'</b>'
-        +'<span style="width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center">'+crestOf(r.o,28)+'</span>'
-        +'<span style="flex:1;font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(r.o.name)+'</span>'
-        +'<span style="max-width:330px;font-size:13px;color:#33335c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(String(r.lbl||r.n))+'</span>'
-        +'<span style="width:96px;text-align:right;font-size:13px;font-weight:800;color:#14246e">SIMULAR ▶</span></div>';
+      var ic=calCompIcon(t,r.n);
+      h+='<div class="cr'+(i===0?' now':'')+'" data-simpick="'+i+'"><span class="ks">S'+r.w+'</span><span class="ki">'+ic+'</span><span class="kn">'+esc(String(r.lbl||r.n))+'</span><span class="kl">'+(r.neu?'N':r.h?'L':'V')+'</span><span class="kc">'+crestOf(r.o,28)+'</span><span class="kt">'+esc(r.o.name)+'</span></div>';
     });
-    if(!L.length)h+='<div style="padding:20px;font-size:18px;color:#33335c">No quedan partidos en el calendario.</div>';
+    if(!L.length)h+='<div style="padding:14px 20px;font-size:18px;color:#33335c">No quedan partidos en el calendario.</div>';
     h+='</div>';
     return h;
   }
@@ -19612,10 +19624,10 @@ var GRACIA_BANDS = [
     var L=simFixtures(t);
     var o=document.createElement('div');o.id='simPick';
     o.style.cssText='position:absolute;left:0;top:0;width:1266px;height:585px;z-index:72;overflow:hidden;color:#fff;text-align:center';
-    o.innerHTML=simPickHTML(t,L).replace('CONTINUAR &#9654;','CERRAR ✕');
+    o.innerHTML=simPickHTML(t,L);
     o.addEventListener('click',function(e){
       e.stopPropagation();
-      if(e.target.closest('[data-rc]')){o.remove();return;}
+      if(e.target.closest('[data-rc]')||e.target.closest('[data-simclose]')){o.remove();return;}
       var b=e.target.closest('[data-simpick]');if(!b)return;
       var i=+b.getAttribute('data-simpick');
       var tg=i<0?null:L[i];
