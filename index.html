@@ -2122,7 +2122,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-10r</div>
+  <div id="verTag">versión 2026-12-10s</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -16937,7 +16937,7 @@ var GRACIA_BANDS = [
     return bg+'<div style="position:absolute;left:0;top:0;width:100%;height:88px;background:linear-gradient('+K.c1+' 50%,'+K.d+' 50%)"></div>'
       +'<div style="position:absolute;left:119px;top:0;height:88px;display:flex;align-items:center;gap:20px"><div style="width:69px;height:69px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden">'+crestOf(t,52)+'</div><div style="font-size:30px;font-weight:700;white-space:nowrap;color:'+K.t+'">'+esc(t.name)+'</div></div>'
       +'<button data-rc style="position:absolute;right:62px;top:22px;width:185px;height:44px;border:0;border-radius:6px;background:linear-gradient(90deg,#1a3a8f,#08134e);color:#fff;font-size:21px;font-weight:700;cursor:pointer">CONTINUAR &#9654;</button>'
-      +'<div style="position:absolute;left:0;top:88px;width:100%;height:40px;line-height:40px;background:rgba(2,2,14,.88);font-size:22px;font-weight:700">'+tit+'</div>';
+      +'<div style="position:absolute;left:0;top:88px;width:100%;height:40px;line-height:40px;background:rgba(2,2,14,.88);font-size:22px;font-weight:700;text-align:center">'+tit+'</div>';
   }
   function resPnl(x,y,w,h,tit,body,id){return '<div style="position:absolute;left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;background:rgba(154,154,172,.35);color:#111;text-align:left"><div'+(id?' data-'+id+'t':'')+' style="height:27px;line-height:27px;text-align:center;font-weight:700;font-size:17px;background:linear-gradient(#fff,#cfcfd8);color:#222;white-space:nowrap;overflow:hidden">'+tit+'</div><div'+(id?' data-'+id:'')+' style="position:absolute;left:0;right:0;top:27px;bottom:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch">'+body+'</div></div>';}
   function resRow(i,h,body,blanco){return '<div style="display:flex;align-items:center;gap:10px;height:'+h+'px;margin-top:4px;padding:0 10px 0 16px;box-sizing:border-box;background:'+(blanco?'#fff':i%2?'#cbcbd6':'#b3b3c1')+';color:#111;clip-path:polygon(0 0,100% 0,100% 100%,12px 100%)">'+body+'</div>';}
@@ -17040,7 +17040,7 @@ var GRACIA_BANDS = [
     var bal=Math.round((M.fin[0]-M.fin[1])*1e6)/1e6;
     h+=resPnl(854,246,382,121,'CUENTAS ANTES DE PREMIOS FINALES',lin(0,'Ingresos',fmtM(M.fin[0]),VE)+lin(1,'Gastos',fmtM(M.fin[1]),RO)+lin(2,'Resultado',(bal<0?'-':'+')+fmtM(Math.abs(bal)),bal<0?RO:VE));
     h+=resPnl(854,377,382,152,'MARCAS',lin(0,'Mejor victoria',marca(M.best))+lin(1,'Peor derrota',marca(M.worst))+lin(2,'Racha sin perder',M.inv+(M.inv===1?' partido':' partidos')));
-    h+='<div style="position:absolute;left:30px;top:539px;width:1206px;height:34px;line-height:34px;background:#484872;font-size:16px;clip-path:polygon(0 0,100% 0,100% 100%,18px 100%)"><b>TU CARRERA:</b> '+C.T.j+' partidos · '+(C.T.j?Math.round(C.T.g*100/C.T.j):0)+'% de victorias · '+C.tit+(C.tit===1?' título':' títulos')+(C.top?' · goleador histórico: '+esc(C.top[0])+' ('+C.top[1]+')':'')+'</div>';
+    h+='<div style="position:absolute;left:30px;top:539px;width:1206px;height:34px;line-height:34px;background:#484872;font-size:16px;text-align:center;clip-path:polygon(0 0,100% 0,100% 100%,18px 100%)"><b>TU CARRERA:</b> '+C.T.j+' partidos · '+(C.T.j?Math.round(C.T.g*100/C.T.j):0)+'% de victorias · '+C.tit+(C.tit===1?' título':' títulos')+(C.top?' · goleador histórico: '+esc(C.top[0])+' ('+C.top[1]+')':'')+'</div>';
     return resMarco(t,'Resumen de tu Temporada '+esc(R.se))+h;
   }
   /* gala animada: portada, un premio por pantalla y al final el resumen de los cuatro */
@@ -18723,7 +18723,7 @@ var GRACIA_BANDS = [
       if(cur==='obj'){reset('hub');return;}
       if((cur==='ln'||cur==='mtch'||cur==='hub')&&nv!=='back'&&!S.evt&&xiBad()&&cincoPosible()){toast('Tienes lesionados o sancionados en el cinco');return;}
       if(nv==='skip'){if(S.m&&S.mode==='live'&&S.lv){S.lv.up=0;S.lv.qs=1;renderMv();mvRun(1);}else startMatch(1);return;}
-      if(cur==='hub'){S.fromSal=1;go('mtch');return;}
+      if(cur==='hub'){if(S.natBreak){paronShow();return;}S.fromSal=1;go('mtch');return;}
       if(cur==='mtch'){if(S.evt){go('rs');return;}
         if(S.fix&&S.fix.eu==='cc'){var icm=[];try{icm=euroJor('cc',S.fix.w);}catch(e){}if(icm.length&&!icm.some(function(m){return m.me;})){go('rs');return;}}
         go('ln');return;}
@@ -19530,12 +19530,17 @@ var GRACIA_BANDS = [
   }
   function paronHTML(t,B){
     var h=resMarco(t,'Parón de selecciones · Semana '+B.w);
+    var sq=t.sq,mp={},pv2=(S.slot>=0&&saves[S.slot]&&saves[S.slot].pv)||{};(sq&&sq.pl||[]).forEach(function(q){mp[q.nom]=q;});
     var jug=B.players.map(function(x,i){
-      return resRow(i,46,'<span style="width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center">'+flagSVG(x.c,26)+'</span>'
-        +'<div style="flex:1;min-width:0">'+resElip(esc(x.nom),'font-size:17px;font-weight:700')+resElip(esc(natName(x.c))+' · '+posTx(x.pos),'font-size:12px;color:#33335c')+'</div>'
-        +'<b style="width:58px;text-align:right;font-size:15px;color:#17173a">'+(x.g?x.g+' gol'+(x.g>1?'es':''):'')+'</b>');
+      var p=mp[x.nom]||pv2[x.nom]||null;
+      return resRow(i,48,'<span style="width:42px;height:42px;flex:none;border-radius:50%;overflow:hidden;background:#fff;line-height:0">'+(p?faceOf(p,42,sq):'')+'</span>'
+        +'<span style="width:38px;flex:none;text-align:center;font-size:12px;font-weight:800;line-height:19px;border-radius:4px;color:#fff;background:'+lineaDe(x.pos).col+'">'+posTx(x.pos)+'</span>'
+        +'<div style="flex:1;min-width:0">'+resElip(esc(x.nom),'font-size:17px;font-weight:700')
+        +resElip((x.pj?x.pj+(x.pj===1?' partido':' partidos'):'Sin jugar')+(x.g?' · '+x.g+(x.g===1?' gol':' goles'):''),'font-size:12px;color:#33335c')+'</div>'
+        +'<b style="width:30px;flex:none;text-align:right;font-size:18px;color:#17173a">'+x.ovr+'</b>'
+        +'<span style="width:26px;height:26px;flex:none;display:flex;align-items:center;justify-content:center">'+flagSVG(x.c,22)+'</span>');
     }).join('');
-    h+=resPnl(30,136,400,400,'CONVOCADOS ('+B.players.length+')',jug,'np');
+    h+=resPnl(30,136,470,402,'CONVOCADOS ('+B.players.length+')',jug,'np');
     var ms=B.res.map(function(x,i){
       return resRow(i,44,'<span style="width:28px;flex:none;display:flex;align-items:center;justify-content:center">'+flagSVG(x[0],24)+'</span>'
         +resElip(esc(abr(natName(x[0]))),'flex:1;font-size:16px;font-weight:700;text-align:right')
@@ -19543,7 +19548,7 @@ var GRACIA_BANDS = [
         +resElip(esc(abr(natName(x[1]))),'flex:1;font-size:16px;font-weight:700')
         +'<span style="width:28px;flex:none;display:flex;align-items:center;justify-content:center">'+flagSVG(x[1],24)+'</span>');
     }).join('');
-    h+=resPnl(446,136,790,400,'PARTIDOS DE LA VENTANA',ms||'<div style="padding:18px 20px;font-size:17px;color:#33335c">Sin partidos que mostrar.</div>','np2');
+    h+=resPnl(516,136,720,402,'PARTIDOS DE LA VENTANA',ms||'<div style="padding:18px 20px;font-size:17px;color:#33335c">Sin partidos que mostrar.</div>','np2');
     h+='<div style="position:absolute;left:30px;top:548px;width:1206px;text-align:center;font-size:16px;color:#dfe3ff">Tus convocados vuelven descansados al club.</div>';
     return h;
   }
