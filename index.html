@@ -2122,7 +2122,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-10m</div>
+  <div id="verTag">versión 2026-12-10n</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -4082,7 +4082,8 @@ window.__BOOT=function(){
     return posSecBase(p).map(canonPos).filter(function(c,i,a){return c!==main&&c!=='FB'&&a.indexOf(c)===i;});
   }
   function posSecBase(p){
-    if(p.sec)return p.sec.slice();
+    /* la posición secundaria puede venir como lista o como una sola (canteranos antiguos) */
+    if(p.sec)return (typeof p.sec==='string'?[p.sec]:p.sec).slice();
     var g = SEC[p.pos]; if(!g) g = [];
     var a = {};
     atributosDe(p, false).forEach(function(x){ a[x.k] = x.v; });
@@ -7130,6 +7131,17 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(id==='hub'&&S.hubUp&&S.hubUp.length)setTimeout(showUp,420);
     if(id==='hub'&&S.hubHorn)setTimeout(showHorn,640);
     if(id==='hub'&&S.oj&&S.oj.pend&&S.oj.pend.length&&$('sm').className!=='on')setTimeout(showReport,400);
+    /* la convocatoria de la ventana FIFA se avisa solo al llegar al hub (y sin tapar otro aviso) */
+    if(id==='hub'&&S.natAvPend&&!S.natAvT){
+      S.natAvT=1;
+      var natTry=function(n){
+        if(!S.natAvPend||cur!=='hub'){S.natAvT=0;return;}
+        if($('dirm').className==='on'&&n<6){setTimeout(function(){natTry(n+1);},900);return;}
+        S.natAvT=0;S.natAvPend=0;
+        try{if(S.natCall&&S.career&&!S.career.nat)natAviso(S.career,S.natCall);}catch(e){console.error(e);}
+      };
+      setTimeout(function(){natTry(0);},560);
+    }
     if(id==='busNac')renderBusNac();
     if(id==='tac')renderTac(S.career||S.team);
     if(id==='cal')renderCal(S.career||S.team);
@@ -14637,7 +14649,8 @@ var GRACIA_BANDS = [
         var i2=C.list.indexOf(p);if(i2<0)return;
         subeCanterano(t,p);C.list.splice(i2,1);C.promo--;canSave();
         S.hubCan=(S.hubCan||[]).concat([{nom:p.nom,pos:p.pos,ovr:p.ovr}]);
-        setTimeout(showCan,120);
+        /* el aviso de la promoción se da en el hub, no dentro de la cantera */
+        toast(p.nom+' sube al primer equipo');
       }
     }else if(act==='door'){
       var arr2=kind==='n'?C.nuevos:C.list,i3=arr2.indexOf(p);if(i3<0)return;
@@ -19395,7 +19408,7 @@ var GRACIA_BANDS = [
   function i2(i){return 'r'+i;}
   /* aviso al jugador: quiénes de tu plantilla se van con su selección en esta ventana */
   function natAviso(t,call){
-    if(!t||!t.sq||!call)return;
+    if(!t||t.nat||!t.sq||!t.sq.pl||!call)return;/* dirigiendo una selección no se avisa de convocatorias */
     var ck=function(p){return call[pidOf(p,t.sq)];};
     var van=t.sq.pl.filter(function(p){return ck(p)===(p.nac||'ES');});
     if(!van.length)return;
@@ -19416,7 +19429,7 @@ var GRACIA_BANDS = [
     sv.natW=sv.natW||0;sv.natRes=sv.natRes||[];
     var w=S.week||1;
     if(sv.natSeason!==sv.season){sv.natSeason=sv.season;sv.natW=0;sv.natNews=null;try{natSummer(sv);persist();}catch(e){console.error(e);}}
-    if(isFifaWeek(w)&&sv.natW<w){S.natSq=null;natWindow(sv,w);natAviso(S.career,sv.natCall);}
+    if(isFifaWeek(w)&&sv.natW<w){S.natSq=null;natWindow(sv,w);S.natAvPend=1;}/* el aviso se da al llegar al hub */
     if(isFifaWeek(w)&&sv.natW>=w){S.natCall=sv.natCall||null;}
     else if(!isFifaWeek(w))S.natCall=null;
   }
