@@ -2089,7 +2089,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-09j</div>
+  <div id="verTag">versión 2026-12-09k</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -19372,8 +19372,12 @@ var GRACIA_BANDS = [
   function natKit(code){return NATKIT[code]||['#2b3fa8','#ffffff'];}
   /* equipaciones completas de selección (camiseta, diseño, pantalón, medias) */
   var NATKITF={
-    /* España: 1ª roja con pantalón azul; 2ª cruda con pantalón azul */
-    ES:{h:['#AA151B','#F1BF00','#1B2A6B','#AA151B'],a:['#F3EEE3','#AA151B','#1B2A6B','#1B2A6B']}
+    /* 1ª y 2ª equipación: camiseta, diseño, pantalón, medias y (opcional) patrón */
+    ES:{h:['#AA151B','#F1BF00','#1B2A6B','#AA151B'],a:['#F3EEE3','#AA151B','#1B2A6B','#1B2A6B']},
+    /* Argentina: albiceleste a rayas, pantalón azul marino; 2ª azul marino */
+    AR:{h:['#FFFFFF','#75AADB','#0B1B3F','#FFFFFF','stripes'],a:['#0B1B3F','#75AADB','#0B1B3F','#0B1B3F']},
+    /* Brasil: amarilla con ribetes verdes y pantalón azul; 2ª azul con detalles amarillos */
+    BR:{h:['#FFDF00','#009C3B','#002776','#FFFFFF'],a:['#002776','#FFDF00','#FFFFFF','#002776']}
   };
   /* pabellón, ciudad y aforo de cada selección */
   var NATPAB={
@@ -19428,8 +19432,8 @@ var GRACIA_BANDS = [
       if(n)nac.push([natTrophy(c[0]),n]);
     });
     var kc=natKit(code),pb=NATPAB[code]||[],KF=NATKITF[code],
-        eq=KF?{primera:{s:KF.h[0],t:KF.h[1],sh:KF.h[2],so:KF.h[3],pat:'plain'},
-               segunda:{s:KF.a[0],t:KF.a[1],sh:KF.a[2],so:KF.a[3],pat:'plain'}}:null;
+        kf=function(a){return {s:a[0],t:a[1],sh:a[2],so:a[3],pat:a[4]||'plain'};},
+        eq=KF?{primera:kf(KF.h),segunda:kf(KF.a)}:null;
     return {name:info?info.n:code,nat:1,flag:code,ci:ci,conf:info?info.conf:'',rk:info?info.rk:null,
       color:kc[0],fg:kc[1],
       sq:{id:'nat_'+code,pl:pl,xi:[0,2,5,6,11].map(function(k){return pl[k].n;}),
