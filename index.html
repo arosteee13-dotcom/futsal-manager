@@ -2089,7 +2089,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-09r</div>
+  <div id="verTag">versión 2026-12-09s</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -8604,6 +8604,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   }
   $('oin').addEventListener('click',function(e){
     var el=e.target.closest('.oc');if(!el)return;
+    if(el.hasAttribute('data-natoffer')){natAccept(el.getAttribute('data-natoffer'));go('hub');return;}
+    if(el.hasAttribute('data-natno')){go('hub');return;}
     if(el.hasAttribute('data-other')){S.ccPick=0;openTeams();return;}
     if(el.hasAttribute('data-create')){ccUndo();lgApply();S.ccPick=1;S.tctx=null;openTeams();toast('Elige el club que vas a sustituir');return;}
     pick(S.offers[+el.getAttribute('data-offer')]);
@@ -18457,6 +18459,7 @@ var GRACIA_BANDS = [
     var d=dirInfo(),E=dirExig(t);
     if(D.bs!==d.se){D.bs=d.se;D.bonus=0;D.warn=0;D.ult=null;persist();d=dirInfo();}
     if(sv.euMsg){var Q=sv.euMsg;delete sv.euMsg;persist();dirMsg(Q.t,Q.x,'#1f1060');return;}if(D.fin){var F=D.fin;D.fin=null;persist();dirMsg(F.t,F.x,F.c,F.of?function(){dirMejores(d.v>=0,'fin');}:null);return;}
+    if(!sv.natTeam&&sv.natOffersNew&&(sv.natOffers||[]).length){sv.natOffersNew=0;persist();dirMsg('Ofertas de selección','Hay selecciones que quieren contar contigo.','#1f1060',function(){natOfertas();});return;}
     if(D.ult){
       var x=dirPts(d,D.ult),need=D.ult.need||5;
       if(x.p>=need){D.ult=null;D.bonus=(D.bonus||0)+25;D.warn=0;persist();hubLayout();dirMsg('Ultimátum superado','Has cumplido. La directiva vuelve a darte margen.','#2fc46a');}
@@ -19447,6 +19450,28 @@ var GRACIA_BANDS = [
     var n=2+Math.floor(rg()*2);
     for(var i=0;i<n&&pool.length;i++){var k=Math.floor(rg()*pool.length);out.push(pool.splice(k,1)[0]);}
     sv.natOffers=out;
+    if(out.length)sv.natOffersNew=1;
+  }
+  /* cartas de oferta de selección: mismo diseño que las de club, con bandera y confederación */
+  function natOfferCard(c){
+    var q=natSquad(c),d=[],m=[],a=[];
+    q.forEach(function(p){var k=lineaDe(p.pos).k;if(k==='DEF')d.push(p.ovr);else if(k==='DEL')a.push(p.ovr);else m.push(p.ovr);});
+    var tot=0;q.forEach(function(p){tot+=p.ovr;});var all=Math.round(tot/(q.length||1));
+    function av(L){if(!L.length)return all;var t=0;L.forEach(function(x){t+=x;});return Math.round(t/L.length);}
+    var st=clamp(Math.round((natStr(c)-40)/9),1,5),x=natBy(c);
+    return '<div class="oc" data-natoffer="'+c+'"><div class="bd"><div class="ring" style="width:72px;height:72px"><div class="cb" style="width:64px;height:64px">'+flag(c,natName(c),true)+'</div></div></div>'
+      +'<div class="t">'+esc(natName(c).toUpperCase())+'</div>'
+      +'<div class="stars">'+stars(st,18)+'</div>'
+      +'<div class="nums"><div><small>ATA</small><b>'+av(a)+'</b></div><div><small>MED</small><b>'+av(m)+'</b></div><div><small>DEF</small><b>'+av(d)+'</b></div></div>'
+      +'<div class="ft"><svg class="gl"><use href="#i-globe"/></svg>'+esc(x?x.conf:'')+'</div></div>';
+  }
+  function natOfertas(){
+    var sv=(S.slot>=0)?saves[S.slot]:null,off=(sv&&sv.natOffers)||[];
+    if(!off.length)return;
+    var h=off.map(natOfferCard).join('')
+      +'<div class="oc other" data-natno="1"><div class="bd"><div class="ring" style="width:72px;height:72px"><svg width="38" height="38"><use href="#i-crown"/></svg></div></div><div class="t">SEGUIR SIN SELECCIÓN</div><div class="tx">Continúas solo con tu club</div></div>';
+    $('oin').innerHTML=h;$('ocards').scrollLeft=0;
+    go('offers');$('stT').textContent='Ofertas para dirigir selecciones';
   }
   function natAccept(code){
     var sv=(S.slot>=0)?saves[S.slot]:null;if(!sv)return;
