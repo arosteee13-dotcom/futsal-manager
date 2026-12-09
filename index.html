@@ -2138,7 +2138,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-12a</div>
+  <div id="verTag">versión 2026-12-12b</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -17310,23 +17310,56 @@ var GRACIA_BANDS = [
     F.O=O.map(function(c){return {n:c.name,ci:ci(c)};});persist();return O;
   }
   function ofeMonedas(){return '<div data-obux style="position:absolute;right:70px;top:30px;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.45);border-radius:6px;padding:6px 14px;font-size:20px;font-weight:700">'+coin(24)+'<span>'+S.bux+'</span></div>';}
-  function ofeHTML(F){
+  function ofeCardsHTML(F){
     var t=S.career,O=ofeLista(F),fue=F.nivel===-2,h='';
     if(!fue)h+='<div class="oc job" data-orech="1"><div class="t">RECHAZAR OFERTAS</div><div class="tx">Continuar con mi equipo</div></div>';
     O.forEach(function(c,i){c.idx=i;h+=offerCard(c).replace('class="oc"','class="oc job"').replace('data-offer="','data-ojob="').replace(/<\/div><\/div>$/,'</div><div class="ob"><small>OBJETIVO</small>'+esc(objOf(c))+'</div></div>');});
     h+='<div class="oc job other" data-ootras="1"><div class="bd"><div class="ring" style="width:72px;height:72px"><svg width="56" height="56"><use href="#i-coin"/></svg></div></div><div class="t">OTRAS OFERTAS</div><div class="tx">Usa tus monedas y toma el control de otro equipo</div></div>';
+    return h;
+  }
+  function ofeHTML(F){
+    var fue=F.nivel===-2;
     var sub=fue?'Has sido despedido. Elige tu próximo club.':F.nivel===2?'Tu gran temporada ha llamado la atención de clubes mejores.':F.nivel===-1?'Tras no cumplir el objetivo, estas son tus opciones.':'Tu trabajo no ha pasado desapercibido.';
     return '<div style="position:absolute;left:0;top:22px;width:100%;font-size:30px;font-weight:700">Ofertas de trabajo disponibles</div>'+ofeMonedas()
       +'<div style="position:absolute;left:0;top:86px;width:100%;height:42px;line-height:42px;font-size:19px;background:'+(fue?'rgba(224,65,42,.75)':'rgba(0,0,20,.55)')+'">'+sub+'</div>'
-      +'<div style="position:absolute;left:0;top:168px;width:100%;display:flex;justify-content:center;align-items:flex-start;gap:26px">'+h+'</div>';
+      +'<div style="position:absolute;left:0;top:168px;width:100%;display:flex;justify-content:center;align-items:flex-start;gap:26px">'+ofeCardsHTML(F)+'</div>';
   }
-  function ofeFichar(o,c,coste){
+  /* despido: misma pantalla que las ofertas de trabajo, con la cabecera del club */
+  function ofeDespidoHTML(t,F){
+    var K=resColor(t),bg=$('bg')?$('bg').outerHTML.replace('id="bg"','style="position:absolute;left:0;top:0;width:100%;height:100%"'):'';
+    return bg
+      +'<div style="position:absolute;left:0;top:0;width:100%;height:88px;background:linear-gradient('+K.c1+' 50%,'+K.d+' 50%)"></div>'
+      +'<div style="position:absolute;left:119px;top:0;height:88px;display:flex;align-items:center;gap:20px"><div style="width:69px;height:69px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden">'+crestOf(t,52)+'</div><div style="font-size:30px;font-weight:700;white-space:nowrap;color:'+K.t+'">'+esc(t.name)+'</div></div>'
+      +'<div style="position:absolute;right:70px;top:30px;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.35);border-radius:6px;padding:6px 14px;font-size:20px;font-weight:700;color:#fff">'+coin(24)+'<span>'+S.bux+'</span></div>'
+      +'<div style="position:absolute;left:0;top:88px;width:100%;height:40px;line-height:40px;background:rgba(2,2,14,.88);font-size:22px;font-weight:700;text-align:center">Ofertas de trabajo disponibles</div>'
+      +'<div style="position:absolute;left:0;top:128px;width:100%;height:38px;line-height:38px;font-size:18px;background:rgba(224,65,42,.8);text-align:center">Has sido despedido. Elige tu próximo club.</div>'
+      +'<div style="position:absolute;left:0;top:180px;width:100%;display:flex;justify-content:center;align-items:flex-start;gap:26px">'+ofeCardsHTML(F)+'</div>';
+  }
+  function ofeDespido(){
+    if(document.getElementById('despOv'))return;
+    var t=S.career;if(!t)return;
+    var F={nivel:-2},o=document.createElement('div');
+    o.id='despOv';
+    o.style.cssText='position:absolute;left:0;top:0;width:1266px;height:585px;z-index:72;overflow:hidden;text-align:center;color:#fff';
+    o.innerHTML=ofeDespidoHTML(t,F);
+    o.addEventListener('click',function(e){
+      e.stopPropagation();
+      var d=o.querySelector('[data-odlg]');
+      if(d){if(e.target.closest('[data-osi]'))ofeFichar(o,d._c,d._k,1);else if(e.target.closest('[data-ono]'))d.remove();return;}
+      var x=e.target.closest('[data-ojob]');
+      if(x){var k=ofeLista(F)[+x.getAttribute('data-ojob')];if(k)ofeDlg(o,k,0);return;}
+      if(e.target.closest('[data-ootras]'))ofeOtras(o);
+    });
+    $('upModal').parentNode.appendChild(o);
+  }
+  function ofeFichar(o,c,coste,sinFin){
     var sv=saves[S.slot];
     if(!sv||!c)return;
     if(sv.club&&c.name===sv.club){toast('Ya diriges a '+c.name);return;}
     if(coste){S.bux-=coste;buxGuarda();}
     o.remove();
-    dirFichar(c,{se:sv.season,div:c.div||'',mov:0,pos:0,fin:null,prem:0,sube:0});
+    /* al aceptar un club tras un despido a mitad de temporada no toca resumen de fin de temporada */
+    dirFichar(c,sinFin?null:{se:sv.season,div:c.div||'',mov:0,pos:0,fin:null,prem:0,sube:0});
   }
   /* confirmación dentro del propio fin de temporada (no repinta la pantalla de debajo) */
   function ofeDlg(o,c,coste){
@@ -19110,8 +19143,7 @@ var GRACIA_BANDS = [
     dirMsg('Ofertas de trabajo','Hay nuevas ofertas de trabajo disponibles.','#1f1060',function(){dirPantalla(O,true);});
   }
   function dirFired(){
-    var O=dirOfertas();
-    dirMsg('Has sido despedido','La directiva ha decidido prescindir de ti. Hay clubes que quieren contratarte.','#e0412a',function(){dirPantalla(O,false);});
+    dirMsg('Has sido despedido','La directiva ha decidido prescindir de ti. Hay clubes que quieren contratarte.','#e0412a',function(){ofeDespido();});
   }
   /* pantalla de ofertas, igual que la de elegir club al empezar */
   function dirPantalla(O,rechazar){
