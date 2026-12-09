@@ -2106,6 +2106,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="hb" id="hbBack" data-nav="back" style="right:70px;width:136px">ATRÁS <svg viewBox="0 0 12 14"><polygon points="12,0 12,14 0,7" fill="#fff"/></svg></div>
   <div class="hb" id="hbSmall" data-nav="back" style="right:267px;width:43px;display:none"><svg viewBox="0 0 12 14"><polygon points="12,0 12,14 0,7" fill="#fff"/></svg></div>
   <div class="hb" id="hbSkip" data-nav="skip" style="right:219px;width:148px;display:none">SIMULAR <svg viewBox="0 0 12 14"><polygon points="0,0 0,14 12,7" fill="#fff"/></svg></div>
+  <div class="hb" id="hbSim" data-nav="sim" style="right:330px;width:152px;display:none">SIMULAR <svg viewBox="0 0 20 14"><polygon points="0,0 0,14 9,7" fill="#fff"/><polygon points="9,0 9,14 18,7" fill="#fff"/></svg></div>
   <div class="hb" id="hbCont" data-nav="cont" style="right:70px;width:185px;display:none"><span id="hbContT">CONTINUAR</span> <svg viewBox="0 0 12 14"><polygon points="0,0 0,14 12,7" fill="#fff"/></svg></div>
 </div>
 <div id="tabTrof">TROFEOS</div><div id="tabEst">ESTADÍSTICAS</div><div id="tabCan">CANTERA</div>
@@ -2122,7 +2123,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-10s</div>
+  <div id="verTag">versión 2026-12-10t</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -7097,7 +7098,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     $('hbSmall').style.display=(c.cont&&!c.nobk)?'flex':'none';
     $('hbSkip').style.display=c.skip?'flex':'none';
     $('hbCont').style.width=c.skip?'135px':'185px';
-    $('hbCont').style.display=c.cont?'flex':'none';xiFade(id);
+    $('hbCont').style.display=c.cont?'flex':'none';
+    $('hbSim').style.display=(id==='hub'&&S.career&&S.career.sq)?'flex':'none';xiFade(id);
     if(id==='play')renderList();
     if(id==='ajus'){ajRender();ajMsg('');}
     if(id==='trm')$('trm').innerHTML='<div class="cpb" data-tm2="car" style="top:250px"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 2h8l-1.5 7h-5z"/><circle cx="12" cy="16" r="5"/></svg></div><span>CARRERA</span></div><div class="cpb" data-tm2="club" style="top:324px"><div class="ci"><svg><use href="#i-trophy"/></svg></div><span>CLUB</span></div>';
@@ -18717,6 +18719,7 @@ var GRACIA_BANDS = [
       var nv=n.getAttribute('data-nav');
       if(cur==='ccv'){if(nv==='back')back();else ccClick({target:{closest:function(){return {getAttribute:function(a){return a==='data-ccn'?'1':null;}};}}});return;}
       if(cur==='tac'&&S.lv&&S.lv.paused){lvResume();return;}
+      if(nv==='sim'){if(cur==='hub')simPickShow();return;}
       if(nv==='back'){if(cur==='oj'&&S.ojHire){S.ojHire=0;renderOj();return;}back();return;}
       if(cur==='nbien'){go('nsel');if(hist[hist.length-1]==='nbien')hist[hist.length-1]=(S.career&&S.career.nat)?'hub':'nat';return;}
       if(cur==='bus'){if(S.asgMode){assignSearch();return;}S.busPage=0;S.repMode=0;go('busRes');return;}
@@ -19572,6 +19575,140 @@ var GRACIA_BANDS = [
     };
     o.addEventListener('click',function(e){e.stopPropagation();fin();});
     $('upModal').parentNode.appendChild(o);
+  }
+
+  /* ===== Simular partidos rápido: misma simulación que jugarlos uno a uno ===== */
+  function simFixtures(t){
+    var rs=curRes(),out=[],seen={};
+    calOf(t).forEach(function(r){
+      if(!r.o||r.w<(S.week||1))return;
+      if(!r.o.sq&&!r.o.nat)return;
+      if(rs.some(function(q){return q.w===r.w&&q.n===r.n&&(q.h===r.o.name||q.a===r.o.name);}))return;
+      var k=r.w+'|'+r.n+'|'+r.o.name;if(seen[k])return;seen[k]=1;out.push(r);
+    });
+    out.sort(function(a,b){return a.w-b.w;});
+    return out.slice(0,80);
+  }
+  function simPickHTML(t,L){
+    var h=resMarco(t,'Simular hasta un partido');
+    h+='<div style="position:absolute;left:0;top:136px;width:100%;height:26px;line-height:26px;text-align:center;font-size:15px;color:#cfd6ff">Se juega con la misma simulación que si jugaras los partidos uno a uno.</div>';
+    h+='<div style="position:absolute;left:130px;top:170px;width:1006px;height:390px;overflow-y:auto;overflow-x:hidden;text-align:left">';
+    h+='<div data-simpick="-1" style="display:flex;align-items:center;gap:12px;height:44px;margin-top:2px;padding:0 14px;background:#dcdce6;color:#111;cursor:pointer;clip-path:polygon(0 0,100% 0,100% 100%,12px 100%)"><b style="width:74px;text-align:center;font-size:13px">TEMPORADA</b><span style="flex:1;font-weight:800;font-size:17px">Simular hasta el final de la temporada</span><span style="width:96px;text-align:right;font-size:13px;font-weight:800;color:#14246e">SIMULAR ▶</span></div>';
+    L.forEach(function(r,i){
+      h+='<div data-simpick="'+i+'" style="display:flex;align-items:center;gap:12px;height:44px;margin-top:4px;padding:0 14px;background:'+(i%2?'#c9c9d3':'#b4b4c0')+';color:#111;cursor:pointer;clip-path:polygon(0 0,100% 0,100% 100%,12px 100%)">'
+        +'<b style="width:44px;text-align:center;font-size:15px">S'+r.w+'</b>'
+        +'<span style="width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center">'+crestOf(r.o,28)+'</span>'
+        +'<span style="flex:1;font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(r.o.name)+'</span>'
+        +'<span style="max-width:330px;font-size:13px;color:#33335c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(String(r.lbl||r.n))+'</span>'
+        +'<span style="width:96px;text-align:right;font-size:13px;font-weight:800;color:#14246e">SIMULAR ▶</span></div>';
+    });
+    if(!L.length)h+='<div style="padding:20px;font-size:18px;color:#33335c">No quedan partidos en el calendario.</div>';
+    h+='</div>';
+    return h;
+  }
+  function simPickShow(){
+    if(document.getElementById('simPick'))return;
+    var t=S.career||S.team;if(!t||!t.sq)return;
+    var L=simFixtures(t);
+    var o=document.createElement('div');o.id='simPick';
+    o.style.cssText='position:absolute;left:0;top:0;width:1266px;height:585px;z-index:72;overflow:hidden;color:#fff;text-align:center';
+    o.innerHTML=simPickHTML(t,L).replace('CONTINUAR &#9654;','CERRAR ✕');
+    o.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(e.target.closest('[data-rc]')){o.remove();return;}
+      var b=e.target.closest('[data-simpick]');if(!b)return;
+      var i=+b.getAttribute('data-simpick');
+      var tg=i<0?null:L[i];
+      o.remove();simRun(tg);
+    });
+    $('upModal').parentNode.appendChild(o);
+  }
+  /* una jornada simulada, sin pasar por las pantallas del partido */
+  function simQuickMatch(){
+    var t=S.career;if(!t||!t.sq)return null;
+    var nf=nextFix(t);
+    if(!nf)return {skip:1,w:S.week,text:'Sin más partidos'};
+    S.fix=nf;S.opp=nf.o;S.week=nf.w;
+    if(!nf.o){S.week=nf.w+1;S.fix=null;return {skip:1,w:nf.w,text:'Semana '+nf.w+': no juegas'};}
+    var op=nf.o;
+    if(op&&op.nat&&!op.sq){try{op=natTeam(op.flag,op.name,op.conf);S.opp=op;}catch(e){}}
+    var fu=fueraYo(),me=t;
+    var M=simGame(fu?op:me,fu?me:op,Math.random);
+    M.kit=S.kit;M.saved=0;M.mode='final';
+    /* prórroga y penaltis como en el partido normal */
+    try{
+      if(esElim()&&empate(M,999)){
+        if(soloPenaltis()){var rg1=sorteaTanda(Math.random);M.tanda=rg1.k;M.kn=M.tanda.length;M.pk=rg1.pk;}
+        else{tiempoExtra(M);if(empate(M,999)){var rg2=sorteaTanda(Math.random);M.tanda=rg2.k;M.kn=M.tanda.length;M.pk=rg2.pk;}}
+      }else if(penGrupo()&&M.gh===M.ga){var rg3=sorteaTanda(Math.random);M.tanda=rg3.k;M.kn=M.tanda.length;M.pk=rg3.pk;}
+    }catch(e){console.error(e);}
+    S.m=M;S.lv=null;
+    saveRes();
+    try{natWeekUpd();}catch(e){console.error(e);}
+    var mine=!fu,gh=mine?M.gh:M.ga,ga=mine?M.ga:M.gh,pk=M.pk?(mine?M.pk:[M.pk[1],M.pk[0]]):null;
+    return {w:nf.w,n:nf.n,o:op.name,opp:op,gh:gh,ga:ga,pk:pk,c:nf.c,lbl:nf.lbl||nf.n};
+  }
+  function simRunHTML(t,rows,target,n,st,se0){
+    var K=resColor(t);
+    var h='<div style="position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(#0a0a3c,#141450)"></div>';
+    h+='<div style="position:absolute;left:0;top:0;width:100%;height:88px;background:linear-gradient('+K.c1+' 50%,'+K.d+' 50%)"></div>';
+    h+='<div style="position:absolute;left:119px;top:0;height:88px;display:flex;align-items:center;gap:20px"><div style="width:69px;height:69px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden">'+crestOf(t,52)+'</div><div style="font-size:30px;font-weight:700;color:'+K.t+'">'+esc(t.name)+'</div></div>';
+    var tit=target?('Simulando hasta: '+esc(target.o.name)+' · '+esc(String(target.lbl||target.n))):'Simulando la temporada';
+    h+='<div style="position:absolute;left:0;top:88px;width:100%;height:40px;line-height:40px;background:rgba(2,2,14,.88);font-size:21px;font-weight:700;text-align:center">'+tit+'</div>';
+    var ms=rows.slice(0,12).map(function(r,i){
+      if(r.skip)return resRow(i,34,'<span style="flex:1;font-size:15px;color:#33335c">'+esc(r.text||('Semana '+r.w))+'</span>');
+      var col=r.gh>r.ga?'#0a7a32':r.gh===r.ga?'#8a6a00':'#b52418';
+      return resRow(i,42,'<b style="width:40px;font-size:14px">S'+r.w+'</b>'
+        +'<span style="width:28px;height:28px;flex:none;display:flex;align-items:center;justify-content:center">'+crestOf(r.opp||{name:r.o},26)+'</span>'
+        +'<div style="flex:1;min-width:0">'+resElip(esc(r.o),'font-size:16px;font-weight:700')+resElip(esc(String(r.lbl||r.n)),'font-size:11px;color:#33335c')+'</div>'
+        +'<b style="width:86px;text-align:right;font-size:17px;color:'+col+'">'+r.gh+' - '+r.ga+(r.pk?' <small style="font-size:11px">('+r.pk[0]+'-'+r.pk[1]+')</small>':'')+'</b>');
+    }).join('');
+    h+=resPnl(30,136,600,352,'PARTIDOS SIMULADOS',ms||'<div style="padding:16px 18px;font-size:16px;color:#33335c">Empezando…</div>','smp');
+    var T=[],mi=-1;
+    try{T=tableOf(t);T.forEach(function(x,i){if(x.t.name===t.name)mi=i;});}catch(e){}
+    var show=T.slice(0,10);if(mi>=10)show=show.concat([T[mi]]);
+    var tb=show.map(function(x,i){
+      var pos=(T.indexOf(x)+1);
+      return resRow(i,30,'<b style="width:26px;font-size:13px">'+pos+'</b>'+crestOf(x.t,20)+resElip(esc(abr(x.t.name)),'flex:1;font-size:15px;font-weight:700')+'<b style="width:24px;text-align:center;font-size:13px;font-weight:400">'+x.j+'</b><b style="width:38px;text-align:right;font-size:15px">'+x.pts+'</b>',x.t.name===t.name);
+    }).join('');
+    h+=resPnl(646,136,590,352,'CLASIFICACIÓN',tb||'<div style="padding:16px 18px;font-size:16px;color:#33335c">Sin datos</div>','smt');
+    var msg=st==='run'?('Simulando… partido '+n+' · semana '+(S.week||1)):st==='stop'?'Simulación detenida':'Simulación terminada. Ya puedes continuar.';
+    h+='<div style="position:absolute;left:30px;top:500px;width:700px;height:44px;line-height:44px;font-size:18px;color:#dfe3ff;text-align:left">'+esc(msg)+'</div>';
+    if(st==='run')h+='<div data-simstop style="position:absolute;right:30px;top:500px;width:160px;height:46px;line-height:46px;text-align:center;border-radius:6px;background:linear-gradient(90deg,#8a2b2b,#5a1414);color:#fff;font-size:19px;font-weight:700;cursor:pointer">PARAR</div>';
+    else h+='<div data-simdone style="position:absolute;right:30px;top:500px;width:190px;height:46px;line-height:46px;text-align:center;border-radius:6px;background:linear-gradient(90deg,#1a3a8f,#08134e);color:#fff;font-size:19px;font-weight:700;cursor:pointer">CONTINUAR ▶</div>';
+    return h;
+  }
+  function simRun(target){
+    var t=S.career;if(!t||!t.sq)return;
+    var sv=S.slot>=0?saves[S.slot]:null,se0=sv&&sv.season,rows=[],n=0,stop=0,st='run';
+    var o=document.createElement('div');o.id='simOv';
+    o.style.cssText='position:absolute;left:0;top:0;width:1266px;height:585px;z-index:73;overflow:hidden;color:#fff';
+    var paint=function(){o.innerHTML=simRunHTML(t,rows,target,n,st,se0);};
+    var fin=function(){
+      o.remove();
+      S.m=null;S.mode='final';
+      S.hubInj=[];S.hubSan=[];S.hubCan=[];S.hubUp=[];S.hubMsgs=[];S.hubHorn=null;S.hubPot=0;
+      S.evq=[];S.evt=null;S.natBreak=null;
+      S.hubAnim=1;reset('hub');
+    };
+    o.addEventListener('click',function(e){
+      if(e.target.closest('[data-simstop]')){stop=1;st='stop';paint();return;}
+      if(e.target.closest('[data-simdone]')){fin();return;}
+    });
+    $('upModal').parentNode.appendChild(o);
+    paint();
+    var tick=function(){
+      if(st!=='run'){paint();return;}
+      var r=null;
+      try{r=simQuickMatch();}catch(err){console.error(err);st='stop';paint();return;}
+      if(!r){st='done';paint();return;}
+      if(r.skip){rows.unshift(r);paint();setTimeout(tick,50);return;}
+      rows.unshift(r);n++;
+      if(sv&&sv.season!==se0){st='done';paint();return;}
+      if(target&&r.w===target.w&&r.n===target.n&&r.o===target.o.name){st='done';paint();return;}
+      paint();setTimeout(tick,70);
+    };
+    setTimeout(tick,140);
   }
   function natYear(sv){var m=/(\d{4})/.exec(String(sv.season||''));return m?+m[1]:(2026+(sv.year||1)-1);}
   /* ===== competiciones oficiales de selecciones (ciclo de 4 años) ===== */
