@@ -2089,7 +2089,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-09c</div>
+  <div id="verTag">versión 2026-12-09d</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -19294,6 +19294,41 @@ var GRACIA_BANDS = [
     RO:['#002B7F','#FCD116'],SK:['#0055A4','#EE1C25'],AZ:['#00B5E2','#EF3340']
   };
   function natKit(code){return NATKIT[code]||['#2b3fa8','#ffffff'];}
+  /* pabellón, ciudad y aforo de cada selección */
+  var NATPAB={
+    ES:['Pabellón Ciudad del Fútbol','Madrid',4500],PT:['Pavilhão João Rocha','Lisboa',6000],KZ:['Almaty Arena','Almaty',12000],
+    FR:['Espace Mayenne','Laval',4500],IT:['PalaPaternesi','Foligno',4000],UA:['Palace of Sports','Kiev',7000],
+    HR:['Arena Zagreb','Zagreb',9000],RS:['Štark Arena','Belgrado',8000],PL:['Hala Widowiskowo-Sportowa','Koszalin',3500],
+    SI:['Arena Stožice','Liubliana',6000],FI:['Energia Areena','Vantaa',3500],NL:['Topsportcentrum Almere','Almere',3000],
+    DE:['Castello Düsseldorf','Düsseldorf',4000],BE:['Lotto Arena','Amberes',5000],CZ:['UNYP Arena','Praga',3000],
+    GE:['Tbilisi Sports Palace','Tiflis',9000],SE:['Estrad Alingsås','Alingsås',3000],DK:['Frederiksberg-Hallerne','Copenhague',3000],
+    NO:['Kongstenhallen','Fredrikstad',2500],AT:['Multiversum Schwechat','Viena',3000],CH:['Mobiliar Arena','Berna (Gümligen)',2500],
+    GR:['Melina Merkouri Indoor Hall','El Pireo (Atenas)',2500],MK:['Jane Sandanski Arena','Skopie',6000],LV:['Arena Riga','Riga',6000],
+    LT:['Žalgiris Arena','Kaunas',7000],ENG:["St. George's Park Futsal Arena",'Burton',3000],SCO:['Oriam National Performance Centre','Edimburgo',1500],
+    NIR:['Newry Leisure Centre','Newry',1500],TR:['Gazanfer Bilge Sports Hall','Estambul',3000],BG:['Palace of Culture and Sports','Varna',5000],
+    XK:['Palace of Youth and Sports','Pristina',3000],ME:['Morača Sports Center','Podgorica',4500],AL:['Tirana Olympic Park (Feti Borova)','Tirana',2000],
+    IL:['Drive in Arena','Tel Aviv',3500],EE:['Kalev Sports Hall','Tallin',2000],CY:['Tassos Papadopoulos Eleftheria','Nicosia',6000],
+    AD:['Poliesportiu d\'Andorra','Andorra la Vieja',3000],MT:['National Sport School Pavilion','Pembroke',1500],GI:['Tercentenary Sports Hall','Gibraltar',1000],
+    SM:['Multieventi Sport Domus','Serravalle',1500],HU:['Főnix Aréna','Debrecen',6500],AM:['Karen Demirchyan Complex','Ereván',6000],
+    MD:['Futsal Arena FMF','Ciorescu',1500],BA:['Arena Zenica','Zenica',6000],BY:['Minsk-Arena','Minsk',4000],
+    RO:['Sala Polivalentă','Bucarest',5000],SK:['Zimný štadión Ondreja Nepelu','Bratislava',4500],AZ:['Baku Sports Hall','Bakú',3500],
+    BR:['Arena Carioca 1','Río de Janeiro',10000],AR:['Estadio Parque Roca (Mary Terán de Weiss)','Buenos Aires',12000],
+    PY:['COP Arena (Estadio Óscar Harrison)','Luque (Asunción)',3500],VE:['Poliedro de Caracas','Caracas',8000],
+    CO:['Coliseo El Pueblo','Cali',8000],UY:['Polideportivo del Gran Parque Central','Montevideo',6000],
+    PE:['Polideportivo Villa El Salvador','Lima',5000],CL:['Polideportivo Estadio Nacional','Santiago',5000],
+    EC:['Coliseo Voltaire Paladines Polo','Guayaquil',6000],BO:['Coliseo Cerrado Julio Borelli','La Paz',5000],
+    IR:['Azadi Indoor Stadium','Teherán',12000],JP:['Yoyogi National Gymnasium','Tokio',8000],TH:['Bangkok Arena','Bangkok',12000],
+    UZ:['Humo Arena','Taskent',10000],TJ:['Tennis Palace and Water Sports Complex','Dusambé',3000],
+    VN:['Phú Thọ Indoor Stadium','Ciudad Ho Chi Minh',5000],KW:['Saad Al Abdullah Hall','Ciudad de Kuwait',6000],
+    IQ:['Al-Shaab Hall','Bagdad',3500],MA:['Salle Prince Moulay Abdellah','Rabat',6000],AO:['Pavilhão Multiusos de Luanda','Luanda',12000],
+    LY:['23 September Hall','Trípoli',4000],EG:['Cairo Stadium Indoor Halls Complex','El Cairo',10000],
+    ZM:['Olympic Youth Development Centre','Lusaka',2500],NA:['Windhoek Showgrounds Hall','Windhoek',2000],
+    GH:['Bukom Boxing Arena','Acra',3000],MR:['Stade Olympique Indoor Hall','Nuakchot',2000],
+    CR:['BN Arena (Hatillo)','San José',5200],PA:['Arena Roberto Durán','Ciudad de Panamá',8000],
+    GT:['Domo Polideportivo de la CDAG','Ciudad de Guatemala',7500],CU:['Sala Polivalente Ramón Fonst','La Habana',3000],
+    NZ:['Pulman Arena','Auckland',4000]
+  };
+
   function natTeam(code){
     var info=natBy(code),sq=natSquad(code),pl=[];
     sq.forEach(function(p,i){
@@ -19311,11 +19346,12 @@ var GRACIA_BANDS = [
       var n=(pal[c[0]]||[]).filter(function(x){return x&&x.c===code;}).length;
       if(n)nac.push([natTrophy(c[0]),n]);
     });
-    var kc=natKit(code);
+    var kc=natKit(code),pb=NATPAB[code]||[];
     return {name:info?info.n:code,nat:1,flag:code,ci:ci,conf:info?info.conf:'',
       color:kc[0],fg:kc[1],
-      sq:{id:'nat_'+code,pl:pl,xi:[0,2,5,6,11].map(function(k){return pl[k].n;}),es:'Estadio nacional',
-        af:20000,c1:kc[0],c2:kc[1],fu:1930,tt:nac.reduce(function(n,x){return n+x[1];},0),nac:nac,pal:{},pal0:{},canq:[]}};
+      sq:{id:'nat_'+code,pl:pl,xi:[0,2,5,6,11].map(function(k){return pl[k].n;}),
+        es:pb[0]?(pb[0]+(pb[1]?' · '+pb[1]:'')):'Estadio nacional',af:pb[2]||20000,
+        c1:kc[0],c2:kc[1],fu:1930,tt:nac.reduce(function(n,x){return n+x[1];},0),nac:nac,pal:{},pal0:{},canq:[]}};
   }
   function natFicha(code){var t=natTeam(code);try{openTeam(t);}catch(e){console.error(e);}}
   function natOpen(){renderNat();go('nat');}
