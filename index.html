@@ -2089,7 +2089,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-09i</div>
+  <div id="verTag">versión 2026-12-09j</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -6456,36 +6456,40 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
       +'<path d="M136 68C142 90 144 116 139 140" stroke="#f3f4f6" stroke-width="1.5" opacity=".4"/>'
       +'</svg>');
   }
-  /* Copa América de Futsal: copa plateada con asas curvas, balón dorado y base escalonada */
+  /* Copa América de Futsal: trofeo dorado con balón, cuerpo acampanado y peana grabada */
   function troCopaAmerica(){
-    return troUnico('<svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">'
+    return troUnico('<svg viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg">'
       +'<defs>'
-      +'<linearGradient id="cas" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f96a3"/><stop offset=".25" stop-color="#e8edf3"/><stop offset=".5" stop-color="#ffffff"/><stop offset=".75" stop-color="#cfd6df"/><stop offset="1" stop-color="#7f8794"/></linearGradient>'
-      +'<linearGradient id="cas2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f5f9"/><stop offset="1" stop-color="#a7b0bd"/></linearGradient>'
-      +'<linearGradient id="cag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#f0c33c"/><stop offset="1" stop-color="#a97a12"/></linearGradient>'
-      +'<linearGradient id="cab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2937"/><stop offset="1" stop-color="#0b1120"/></linearGradient>'
+      +'<linearGradient id="cag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6310"/><stop offset=".2" stop-color="#f7d96b"/><stop offset=".44" stop-color="#fff4bd"/><stop offset=".68" stop-color="#e0b32f"/><stop offset="1" stop-color="#8a6310"/></linearGradient>'
+      +'<linearGradient id="cag2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4bd"/><stop offset=".5" stop-color="#e8bf3a"/><stop offset="1" stop-color="#9a6f10"/></linearGradient>'
+      +'<linearGradient id="cbal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#eae4d5"/><stop offset="1" stop-color="#b3ab98"/></linearGradient>'
+      +'<linearGradient id="ccon" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5709"/><stop offset=".25" stop-color="#d9ad2a"/><stop offset=".5" stop-color="#fff0a8"/><stop offset=".75" stop-color="#d9ad2a"/><stop offset="1" stop-color="#7a5709"/></linearGradient>'
       +'</defs>'
-      +'<ellipse cx="100" cy="252" rx="58" ry="6" fill="#000" opacity=".3"/>'
-      +'<path d="M42 248H158L150 236H50Z" fill="url(#cab)" stroke="#334155" stroke-width=".8"/>'
-      +'<path d="M50 236H150L144 226H56Z" fill="#111827" stroke="#334155" stroke-width=".8"/>'
-      +'<path d="M56 226H144L138 216H62Z" fill="#0b1120" stroke="#334155" stroke-width=".8"/>'
-      +'<rect x="72" y="237" width="56" height="9" rx="1.5" fill="url(#cag)" stroke="#8a6310" stroke-width=".6"/>'
-      +'<path d="M74 216H126L118 200H82Z" fill="url(#cas2)" stroke="#8f96a3" stroke-width=".8"/>'
-      +'<path d="M84 200H116L110 168H90Z" fill="url(#cas)" stroke="#9aa3af" stroke-width=".8"/>'
-      +'<ellipse cx="100" cy="168" rx="12" ry="3" fill="#cbd5e1" stroke="#9aa3af" stroke-width=".7"/>'
-      +'<path d="M62 92H138C138 128 124 156 100 166C76 156 62 128 62 92Z" fill="url(#cas)" stroke="#9aa3af" stroke-width="1"/>'
-      +'<ellipse cx="100" cy="92" rx="38" ry="7" fill="#e8edf3" stroke="#9aa3af" stroke-width=".9"/>'
-      +'<path d="M78 104C80 126 86 142 98 152" fill="none" stroke="#ffffff" stroke-width="2.4" opacity=".6"/>'
-      +'<path d="M62 98C40 100 30 118 38 134C44 146 56 148 66 140" fill="none" stroke="url(#cas2)" stroke-width="7" stroke-linecap="round"/>'
-      +'<path d="M138 98C160 100 170 118 162 134C156 146 144 148 134 140" fill="none" stroke="url(#cas2)" stroke-width="7" stroke-linecap="round"/>'
-      +'<path d="M92 76H108L112 90H88Z" fill="url(#cas2)" stroke="#8f96a3" stroke-width=".6"/>'
-      +'<circle cx="100" cy="52" r="23" fill="url(#cag)" stroke="#8a6310" stroke-width="1"/>'
-      +'<circle cx="100" cy="52" r="23" fill="none" stroke="#fff4bd" stroke-width="1" opacity=".45"/>'
-      +'<path d="M100 44l7 5-3 8h-8l-3-8z" fill="#8a6310" opacity=".8"/>'
-      +'<path d="M84 40l6 4-2 7-7-1-2-6z" fill="#8a6310" opacity=".65"/>'
-      +'<path d="M116 40l-6 4 2 7 7-1 2-6z" fill="#8a6310" opacity=".65"/>'
-      +'<path d="M90 66l5-4 6 2 2 6-5 3-6-2z" fill="#8a6310" opacity=".65"/>'
-      +'<path d="M110 66l-5-4-6 2-2 6 5 3 6-2z" fill="#8a6310" opacity=".65"/>'
+      +'<ellipse cx="100" cy="266" rx="56" ry="7" fill="#000" opacity=".32"/>'
+      /* peana */
+      +'<path d="M44 258H156L148 240H52Z" fill="url(#cag)" stroke="#7a5709" stroke-width=".9"/>'
+      +'<path d="M52 240H148L144 232H56Z" fill="#c99a1e" stroke="#7a5709" stroke-width=".8"/>'
+      /* cuerpo acampanado */
+      +'<path d="M88 184L80 226C80 236 90 242 100 242C110 242 120 236 120 226L112 184Z" fill="url(#ccon)" stroke="#7a5709" stroke-width=".8"/>'
+      +'<path d="M93 190L88 228" stroke="#fff4bd" stroke-width="2" opacity=".45"/>'
+      +'<path d="M96 202h8M94 210h12M92 218h16" stroke="#7a5709" stroke-width=".9" opacity=".55"/>'
+      +'<path d="M100 196l3 4-3 4-3-4z" fill="#7a5709" opacity=".6"/>'
+      /* anillo de la cintura */
+      +'<ellipse cx="100" cy="184" rx="15" ry="4.5" fill="url(#cag2)" stroke="#7a5709" stroke-width=".7"/>'
+      /* copa acampanada con muesca en V */
+      +'<path d="M100 186C78 160 66 118 62 62L84 50L100 118L116 50L138 62C134 118 122 160 100 186Z" fill="url(#cag)" stroke="#7a5709" stroke-width="1"/>'
+      +'<path d="M100 120L90 88L99 76L100 94L101 76L110 88Z" fill="#7a5709" opacity=".3"/>'
+      +'<path d="M76 80C80 114 88 144 98 168" fill="none" stroke="#fff4bd" stroke-width="2.6" opacity=".5"/>'
+      +'<path d="M124 80C120 114 112 144 102 168" fill="none" stroke="#7a5709" stroke-width="1.4" opacity=".32"/>'
+      /* balón */
+      +'<circle cx="100" cy="62" r="24" fill="url(#cbal)" stroke="#8a6310" stroke-width="1.2"/>'
+      +'<path d="M100 50l8 6-3 10h-10l-3-10z" fill="#5f5b52" opacity=".85"/>'
+      +'<path d="M80 54l9 5-2 9-9-1-3-8z" fill="#5f5b52" opacity=".65"/>'
+      +'<path d="M120 54l-9 5 2 9 9-1 3-8z" fill="#5f5b52" opacity=".65"/>'
+      +'<path d="M88 74l7-5 8 1 3 8-7 4-8-2z" fill="#5f5b52" opacity=".65"/>'
+      +'<path d="M112 74l-7-5-8 1-3 8 7 4 8-2z" fill="#5f5b52" opacity=".65"/>'
+      +'<circle cx="100" cy="62" r="24" fill="none" stroke="#fff4bd" stroke-width="1.2" opacity=".45"/>'
+      +'<path d="M78 48C86 38 100 35 110 40" fill="none" stroke="#ffffff" stroke-width="2.2" opacity=".7"/>'
       +'</svg>');
   }
   function trofeo(nombre){
