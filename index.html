@@ -2138,7 +2138,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-11e</div>
+  <div id="verTag">versión 2026-12-11f</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -17166,7 +17166,7 @@ var GRACIA_BANDS = [
       +grande(342,282,'OBJETIVO',obj===null?'-':obj?'Cumplido':'No cumplido',M.meta===1?'La directiva pedía ganar la liga':M.meta?'La directiva pedía terminar '+M.meta+'º o mejor':'Sin objetivo',obj===null?null:obj?VE:RO)
       +grande(636,282,'FRENTE AL AÑO ANTERIOR',ev,evs,evc)
       +grande(930,306,'BALANCE TOTAL',M.T.g+'G '+M.T.e+'E '+M.T.p+'P',M.T.j+' partidos · '+M.T.gf+' goles a favor, '+M.T.gc+' en contra');
-    h+=resPnl(30,246,400,283,'TUS COMPETICIONES',M.comps.map(function(x,i){return resRow(i,46,resTro(x[0],34,t.ci)+'<div style="min-width:0;flex:1">'+resElip(esc(x[0]),'font-size:13px;color:#33335c')+resElip(esc(x[1]),'font-size:17px;font-weight:700')+'</div>',x[2]);}).join(''),'rs');
+    h+=resPnl(30,246,400,283,'TUS COMPETICIONES',M.comps.map(function(x,i){return resRow(i,46,resIco(x[0],34,t.ci)+'<div style="min-width:0;flex:1">'+resElip(esc(x[0]),'font-size:13px;color:#33335c')+resElip(esc(x[1]),'font-size:17px;font-weight:700')+'</div>',x[2]);}).join(''),'rs');
     function resPly(nom){
       var p=sq.pl.filter(function(q){return q.nom===nom;})[0];
       if(p)return p;
