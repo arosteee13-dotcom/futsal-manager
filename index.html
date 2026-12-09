@@ -2089,7 +2089,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-09z</div>
+  <div id="verTag">versión 2026-12-10a</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -19395,6 +19395,7 @@ var GRACIA_BANDS = [
       h+='<div class="natTabs">'+NAT_COMP.map(function(c){return '<button data-wlt="'+c[0]+'" class="'+(c[0]===k?'on':'')+'">'+natLogo(c[0])+c[1]+'</button>';}).join('')+'</div>';
       h+='<div class="natNav">'+ar(-1,'&#8249;')+'<div>'+{hub:'Competición',pre:'Ronda preliminar',clas:'Ronda principal',po:'Play-offs principal',elite:'Ronda élite',po2:'Play-offs élite',grupos:'Fase de grupos',eli:'Eliminatorias',res:'Resultados',gol:'Goleadores',asi:'Asistencias',pal:'Palmarés'}[sub]+'</div>'+ar(1,'&#8250;')+'</div>';
     }else{$('stT').textContent='Competición';}
+    if(!esHub&&sub==='pal')$('stT').textContent='Palmarés';
     var cols=[385,425,465,505,545,585,625,665];
     function fl(c){return '<span class="zk natFl">'+flag(c,natName(c),true)+'</span>';}
     function fila(c,pos,col,cuerpo){
@@ -19452,16 +19453,17 @@ var GRACIA_BANDS = [
         h+=nota('2 cruces a ida y vuelta por las 2 últimas plazas.')+(Q.po2?elim(Q.po2):pend('Todavía no se han disputado.'));
       }
     }else if(sub==='pal'){
-      /* palmarés como en la Champions: ranking de selecciones por títulos */
+      /* palmarés: ranking de selecciones por títulos, con la misma tabla que las competiciones de clubes */
       var cnt={},rk=[],yo=sv&&sv.natTeam;
       pal.forEach(function(x){if(x&&x.c)cnt[x.c]=(cnt[x.c]||0)+1;});
       Object.keys(cnt).forEach(function(c){rk.push({c:c,k:cnt[c]});});
       rk.sort(function(a,b){return b.k-a.k||(a.c===yo?-1:b.c===yo?1:0);});
-      h+='<div class="zr hd"><i class="zn"></i><div class="zb"></div><span style="left:40px;width:40px;margin-left:-20px">#</span><span style="left:132px;text-align:left">SELECCIÓN</span><span style="right:30px">TROFEOS</span></div>';
-      h+=rk.length?rk.map(function(x,i){
-        var fil=fila(x.c,i+1,'#8686d0','<span class="zt">'+esc(natName(x.c))+'</span><span style="right:30px;font-weight:700">'+x.k+'</span>');
-        return x.c===yo?fil.replace('class="zr"','class="zr me"'):fil;
+      h+='<div style="width:546px;margin:0 auto">';
+      h+='<div class="zr hd"><i class="zn"></i><div class="zb"></div><span style="left:50px;width:40px;margin-left:-20px">#</span><span style="left:134px;text-align:left">SELECCIÓN</span><span style="right:30px">TROFEOS</span></div>';
+      h+=rk.length?rk.slice(0,12).map(function(x,i){
+        return '<div class="zr'+(x.c===yo?' me':'')+'" data-natf="'+x.c+'" style="cursor:pointer"><i class="zn" style="background:#8686d0"></i><div class="zb"></div><span style="left:50px;width:40px;margin-left:-20px">'+(i+1)+'</span><span class="zk" style="left:99px;top:3px;width:32px;height:32px"><span style="display:block;width:32px;height:32px;border-radius:50%;overflow:hidden;background:#fff">'+flag(x.c,natName(x.c),true)+'</span></span><span class="zt" style="left:134px">'+esc(natName(x.c))+'</span><span style="right:30px;font-weight:700">'+x.k+'</span></div>';
       }).join(''):pend('Todavía no hay campeones en esta partida.');
+      h+='</div>';
     }else if(!ed){
       h+=pend('Aún no se ha disputado.'+(k==='world'?' A estas selecciones se unirán 7 europeas del clasificatorio.':''))+cabeza('PARTICIPANTES',[])
         +natPlazas(k,sv,k==='world'&&sv&&sv.natQ?sv.natQ.y:0).map(function(c,i){return fila(c,i+1,'#8a8a99','<span class="zt">'+esc(natName(c))+'</span>');}).join('');
