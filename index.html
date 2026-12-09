@@ -2137,7 +2137,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-10z</div>
+  <div id="verTag">versión 2026-12-11a</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -12157,23 +12157,20 @@ var GRACIA_BANDS = [
       cupList(ci).forEach(function(cu){
         cupOf(ci,cu.k).forEach(function(rd){if(!rd.hide)add(rd.w,cu.label+' - '+rd.n);});
       });
-      var E=euro(),EN=euroNames();
-      ['cl','cc'].forEach(function(k){
-        var c=E[k];if(!c)return;
-        var ic=k==='cc'&&/intercontinental/i.test(EN[k]);
-        if(ic){
-          /* grupos de 3: cada club juega 2 jornadas y descansa 1; si no juegas, una sola fila */
-          var me=(S.career&&!S.career.nat)?S.career.name:null,gi=-1,ti=-1;
-          (c.G||[]).forEach(function(gr,a){(gr.t||[]).forEach(function(x,b){if(x&&x.name===me){gi=a;ti=b;}});});
-          if(gi<0){add(IC_SEM,EN[k]+' - Torneo completo');return;}
+      /* Copa Intercontinental: se juega entera en una semana y se muestra el torneo completo.
+         Champions y Europa no se anuncian aqui: sus partidos ya salen del calendario real del club
+         (con rival), asi no se ven eliminatorias que no vas a jugar. */
+      var EN=euroNames(),ic=euro().cc;
+      if(ic&&/intercontinental/i.test(EN.cc)){
+        var me=(S.career&&!S.career.nat)?S.career.name:null,gi=-1,ti=-1;
+        (ic.G||[]).forEach(function(gr,a){(gr.t||[]).forEach(function(x,b){if(x&&x.name===me){gi=a;ti=b;}});});
+        if(gi<0){add(IC_SEM,EN.cc+' - Torneo completo');}
+        else{
           var restJ=ti===2?1:ti===1?2:3;
-          (c.G||[]).forEach(function(gr){(gr.M||[]).forEach(function(md,j){add(md.w,j+1===restJ?(EN[k]+' - Descanso \u00b7 J'+(j+1)):(EN[k]+' - Fase de grupos - J'+(j+1)));});});
-          (c.KO||[]).forEach(function(rd){add(rd.w,EN[k]+' - '+rd.n);});
-          return;
+          (ic.G||[]).forEach(function(gr){(gr.M||[]).forEach(function(md,j){add(md.w,j+1===restJ?(EN.cc+' - Descanso \u00b7 J'+(j+1)):(EN.cc+' - Fase de grupos - J'+(j+1)));});});
+          (ic.KO||[]).forEach(function(rd){add(rd.w,EN.cc+' - '+rd.n);});
         }
-        (c.G||[]).forEach(function(gr){(gr.M||[]).forEach(function(md,j){add(md.w,EN[k]+' - Fase de grupos - J'+(j+1));});});
-        (c.KO||[]).forEach(function(rd){add(rd.w,EN[k]+' - '+rd.n);});
-      });
+      }
     }catch(e){}
   }
   function calOf(t){
@@ -13481,11 +13478,15 @@ var GRACIA_BANDS = [
     if(f.eu!=='cl')return;
     var sv=S.slot>=0&&saves[S.slot],c=S.career,KO=euro().cl.KO,mine=M.h.name===c.name,gano=(M.gh-M.ga||(M.pk?M.pk[0]-M.pk[1]:0))*(mine?1:-1)>0,tot=0,x='';
     function esta(i){return !!KO[i]&&KO[i].m.some(function(m){return m.a.name===c.name||m.b.name===c.name;});}
+    var fuera=0;
     if(/Fase de grupos - J1$/.test(f.n)){tot=UCL_PREM.grupos;x='por jugar la fase de grupos';}
-    else if(/Fase de grupos - J3$/.test(f.n)){if(esta(0)){tot=UCL_PREM.cuartos;x='por pasar a cuartos de final';}}
+    else if(/Fase de grupos - J3$/.test(f.n)){if(esta(0)){tot=UCL_PREM.cuartos;x='por pasar a cuartos de final';}else fuera=1;}
     else if(/Cuartos de final - Vuelta$/.test(f.n)){if(esta(2)){tot=UCL_PREM.four;x='por alcanzar la Final Four';}}
     else if(/ - Final$/.test(f.n)&&!gano){tot=UCL_PREM.sub;x='como subcampeón';}
-    if(!tot)return;
+    if(!tot){
+      if(fuera&&sv)sv.euMsg={t:UCL_N,x:'Has quedado fuera en la fase de grupos: solo el primero de cada grupo pasa a cuartos de final. Sigues con la liga y las copas.'};
+      return;
+    }
     var m=S.money!=null?S.money:sv.money;
     if(m!=null){S.money=sv.money=Math.round((m+tot)*1e6)/1e6;finMov('pre','Premio '+UCL_N,tot);if($('hMoney'))chipMoney(S.money);}
     sv.euMsg={t:UCL_N,x:'Tu club recibe '+fmtM(tot)+' '+x+', ya sumados al presupuesto.'};
@@ -19730,16 +19731,16 @@ var GRACIA_BANDS = [
         var q=e.q,mine=q.h===t.name,gh=mine?q.gh:q.ga,ga=mine?q.ga:q.gh,opp=mine?q.a:q.h,
             rd=simRoundOf(q.n)||'Partido',
             col=gh>ga?'#0a7a32':gh===ga?'#8a6a00':'#b52418';
-        return simRow(i,32,'<b style="width:40px;font-size:12px">S'+(q.w||'')+'</b>'
+        return simRow(i,38,'<b style="width:38px;font-size:12px">S'+(q.w||'')+'</b>'
           +'<span style="width:26px;height:26px;flex:none;display:flex;align-items:center;justify-content:center">'+crestOf(findClubByName(opp)||{name:opp},24)+'</span>'
-          +resElip(esc(rd)+' · vs '+esc(abr(opp)),'flex:1;font-size:14px;font-weight:700')
-          +'<b style="width:72px;text-align:right;font-size:15px;color:'+col+'">'+gh+' - '+ga+'</b>');
+          +'<div style="flex:1;min-width:0">'+resElip(esc(abr(opp)),'font-size:14px;font-weight:700')+resElip(esc(rd),'font-size:11px;color:#33335c')+'</div>'
+          +'<b style="width:70px;text-align:right;font-size:15px;color:'+col+'">'+gh+' - '+ga+'</b>');
       }
       var r=e.fx;
-      return simRow(i,32,'<b style="width:40px;font-size:12px">S'+r.w+'</b>'
+      return simRow(i,38,'<b style="width:38px;font-size:12px">S'+r.w+'</b>'
         +'<span style="width:26px;height:26px;flex:none;display:flex;align-items:center;justify-content:center">'+crestOf(r.o,24)+'</span>'
-        +resElip(esc(simRoundOf(r.lbl||r.n))+' · vs '+esc(abr(r.o.name)),'flex:1;font-size:14px;font-weight:700')
-        +'<b style="width:72px;text-align:right;font-size:12px;color:#5a5a7a">Pendiente</b>');
+        +'<div style="flex:1;min-width:0">'+resElip(esc(abr(r.o.name)),'font-size:14px;font-weight:700')+resElip(esc(simRoundOf(r.lbl||r.n)),'font-size:11px;color:#33335c')+'</div>'
+        +'<b style="width:70px;text-align:right;font-size:11px;color:#5a5a7a">Pendiente</b>');
     }).join('');
   }
   /* contenido de la tarjeta central según la competición elegida */
