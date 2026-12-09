@@ -2154,7 +2154,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-12j</div>
+  <div id="verTag">versión 2026-12-12k</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -6699,6 +6699,17 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   addEventListener('resize',fit);addEventListener('orientationchange',fit);fit();
   function $(id){return document.getElementById(id);}
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  /* nombres cortos de ronda para el calendario: 'Champions League - Cuartos' en vez de '... - Cuartos de final - Ida' */
+  function rshort(n){
+    return String(n==null?'':n)
+      .replace(/Cuartos de final/gi,'Cuartos')
+      .replace(/Octavos de final/gi,'Octavos')
+      .replace(/Dieciseisavos de final/gi,'Dieciseisavos')
+      .replace(/Semifinales/gi,'Semis')
+      .replace(/Semifinal(?!es)/gi,'Semis')
+      .replace(/3\.er y 4\.º puesto/gi,'3.º y 4.º')
+      .replace(/\s+-\s+Ida$/i,' (I)').replace(/\s+-\s+Vuelta$/i,' (V)');
+  }
   function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h);}
   var tt;
   function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on');},2200);}
@@ -12233,7 +12244,7 @@ var GRACIA_BANDS = [
     if(myCi!=null&&myCi!==ci)return;
     var has={},i;
     rows.forEach(function(r){has[r.w+'|'+r.n]=1;});
-    function add(w,n,x){var k=w+'|'+n;if(has[k])return;has[k]=1;rows.push({w:w,c:'info',n:n,x:x||null});}
+    function add(w,n,x,lnk){var k=w+'|'+n;if(has[k])return;has[k]=1;rows.push({w:w,c:'info',n:n,x:x||null,lnk:lnk||null});}
     try{
       cupList(ci).forEach(function(cu){
         cupOf(ci,cu.k).forEach(function(rd){if(!rd.hide)add(rd.w,cu.label+' - '+rd.n);});
@@ -12249,7 +12260,7 @@ var GRACIA_BANDS = [
           if(enKO||(S.week||1)<=18)return;
           (c2.KO||[]).forEach(function(rd){
             if(!rd.w)return;
-            add(rd.w,EN2[k]+' - '+rd.n,'Eliminado \u2014 Ver cuadro');
+            add(rd.w,EN2[k]+' - '+rd.n,null,EN2[k]);
           });
         });
       }catch(e){}
@@ -12419,19 +12430,20 @@ var GRACIA_BANDS = [
       res.slice().reverse().forEach(function(x){
         x=resMio(x);
         var o=mp[x.a],ic=calCompIcon(t,x.n||'Amistoso');
-        h+='<div class="cr"><span class="ks">'+(x.w||'-')+'</span><span class="ki">'+ic+'</span><span class="kn">'+esc(x.n||'Amistoso')+'</span><span class="kl" style="left:588px;width:34px">'+x.gh+'-'+x.ga+'</span>'
+        h+='<div class="cr"><span class="ks">'+(x.w||'-')+'</span><span class="ki">'+ic+'</span><span class="kn">'+esc(rshort(x.n||'Amistoso'))+'</span><span class="kl" style="left:588px;width:34px">'+x.gh+'-'+x.ga+'</span>'
           +(o?'<span class="kc" data-club="'+esc(x.a)+'" style="cursor:pointer">'+crestOf(o,28)+'</span>':'')+'<span class="kt" data-club="'+esc(x.a)+'" style="cursor:pointer">'+esc(abr(x.a))+'</span></div>';
       });
     }else rows.forEach(function(r){
       if(r.w<wk)return;
-      var ic=calCompIcon(t,r.n);
-      h+='<div class="cr'+(r===fx?' now':'')+'"><span class="ks">'+r.w+'</span><span class="ki">'+ic+'</span><span class="kn">'+esc(r.lbl||r.n)+'</span>'
+      var ic=calCompIcon(t,r.n),nmt=rshort(r.lbl||r.n);
+      h+='<div class="cr'+(r===fx?' now':'')+'"><span class="ks">'+r.w+'</span><span class="ki">'+ic+'</span>'
+        +(r.lnk?'<span class="kn" data-comp="'+esc(String(r.lnk).split(' - ')[0])+'" style="cursor:pointer">'+esc(nmt)+'</span>':'<span class="kn">'+esc(nmt)+'</span>')
         +(r.o?'<span class="kl">'+(r.neu?'N':r.h?'L':'V')+'</span><span class="kc" data-club="'+esc(r.o.name)+'" style="cursor:pointer">'+crestOf(r.o,28)+'</span><span class="kt" data-club="'+esc(r.o.name)+'" style="cursor:pointer">'+esc(abr(r.o.name))+'</span>':(r.x?'<span class="kt" data-comp="'+esc(String(r.n).split(' - ')[0])+'" style="cursor:pointer;color:#33335c;font-style:italic">'+esc(r.x)+'</span>':''))+'</div>';
     });
     $('calBody').innerHTML=h;$('calBody').scrollTop=top;
   }
   $('calBody').addEventListener('click',function(e){
-    /* 'Eliminado — Ver cuadro': abre la competicion para seguir las rondas */
+    /* filas sin rival (ronda europea ya jugada por otros / ya eliminado): abren la competicion */
     var cp0=e.target.closest('[data-comp]');
     if(cp0){
       var nm0=cp0.getAttribute('data-comp');
