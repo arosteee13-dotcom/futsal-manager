@@ -13823,7 +13823,17 @@ var GRACIA_BANDS = [
 
   /* ===== Dorsales ===== */
   /* dorsal visible: manda el que haya elegido el jugador en la pantalla de dorsales */
-  function numOf(sq,p){if(!p)return '';var v=(sq&&sq.dors)?sq.dors[p.nom]:null;if(v!=null)return v;return (p.n>0)?p.n:((p.dor!=null)?p.dor:'');}
+  /* dorsal visible: manda el que haya elegido el jugador; si la ficha es de una copia
+     (selección, informe, etc.) se busca también en la plantilla del usuario por nombre */
+  function numOf(sq,p){
+    if(!p)return '';
+    var v=(sq&&sq.dors)?sq.dors[p.nom]:null,own=S.career&&S.career.sq;
+    if(v==null&&own&&own.dors&&own.dors[p.nom]!=null){
+      if(!sq||sq===own||sq.id===own.id||(own.pl||[]).some(function(q){return q.nom===p.nom;}))v=own.dors[p.nom];
+    }
+    if(v!=null)return v;
+    return (p.n>0)?p.n:((p.dor!=null)?p.dor:'');
+  }
   function dnOf(sq,p){return numOf(sq,p)||p.n;}
   function dnShirt(n,red){return '<svg width="120" height="120" viewBox="0 0 100 100"><path d="M34 8 L8 22 L16 44 L26 40 L26 92 L74 92 L74 40 L84 44 L92 22 L66 8 Q50 18 34 8Z" fill="#bfeaf7" stroke="#1d3d66" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 8 Q50 22 66 8" fill="none" stroke="#1d3d66" stroke-width="2.5"/><text x="50" y="62" text-anchor="middle" font-size="30" font-weight="800" fill="'+(red?'#e02020':'#1d2a4a')+'" font-family="Arial">'+n+'</text></svg>';}
   function renderDors(){
