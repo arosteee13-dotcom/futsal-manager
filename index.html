@@ -2154,7 +2154,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-12g</div>
+  <div id="verTag">versión 2026-12-12h</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -17614,6 +17614,17 @@ var GRACIA_BANDS = [
     var BTN='<button style="border:0;border-radius:6px;background:linear-gradient(135deg,#1f4a9e,#3a2a70);color:#fff;font-weight:700;cursor:pointer;';
     o.id='tempOv';o.style.cssText='position:absolute;left:0;top:0;width:1266px;height:585px;z-index:70;overflow:hidden;text-align:center;color:#fff';
     function fin(){delete sv.finT;persist();S.tempRet=0;o.remove();S.hubAnim=1;reset('hub');}
+    /* cambio de apartado con un desvanecido suave */
+    var fadeT=null;
+    function pintaFade(){
+      clearTimeout(tm);clearTimeout(fadeT);
+      o.style.transition='opacity .18s ease';o.style.opacity='0';
+      fadeT=setTimeout(function(){
+        try{pinta();}catch(err){console.error(err);}
+        o.style.opacity='1';
+        setTimeout(function(){try{o.style.transition='';}catch(e){}},260);
+      },180);
+    }
     function pinta(){
       clearTimeout(tm);t0=Date.now();
       if(paso===-3){
@@ -17623,7 +17634,7 @@ var GRACIA_BANDS = [
         o.style.background='linear-gradient(#0a0a3c,#08082c)';o.innerHTML=paso===-2?resCampHTML(t,F):resMioHTML(t,F);
       }else if(paso===-1){
         var GO=galaOrden(G);o.style.background='radial-gradient(circle at 50% 30%,#232a8a,#04041f 75%)';
-        if(gsub===0){o.innerHTML=galaPortada(G);tm=setTimeout(function(){gsub=1;pinta();},3400);}
+        if(gsub===0){o.innerHTML=galaPortada(G);tm=setTimeout(function(){gsub=1;pintaFade();},3400);}
         else if(gsub<=GO.length)o.innerHTML=galaPremio(G,GO[gsub-1]);
         else o.innerHTML=galaHTML(G);
       }else if(paso===0){
@@ -17650,7 +17661,7 @@ var GRACIA_BANDS = [
         o.innerHTML='<div style="position:absolute;left:416px;top:165px;width:434px;background:#f2f2f2;border-radius:12px;padding:40px 24px 24px;box-sizing:border-box;color:#111;animation:fdIn .25s both"><div style="position:absolute;left:186px;top:-17px">'+BIL+'</div><div style="font-size:23px;font-weight:700;color:#14145a;text-transform:uppercase">'+esc(F.div)+'</div><div style="font-size:19px;line-height:26px;margin:18px 0">Tu club ha recibido '+fmtM(F.prem)+' en premios. La directiva ha aumentado tu presupuesto con esta cantidad.</div>'+BTN+'width:48px;height:48px;font-size:28px">&#10003;</button></div>';
       }
     }
-    function sig(){clearTimeout(tm);if(!cola.length){fin();return;}paso=cola.shift();pinta();}
+    function sig(){clearTimeout(tm);if(!cola.length){fin();return;}paso=cola.shift();pintaFade();}
     o.addEventListener('click',function(e){e.stopPropagation();if(Date.now()-t0<350)return;
       if(paso===-1&&gsub<=galaOrden(G).length){gsub=e.target.closest('[data-gs]')?galaOrden(G).length+1:gsub+1;pinta();return;}
       if(paso===-1){var gt=o.querySelector('[data-gt]'),gw=e.target.closest('[data-gw]');
@@ -17664,7 +17675,10 @@ var GRACIA_BANDS = [
       if(paso===-2&&resTocar(o,e,F))return;
       if(paso===.5){if(ofeTocar(o,e,F))sig();return;}
       if(paso===1||e.target.closest('button'))sig();});
-    $('upModal').parentNode.appendChild(o);pinta();
+    $('upModal').parentNode.appendChild(o);
+    /* la pantalla de fin de temporada entra con un desvanecido */
+    o.style.transition='opacity .22s ease';o.style.opacity='0';pinta();
+    requestAnimationFrame(function(){o.style.opacity='1';setTimeout(function(){try{o.style.transition='';}catch(e){}},320);});
   }
   /* Registra los títulos de la temporada (tu club y rivales): palmarés del club + historial de la competición.
      Se llama al cerrar la temporada, con los campeones ya calculados en resPrep. */
