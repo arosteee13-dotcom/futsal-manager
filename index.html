@@ -2138,7 +2138,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-11f</div>
+  <div id="verTag">versión 2026-12-11g</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -15787,7 +15787,7 @@ var GRACIA_BANDS = [
     return S.vel===2?120:50;
   }
   function mvRun(skip){
-    mvStop();
+    mvStop();if(S.lv)S.lv.qs=skip?1:0;
     mvT=setInterval(function(){
       var antes=golesVistos();
       S.sec=Math.min((S.mm+1)*60,Math.round(((S.sec||0)+mvVel(skip)/10)*10)/10);
@@ -15944,7 +15944,7 @@ var GRACIA_BANDS = [
       try{lvApply(t,T,sn,m);}catch(e){}
     }
     TSEL=null;TSEL2=null;
-    go('mv');S.mode='live';renderMv();mvRun(0);
+    go('mv');S.mode='live';renderMv();mvRun(L.qs?1:0);
   }
   function lvApply(t,T,sn,m){
     S.lv.tl=S.lv.tl.filter(function(x){return x.min<m;}).concat({min:m,p:T.p||0,def:T.def||0,pj:T.pj||0,pjn:T.pjn});
@@ -18071,7 +18071,7 @@ var GRACIA_BANDS = [
     if(mo==='live')h+=A(598,0,'line-height:80px;width:70px;text-align:center;font-size:22px;font-weight:700;color:#ff0','<span id="mvClk">'+relojTx()+'</span>');
     var spj=mo==='live'?(M.pj||[]).filter(function(x){return min>=x.min&&min<x.hasta;}):[];
     if(spj.length)h+=A(333,282,'width:600px;height:34px;line-height:34px;text-align:center;font-size:18px;font-weight:700;background:#ffd400;color:#101040;border-radius:6px;z-index:5;white-space:nowrap;overflow:hidden','PORTERO-JUGADOR · '+spj.map(function(x){return esc(abr((x.home?M.h:M.a).name));}).join(' y '));
-    if(mo==='live'&&S.lv){var hold=S.lv.up;h+='<div class="a" data-mv="vel" style="left:969px;top:506px;width:67px;height:67px;line-height:67px;text-align:center;font-size:28px;font-weight:700;color:#c9cfa0;background:rgba(8,24,48,.78);border-radius:6px;cursor:pointer;z-index:5">x'+(S.vel===2?2:1)+'</div>';h+='<div class="a" data-mv="pause" style="left:1049px;top:506px;width:67px;height:67px;background:rgba(8,24,48,.78);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5"><svg width="46" height="46" viewBox="0 0 46 46" fill="none" stroke="#c9cfa0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l9 9M14 4l-9 9"/><path d="M10 41C8 24 20 14 34 17"/><path d="M28 9l8 8-8 8"/><circle cx="32" cy="37" r="5"/></svg></div>';h+='<div class="a" data-mv="hold" style="left:1129px;top:506px;width:67px;height:67px;background:rgba(8,24,48,.78);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5">'+(hold?'<svg width="34" height="34" viewBox="0 0 34 34"><path d="M7 3l24 14L7 31z" fill="#c9cfa0"/></svg>':'<svg width="34" height="34" viewBox="0 0 34 34"><rect x="6" y="3" width="8" height="28" fill="#c9cfa0"/><rect x="20" y="3" width="8" height="28" fill="#c9cfa0"/></svg>')+'</div>';}
+    if(mo==='live'&&S.lv){var hold=S.lv.up,sim=!!S.lv.qs&&!hold;h+='<div class="a" data-mv="vel" style="left:969px;top:506px;width:67px;height:67px;line-height:67px;text-align:center;font-size:28px;font-weight:700;color:#c9cfa0;background:rgba(8,24,48,.78);border-radius:6px;cursor:pointer;z-index:5">x'+(S.vel===2?2:1)+'</div>';if(!sim){h+='<div class="a" data-mv="pause" style="left:1049px;top:506px;width:67px;height:67px;background:rgba(8,24,48,.78);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5"><svg width="46" height="46" viewBox="0 0 46 46" fill="none" stroke="#c9cfa0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l9 9M14 4l-9 9"/><path d="M10 41C8 24 20 14 34 17"/><path d="M28 9l8 8-8 8"/><circle cx="32" cy="37" r="5"/></svg></div>';h+='<div class="a" data-mv="hold" style="left:1129px;top:506px;width:67px;height:67px;background:rgba(8,24,48,.78);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5">'+(hold?'<svg width="34" height="34" viewBox="0 0 34 34"><path d="M7 3l24 14L7 31z" fill="#c9cfa0"/></svg>':'<svg width="34" height="34" viewBox="0 0 34 34"><rect x="6" y="3" width="8" height="28" fill="#c9cfa0"/><rect x="20" y="3" width="8" height="28" fill="#c9cfa0"/></svg>')+'</div>';}}
     if(!rate){
       h+='<div class="a" style="left:0;top:88px;width:1266px;height:28px;background:rgba(8,24,48,.6)"></div>';
       h+=A(70,89,'font-size:19px',live?esc(campoPartido(M)):'Final del Partido');
