@@ -2089,7 +2089,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-09l</div>
+  <div id="verTag">versión 2026-12-09m</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -6530,12 +6530,42 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
       +'<path d="M136 104C160 98 174 118 172 146C170 172 152 188 132 184" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".35"/>'
       +'</svg>');
   }
+  /* CAF Futsal Africa Cup of Nations: cono de cintas de plata y oro con balón dorado */
+  function troAfrica(){
+    return troUnico('<svg viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg">'
+      +'<defs>'
+      +'<linearGradient id="afs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b929c"/><stop offset=".25" stop-color="#eef1f5"/><stop offset=".5" stop-color="#ffffff"/><stop offset=".72" stop-color="#D1D5DB"/><stop offset="1" stop-color="#868d97"/></linearGradient>'
+      +'<linearGradient id="afg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6310"/><stop offset=".25" stop-color="#f2d26a"/><stop offset=".5" stop-color="#fff0b8"/><stop offset=".72" stop-color="#D4AF37"/><stop offset="1" stop-color="#8a6310"/></linearGradient>'
+      +'<linearGradient id="afb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#e8bf3a"/><stop offset="1" stop-color="#9a6f10"/></linearGradient>'
+      +'</defs>'
+      +'<ellipse cx="100" cy="262" rx="54" ry="7" fill="#000" opacity=".3"/>'
+      /* cuerpo cónico de plata */
+      +'<path d="M100 74L54 244C54 256 146 256 146 244Z" fill="url(#afs)" stroke="#8b929c" stroke-width=".9"/>'
+      +'<path d="M100 74L74 250" stroke="#ffffff" stroke-width="2" opacity=".45"/>'
+      +'<path d="M100 74L124 250" stroke="#7f8792" stroke-width="1" opacity=".35"/>'
+      /* cintas doradas entrelazadas */
+      +'<path d="M74 116C90 104 116 128 136 112L140 128C118 146 92 122 76 134Z" fill="url(#afg)" stroke="#8a6310" stroke-width=".6"/>'
+      +'<path d="M64 156C84 142 112 168 138 150L141 166C116 186 86 160 66 174Z" fill="url(#afg)" stroke="#8a6310" stroke-width=".6"/>'
+      +'<path d="M68 196C90 182 116 206 142 190L145 206C118 224 90 202 70 214Z" fill="url(#afg)" stroke="#8a6310" stroke-width=".6"/>'
+      +'<path d="M56 232C84 220 116 238 146 226L146 244C116 254 84 240 56 248Z" fill="url(#afg)" stroke="#8a6310" stroke-width=".6"/>'
+      /* balón dorado */
+      +'<circle cx="100" cy="66" r="32" fill="url(#afb)" stroke="#8a6310" stroke-width="1.1"/>'
+      +'<path d="M88 52l10-6 12 4 4 12-8 9-12-2-7-10z" fill="#8a6310" opacity=".75"/>'
+      +'<path d="M120 62l5-3 3 7-6 4z" fill="#8a6310" opacity=".6"/>'
+      +'<circle cx="100" cy="66" r="32" fill="none" stroke="#fff4bd" stroke-width="1.2" opacity=".5"/>'
+      +'<path d="M74 52C82 38 96 33 108 37" fill="none" stroke="#ffffff" stroke-width="2.4" opacity=".6"/>'
+      /* inscripción en la base */
+      +'<text x="100" y="236" text-anchor="middle" font-family="Arial" font-weight="700" font-size="7.5" fill="#6f7681" letter-spacing=".4">CAF</text>'
+      +'<text x="100" y="245" text-anchor="middle" font-family="Arial" font-weight="600" font-size="5.2" fill="#6f7681" letter-spacing=".3">FUTSAL AFRICA CUP</text>'
+      +'</svg>');
+  }
   function trofeo(nombre){
     if(/finalissima/i.test(nombre))return troFinalissima();
     if(/uefa futsal euro|futsal euro/i.test(nombre))return troEuro();
     if(/fifa futsal world cup|mundial de futsal|mundial de fútbol sala/i.test(nombre))return troMundial();
     if(/copa am[eé]rica/i.test(nombre)&&/futsal/i.test(nombre))return troCopaAmerica();
     if(/afc futsal asian cup|copa asi[aá]tica/i.test(nombre))return troAsia();
+    if(/copa africana|caf futsal africa/i.test(nombre))return troAfrica();
     if(/^Futsal-Regionalliga$/i.test(nombre))return troUnico(TRO_REG);
     if(nombre===SCAT_N||/supercopa de catalunya/i.test(nombre))return troUnico(troCatSVG(1,1));
     if(/champions league/i.test(nombre)&&/futsal|uefa/i.test(nombre))return troUnico(TRO_UCL);
@@ -18704,7 +18734,9 @@ var GRACIA_BANDS = [
     ['BY','Bielorrusia',28,'UEFA'],['RO','Rumanía',24,'UEFA'],['SK','Eslovaquia',20,'UEFA'],['AZ','Azerbaiyán',16,'UEFA'],
     /* selecciones que completan la Copa Asiática (16 equipos) */
     ['ID','Indonesia',12,'AFC'],['KG','Kirguistán',10,'AFC'],['KR','Corea del Sur',8,'AFC'],['AF','Afganistán',6,'AFC'],
-    ['AU','Australia',4,'AFC'],['SA','Arabia Saudí',2,'AFC'],['LB','Líbano',1,'AFC'],['MY','Malasia',0,'AFC']]
+    ['AU','Australia',4,'AFC'],['SA','Arabia Saudí',2,'AFC'],['LB','Líbano',1,'AFC'],['MY','Malasia',0,'AFC'],
+    /* selecciones que completan la Copa Africana (sorteo oficial) */
+    ['DZ','Argelia',5,'CAF'],['MZ','Mozambique',3,'CAF'],['TZ','Tanzania',2,'CAF']]
     .map(function(a,i){return {c:a[0],n:a[1],pts:a[2],conf:a[3],rk:i+1};});
   function natBy(c){for(var i=0;i<NATS.length;i++)if(NATS[i].c===c)return NATS[i];return null;}
   function natName(c){var x=natBy(c);return x?x.n:(PAISES[c]||c);}
@@ -19011,7 +19043,7 @@ var GRACIA_BANDS = [
   }
   function natYear(sv){var m=/(\d{4})/.exec(String(sv.season||''));return m?+m[1]:(2026+(sv.year||1)-1);}
   /* ===== competiciones oficiales de selecciones (ciclo de 4 años) ===== */
-  var NAT_COMP=[['world','Mundial',2028],['euro','Eurocopa',2030],['copa','Copa América',2026],['fin','Finalissima',2026],['asia','Copa Asiática',2026],['africa','Copa África',2028]];
+  var NAT_COMP=[['world','Mundial',2028],['euro','Eurocopa',2030],['copa','Copa América',2026],['fin','Finalissima',2026],['asia','Copa Asiática',2026],['africa','Copa África',2026]];
   /* palmarés histórico real de la FIFA Futsal World Cup (1989-2024) */
   var NAT_WC_HIST=[
     {a:'1989',c:'BR',s:'NL'},{a:'1992',c:'BR',s:'NL'},{a:'1996',c:'BR',s:'ES'},{a:'2000',c:'ES',s:'BR'},
@@ -19035,6 +19067,13 @@ var GRACIA_BANDS = [
     {a:'2003',c:'AR',s:'BR'},{a:'2015',c:'AR',s:'BR'},{a:'2022',c:'AR',s:'BR'},
     {a:'2026',c:'BR',s:'AR',f:'2-1'}
   ];
+  /* CAF Futsal Africa Cup of Nations: Marruecos 4 (2016, 2020, 2024, 2026), Egipto 3 (1996, 2000, 2004) y Libia 1 (2008) */
+  var NAT_AFRICA_HIST=[
+    {a:'1996',c:'EG',s:'MA'},{a:'2000',c:'EG',s:'MA'},{a:'2004',c:'EG',s:'MA'},{a:'2008',c:'LY',s:'EG'},
+    {a:'2016',c:'MA',s:'EG'},{a:'2020',c:'MA',s:'EG'},{a:'2024',c:'MA',s:'AO'},{a:'2026',c:'MA',s:'AO',f:'5-2'}
+  ];
+  /* primera edición del juego: grupos del sorteo oficial */
+  var NAT_AFR_GROUPS=[['MA','LY','ZM','DZ'],['EG','AO','MZ','TZ']];
   /* AFC Futsal Asian Cup: Irán 14 títulos (campeón 2026) y Japón 4 (2006, 2012, 2014, 2022) */
   var NAT_ASIA_HIST=[
     {a:'1999',c:'IR',s:'TH'},{a:'2000',c:'IR',s:'JP'},{a:'2001',c:'IR',s:'TH'},{a:'2002',c:'IR',s:'TH'},
@@ -19064,6 +19103,7 @@ var GRACIA_BANDS = [
     natPalSeedKind(sv,'fin',NAT_FIN_HIST);
     natPalSeedKind(sv,'copa',NAT_COPA_HIST);
     natPalSeedKind(sv,'asia',NAT_ASIA_HIST);
+    natPalSeedKind(sv,'africa',NAT_AFRICA_HIST);
     /* la Finalissima de 2026 ya se jugó: queda como edición histórica (España 3-0 Brasil) */
     if(!sv.natEd||!sv.natEd.fin){
       sv.natEd=sv.natEd||{};
@@ -19083,13 +19123,14 @@ var GRACIA_BANDS = [
     /* ordenados por ranking (sirve de bombos en el sorteo) */
     var Q=sv&&sv.natQ,europa=(Q&&Q.clas&&Q.y===year)?Q.clas:[],
         cps=(sv&&sv.copaPlazas&&sv.copaPlazas.length===4)?sv.copaPlazas:['BR','AR','PY','VE'],
-        asp=(sv&&sv.asiaPlazas&&sv.asiaPlazas.length===5)?sv.asiaPlazas:['IR','JP','UZ','TH','TJ'];
-    var mundial=europa.concat(cps,asp,'MA AO LY CR PA GT CU NZ'.split(' '));
+        asp=(sv&&sv.asiaPlazas&&sv.asiaPlazas.length===5)?sv.asiaPlazas:['IR','JP','UZ','TH','TJ'],
+        afp=(sv&&sv.africaPlazas&&sv.africaPlazas.length===3)?sv.africaPlazas:['MA','AO','LY'];
+    var mundial=europa.concat(cps,asp,afp,'CR PA GT CU NZ'.split(' '));
     if(kind==='world')return NATS.filter(function(x){return mundial.indexOf(x.c)>=0;}).map(function(x){return x.c;});
     if(kind==='euro')return NAT_EURO_GROUPS.reduce(function(a,g){return a.concat(g);},[]);
     if(kind==='copa')return de('CONMEBOL');
     if(kind==='asia')return de('AFC');
-    if(kind==='africa')return de('CAF');
+    if(kind==='africa')return ['MA','LY','ZM','DZ','EG','AO','MZ','TZ'];
     if(kind==='fin'){
       /* campeón y subcampeón de la Copa América; en Europa, los dos últimos finalistas de la Eurocopa */
       var U=de('UEFA'),Cp=de('CONMEBOL'),E=(sv&&sv.natPal&&sv.natPal.euro)||[];
@@ -19185,9 +19226,15 @@ var GRACIA_BANDS = [
         var jugada=(sv.natPal&&sv.natPal.copa||[]).some(function(x){return x&&!x.h;});
         if(!jugada)C=NAT_COPA_GROUPS.map(function(codes,i){return grupo('Grupo '+L[i],codes.slice());});
         else{teams=teams.slice().sort(function(x,y){return natStr(y)-natStr(x);});C=reparte(2).map(function(c,i){return grupo('Grupo '+L[i],c);});}
-      }else C=reparte(2).map(function(c,i){return grupo('Grupo '+L[i],c);});
+      }else{
+        /* primera edición con el sorteo oficial; después, sorteo con Marruecos y Egipto como cabezas */
+        var jugA=(sv.natPal&&sv.natPal.africa||[]).some(function(x){return x&&!x.h;});
+        if(!jugA)C=NAT_AFR_GROUPS.map(function(codes,i){return grupo('Grupo '+L[i],codes.slice());});
+        else{teams=teams.slice().sort(function(x,y){return natStr(y)-natStr(x);});C=reparte(2).map(function(c,i){return grupo('Grupo '+L[i],c);});}
+      }
       semis=ronda('Semifinales',[[C[0].tab[0].c,C[1].tab[1].c],[C[1].tab[0].c,C[0].tab[1].c]]);
       if(kind==='copa')ed.third=gana(ronda('3er puesto',[[pierde(semis[0]),pierde(semis[1])]])[0]);
+      else ed.third=gana(ronda('3er puesto',[[pierde(semis[0]),pierde(semis[1])]],true)[0]);
     }else{
       /* Finalissima: semifinales y 3.º puesto con penaltis directos; la final con prórroga */
       semis=ronda('Semifinales',[[teams[0],teams[3]],[teams[2],teams[1]]],true);
@@ -19196,6 +19243,9 @@ var GRACIA_BANDS = [
     var f=ronda('Final',[[gana(semis[0]),gana(semis[1])]])[0];
     ed.champ=gana(f);ed.sub=pierde(f);
     /* la Copa América da las 4 plazas sudamericanas al Mundial y sus finalistas van a la Finalissima */
+    if(kind==='africa'){
+      try{sv.africaPlazas=[ed.champ,ed.sub,ed.third];}catch(e){}
+    }
     if(kind==='copa'){
       try{
         sv.copaPlazas=[semis[0].h,semis[0].a,semis[1].h,semis[1].a];
@@ -19430,7 +19480,8 @@ var GRACIA_BANDS = [
     IL:['#0038B8','#FFFFFF'],EE:['#0072CE','#000000'],CY:['#FFFFFF','#D57800'],AD:['#10069F','#FEDD00'],
     MT:['#FFFFFF','#CF142B'],GI:['#FFFFFF','#DA291C'],SM:['#FFFFFF','#4C9FD8'],HU:['#CE2939','#477050'],
     AM:['#D90012','#0033A0'],MD:['#003DA5','#FFD200'],BA:['#002F6C','#FECB00'],BY:['#C8313E','#4AA657'],
-    RO:['#002B7F','#FCD116'],SK:['#0055A4','#EE1C25'],AZ:['#00B5E2','#EF3340']
+    RO:['#002B7F','#FCD116'],SK:['#0055A4','#EE1C25'],AZ:['#00B5E2','#EF3340'],
+    DZ:['#006233','#FFFFFF'],MZ:['#009739','#FFCB00'],TZ:['#1EB53A','#00A3DD']
   };
   function natKit(code){return NATKIT[code]||['#2b3fa8','#ffffff'];}
   /* equipaciones completas de selección (camiseta, diseño, pantalón, medias) */
@@ -19474,7 +19525,8 @@ var GRACIA_BANDS = [
     GH:['Bukom Boxing Arena','Acra',3000],MR:['Stade Olympique Indoor Hall','Nuakchot',2000],
     CR:['BN Arena (Hatillo)','San José',5200],PA:['Arena Roberto Durán','Ciudad de Panamá',8000],
     GT:['Domo Polideportivo de la CDAG','Ciudad de Guatemala',7500],CU:['Sala Polivalente Ramón Fonst','La Habana',3000],
-    NZ:['Pulman Arena','Auckland',4000]
+    NZ:['Pulman Arena','Auckland',4000],
+    DZ:["Coupole d'Alger",'Argel',5000],MZ:['Pavilhão do Maxaquene','Maputo',3500],TZ:['Benjamin Mkapa Indoor Arena','Dar es-Salaam',5000]
   };
 
   function natTeam(code){
