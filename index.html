@@ -224,6 +224,7 @@ input,select,textarea,button{font-family:inherit}
 #troBody .troEmp em{font-style:normal;margin-top:10px;padding:7px 16px;border-radius:4px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);font-size:14px;font-weight:700;color:#fff}
 
 /* Botones de menu */
+#verTag{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:14px;font-weight:600;letter-spacing:.08em;color:rgba(255,255,255,.45);font-family:Arial,sans-serif}
 .mb{position:absolute;display:flex;height:46px;width:225px;border-radius:5px;overflow:hidden;background:#e8e8e8;cursor:pointer;
   transition:transform .12s,box-shadow .12s,filter .12s;opacity:0;animation:rise .45s ease-out forwards}
 .mb .ic{width:42px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
@@ -2088,6 +2089,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
+  <div id="verTag">versión 2026-12-09b</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -13828,6 +13830,8 @@ var GRACIA_BANDS = [
   function numOf(sq,p){
     if(!p)return '';
     var v=(sq&&sq.dors)?sq.dors[p.nom]:null,own=S.career&&S.career.sq;
+    /* si el dorsal vive solo en la partida guardada, también vale */
+    if(v==null&&S.slot>=0&&saves[S.slot]&&saves[S.slot].dors&&saves[S.slot].dors[p.nom]!=null)v=saves[S.slot].dors[p.nom];
     if(v==null&&own&&own.dors&&own.dors[p.nom]!=null){
       if(!sq||sq===own||sq.id===own.id||(own.pl||[]).some(function(q){return q.nom===p.nom;}))v=own.dors[p.nom];
     }
