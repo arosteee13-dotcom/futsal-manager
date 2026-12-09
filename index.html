@@ -2122,7 +2122,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-10o</div>
+  <div id="verTag">versión 2026-12-10p</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -7124,13 +7124,20 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(id==='bus')renderBus();
     if(id==='busPos')renderBusPos();
     if(id==='busRes')renderBusRes();
-    if(id==='hub'&&S.hubInj&&S.hubInj.length)setTimeout(showInj,450);
-    if(id==='hub'&&S.hubSan&&S.hubSan.length)setTimeout(showSan,450);
-    if(id==='hub'&&S.hubCan&&S.hubCan.length)setTimeout(showCan,500);
-    if(id==='hub'&&S.hubMsgs&&S.hubMsgs.length){var hm=S.hubMsgs.slice();S.hubMsgs=[];setTimeout(function(){showNovedades(hm);},500);}
-    if(id==='hub'&&S.hubUp&&S.hubUp.length)setTimeout(showUp,420);
-    if(id==='hub'&&S.hubHorn)setTimeout(showHorn,640);
-    if(id==='hub'&&S.oj&&S.oj.pend&&S.oj.pend.length&&$('sm').className!=='on')setTimeout(showReport,400);
+    /* los avisos del hub esperan a que no haya otro cartel encima (resumen de temporada, trofeo o directiva) */
+    var hubLate=function(fn,ms){setTimeout(function(){
+      if(cur!=='hub')return;
+      if($('tempOv')||$('trofeoOv')||$('dirm').className==='on')return;
+      try{fn();}catch(e){console.error(e);}
+    },ms);};
+    if(id==='hub'&&S.hubInj&&S.hubInj.length)hubLate(showInj,450);
+    if(id==='hub'&&S.hubSan&&S.hubSan.length)hubLate(showSan,450);
+    if(id==='hub'&&S.hubCan&&S.hubCan.length)hubLate(showCan,500);
+    if(id==='hub'&&S.hubMsgs&&S.hubMsgs.length)hubLate(function(){var hm=S.hubMsgs;S.hubMsgs=[];showNovedades(hm);},500);
+    if(id==='hub'&&S.hubUp&&S.hubUp.length)hubLate(showUp,420);
+    if(id==='hub'&&S.hubHorn)hubLate(showHorn,640);
+    if(id==='hub'&&S.oj&&S.oj.pend&&S.oj.pend.length&&$('sm').className!=='on')hubLate(showReport,400);
+    if(id==='hub'&&S.slot>=0&&saves[S.slot]&&saves[S.slot].finT)hubLate(tempShow,120);
     /* la convocatoria de la ventana FIFA se avisa solo al llegar al hub (y sin tapar otro aviso) */
     if(id==='hub'&&S.natAvPend&&!S.natAvT){
       S.natAvT=1;
@@ -16033,7 +16040,11 @@ var GRACIA_BANDS = [
     a[n]=L;
   }
   function suspended(sq,p,key){if(key===undefined)key=nextKey();return suspLeft(sq,p,key)>0;}
-  function playable(sq,p,key){return healthy(sq,p)&&!suspended(sq,p,key)&&!(S.natCall&&S.natCall[pidOf(p,sq)]);}
+  function playable(sq,p,key){
+    var pid=pidOf(p,sq),
+        fuera=!!(S.career&&!S.career.nat&&S.natCall&&S.natCall[pid]&&!(S.natStay&&S.natStay[pid]));
+    return healthy(sq,p)&&!suspended(sq,p,key)&&!fuera;
+  }
   function xiIcon(){var t=S.career,mp={};t.sq.pl.forEach(function(p){mp[p.n]=p;});var inj=0,sus=0;tacOf(t).xi.forEach(function(n){var q=mp[n];if(!q)return;if(!healthy(t.sq,q))inj=1;else if(suspended(t.sq,q))sus=1;});
     var ic=inj?'<svg width="26" height="26" viewBox="-12 -10 24 25"><circle cx="0" cy="0" r="10" fill="#e0412a" stroke="#fff" stroke-width="1"/><path d="M0 -4.5v9M-4.5 0h9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>':'<svg width="20" height="26" viewBox="0 0 34 40"><rect x="8" y="2" width="18" height="26" rx="2" fill="#e0412a" transform="rotate(8 17 15)"/></svg>';
     return '<div title="'+(inj?'Lesionado en el once':'Sancionado en el once')+'" style="position:absolute;right:8px;top:6px;width:34px;height:34px;display:flex;align-items:center;justify-content:center'+'">'+ic+'</div>';}
@@ -16041,7 +16052,9 @@ var GRACIA_BANDS = [
     var ic=w?'<svg width="16" height="16" viewBox="-12 -10 24 25"><circle cx="0" cy="0" r="10" fill="#e0412a" stroke="#fff" stroke-width="1"/><path d="M0 -4.5v9M-4.5 0h9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>':'<svg width="11" height="15" viewBox="0 0 34 40"><rect x="8" y="2" width="18" height="26" rx="2" fill="#e0412a" transform="rotate(8 17 15)"/></svg>';
     return '<span title="'+(w?'Lesionado':'Sancionado')+'" style="display:inline-flex;align-items:center;gap:2px;margin-left:2px;background:#fff;color:#222;border-radius:3px;padding:0 3px;height:20px;font-size:12px;font-weight:800">'+ic+(w||m)+(w?'S':'P')+'</span>';}
   function xiBad(){var t=S.career;if(!t||!t.sq||!t.sq.pl)return false;var T=tacOf(t),mp={};t.sq.pl.forEach(function(p){mp[p.n]=p;});return T.xi.some(function(n){var q=mp[n];return q&&!playable(t.sq,q);});}
-  function xiFade(id){var b=$('hbCont'),k=$('hbSkip'),bad=['hub','mtch','ln'].indexOf(id||cur)>=0&&!(S.evt&&(id||cur)==='mtch')&&xiBad();if(b)b.style.opacity=bad?'.4':'';if(k)k.style.opacity=bad?'.4':'';}
+  /* si no hay cinco jugadores disponibles no se puede arreglar la alineación: se deja jugar igual */
+  function cincoPosible(){var t=S.career;if(!t||!t.sq||!t.sq.pl)return true;var n=0;t.sq.pl.forEach(function(p){if(playable(t.sq,p))n++;});return n>=5;}
+  function xiFade(id){var b=$('hbCont'),k=$('hbSkip'),bad=['hub','mtch','ln'].indexOf(id||cur)>=0&&!(S.evt&&(id||cur)==='mtch')&&xiBad()&&cincoPosible();if(b)b.style.opacity=bad?'.4':'';if(k)k.style.opacity=bad?'.4':'';}
   function rollCards(M,cn){
     var c=S.career;if(!c||!c.sq)return;
     /* los amistosos no sancionan ni acumulan tarjetas */
@@ -16066,12 +16079,14 @@ var GRACIA_BANDS = [
   }
   function showInj(){
     if(!S.hubInj||!S.hubInj.length)return;
+    if(cur!=='hub')return;
     if(smBusy()){smQueue(showInj);return;}
     var r=S.hubInj.shift();
     smShow('<div class="smc w2 top" style="width:560px"><div class="smq" style="background:#fff"><svg width="40" height="40" viewBox="-12 -12 24 24"><circle cx="0" cy="0" r="10" fill="#e0412a"/><path d="M0 -5v10M-5 0h10" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg></div><h2 style="font-size:23px">ALERTA DE LESI\u00d3N DEL JUGADOR</h2><div class="smt">'+esc(r.nom)+' es baja por '+r.w+' '+(r.w===1?'semana':'semanas')+' debido a una lesi\u00f3n.</div><div class="smb"><b data-sm="injok">'+IC_CHK+'</b></div></div>');
   }
   function showCan(){
     if(!S.hubCan||!S.hubCan.length)return;
+    if(cur!=='hub')return;
     if(smBusy()){smQueue(showCan);return;}
     var r=S.hubCan.shift();
     smShow('<div class="smc w2 top" style="width:560px"><div class="smq smq-can" style="background:#fff"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#12925a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6"/><path d="M6 12l6-6 6 6"/></svg></div><h2 style="font-size:23px">CANTERANO AL PRIMER EQUIPO</h2><div class="smt">'+esc(r.nom)+' ha subido al primer equipo'+(r.cov?' para cubrir las bajas':'')+'.</div><div class="smb"><b data-sm="canok">'+IC_CHK+'</b></div></div>');
@@ -16079,6 +16094,7 @@ var GRACIA_BANDS = [
   /* evolucion de la plantilla: barra que sube (o baja) del GRL anterior al nuevo */
   function showUp(){
     if(!S.hubUp||!S.hubUp.length)return;
+    if(cur!=='hub')return;
     if(smBusy()){smQueue(showUp);return;}
     var L=S.hubUp.slice(0,6),more=S.hubUp.length-6,cols={'1':'#2e9e5b','-1':'#c0392b'};
     S.hubUp=[];S.hubPot=0;
@@ -16115,6 +16131,7 @@ var GRACIA_BANDS = [
   /* nueva hornada de la cantera en su propio modal */
   function showHorn(){
     var h=S.hubHorn;if(!h)return;
+    if(cur!=='hub')return;
     if(smBusy()){smQueue(showHorn);return;}
     S.hubHorn=null;
     var L=(h.list||[]).slice(0,6),rows=L.map(function(p){
@@ -16128,11 +16145,13 @@ var GRACIA_BANDS = [
   }
   function showNovedades(ms){
     if(!ms||!ms.length)return;
+    if(cur!=='hub'){S.hubMsgs=(ms||[]).concat(S.hubMsgs||[]);return;}
     if(smBusy()){smQueue(function(){showNovedades(ms);});return;}
     smShow('<div class="smc w2 top" style="width:560px"><div class="smq" style="background:#fff"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2a3a8f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg></div><h2>Novedades</h2><div class="smt">'+ms.map(function(m){return '<div style="margin-bottom:8px">'+esc(m)+'</div>';}).join('')+'</div><div class="smb"><b data-sm="close">'+IC_CHK+'</b></div></div>');
   }
   function showSan(){
     if(!S.hubSan||!S.hubSan.length)return;
+    if(cur!=='hub')return;
     if(smBusy()){smQueue(showSan);return;}
     var r=S.hubSan.shift();
     smShow('<div class="smc w2 top" style="width:560px"><div class="smq" style="background:#5aa65a"><svg width="34" height="40" viewBox="0 0 34 40"><rect x="8" y="2" width="18" height="26" rx="2" fill="#f7d90a" transform="rotate(8 17 15)"/></svg></div><h2>Jugador sancionado</h2><div class="smt">'+esc(r.nom)+' fue sancionado con un partido en '+esc(r.comp)+(r.red?', tras ver tarjeta roja directa.':', tras recibir 5 tarjetas amarillas.')+' Cumplirá el castigo en el próximo partido de '+esc(r.comp)+'; en las demás competiciones puede jugar.'+'</div><div class="smb"><b data-sm="sanok">'+IC_CHK+'</b></div></div>');
@@ -18683,7 +18702,7 @@ var GRACIA_BANDS = [
       if(cur==='nbien'){go('nsel');if(hist[hist.length-1]==='nbien')hist[hist.length-1]=(S.career&&S.career.nat)?'hub':'nat';return;}
       if(cur==='bus'){if(S.asgMode){assignSearch();return;}S.busPage=0;S.repMode=0;go('busRes');return;}
       if(cur==='obj'){reset('hub');return;}
-      if((cur==='ln'||cur==='mtch'||cur==='hub')&&nv!=='back'&&!S.evt&&xiBad()){toast('Tienes lesionados o sancionados en el cinco');return;}
+      if((cur==='ln'||cur==='mtch'||cur==='hub')&&nv!=='back'&&!S.evt&&xiBad()&&cincoPosible()){toast('Tienes lesionados o sancionados en el cinco');return;}
       if(nv==='skip'){if(S.m&&S.mode==='live'&&S.lv){S.lv.up=0;S.lv.qs=1;renderMv();mvRun(1);}else startMatch(1);return;}
       if(cur==='hub'){S.fromSal=1;go('mtch');return;}
       if(cur==='mtch'){if(S.evt){go('rs');return;}
@@ -18811,6 +18830,8 @@ var GRACIA_BANDS = [
   function dirCheck(){
     var sv=S.slot>=0&&saves[S.slot],t=S.career;
     if(!sv||!t||cur!=='hub'||$('dirm').className==='on'||$('mfich').className==='on')return;
+    /* el resumen de fin de temporada manda: hasta que se cierre no se abre nada más */
+    if($('tempOv')||$('trofeoOv'))return;
     /* dirigir una selección no tiene directiva: solo el aviso de la ventana FIFA */
     if(t.nat){try{natFifaMsg(sv);}catch(e){console.error(e);}return;}
     var D=sv.dir=sv.dir||{};
@@ -19403,15 +19424,41 @@ var GRACIA_BANDS = [
     }
     if(fin.length){var ed=natTournament(sv,'fin',natYear(sv));ed.ko.forEach(function(r){r.m.forEach(function(m){apunta(m,m.au||[]);});});natLimpia(ed);}
     NATS.forEach(function(x){natSquad(x.c).forEach(function(p){if(p.id)call[p.id]=x.c;});});
-    sv.natCall=call;sv.natW=w;S.natCall=call;sv.natNews=news;
+    sv.natCall=call;sv.natW=w;S.natCall=call;
+    /* un club no puede quedarse sin cinco: se liberan convocatorias de los menos importantes */
+    var stay=null;
+    try{stay=natLibera(S.career&&!S.career.nat?S.career.sq:null,call);}catch(e){console.error(e);}
+    sv.natStay=stay;S.natStay=stay;
+    sv.natNews=news;
     try{persist();}catch(e){}
+  }
+  /* jugadores que se quedan en el club aunque su selección juegue (los menos importantes) */
+  function natLibera(sq,call){
+    var out={},pl=(sq&&sq.pl)||[],guard=0;
+    if(!pl.length)return null;
+    var libre=function(p){return !call[pidOf(p,sq)]||out[pidOf(p,sq)];},
+        queda=function(p){return call[pidOf(p,sq)]&&healthy(sq,p)&&!out[pidOf(p,sq)];};
+    function nDisp(){return pl.filter(function(p){return libre(p)&&healthy(sq,p);}).length;}
+    function nPor(){return pl.filter(function(p){return p.pos==='POR'&&libre(p)&&healthy(sq,p);}).length;}
+    /* al menos un portero disponible */
+    while(nPor()<1&&guard++<20){
+      var c=pl.filter(function(p){return p.pos==='POR'&&queda(p);}).sort(function(a,b){return a.ovr-b.ovr;})[0];
+      if(!c)break;out[pidOf(c,sq)]=1;
+    }
+    /* y al menos 7 jugadores de campo disponibles para el cinco y los cambios */
+    while(nDisp()<7&&guard++<40){
+      var q=pl.filter(function(p){return queda(p)&&p.pos!=='POR';}).sort(function(a,b){return a.ovr-b.ovr;})[0]
+          ||pl.filter(function(p){return queda(p);}).sort(function(a,b){return a.ovr-b.ovr;})[0];
+      if(!q)break;out[pidOf(q,sq)]=1;
+    }
+    return Object.keys(out).length?out:null;
   }
   function i2(i){return 'r'+i;}
   /* aviso al jugador: quiénes de tu plantilla se van con su selección en esta ventana */
   function natAviso(t,call){
     if(!t||t.nat||!t.sq||!t.sq.pl||!call)return;/* dirigiendo una selección no se avisa de convocatorias */
     var ck=function(p){return call[pidOf(p,t.sq)];};
-    var van=t.sq.pl.filter(function(p){return ck(p)===(p.nac||'ES');});
+    var van=t.sq.pl.filter(function(p){return ck(p)===(p.nac||'ES')&&!(S.natStay&&S.natStay[pidOf(p,t.sq)]);});
     if(!van.length)return;
     var filas=van.map(function(p){
       return '<div style="display:flex;align-items:center;gap:10px;height:42px;padding:0 10px;margin-top:3px;background:#e4e4ec;border-radius:4px;color:#17173a;text-align:left">'
@@ -19431,8 +19478,8 @@ var GRACIA_BANDS = [
     var w=S.week||1;
     if(sv.natSeason!==sv.season){sv.natSeason=sv.season;sv.natW=0;sv.natNews=null;try{natSummer(sv);persist();}catch(e){console.error(e);}}
     if(isFifaWeek(w)&&sv.natW<w){S.natSq=null;natWindow(sv,w);S.natAvPend=1;}/* el aviso se da al llegar al hub */
-    if(isFifaWeek(w)&&sv.natW>=w){S.natCall=sv.natCall||null;}
-    else if(!isFifaWeek(w))S.natCall=null;
+    if(isFifaWeek(w)&&sv.natW>=w){S.natCall=sv.natCall||null;S.natStay=sv.natStay||null;}
+    else if(!isFifaWeek(w)){S.natCall=null;S.natStay=null;}
   }
   function natYear(sv){var m=/(\d{4})/.exec(String(sv.season||''));return m?+m[1]:(2026+(sv.year||1)-1);}
   /* ===== competiciones oficiales de selecciones (ciclo de 4 años) ===== */
