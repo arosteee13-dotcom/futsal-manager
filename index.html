@@ -689,17 +689,37 @@ input,select,textarea,button{font-family:inherit}
 #clasBody .wlq::placeholder,#natBody .wlq::placeholder{color:rgba(255,255,255,.55)}
 /* convocatoria de la selección */
 #nbienBody{position:absolute;left:0;top:0;width:1266px;height:585px;overflow:hidden;color:#fff}
-#nselBody{position:absolute;left:283px;top:132px;width:700px;height:466px;overflow-y:auto;overflow-x:hidden;color:#fff;padding:0 0 24px;box-sizing:border-box}
-#nselBody::-webkit-scrollbar{width:0}
-#nselBody .npnl{background:#0a0a2e;border:1px solid rgba(255,255,255,.10);border-radius:6px;padding:12px 18px;margin-bottom:10px}
-#nselBody .npnl b{display:block;font-size:21px;font-weight:700}
-#nselBody .npnl span{display:block;margin-top:6px;font-size:16px;opacity:.85}
-#nselBody .npc{padding:6px 0 0;text-align:center}
-#nselBody .nclub{margin-top:12px;font-size:17px;text-align:center;opacity:.92}
-#nselBody .nbtns{display:flex;gap:14px;justify-content:center;margin-top:14px}
-#nselBody .nbtn{height:42px;line-height:42px;padding:0 26px;border-radius:8px;font-size:17px;font-weight:800;letter-spacing:.5px;background:linear-gradient(135deg,#1a3a8f,#08134e);color:#fff;cursor:pointer}
-#nselBody .nbtn.alt{background:#4a4a7a}
+#nselBody{position:absolute;left:0;top:126px;width:1266px;height:454px;overflow:hidden;color:#fff;padding:0}
+#nselBody .nwrap{display:flex;gap:18px;height:100%;padding:0 54px;box-sizing:border-box}
+#nselBody .nl{width:452px;flex:none;overflow-y:auto;overflow-x:hidden;padding-bottom:26px;box-sizing:border-box}
+#nselBody .nr{flex:1;min-width:0;overflow-y:auto;overflow-x:hidden;padding-bottom:26px;box-sizing:border-box}
+#nselBody .nl::-webkit-scrollbar,#nselBody .nr::-webkit-scrollbar{width:0}
+#nselBody .nhd{display:flex;align-items:center;gap:10px;height:28px;padding:0 10px;margin-bottom:4px;background:#0a0a2e;border:1px solid rgba(255,255,255,.12);border-radius:6px;font-size:14px;box-sizing:border-box}
+#nselBody .nhd b{font-size:14px;letter-spacing:.4px;flex:none}
+#nselBody .nhd span{opacity:.82;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nselBody .nhd i{margin-left:auto;font-style:normal;font-weight:800;font-size:12px;letter-spacing:.5px;padding:4px 10px;border-radius:4px;background:#2b4aa8;cursor:pointer;flex:none}
+#nselBody .nrow{display:flex;align-items:center;gap:9px;height:28px;padding:0 10px;margin-bottom:2px;border-radius:5px;background:rgba(255,255,255,.07);cursor:pointer;border:2px solid transparent;box-sizing:border-box}
+#nselBody .nrow:nth-child(even){background:rgba(255,255,255,.13)}
+#nselBody .nrow:hover{background:rgba(255,255,255,.2)}
+#nselBody .nrow.sel{border-color:#f0b429;background:rgba(240,180,41,.16)}
+#nselBody .nrow .ps{width:36px;height:20px;line-height:20px;text-align:center;border-radius:3px;font-size:11px;font-weight:800;color:#111;flex:none}
+#nselBody .nrow .nm{flex:1;min-width:0;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nselBody .nrow .nm small{display:block;font-size:11px;line-height:11px;font-weight:500;opacity:.75;overflow:hidden;text-overflow:ellipsis}
+#nselBody .nrow .nm .bad{color:#ff8a7a;font-size:12px}
+#nselBody .nrow .ov{width:32px;text-align:right;font-size:18px;font-weight:800;flex:none}
+#nselBody .nrow .dl{width:36px;text-align:right;font-size:15px;font-weight:800;flex:none}
+#nselBody .nempty{margin-top:44px;text-align:center;background:#0a0a2e;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:34px 30px}
+#nselBody .nempty b{display:block;font-size:22px}
+#nselBody .nempty span{display:block;margin-top:10px;font-size:16px;line-height:23px;opacity:.85}
+#nselBody .ncard{padding-top:4px;text-align:center}
+#nselBody .nclub{margin-top:10px;text-align:center;font-size:16px;opacity:.9}
+#nselBody .nbtns{display:flex;justify-content:center;margin-top:12px}
+#nselBody .nbtn{height:42px;line-height:42px;padding:0 30px;border-radius:8px;font-size:17px;font-weight:800;letter-spacing:.5px;background:linear-gradient(135deg,#1a3a8f,#08134e);color:#fff;cursor:pointer}
 #nselBody .nbtn:hover{filter:brightness(1.12)}
+#nselBody .nsq{position:relative;margin:0 0 8px}
+#nselBody .nsq input{width:100%;height:36px;background:#232355;border:0;border-radius:5px;color:#fff;font-size:16px;padding:0 34px 0 12px;outline:none;box-sizing:border-box}
+#nselBody .nsq input::placeholder{color:rgba(255,255,255,.5)}
+#nselBody .nsq svg{position:absolute;right:10px;top:9px;width:18px;height:18px;opacity:.6;pointer-events:none}
 .cd .ln i{font-style:normal;width:26px;text-align:right}
 .cd .rl{display:flex;align-items:center;gap:10px;height:34px}
 .cd .rl em{font-style:normal;width:22px;height:22px;line-height:22px;text-align:center;font-weight:800;font-size:14px;color:#111;flex:none}
@@ -2102,7 +2122,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-10h</div>
+  <div id="verTag">versión 2026-12-10i</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -10195,7 +10215,7 @@ var GRACIA_BANDS = [
     startLoans(t);
     if(t.nat){
       try{if(S.slot>=0&&saves[S.slot]){natSelInit(saves[S.slot],t.flag);}}catch(e){console.error(e);}
-      S.nselV='list';S.nselI=null;S.nselPool=null;
+      S.nselI=null;S.nselSwap=0;S.nselQ='';S.nselPool=null;
       showMgrFich(t,function(){setBlueHead(t);reset('nbien');});
       return;
     }
@@ -18641,7 +18661,7 @@ var GRACIA_BANDS = [
       var nv=n.getAttribute('data-nav');
       if(cur==='ccv'){if(nv==='back')back();else ccClick({target:{closest:function(){return {getAttribute:function(a){return a==='data-ccn'?'1':null;}};}}});return;}
       if(cur==='tac'&&S.lv&&S.lv.paused){lvResume();return;}
-      if(nv==='back'){if(cur==='oj'&&S.ojHire){S.ojHire=0;renderOj();return;}if(cur==='nsel'&&S.nselV!=='list'){S.nselV='list';S.nselI=null;S.nselPool=null;renderNSel();return;}back();return;}
+      if(nv==='back'){if(cur==='oj'&&S.ojHire){S.ojHire=0;renderOj();return;}back();return;}
       if(cur==='nbien'){go('nsel');if(hist[hist.length-1]==='nbien')hist[hist.length-1]=(S.career&&S.career.nat)?'hub':'nat';return;}
       if(cur==='bus'){if(S.asgMode){assignSearch();return;}S.busPage=0;S.repMode=0;go('busRes');return;}
       if(cur==='obj'){reset('hub');return;}
@@ -18767,7 +18787,7 @@ var GRACIA_BANDS = [
     [6,14,22,31].forEach(function(x){if(!fw&&x>=(S.week||1)&&(!nf||x<=nf))fw=x;});
     if(!fw||sv.natRemW===fw)return false;
     sv.natRemW=fw;persist();
-    dirMsg('Jornada FIFA · semana '+fw,'Revisa la convocatoria de '+esc(natName(sv.natTeam))+' antes de jugar.','#1f1060',function(){try{natSelEnsure(sv);}catch(e){}S.nselV='list';S.nselI=null;S.nselPool=null;go('nsel');});
+    dirMsg('Jornada FIFA · semana '+fw,'Revisa la convocatoria de '+esc(natName(sv.natTeam))+' antes de jugar.','#1f1060',function(){try{natSelEnsure(sv);}catch(e){}S.nselI=null;S.nselSwap=0;S.nselQ='';S.nselPool=null;go('nsel');});
     return true;
   }
   function dirCheck(){
@@ -19880,27 +19900,46 @@ var GRACIA_BANDS = [
     }
     return 'Defiende el honor del país en los próximos amistosos.';
   }
-  function natRowHtml(p,i,attr){
-    var sq=null;try{if(p.club)sq=(findClubByName(p.club)||{}).sq;}catch(e){}
-    sq=sq||{c1:'#1f4a9e',c2:'#ffffff',pl:[]};
-    var bg=i%2?'#c9c9cd':'#b3b3b8',ln=lineaDe(p.pos).col,
-        cr=p.clubId?'<div class="cb" style="right:42px">'+clubCrest(p.clubId,26)+'</div>':'';
-    return '<div class="rw" data-'+attr+'="'+i+'" style="background:'+bg+'">'
-      +'<div class="ps" style="background:'+ln+'">'+posShort(p)+'</div>'
-      +'<div class="fc">'+faceOf(p,31,sq)+'</div>'
-      +'<div class="nm" style="left:116px;max-width:200px">'+esc(p.nom)+(p.gone?' <span style="color:#b3202a;font-size:13px;font-weight:800">BAJA</span>':'')+'</div>'
-      +'<div style="left:330px;width:130px;display:flex;align-items:center;gap:7px;font-weight:400">'+stars(clamp(Math.round(((p.ovr||50)-40)/9),1,5),13)+'<b style="font-size:17px">'+(p.ovr||'-')+'</b></div>'
-      +'<div style="left:490px;width:44px;text-align:center;font-weight:600">'+(p.edad||'-')+'</div>'
-      +cr+'</div>';
+  /* ===== convocatoria: lista a la izquierda; ficha y cambios a la derecha ===== */
+  function natSelCounts(L){
+    var c={POR:0,DFC:0,MC:0,DC:0};
+    L.forEach(function(p){var k=canonPos(p.pos);if(c[k]!=null)c[k]++;});
+    return c;
   }
-  function natListHead(){
-    return '<div class="stb"><div class="th">'
-      +'<span style="left:20px;width:56px">POS</span>'
-      +'<span style="left:116px;width:200px;text-align:left">JUGADOR</span>'
-      +'<span style="left:330px;width:130px">VALORACIÓN</span>'
-      +'<span style="left:490px;width:44px">EDAD</span>'
-      +'<span style="left:600px;width:86px">EQUIPO</span>'
-      +'</div>';
+  /* convocatoria automática: los mejores por posición, sin tocar la que tengas guardada */
+  function natAutoSquad(sv,code){
+    var keep=sv.natSel;sv.natSel=null;S.natSq=null;
+    var L=[];try{L=natSquad(code)||[];}catch(e){console.error(e);}
+    sv.natSel=keep;S.natSq=null;
+    return JSON.parse(JSON.stringify(L));
+  }
+  function natNrow(p,i,sel){
+    var ln=lineaDe(p.pos).col;
+    return '<div class="nrow'+(sel?' sel':'')+'" data-nsrow="'+i+'">'
+      +'<span class="ps" style="background:'+ln+'">'+posShort(p)+'</span>'
+      +'<span class="nm">'+esc(p.nom)+(p.gone?' <b class="bad">BAJA</b>':'')+'</span>'
+      +'<span class="ov">'+(p.ovr||'-')+'</span></div>';
+  }
+  function natPoolRow(p,i,base){
+    var ln=lineaDe(p.pos).col,d=(p.ovr||0)-(base||0),dt=d>0?'+'+d:d===0?'=':''+d;
+    return '<div class="nrow" data-nspool="'+i+'">'
+      +'<span class="ps" style="background:'+ln+'">'+posShort(p)+'</span>'
+      +'<span class="nm">'+esc(p.nom)+'<small>'+esc(p.club||'Sin equipo')+'</small></span>'
+      +'<span class="dl" style="color:'+(d>0?'#5ee07f':d<0?'#ff7a66':'#cfcfe8')+'">'+dt+'</span>'
+      +'<span class="ov">'+(p.ovr||'-')+'</span></div>';
+  }
+  function natSelPool(code,sel){
+    var sv=S.slot>=0?saves[S.slot]:null,L=(sv&&sv.natSel&&sv.natSel.list)||[],q=(S.nselQ||'').toLowerCase();
+    var pool=natPoolAll(code).filter(function(x){
+      if(canonPos(x.pos)!==canonPos(sel.pos))return false;
+      return !L.some(function(z){return z.nom===x.nom&&z.club===x.club;});
+    });
+    /* en selecciones con pocos jugadores en la base se completa con candidatos del generador */
+    if(pool.length<14)pool=pool.concat(natPoolGen(code,canonPos(sel.pos),14-pool.length));
+    pool.sort(function(a,b){return b.ovr-a.ovr;});
+    if(q)pool=pool.filter(function(x){return String(x.nom).toLowerCase().indexOf(q)>=0;});
+    pool=pool.slice(0,60);
+    S.nselPool=pool;return pool;
   }
   function renderNBien(){
     var b=$('nbienBody');if(!b)return;
@@ -19917,57 +19956,60 @@ var GRACIA_BANDS = [
   function renderNSel(){
     var b=$('nselBody');if(!b)return;
     var sv=(S.slot>=0)?saves[S.slot]:null,T=sv&&natSelEnsure(sv);
-    if(!T){b.innerHTML='<div class="npnl"><b>Sin selección</b><span>No diriges ninguna selección nacional.</span></div>';return;}
-    var L=T.list,code=T.c,V=S.nselV||'list',h='',i;
-    $('stT').textContent=V==='pool'?'Jugadores Disponibles':'Convocatoria de Jugadores';
-    if(V==='card'&&S.nselI!=null&&L[S.nselI]){
-      var p=L[S.nselI],sq=null;try{if(p.club)sq=(findClubByName(p.club)||{}).sq;}catch(e){}
-      if(!p.at)p.at=atributosCore({nom:p.nom,nac:p.nac,n:0,pos:p.pos,ovr:p.ovr},[]);
-      var pot=p.pot!=null?p.pot:p.ovr;
-      h+='<div class="npc">'+plcHTML(p,sq,{pot:[pot,pot]})
-        +'<div class="nclub">'+esc(p.club||'Sin equipo')+'</div>'
-        +'<div class="nbtns"><div class="nbtn" data-nsel="swap">CAMBIAR</div><div class="nbtn alt" data-nsel="list">VOLVER</div></div></div>';
-    }else if(V==='pool'&&S.nselI!=null&&L[S.nselI]){
-      var sel=L[S.nselI],pool=natPoolAll(code).filter(function(x){
-        if(canonPos(x.pos)!==canonPos(sel.pos))return false;
-        return !L.some(function(z){return z.nom===x.nom&&z.club===x.club;});
-      });
-      /* en selecciones con pocos jugadores en la base se completa con candidatos del generador,
-         igual que hace la convocatoria automática, para que siempre haya con quién cambiar */
-      if(pool.length<14)pool=pool.concat(natPoolGen(code,canonPos(sel.pos),14-pool.length));
-      pool.sort(function(a,b){return b.ovr-a.ovr;});
-      pool=pool.slice(0,80);
-      S.nselPool=pool;
-      h+='<div class="npnl"><b>Jugadores Disponibles</b><span>Selecciona al jugador para reemplazar a '+esc(sel.nom)+'.</span></div>';
-      if(!pool.length)h+='<div class="npnl"><b>Sin candidatos</b><span>No hay jugadores de esa posición disponibles en la base.</span></div>';
-      else{
-        h+=natListHead()+pool.map(function(q,ix){return natRowHtml(q,ix,'nspool');}).join('')+'</div>';
-      }
+    if(!T){b.innerHTML='<div class="nempty" style="margin:44px 54px"><b>Sin selección</b><span>No diriges ninguna selección nacional.</span></div>';return;}
+    var L=T.list,code=T.c,I=S.nselI,c=natSelCounts(L),h='';
+    $('stT').textContent='Convocatoria de Jugadores';
+    h+='<div class="nwrap"><div class="nl">';
+    h+='<div class="nhd"><b>CONVOCADOS '+L.length+'</b><span>POR '+c.POR+' · CIE '+c.DFC+' · ALA '+c.MC+' · PIV '+c.DC+'</span><i data-nsauto="1">AUTO</i></div>';
+    L.forEach(function(p,i){h+=natNrow(p,i,I===i);});
+    h+='</div><div class="nr">';
+    if(I==null||!L[I]){
+      h+='<div class="nempty"><b>Elige un convocado</b><span>Toca un jugador de la lista para ver su ficha y cambiarlo por otro de su misma posición.</span></div>';
+    }else if(S.nselSwap){
+      var sel=L[I];
+      h+='<div class="nhd"><b>SUSTITUIR A '+esc(String(sel.nom).toUpperCase())+'</b><span>'+posShort(sel)+' · GRL '+sel.ovr+'</span><i data-nscancel="1">CANCELAR</i></div>';
+      h+='<div class="nsq"><input id="nsq" placeholder="Buscar jugador..." autocomplete="off" spellcheck="false" value="'+esc(S.nselQ||'')+'"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></div>';
+      var pool=natSelPool(code,sel);
+      if(!pool.length)h+='<div class="nempty"><b>Sin candidatos</b><span>No hay jugadores de esa posición.</span></div>';
+      else pool.forEach(function(q,i){h+=natPoolRow(q,i,sel.ovr);});
     }else{
-      h+='<div class="npnl"><b>Jugadores Convocados</b><span>Presiona en el jugador para ver su ficha y cambiarlo.</span></div>';
-      h+=natListHead()+L.map(function(q,ix){return natRowHtml(q,ix,'nsrow');}).join('')+'</div>';
+      var p=L[I];
+      if(!p.at)p.at=atributosCore({nom:p.nom,nac:p.nac,n:0,pos:p.pos,ovr:p.ovr},[]);
+      var sq=null;try{if(p.club)sq=(findClubByName(p.club)||{}).sq;}catch(e){}
+      var pot=p.pot!=null?p.pot:p.ovr;
+      h+='<div class="ncard">'+plcHTML(p,sq,{pot:[pot,pot]})+'</div>'
+        +'<div class="nclub">'+esc(p.club||'Sin equipo')+'</div>'
+        +'<div class="nbtns"><div class="nbtn" data-nsswap="1">CAMBIAR</div></div>';
     }
-    b.innerHTML=h;b.scrollTop=0;
+    h+='</div></div>';
+    b.innerHTML=h;
+    var qq=document.getElementById('nsq');
+    if(qq)qq.addEventListener('input',function(){S.nselQ=this.value;renderNSel();var n2=document.getElementById('nsq');if(n2){n2.focus();try{n2.setSelectionRange(n2.value.length,n2.value.length);}catch(e){}}});
   }
   function natSelSwap(ix){
-    var sv=(S.slot>=0)?saves[S.slot]:null,T=sv&&sv.natSel,L=S.nselPool||[],nw=L[ix];
+    var sv=S.slot>=0?saves[S.slot]:null,T=sv&&sv.natSel,L=S.nselPool||[],nw=L[ix];
     if(!T||!nw||S.nselI==null)return;
     var old=T.list[S.nselI];if(!old)return;
     T.list[S.nselI]=JSON.parse(JSON.stringify(nw));
     sv.natSel=T;S.natSq=null;
     try{persist();}catch(e){}
-    S.nselV='list';S.nselI=null;S.nselPool=null;
+    S.nselSwap=0;S.nselQ='';S.nselPool=null;
     renderNSel();toast(nw.nom+' convocado en lugar de '+old.nom);
   }
   $('nselBody').addEventListener('click',function(e){
-    var b=e.target.closest('[data-nsel]');
-    if(b){
-      var a=b.getAttribute('data-nsel');
-      if(a==='swap'){S.nselV='pool';renderNSel();return;}
-      if(a==='list'){S.nselV='list';S.nselI=null;S.nselPool=null;renderNSel();return;}
+    var a=e.target.closest('[data-nsauto]');
+    if(a){
+      var sv=S.slot>=0?saves[S.slot]:null;if(!sv||!sv.natSel)return;
+      var L=natAutoSquad(sv,sv.natSel.c);
+      if(!L.length){toast('No se pudo generar la convocatoria');return;}
+      sv.natSel.list=L;S.natSq=null;S.nselI=null;S.nselSwap=0;S.nselQ='';
+      try{persist();}catch(e){}
+      renderNSel();toast('Convocatoria automática');return;
     }
+    if(e.target.closest('[data-nscancel]')){S.nselSwap=0;S.nselQ='';renderNSel();return;}
     var r=e.target.closest('[data-nsrow]');
-    if(r){S.nselI=+r.getAttribute('data-nsrow');S.nselV='card';renderNSel();return;}
+    if(r){S.nselI=+r.getAttribute('data-nsrow');S.nselSwap=0;S.nselQ='';renderNSel();return;}
+    if(e.target.closest('[data-nsswap]')){S.nselSwap=1;S.nselQ='';renderNSel();return;}
     var q=e.target.closest('[data-nspool]');
     if(q){natSelSwap(+q.getAttribute('data-nspool'));return;}
   });
@@ -19989,7 +20031,7 @@ var GRACIA_BANDS = [
     var sv=(S.slot>=0)?saves[S.slot]:null;if(!sv)return;
     sv.natTeam=code;S.natTeam=code;sv.natOffers=[];sv.natOffersNew=0;
     natSelInit(sv,code);
-    S.nselV='list';S.nselI=null;S.nselPool=null;
+    S.nselI=null;S.nselSwap=0;S.nselQ='';S.nselPool=null;
     try{persist();}catch(e){}
     renderNat();
     try{go('nbien');}catch(e){console.error(e);}
@@ -20172,7 +20214,7 @@ var GRACIA_BANDS = [
       var t=ev.target;if(!t||!t.getAttribute)return;
       if(t.hasAttribute('data-natmodo')){S.wl={ci:null,d:0,tab:'world',view:'nat',hub:1};$('clasBody').scrollTop=0;go('clas');return;}
       if(t.getAttribute('data-natback')){S.natView=null;renderNat();return;}
-      if(t.getAttribute('data-natconv')){var svN=(S.slot>=0)?saves[S.slot]:null;if(svN&&svN.natTeam){natSelEnsure(svN);S.nselV='list';S.nselI=null;S.nselPool=null;go('nsel');}return;}
+      if(t.getAttribute('data-natconv')){var svN=(S.slot>=0)?saves[S.slot]:null;if(svN&&svN.natTeam){natSelEnsure(svN);S.nselI=null;S.nselSwap=0;S.nselQ='';S.nselPool=null;go('nsel');}return;}
       var c=t.getAttribute('data-natask');if(c){natAccept(c);S.natView=null;renderNat();return;}
       var ns=t.closest?t.closest('[data-natsel]'):null;if(ns){natFicha(ns.getAttribute('data-natsel'));return;}
       if(t.getAttribute('data-natquit'))natQuit();
