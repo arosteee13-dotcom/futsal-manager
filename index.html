@@ -2089,7 +2089,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-09d</div>
+  <div id="verTag">versión 2026-12-09e</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -8667,7 +8667,13 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   function renderTeam(t){
     var sq=t.sq,cn=t.nat?t.conf:t.div===UCL_N?nacName(t.flag):((CTRY[t.ci!=null?t.ci:S.country]||{}).n||''),div=t.nat?'Selección':IC_PL[t.name]?IC_N:String(t.div||'').replace(/(Tercera (?:Federaci[oó]n|RFEF).*?Grupo\s+[IVXL0-9]+).*$/i,'$1');
     var code=t.flag,h='<div class="pn-row"><div class="pn l"><div class="fl">'+(code?flagSVG(code,34):'')+'<span class="pl-n">'+esc(cn)+' - '+esc(div)+'</span><span class="chv"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></div>';
-    if(sq)h+='<div class="pav">'+esc(sq.es)+' <span class="af">('+sq.af.toLocaleString('es-ES')+')</span></div><div>Fundado en: '+sq.fu+'</div><div>'+(t.nat?'Títulos':'Títulos del club')+': '+sq.tt+'</div>'
+    if(sq){
+      var rkN=null;
+      if(t.nat){try{rkN=(t.rk!=null)?t.rk:(natBy&&natBy(t.flag)?natBy(t.flag).rk:null);}catch(e){rkN=null;}}
+      h+='<div class="pav">'+esc(sq.es)+' <span class="af">('+sq.af.toLocaleString('es-ES')+')</span></div>'
+        +(t.nat?('<div>'+esc(t.conf||'')+(rkN?' · Ranking FIFA: '+rkN+'º':'')+'</div>'):('<div>Fundado en: '+sq.fu+'</div>'))
+        +'<div>'+(t.nat?'Títulos':'Títulos del club')+': '+sq.tt+'</div>';
+    }
       +'<div class="kits"><span title="Primera equipación">'+kitIcon(kitOf(t,0),66)+'</span><span title="Segunda equipación">'+kitIcon(kitOf(t,1),66)+'</span></div>';
     h+='</div><div class="pn r">';
     if(sq){
@@ -19347,7 +19353,7 @@ var GRACIA_BANDS = [
       if(n)nac.push([natTrophy(c[0]),n]);
     });
     var kc=natKit(code),pb=NATPAB[code]||[];
-    return {name:info?info.n:code,nat:1,flag:code,ci:ci,conf:info?info.conf:'',
+    return {name:info?info.n:code,nat:1,flag:code,ci:ci,conf:info?info.conf:'',rk:info?info.rk:null,
       color:kc[0],fg:kc[1],
       sq:{id:'nat_'+code,pl:pl,xi:[0,2,5,6,11].map(function(k){return pl[k].n;}),
         es:pb[0]?(pb[0]+(pb[1]?' · '+pb[1]:'')):'Estadio nacional',af:pb[2]||20000,
