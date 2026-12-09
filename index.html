@@ -2102,7 +2102,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-10f</div>
+  <div id="verTag">versión 2026-12-10g</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -10157,7 +10157,7 @@ var GRACIA_BANDS = [
     k1.id=1;k2.id=2;if(t.sq)k1.crest=k2.crest=t.sq.id;
     h+='<div class="cam"><div class="wall"></div><div class="spot" style="background:radial-gradient(ellipse 48% 60% at 50% 44%,'+c1+',transparent)"></div><div class="lt"></div>';
     h+='<div class="fg" style="left:0">'+mfFlag(c1,c2)+'</div><div class="fg" style="right:0;transform:scaleX(-1)">'+mfFlag(c1,c2)+'</div>';
-    h+='<div class="cr">'+(t.sq?clubCrest(t.sq.id,118):badge(t,124))+'</div>';
+    h+='<div class="cr">'+(t.nat?badge(t,124):(t.sq?clubCrest(t.sq.id,118):badge(t,124)))+'</div>';
     h+='<div class="kt" style="left:130px">'+mfShirt(k1)+'</div><div class="kt" style="left:926px;animation-delay:.55s">'+mfShirt(k2)+'</div>';
     h+='<div class="mn l">'+mfMan(PR,c1,c2,'r')+'</div><div class="mn r">'+mfMan(M.av,c1,c2,'l')+'</div>';
     h+='<div class="tag" style="left:403px;border-color:'+c1+'">PRESIDENTE</div><div class="tag" style="left:713px;border-color:'+c1+'">ENTRENADOR</div>';
