@@ -2154,7 +2154,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-12h</div>
+  <div id="verTag">versión 2026-12-12i</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -17370,21 +17370,15 @@ var GRACIA_BANDS = [
     return h;
   }
   function ofeHTML(F){
-    var fue=F.nivel===-2;
+    var t=S.career,fue=F.nivel===-2,K=resColor(t),
+        bg=$('bg')?$('bg').outerHTML.replace('id="bg"','style="position:absolute;left:0;top:0;width:100%;height:100%"'):'';
     var sub=fue?'Has sido despedido. Elige tu próximo club.':F.nivel===2?'Tu gran temporada ha llamado la atención de clubes mejores.':F.nivel===-1?'Tras no cumplir el objetivo, estas son tus opciones.':'Tu trabajo no ha pasado desapercibido.';
-    return '<div style="position:absolute;left:0;top:22px;width:100%;font-size:30px;font-weight:700">Ofertas de trabajo disponibles</div>'+ofeMonedas()
-      +'<div style="position:absolute;left:0;top:86px;width:100%;height:42px;line-height:42px;font-size:19px;background:'+(fue?'rgba(224,65,42,.75)':'rgba(0,0,20,.55)')+'">'+sub+'</div>'
-      +'<div style="position:absolute;left:0;top:168px;width:100%;display:flex;justify-content:center;align-items:flex-start;gap:26px">'+ofeCardsHTML(F)+'</div>';
-  }
-  /* despido: misma pantalla que las ofertas de trabajo, con la cabecera del club */
-  function ofeDespidoHTML(t,F){
-    var K=resColor(t),bg=$('bg')?$('bg').outerHTML.replace('id="bg"','style="position:absolute;left:0;top:0;width:100%;height:100%"'):'';
     return bg
       +'<div style="position:absolute;left:0;top:0;width:100%;height:88px;background:linear-gradient('+K.c1+' 50%,'+K.d+' 50%)"></div>'
       +'<div style="position:absolute;left:119px;top:0;height:88px;display:flex;align-items:center;gap:20px"><div style="width:69px;height:69px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden">'+crestOf(t,52)+'</div><div style="font-size:30px;font-weight:700;white-space:nowrap;color:'+K.t+'">'+esc(t.name)+'</div></div>'
       +'<div style="position:absolute;right:70px;top:30px;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.35);border-radius:6px;padding:6px 14px;font-size:20px;font-weight:700;color:#fff">'+coin(24)+'<span>'+S.bux+'</span></div>'
       +'<div style="position:absolute;left:0;top:88px;width:100%;height:40px;line-height:40px;background:rgba(2,2,14,.88);font-size:22px;font-weight:700;text-align:center">Ofertas de trabajo disponibles</div>'
-      +'<div style="position:absolute;left:0;top:128px;width:100%;height:38px;line-height:38px;font-size:18px;background:rgba(224,65,42,.8);text-align:center">Has sido despedido. Elige tu próximo club.</div>'
+      +'<div style="position:absolute;left:0;top:128px;width:100%;height:38px;line-height:38px;font-size:18px;background:'+(fue?'rgba(224,65,42,.8)':'rgba(0,0,20,.55)')+';text-align:center">'+sub+'</div>'
       +'<div style="position:absolute;left:0;top:180px;width:100%;display:flex;justify-content:center;align-items:flex-start;gap:26px">'+ofeCardsHTML(F)+'</div>';
   }
   function ofeDespido(){
@@ -17393,7 +17387,7 @@ var GRACIA_BANDS = [
     var F={nivel:-2},o=document.createElement('div');
     o.id='despOv';
     o.style.cssText='position:absolute;left:0;top:0;width:1266px;height:585px;z-index:72;overflow:hidden;text-align:center;color:#fff';
-    o.innerHTML=ofeDespidoHTML(t,F);
+    o.innerHTML=ofeHTML(F);
     o.addEventListener('click',function(e){
       e.stopPropagation();
       var d=o.querySelector('[data-odlg]');
@@ -17618,12 +17612,18 @@ var GRACIA_BANDS = [
     var fadeT=null;
     function pintaFade(){
       clearTimeout(tm);clearTimeout(fadeT);
-      o.style.transition='opacity .18s ease';o.style.opacity='0';
+      var blk=document.createElement('div');
+      blk.style.cssText='position:absolute;left:0;top:0;width:1266px;height:585px;background:#04040c;opacity:0;transition:opacity .16s ease;z-index:9;pointer-events:none';
+      o.appendChild(blk);
+      requestAnimationFrame(function(){blk.style.opacity='1';});
       fadeT=setTimeout(function(){
         try{pinta();}catch(err){console.error(err);}
-        o.style.opacity='1';
-        setTimeout(function(){try{o.style.transition='';}catch(e){}},260);
-      },180);
+        var b2=document.createElement('div');
+        b2.style.cssText='position:absolute;left:0;top:0;width:1266px;height:585px;background:#04040c;opacity:1;transition:opacity .22s ease;z-index:9;pointer-events:none';
+        o.appendChild(b2);
+        requestAnimationFrame(function(){b2.style.opacity='0';});
+        setTimeout(function(){try{o.removeChild(b2);}catch(e){}},260);
+      },170);
     }
     function pinta(){
       clearTimeout(tm);t0=Date.now();
@@ -17676,9 +17676,12 @@ var GRACIA_BANDS = [
       if(paso===.5){if(ofeTocar(o,e,F))sig();return;}
       if(paso===1||e.target.closest('button'))sig();});
     $('upModal').parentNode.appendChild(o);
-    /* la pantalla de fin de temporada entra con un desvanecido */
-    o.style.transition='opacity .22s ease';o.style.opacity='0';pinta();
-    requestAnimationFrame(function(){o.style.opacity='1';setTimeout(function(){try{o.style.transition='';}catch(e){}},320);});
+    /* la pantalla entra desde negro, sin que se vea el inicio por debajo */
+    pinta();
+    var b0=document.createElement('div');
+    b0.style.cssText='position:absolute;left:0;top:0;width:1266px;height:585px;background:#04040c;opacity:1;transition:opacity .24s ease;z-index:9;pointer-events:none';
+    o.appendChild(b0);requestAnimationFrame(function(){b0.style.opacity='0';});
+    setTimeout(function(){try{o.removeChild(b0);}catch(e){}},340);
   }
   /* Registra los títulos de la temporada (tu club y rivales): palmarés del club + historial de la competición.
      Se llama al cerrar la temporada, con los campeones ya calculados en resPrep. */
