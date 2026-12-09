@@ -2089,7 +2089,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-09b</div>
+  <div id="verTag">versión 2026-12-09c</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -14669,7 +14669,7 @@ var GRACIA_BANDS = [
   function kitOf(t,w){
     var E=t.sq&&t.sq.eq,k=E&&(w?E.segunda:E.primera);
     if(k)return {s:k.s,t:k.t,sh:k.sh,so:k.so,pat:k.pat,d:k.d};
-    var c1=(t.sq&&t.sq.c1)||t.color||'#2255aa',c2=(t.sq&&t.sq.c2)||t.fg||'#ffffff',pat=['plain','stripes','hoops','halves','plain'][hash(t.name)%5];
+    var c1=(t.sq&&t.sq.c1)||t.color||'#2255aa',c2=(t.sq&&t.sq.c2)||t.fg||'#ffffff',pat=t.nat?'plain':['plain','stripes','hoops','halves','plain'][hash(t.name)%5];
     return w?{s:c2,t:c1,sh:c1,so:c2,pat:pat}:{s:c1,t:c2,sh:c2,so:c1,pat:pat};
   }
   /* camiseta suelta (sin maniquí) para los iconos pequeños */
@@ -19270,6 +19270,30 @@ var GRACIA_BANDS = [
     s2+='<div class="dim" style="margin-top:6px">'+(me?('Diriges a '+esc(natName(me))):(off.length?(off.length+' ofertas pendientes'):('Prestigio '+mgrPrestige().toFixed(1)+'★')))+'</div></div>';
     return s2;
   }
+  /* colores de equipación de cada selección: de momento, los de su bandera */
+  var NATKIT={
+    ES:['#AA151B','#F1BF00'],BR:['#009C3B','#FFDF00'],PT:['#046A38','#DA291C'],AR:['#74ACDF','#FFFFFF'],
+    IR:['#239F40','#DA0000'],KZ:['#00AFCA','#FEC50C'],FR:['#0055A4','#EF4135'],IT:['#009246','#CE2B37'],
+    UA:['#0057B7','#FFD700'],MA:['#C1272D','#006233'],HR:['#FF0000','#FFFFFF'],RS:['#C6363C','#0C4076'],
+    PL:['#FFFFFF','#DC143C'],SI:['#FFFFFF','#005DA4'],FI:['#FFFFFF','#002F6C'],NL:['#AE1C28','#21468B'],
+    DE:['#000000','#DD0000'],BE:['#000000','#FDDA24'],PY:['#D52B1E','#0038A8'],VE:['#FFCC00','#00247D'],
+    CO:['#FCD116','#003893'],JP:['#FFFFFF','#BC002D'],TH:['#A51931','#2D2A4A'],UZ:['#0099B5','#1EB53A'],
+    CZ:['#D7141A','#11457E'],GE:['#FFFFFF','#FF0000'],TJ:['#CC0000','#006600'],UY:['#0038A8','#FFFFFF'],
+    AO:['#CC092F','#000000'],LY:['#E70013','#239E46'],PE:['#D91023','#FFFFFF'],CL:['#D52B1E','#FFFFFF'],
+    CR:['#002B7F','#CE1126'],PA:['#005293','#D21034'],GT:['#4997D0','#FFFFFF'],CU:['#002A8F','#CF142B'],
+    EC:['#FFDD00','#034EA2'],BO:['#D52B1E','#F9E300'],NZ:['#000000','#FFFFFF'],VN:['#DA251D','#FFFF00'],
+    KW:['#007A3D','#CE1126'],IQ:['#CE1126','#000000'],EG:['#CE1126','#000000'],ZM:['#198A00','#EF7D00'],
+    NA:['#003580','#009543'],GH:['#006B3F','#FCD116'],MR:['#00A95C','#FFC400'],SE:['#006AA7','#FECC02'],
+    DK:['#C8102E','#FFFFFF'],NO:['#BA0C2F','#00205B'],AT:['#ED2939','#FFFFFF'],CH:['#DA291C','#FFFFFF'],
+    GR:['#0D5EAF','#FFFFFF'],MK:['#D20000','#FFE600'],LV:['#9E3039','#FFFFFF'],LT:['#FDB913','#006A44'],
+    ENG:['#FFFFFF','#CE1124'],SCO:['#0065BF','#FFFFFF'],NIR:['#FFFFFF','#0F7A3D'],TR:['#E30A17','#FFFFFF'],
+    BG:['#FFFFFF','#00966E'],XK:['#244AA5','#D0A650'],ME:['#C40308','#D4AF3A'],AL:['#E41E20','#000000'],
+    IL:['#0038B8','#FFFFFF'],EE:['#0072CE','#000000'],CY:['#FFFFFF','#D57800'],AD:['#10069F','#FEDD00'],
+    MT:['#FFFFFF','#CF142B'],GI:['#FFFFFF','#DA291C'],SM:['#FFFFFF','#4C9FD8'],HU:['#CE2939','#477050'],
+    AM:['#D90012','#0033A0'],MD:['#003DA5','#FFD200'],BA:['#002F6C','#FECB00'],BY:['#C8313E','#4AA657'],
+    RO:['#002B7F','#FCD116'],SK:['#0055A4','#EE1C25'],AZ:['#00B5E2','#EF3340']
+  };
+  function natKit(code){return NATKIT[code]||['#2b3fa8','#ffffff'];}
   function natTeam(code){
     var info=natBy(code),sq=natSquad(code),pl=[];
     sq.forEach(function(p,i){
@@ -19287,10 +19311,11 @@ var GRACIA_BANDS = [
       var n=(pal[c[0]]||[]).filter(function(x){return x&&x.c===code;}).length;
       if(n)nac.push([natTrophy(c[0]),n]);
     });
+    var kc=natKit(code);
     return {name:info?info.n:code,nat:1,flag:code,ci:ci,conf:info?info.conf:'',
-      color:'#2b3fa8',fg:'#ffffff',
+      color:kc[0],fg:kc[1],
       sq:{id:'nat_'+code,pl:pl,xi:[0,2,5,6,11].map(function(k){return pl[k].n;}),es:'Estadio nacional',
-        af:20000,c1:'#2b3fa8',c2:'#ffffff',fu:1930,tt:nac.reduce(function(n,x){return n+x[1];},0),nac:nac,pal:{},pal0:{},canq:[]}};
+        af:20000,c1:kc[0],c2:kc[1],fu:1930,tt:nac.reduce(function(n,x){return n+x[1];},0),nac:nac,pal:{},pal0:{},canq:[]}};
   }
   function natFicha(code){var t=natTeam(code);try{openTeam(t);}catch(e){console.error(e);}}
   function natOpen(){renderNat();go('nat');}
