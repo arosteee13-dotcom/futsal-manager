@@ -2102,7 +2102,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-10g</div>
+  <div id="verTag">versión 2026-12-10h</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -6979,7 +6979,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     ccv:{t:'Crear equipo',cont:1,contT:'SIGUIENTE'},
     ph:{},
     nat:{blue:1,hub:1,bk:1,t:'Selecciones Nacionales'},
-    nbien:{blue:1,hub:1,cont:1,contT:'CONTINUAR'},
+    nbien:{blue:1,cont:1,contT:'CONTINUAR'},
     nsel:{blue:1,hub:1,bk:1,bux:1,t:'Convocatoria de Jugadores'}
   };
   /* si no hay partido tuyo hasta una semana posterior, la semana actual salta a esa (también en partidas guardadas) */
@@ -19907,13 +19907,12 @@ var GRACIA_BANDS = [
     var sv=(S.slot>=0)?saves[S.slot]:null,code=sv&&sv.natTeam;
     if(!code){b.innerHTML='';return;}
     var obj=natObjetivo(sv);
-    b.innerHTML='<div style="position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(#16257e,#0a0a3c)"></div>'
-      +'<div style="position:absolute;left:0;top:136px;width:100%;text-align:center">'
-      +'<div style="display:inline-flex;align-items:center;justify-content:center;width:78px;height:78px;border-radius:50%;background:#fff;overflow:hidden">'+flag(code,natName(code),true)+'</div>'
-      +'<div style="margin-top:12px;font-size:31px;font-weight:700">'+esc(natName(code))+'</div></div>'
-      +'<div style="position:absolute;left:0;top:286px;width:100%;text-align:center;font-size:27px;line-height:38px;padding:0 150px;box-sizing:border-box">¡La Federación Nacional y los hinchas te dan la bienvenida a la Selección!</div>'
-      +'<div style="position:absolute;left:0;top:378px;width:100%;text-align:center;font-size:21px;opacity:.9">Objetivos de la temporada:</div>'
-      +'<div style="position:absolute;left:0;top:412px;width:100%;text-align:center;font-size:29px;font-weight:700;padding:0 110px;box-sizing:border-box">'+obj+'</div>';
+    /* misma maqueta que la bienvenida de un club (#obj) */
+    b.innerHTML='<div style="position:absolute;left:0;top:88px;width:100%;height:497px;text-align:center;color:#fff">'
+      +'<div style="position:absolute;left:0;width:100%;top:168px;font-size:27px;line-height:1.2">¡La Federación Nacional y los hinchas te dan la bienvenida a la Selección!</div>'
+      +'<div style="position:absolute;left:0;width:100%;top:276px;font-size:20px">Objetivos de la temporada:</div>'
+      +'<div style="position:absolute;left:0;width:100%;top:314px;font-size:25px;font-weight:700">'+obj+'</div>'
+      +'</div>';
   }
   function renderNSel(){
     var b=$('nselBody');if(!b)return;
