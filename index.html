@@ -2089,7 +2089,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-09n</div>
+  <div id="verTag">versión 2026-12-09o</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -7404,7 +7404,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
           var eqv=cl.equipaciones||null;
           if(cl.esFilialDe){var _pn=NM[cl.esFilialDe],_ps=_pn&&SQn[_pn];if(_ps&&_ps.eq)eqv=_ps.eq;}
           sq={id:id,pr:+cl.presupuesto||0,fp:+cl.fichajes||0,eq:eqv,ci:c.nombre,pab:cl.pab||'',es:(function(e){e=String(e||'').replace(/\s+/g,' ').trim();if(!e||/^terreny de joc$/i.test(e)||/^sin pista$/i.test(e))return 'Pista de '+nm;return e;})(cl.estadio),af:+cl.aforo>0?Math.round(+cl.aforo):Math.round(clamp(2500+(cr.rating-40)*1100+rg()*3000,1500,95000)/100)*100,fu:fundAnio(cl,code,dvi,h,dv.nombre),c1:cl.c1||'#2a4069',c2:cl.c2||'#ffffff',tt:Object.keys(cl.palmares||{}).reduce(function(a,k){return a+(cl.palmares[k]||0);},0),pal:(function(){var o={},k,pp=cl.palmares||{};for(k in pp)o[k]=pp[k];if(CAT_HIST[nm])o.catcup=CAT_HIST[nm];if(CAT_SC[nm])o.scat=CAT_SC[nm];return o;})(),pal0:JSON.parse(JSON.stringify(cl.palmares||{}))};
-          sq.canq=(cl.canteranos||[]).map(function(r){var tk=r.posiciones&&r.posiciones[0],ps=IMPPOS[tk]?tk:(r.pos==='GK'?'POR':r.pos==='DF'?'DFC':r.pos==='FW'?'DC':'MC'),a=r.atributos,q={nom:r.nombre,pos:ps,nac:IMPN[r.nac||code]||r.nac||code,edad:Math.max(14,Math.min(19,2026-r.nacido)),e0:Math.max(14,Math.min(19,2026-r.nacido)),ovr:r.gr,_db:1,_ovr0:r.gr,_at0:null,plo:Math.max(r.gr,((r.pot!=null?r.pot:r.potencial)||r.gr)-4),phi:(r.pot!=null?r.pot:r.potencial)||r.gr};
+          sq.canq=(cl.canteranos||[]).map(function(r){var tk=r.posiciones&&r.posiciones[0],ps=IMPPOS[tk]?tk:(r.pos==='GK'?'POR':r.pos==='DF'?'DFC':r.pos==='FW'?'DC':'MC'),a=r.atributos,q={nom:r.nombre,pos:ps,nac:IMPN[r.nac||code]||r.nac||code,edad:Math.max(14,Math.min(19,2026-r.nacido)),e0:Math.max(14,Math.min(19,2026-r.nacido)),ovr:r.gr,_db:1,_ovr0:r.gr,_at0:null,plo:Math.max(r.gr,((r.pot!=null?r.pot:r.potencial)||r.gr)-4),phi:(r.pot!=null?r.pot:r.potencial)||r.gr,pie:r.pie||'D'};
             if(r.posiciones&&/^(CIE|ALA|PIV)$/.test(r.posiciones[0]))q.sec=r.posiciones.slice(1).map(function(x){return {CIE:'DFC',ALA:'MC',PIV:'DC'}[x];}).filter(Boolean);if(r.pie)q.pie=r.pie;if(r.avatar)q.av=r.avatar;if(r.valor!=null)q.val=r.valor;if(r.sueldo!=null)q.w=r.sueldo;if(r.dorsal)q.dor=r.dorsal;if(a&&ps!=='POR'&&a.RIT!=null)q.at=[a.RIT,a.TIR,a.PAS,a.REG,a.DEF,a['FÍS']];if(q.at)q._at0=q.at.slice();if(a&&ps==='POR'&&a.REF!=null)q.at=[a.REF,a.COL,a.MAN,a.SAL,a.SAQ,a.PIE];posFix(q);return q;});
           impBuild(sq,pl);
           NM[cl.id]=nm;BUILT.push({cl:cl,sq:sq,code:code});
@@ -8816,7 +8816,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       if(q.phi==null)q.phi=Math.max(q.plo,q.ovr+6);
       q.plo=Math.max(q.ovr,Math.min(99,q.plo));q.phi=Math.max(Math.min(99,q.plo+2),Math.min(99,q.phi));
       if(!q.at)q.at=atributosCore({nom:q.nom,nac:q.nac,n:0,pos:q.pos,ovr:q.ovr},[]);
-      if(!q.pie)q.pie=(hash(q.nom+'pi')%100<12?'I':(hash(q.nom+'pa')%100<6?'A':'D'));
+      /* el pie lo manda la base de datos: si no viene, derecho (nunca se inventa) */
+      if(!q.pie)q.pie='D';
       return q;
     });
   }
@@ -10999,6 +11000,7 @@ var GRACIA_BANDS = [
   /* un canterano que sube al primer equipo firma 3 temporadas: nunca se va libre en la misma temporada */
   function subeCanterano(t,p){
     var q={canq:1,n:freeNum(t.sq),nom:p.nom,pos:p.pos,nac:p.nac,edad:p.edad,ovr:p.ovr,pot:Math.max(p.ovr,Math.round(p.plo+Math.random()*(p.phi-p.plo)))};
+    if(p.pie)q.pie=p.pie;if(p.sec)q.sec=p.sec.slice?p.sec.slice():p.sec;
     if(p.av)q.av=JSON.parse(JSON.stringify(p.av));
     t.sq.pl.push(q);t.sq._rows=null;S.busAll=null;
     var sv=S.slot>=0&&saves[S.slot];
@@ -11053,6 +11055,7 @@ var GRACIA_BANDS = [
         var nr=Math.min(real.length,Math.max(k,3));
         for(j=0;j<nr&&pl.length<18;j++){
           var q=real[j],pp={canq:1,sy:yr,agN:sv.edadN||0,n:freeNum(t.sq),nom:q.nom,pos:q.pos,nac:q.nac,edad:Math.min(q.edad+1,20),ovr:q.ovr,pot:Math.max(q.ovr,Math.round((q.plo+q.phi)/2))};
+          if(q.pie)pp.pie=q.pie;if(q.sec)pp.sec=q.sec;
           if(q.av)pp.av=JSON.parse(JSON.stringify(q.av));
           used[q.nom]=1;pl.push(pp);t.sq._rows=null;
           (A[t.name]=A[t.name]||{ci:ci,list:[]}).list.push(JSON.parse(JSON.stringify(pp)));tot++;
@@ -11064,7 +11067,7 @@ var GRACIA_BANDS = [
           if(used[nom])continue;used[nom]=1;
           var r=(hash(sd+'o')%1000)/1000,ovr=clamp(Math.round(38+l*1.45+r*r*14-2),30,85),
               pot=Math.min(99,ovr+8+hash(sd+'q')%10+Math.floor(l/6)),pos=(hash(sd+'u')%100<2?'UNI':CAN_POS[hash(sd+'p')%CAN_POS.length]);
-          var p={canq:1,sy:yr,agN:sv.edadN||0,n:freeNum(t.sq),nom:nom,pos:pos,nac:code,edad:18+hash(sd+'a')%2,ovr:ovr,pot:pot};
+          var p={canq:1,sy:yr,agN:sv.edadN||0,n:freeNum(t.sq),nom:nom,pos:pos,nac:code,edad:18+hash(sd+'a')%2,ovr:ovr,pot:pot,pie:(hash(sd+'pi')%100<12?'I':(hash(sd+'pa')%100<6?'A':'D'))};
           pl.push(p);t.sq._rows=null;
           (A[t.name]=A[t.name]||{ci:ci,list:[]}).list.push(JSON.parse(JSON.stringify(p)));tot++;
         }
@@ -14100,7 +14103,8 @@ var GRACIA_BANDS = [
       if(p){
         if(q.av&&JSON.stringify(q.av)!==JSON.stringify(p.av)){p.av=JSON.parse(JSON.stringify(q.av));n++;}
         if(q.pos&&p.pos!==q.pos){p.pos=q.pos;n++;}
-        if(q.pie&&!p.pie){p.pie=q.pie;n++;}
+        /* el pie es un dato fijo de la ficha: manda siempre la base de datos */
+        if(q.pie&&p.pie!==q.pie){p.pie=q.pie;n++;}
         if(q.sec&&!p.sec){p.sec=q.sec.slice?q.sec.slice():q.sec;n++;}
         if(q.pot!=null&&p.phi!=null&&q.pot>p.phi){p.phi=q.pot;if(q.pot-4>(p.plo||0))p.plo=Math.max(p.ovr||0,q.pot-4);n++;}
         if(!p.at&&q.at){p.at=q.at.slice();n++;}
@@ -14114,6 +14118,9 @@ var GRACIA_BANDS = [
       if(c.phi==null)c.phi=(c.pot!=null?c.pot:c.ovr);
       C.list.push(c);n++;
     });
+    /* canteranos que ya subieron al primer equipo: mismo pie que en la base */
+    var pieQ={};qs.forEach(function(q){if(q&&q.nom&&q.pie)pieQ[q.nom]=q.pie;});
+    (t.sq.pl||[]).forEach(function(p){if(p&&p.canq&&pieQ[p.nom]&&p.pie!==pieQ[p.nom]){p.pie=pieQ[p.nom];n++;}});
     if(n)canSort(C);
     return n;
   }
