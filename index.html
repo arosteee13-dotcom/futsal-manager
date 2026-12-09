@@ -2089,7 +2089,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-09v</div>
+  <div id="verTag">versión 2026-12-09w</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -8626,7 +8626,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   $('oin').addEventListener('click',function(e){
     var el=e.target.closest('.oc');if(!el)return;
     if(el.hasAttribute('data-natoffer')){natAccept(el.getAttribute('data-natoffer'));go('hub');return;}
-    if(el.hasAttribute('data-natno')){go('hub');return;}
+    if(el.hasAttribute('data-natno')){var svn=S.slot>=0?saves[S.slot]:null;if(svn){svn.natOffers=[];svn.natOffersNew=0;try{persist();}catch(e){}}go('hub');return;}
     if(el.hasAttribute('data-other')){S.ccPick=0;openTeams();return;}
     if(el.hasAttribute('data-create')){ccUndo();lgApply();S.ccPick=1;S.tctx=null;openTeams();toast('Elige el club que vas a sustituir');return;}
     pick(S.offers[+el.getAttribute('data-offer')]);
@@ -19529,13 +19529,12 @@ var GRACIA_BANDS = [
     renderNat();toast('Dejas la selección de '+natName(n));
   }
   function natHubBody(t){
-    var sv=(S.slot>=0)?saves[S.slot]:null,me=sv&&sv.natTeam,off=(sv&&sv.natOffers)||[];
+    var sv=(S.slot>=0)?saves[S.slot]:null,me=sv&&sv.natTeam;
     var s2='<div data-natopen2="1" class="tight" style="margin-top:0;cursor:pointer">';
-    if(off.length)s2+='<div style="margin-bottom:7px"><span style="display:inline-block;background:#f4c20d;color:#17173a;font-size:12px;font-weight:800;letter-spacing:.3px;padding:3px 8px;border-radius:3px">'+off.length+' OFERTA'+(off.length>1?'S':'')+' PENDIENTE'+(off.length>1?'S':'')+'</span></div>';
-    NATS.slice(0,off.length?4:5).forEach(function(x){
+    NATS.slice(0,5).forEach(function(x){
       s2+='<div class="ln"><i>'+x.rk+'</i><span class="fl2">'+flag(x.c,x.n,true)+'</span><span class="nm2">'+esc(x.n)+'</span></div>';
     });
-    s2+='<div class="dim" style="margin-top:6px">'+(me?('Diriges a '+esc(natName(me))):(off.length?'':('Prestigio '+mgrPrestige().toFixed(1)+'★')))+'</div></div>';
+    s2+='<div class="dim" style="margin-top:6px">'+(me?('Diriges a '+esc(natName(me))):('Prestigio '+mgrPrestige().toFixed(1)+'★'))+'</div></div>';
     return s2;
   }
   /* colores de equipación de cada selección: de momento, los de su bandera */
@@ -19649,8 +19648,6 @@ var GRACIA_BANDS = [
     var h='<div class="natW">';
     {
 
-    /* las ofertas no se apilan: se marcan en la fila de la selección que te quiere */
-    var natOff=(sv&&sv.natOffers&&!me)?sv.natOffers:[];
     function natLines(c){
       var q=natSquad(c),d=[],m=[],a=[];
       q.forEach(function(p){var o=p.ovr,k=lineaDe(p.pos).k;
@@ -19675,16 +19672,15 @@ var GRACIA_BANDS = [
     h+='<div class="trh" style="position:sticky;top:56px;z-index:4"><span style="left:92px">EQUIPO</span><span style="left:304px;width:92px">ZONA</span><span style="left:400px;width:46px">DEF</span><span style="left:448px;width:46px">MED</span><span style="left:496px;width:46px">ATA</span><span style="left:630px">BUX</span></div>';
     h+='<div>'+list.map(function(x,k){
       var l=natLines(x.c),st=clamp(Math.round((natStr(x.c)-40)/9),1,5),mine=me===x.c;
-      var natOffer=natOff.indexOf(x.c)>=0;
       return '<div class="tr" data-natsel="'+x.c+'" style="--c:'+(k%2?'#b1b1b5':'#c9c9cd')+'">'
         +'<div class="tb" style="left:43px;top:3px"><div style="width:27px;height:27px;border-radius:50%;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center;font-size:0">'+flag(x.c,x.n,true)+'</div></div>'
-        +'<div class="tn" style="left:92px;font-size:18px;max-width:'+(natOffer?150:206)+'px;overflow:hidden;text-overflow:ellipsis">'+esc(x.n)+(mine?' ★':'')+(natOffer?'<span style="display:inline-block;margin-left:8px;background:#f4c20d;color:#17173a;font-size:11px;font-weight:800;letter-spacing:.3px;padding:3px 6px;border-radius:3px;vertical-align:middle">OFERTA</span>':'')+'</div>'
+        +'<div class="tn" style="left:92px;font-size:18px;max-width:206px;overflow:hidden;text-overflow:ellipsis">'+esc(x.n)+(mine?' ★':'')+'</div>'
         +'<div class="dv" style="left:304px;width:92px;font-size:14px">'+x.conf+'</div>'
         +'<div class="n3" style="left:400px;width:46px">'+l[0]+'</div>'
         +'<div class="n3" style="left:448px;width:46px">'+l[1]+'</div>'
         +'<div class="n3" style="left:496px;width:46px">'+l[2]+'</div>'
         +'<div class="stt" style="left:552px">'+stars(st,14)+'</div>'
-        +(natOffer?'<button class="natB ok" data-natyes="'+x.c+'" style="position:absolute;left:626px;top:6px;height:27px;padding:0 12px;font-size:11px;z-index:3">ACEPTAR</button>':'<div class="cs2" style="left:630px">'+coin(20)+Math.round(x.pts/10)+'</div>')+'</div>';
+        +'<div class="cs2" style="left:630px">'+coin(20)+Math.round(x.pts/10)+'</div></div>';
     }).join('')+'</div>';
     if(!list.length)h+='<div class="tr"><div class="tn" style="left:92px;opacity:.7">Sin resultados</div></div>';
     if(S.natCall){
@@ -19706,8 +19702,6 @@ var GRACIA_BANDS = [
       if(t.hasAttribute('data-natmodo')){S.wl={ci:null,d:0,tab:'world',view:'nat',hub:1};$('clasBody').scrollTop=0;go('clas');return;}
       if(t.getAttribute('data-natback')){S.natView=null;renderNat();return;}
       var c=t.getAttribute('data-natask');if(c){natAccept(c);S.natView=null;renderNat();return;}
-      c=t.getAttribute('data-natyes')||(t.closest&&t.closest('[data-natyes]')?t.closest('[data-natyes]').getAttribute('data-natyes'):null);
-      if(c){natAccept(c);return;}
       var ns=t.closest?t.closest('[data-natsel]'):null;if(ns){natFicha(ns.getAttribute('data-natsel'));return;}
       if(t.getAttribute('data-natquit'))natQuit();
     };
