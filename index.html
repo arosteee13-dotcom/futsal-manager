@@ -2137,7 +2137,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-11b</div>
+  <div id="verTag">versión 2026-12-11c</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -8751,12 +8751,6 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(!el.hasAttribute('data-offer'))return;
     pick(S.offers[+el.getAttribute('data-offer')]);
   });
-  /* cartas de ofertas por tus jugadores (llegan al inicio, no desde esta pantalla) */
-  $('oin').addEventListener('click',function(e){
-    var el=e.target.closest('.oc');if(!el)return;
-    if(el.hasAttribute('data-bid')){e.stopImmediatePropagation();bidAsk(+el.getAttribute('data-bid'));return;}
-    if(el.hasAttribute('data-bidno')){e.stopImmediatePropagation();bidClear();return;}
-  },true);
 
   /* ===== Tabla de equipos ===== */
   var tcur=[];
@@ -11531,37 +11525,42 @@ var GRACIA_BANDS = [
     }
     if(add){sv.bidsW=w;sv.bidsNew=1;S.offFor=null;persist();}
   }
-  function bidCard(b,i){
-    var p=null,q=S.career&&S.career.sq;
-    if(q&&q.pl)q.pl.forEach(function(z){if(z.nom===b.p&&!p)p=z;});
-    var cl=null;try{cl=findClubByName(b.club);}catch(e){}
-    var nm=String(b.p).split(' '),tt=nm.length>1?nm[0].charAt(0)+'. '+nm[nm.length-1]:b.p,
-        coin='<div style="width:64px;height:64px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="40" height="40"><use href="#i-coin"/></svg></div>';
-    return '<div class="oc" data-bid="'+i+'"><div class="bd"><div class="ring" style="width:72px;height:72px"><div class="cb" style="width:64px;height:64px">'+(cl?crestOf(cl,56):coin)+'</div></div></div>'
-      +'<div class="t">'+esc(tt.toUpperCase())+'</div>'
-      +'<div class="stars"><span class="dim" style="font-size:14px">'+esc(b.rol||'Refuerzo')+'</span></div>'
-      +'<div class="nums"><div><small>EDAD</small><b>'+(p?p.edad:'-')+'</b></div><div><small>GRL</small><b>'+(p?p.ovr:'-')+'</b></div><div><small>POT</small><b>'+(p?potOf(p):'-')+'</b></div></div>'
-      +'<div class="ft">'+(cl?'<div class="fl">'+crestOf(cl,18)+'</div>':'')+'<span>'+esc(b.club)+' · '+fmtM(b.off)+'</span></div></div>';
-  }
+  /* ofertas por tus jugadores: un aviso con avatar, nombre, posicion y la oferta */
+  var BID_IK='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 7"/></svg>',
+      BID_IX='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>';
   function bidOpen(){
     var sv=S.slot>=0?saves[S.slot]:null;if(!sv)return;
     var L=bidsPending(sv);
     if(!L.length){toast('No hay ofertas pendientes');return;}
     S.job=null;S.offV=null;
-    var h=L.map(bidCard).join('')
-      +'<div class="oc other" data-bidno="1"><div class="bd"><div class="ring" style="width:72px;height:72px"><svg width="38" height="38"><use href="#i-crown"/></svg></div></div><div class="t">NADA, GRACIAS</div><div class="tx">Rechazas todas las ofertas</div></div>';
-    $('oin').innerHTML=h;$('ocards').scrollLeft=0;
-    go('offers');$('stT').textContent='Ofertas por tus jugadores';
-  }
-  function bidAsk(i){
-    var sv=S.slot>=0?saves[S.slot]:null,L=sv&&bidsPending(sv),B=L&&L[i];
-    if(!B){bidOpen();return;}
-    S.bidI=i;
-    var cl=null;try{cl=findClubByName(B.club);}catch(e){}
-    smShow('<div class="smc w2 top" style="width:470px">'+(cl?'<div class="smcr">'+crestOf(cl,64)+'</div>':'')+'<h2>Oferta por '+esc(B.p)+'</h2>'
-      +'<div class="smt">'+esc(B.club)+' ofrece <b>'+fmtM(B.off)+'</b> por '+esc(B.p)+'<br><span class="dim">Valor de mercado: '+fmtM(B.val)+'</span><br><br>'
-      +(mercadoAbierto()?'El mercado está abierto: puedes cerrar el traspaso ahora.':'El mercado está cerrado: la oferta se podrá cerrar en las semanas 1-4 y 22-25.')+'</div>'
-      +'<div class="smb"><b class="sm" data-sm="bidyes">'+IC_CHK+'<span>ACEPTAR</span></b><b class="sm" data-sm="bidno">'+IC_X+'<span>RECHAZAR</span></b></div></div>');
+    var sq=(S.career&&S.career.sq)||null;
+    var rows=L.map(function(b,i){
+      var p=null;if(sq&&sq.pl)sq.pl.forEach(function(z){if(z.nom===b.p&&!p&&!z.ced)p=z;});
+      var cl=null;try{cl=findClubByName(b.club);}catch(e){}
+      var lg=p?lineaDe(p.pos):LINEAS[0];
+      return '<div style="display:flex;align-items:center;gap:10px;margin:8px 0;padding:8px 10px;background:#e9e9f0;border-radius:9px;text-align:left">'
+        +'<div style="width:50px;height:50px;flex:none;border-radius:50%;overflow:hidden;background:#d5d5e2;display:flex;align-items:center;justify-content:center;line-height:0">'+(p?faceOf(p,48,sq):'')+'</div>'
+        +'<div style="flex:1;min-width:0">'
+        +'<div style="display:flex;align-items:center;gap:7px;min-width:0">'
+        +'<span style="font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(p?p.nom:b.p)+'</span>'
+        +(p?'<span style="flex:none;font-size:12px;font-weight:800;color:#fff;background:'+lg.col+';border-radius:3px;padding:1px 5px">'+posTx(p.pos)+'</span>':'')
+        +'</div>'
+        +'<div style="display:flex;align-items:center;gap:6px;margin-top:4px;font-size:14px;color:#333;min-width:0">'
+        +(cl?'<span style="width:18px;height:18px;flex:none;display:inline-flex">'+crestOf(cl,18)+'</span>':'')
+        +'<span style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(b.club)+'</span></div>'
+        +'</div>'
+        +'<div style="flex:none;text-align:right">'
+        +'<div style="font-size:16px;font-weight:800;color:#0a7a32;white-space:nowrap">'+fmtM(b.off)+'</div>'
+        +'<div style="display:flex;gap:6px;margin-top:5px;justify-content:flex-end">'
+        +'<b data-sm="bidok:'+i+'" title="Aceptar la oferta" style="width:40px;height:32px;border-radius:6px;background:linear-gradient(135deg,#1f7a3f,#0e4a24);display:flex;align-items:center;justify-content:center;cursor:pointer">'+BID_IK+'</b>'
+        +'<b data-sm="bidno:'+i+'" title="Rechazar la oferta" style="width:40px;height:32px;border-radius:6px;background:linear-gradient(135deg,#a83434,#6b1a1a);display:flex;align-items:center;justify-content:center;cursor:pointer">'+BID_IX+'</b>'
+        +'</div></div></div>';
+    }).join('');
+    smShow('<div class="smc w2 top" style="width:660px"><div class="smq" style="background:#fff"><svg width="38" height="38"><use href="#i-coin"/></svg></div>'
+      +'<h2 style="font-size:23px">OFERTAS POR TUS JUGADORES</h2>'
+      +'<div class="smt" style="font-size:16px">'+rows
+      +'<div style="margin-top:6px;font-size:13px;color:#555">'+(mercadoAbierto()?'El mercado está abierto: puedes cerrar el traspaso ahora.':'El mercado está cerrado: la oferta se podrá cerrar en las semanas 1-4 y 22-25.')+'</div></div>'
+      +'<div style="display:flex;justify-content:center;margin-top:10px"><b data-sm="bidclear" style="width:220px;height:44px;border-radius:7px;background:linear-gradient(135deg,#1a3a8f,#4a2f8a);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:14px;font-weight:700;letter-spacing:.02em">NADA, GRACIAS</b></div></div>');
   }
   function bidClear(){
     var sv=S.slot>=0?saves[S.slot]:null;if(!sv)return;
@@ -11570,19 +11569,21 @@ var GRACIA_BANDS = [
   }
   $('sm').addEventListener('click',function(e){
     var b=e.target.closest('[data-sm]');if(!b)return;
-    var act=b.getAttribute('data-sm');if(act!=='bidyes'&&act!=='bidno')return;
-    var sv=S.slot>=0?saves[S.slot]:null,L=sv&&bidsPending(sv),B=L&&L[S.bidI];
+    var act=b.getAttribute('data-sm')||'';
+    if(act==='bidclear'){bidClear();return;}
+    var m=/^bid(ok|no):(\d+)$/.exec(act);if(!m)return;
+    var sv=S.slot>=0?saves[S.slot]:null,L=sv&&bidsPending(sv),i=+m[2],B=L&&L[i];
     if(!B){smClose();return;}
-    if(act==='bidno'){
-      sv.bids.splice(S.bidI,1);sv.bidsNew=0;persist();smHide();
-      if(sv.bids.length)bidOpen();else reset('hub');
+    var cl=null;try{cl=findClubByName(B.club);}catch(e){}
+    if(m[1]==='no'){
+      sv.bids.splice(i,1);sv.bidsNew=0;persist();
+      if((sv.bids||[]).length)bidOpen();else{smHide();reset('hub');}
       return;
     }
-    if(!mercadoAbierto()){toast('Mercado cerrado: abre en las semanas 1-4 y 22-25');smClose();return;}
-    var cl=null;try{cl=findClubByName(B.club);}catch(e){}
+    if(!mercadoAbierto()){toast('Mercado cerrado: abre en las semanas 1-4 y 22-25');return;}
     var p=((S.career&&S.career.sq&&S.career.sq.pl)||[]).filter(function(q){return q.nom===B.p;})[0];
     if(!cl||!p){toast('Esa oferta ya no está disponible');smClose();bidOpen();return;}
-    sv.bids.splice(S.bidI,1);sv.bidsNew=0;persist();smHide();
+    sv.bids.splice(i,1);sv.bidsNew=0;persist();smHide();
     S.bidAfter=1;
     try{sellCore(p,cl,B.off);}catch(e){console.error(e);S.bidAfter=0;}
   });
