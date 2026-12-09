@@ -2089,7 +2089,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-09t</div>
+  <div id="verTag">versión 2026-12-09u</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -6828,6 +6828,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
         var t=mk(x.n,top-d*6.5-i*.9,i,d,ci);
         t.d=d;t.ci=ci;t.last=(d===c.raw.length-1);t.cost=Math.max(5,Math.round((t.avg-45)*2.5));
         t.div=(c.pt2n?c.pt2n[d]:(c.dn&&c.dn[d])||x.dn||(DIVN[d]+' División'));t.flag=c.f;t.city=x.c;t.init=initials(x.n);t.color=x.a;t.fg=x.b;
+        var _dnm=String(((c.dn||[])[d])||'');if(/Catalana/.test(_dnm)||/^Tercera Divisi[oó]n - Grupo [12]$/.test(_dnm))t.cat=1;
         var sq=SQ[x.n];
         if(sq){
           var q=sqStats(sq);t.def=q.def;t.med=q.med;t.ata=q.ata;t.avg=(q.def+q.med+q.ata)/3;t.st=starsOf(t.avg);
@@ -11476,7 +11477,7 @@ var GRACIA_BANDS = [
     });
     cur=cur.concat(shf(seg,'seg'));
     o=play(cur,16,'Quinta Ronda',false);rounds.push(o.rd);cur=o.nx;
-    cur=cur.concat(shf(prim.slice(6,16),'pri'));
+    cur=cur.concat(shf(prim.slice(6),'pri'));
     [[19,'Ronda de Clasificación'],[21,'Clasificación · Ronda 2'],[22,'Clasificación · Cuartos'],[23,'Clasificación · Semifinales']].forEach(function(p){
       o=play(cur,p[0],p[1],false);rounds.push(o.rd);cur=o.nx;
     });
@@ -11536,7 +11537,8 @@ var GRACIA_BANDS = [
     var ck=ci+'|'+se+'|'+cn+'|'+res.length+'|'+dvs.map(function(d){return d.length;}).join(',');if(CAT_C.k===ck){CAT_LAST4=CAT_C.l4||[];return CAT_C.r;}
     CAT_PIR.forEach(function(n){CAT_SEEN[n]=1;});
     dvs.forEach(function(dv,di){var nm=String(dn[di]||''),dh=/^Divisi.n de Honor Catalana/.test(nm),t3=/^Tercera Divisi.n - Grupo [12]$/.test(nm);
-      if(dh||t3)(dv||[]).forEach(function(c){if(c&&c.name)CAT_SEEN[c.name]=1;});});
+      if(dh||t3)(dv||[]).forEach(function(c){if(c&&c.name)CAT_SEEN[c.name]=1;});
+      (dv||[]).forEach(function(c){if(c&&c.cat)CAT_SEEN[c.name]=1;});});
     dvs.forEach(function(dv,di){var nm=String(dn[di]||''),tier=/^Divisi.n de Honor Catalana/.test(nm)?4:di===0?0:di===1?1:di<8?2:3;
       (dv||[]).forEach(function(c){if(c&&c.sq&&CAT_SEEN[c.name]&&!esFilial(c.name))G[tier].push(c);});});
     var rounds=[],alive=G[0].concat(G[1],G[2],G[3],G[4]);
@@ -11798,6 +11800,7 @@ var GRACIA_BANDS = [
   function esCatalanClub(t){
     if(!t||t.ci==null)return false;
     if(((CTRY[t.ci]||{}).f)!=='ES')return false;
+    if(t.cat)return true;
     var d=String(t.div||'');
     return CAT_PIR.indexOf(t.name)>=0||/Catalana/.test(d)||/^Tercera Divisi[oó]n - Grupo [12]$/.test(d);
   }
