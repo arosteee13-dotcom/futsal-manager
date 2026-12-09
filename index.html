@@ -2089,7 +2089,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-09s</div>
+  <div id="verTag">versión 2026-12-09t</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -7403,7 +7403,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
           /* los filiales visten la misma equipación que su primer equipo */
           var eqv=cl.equipaciones||null;
           if(cl.esFilialDe){var _pn=NM[cl.esFilialDe],_ps=_pn&&SQn[_pn];if(_ps&&_ps.eq)eqv=_ps.eq;}
-          sq={id:id,pr:+cl.presupuesto||0,fp:+cl.fichajes||0,eq:eqv,ci:c.nombre,pab:cl.pab||'',es:(function(e){e=String(e||'').replace(/\s+/g,' ').trim();if(!e||/^terreny de joc$/i.test(e)||/^sin pista$/i.test(e))return 'Pista de '+nm;return e;})(cl.estadio),af:+cl.aforo>0?Math.round(+cl.aforo):Math.round(clamp(2500+(cr.rating-40)*1100+rg()*3000,1500,95000)/100)*100,fu:fundAnio(cl,code,dvi,h,dv.nombre),c1:cl.c1||'#2a4069',c2:cl.c2||'#ffffff',tt:Object.keys(cl.palmares||{}).reduce(function(a,k){return a+(cl.palmares[k]||0);},0),pal:(function(){var o={},k,pp=cl.palmares||{};for(k in pp)o[k]=pp[k];if(CAT_HIST[nm])o.catcup=CAT_HIST[nm];if(CAT_SC[nm])o.scat=CAT_SC[nm];return o;})(),pal0:JSON.parse(JSON.stringify(cl.palmares||{}))};
+          sq={id:id,pr:+cl.presupuesto||0,fp:+cl.fichajes||0,dbD:dvi,eq:eqv,ci:c.nombre,pab:cl.pab||'',es:(function(e){e=String(e||'').replace(/\s+/g,' ').trim();if(!e||/^terreny de joc$/i.test(e)||/^sin pista$/i.test(e))return 'Pista de '+nm;return e;})(cl.estadio),af:+cl.aforo>0?Math.round(+cl.aforo):Math.round(clamp(2500+(cr.rating-40)*1100+rg()*3000,1500,95000)/100)*100,fu:fundAnio(cl,code,dvi,h,dv.nombre),c1:cl.c1||'#2a4069',c2:cl.c2||'#ffffff',tt:Object.keys(cl.palmares||{}).reduce(function(a,k){return a+(cl.palmares[k]||0);},0),pal:(function(){var o={},k,pp=cl.palmares||{};for(k in pp)o[k]=pp[k];if(CAT_HIST[nm])o.catcup=CAT_HIST[nm];if(CAT_SC[nm])o.scat=CAT_SC[nm];return o;})(),pal0:JSON.parse(JSON.stringify(cl.palmares||{}))};
           sq.canq=(cl.canteranos||[]).map(function(r){var tk=r.posiciones&&r.posiciones[0],ps=IMPPOS[tk]?tk:(r.pos==='GK'?'POR':r.pos==='DF'?'DFC':r.pos==='FW'?'DC':'MC'),a=r.atributos,q={nom:r.nombre,pos:ps,nac:IMPN[r.nac||code]||r.nac||code,edad:Math.max(14,Math.min(19,2026-r.nacido)),e0:Math.max(14,Math.min(19,2026-r.nacido)),ovr:r.gr,_db:1,_ovr0:r.gr,_at0:null,plo:Math.max(r.gr,((r.pot!=null?r.pot:r.potencial)||r.gr)-4),phi:(r.pot!=null?r.pot:r.potencial)||r.gr,pie:r.pie||'D'};
             if(r.posiciones&&/^(CIE|ALA|PIV)$/.test(r.posiciones[0]))q.sec=r.posiciones.slice(1).map(function(x){return {CIE:'DFC',ALA:'MC',PIV:'DC'}[x];}).filter(Boolean);if(r.pie)q.pie=r.pie;if(r.avatar)q.av=r.avatar;if(r.valor!=null)q.val=r.valor;if(r.sueldo!=null)q.w=r.sueldo;if(r.dorsal)q.dor=r.dorsal;if(a&&ps!=='POR'&&a.RIT!=null)q.at=[a.RIT,a.TIR,a.PAS,a.REG,a.DEF,a['FÍS']];if(q.at)q._at0=q.at.slice();if(a&&ps==='POR'&&a.REF!=null)q.at=[a.REF,a.COL,a.MAN,a.SAL,a.SAQ,a.PIE];posFix(q);return q;});
           impBuild(sq,pl);
@@ -13976,12 +13976,29 @@ var GRACIA_BANDS = [
     var cy=CTRY[S.country],co=cy?cy.coef:60,d=t.d||0,avg=t.avg||50;
     return clamp(Math.round(1+(avg-45)*.42-d*1.0+clamp((co-60)/60,-.5,.5)*2+jit(hash(t.name)%7,1,2)*.5),1,20);
   }
+  /* media de presupuesto de una division: reescala al club cuando asciende o desciende */
+  function divBudAvg(ci,d){
+    try{
+      var L=(clubsOf(ci)||[])[d];if(!L||!L.length)return 0;
+      var s=0,n=0;L.forEach(function(q){var v=q&&q.sq&&q.sq.pr>0?q.sq.pr:0;if(v>0){s+=v;n++;}});
+      return n?s/n:0;
+    }catch(e){return 0;}
+  }
+  function budMul(t){
+    try{
+      var sq=t&&t.sq,o=sq&&sq.dbD,d=t&&t.d;
+      if(o==null||d==null||o===d)return 1;
+      var ci=t.ci!=null?t.ci:S.country,a=divBudAvg(ci,o),b=divBudAvg(ci,d);
+      if(!a||!b)return 1;
+      return clamp(b/a,.2,50);
+    }catch(e){return 1;}
+  }
   function budgetOf(t){
     if(!t||t.nat)return Math.round((t&&t.avg||50)*33*ESC_SALA*10)/1000;
     var cy=CTRY[S.country],co=cy?cy.coef:60,d=t.d||0,r=(hash(t.name||'x')%1000)/1000;
-    var fd=d<3?[1,.5,.25][d]:d===3?.03:.03*Math.pow(.5,d-3),fc=clamp(co/60,.4,d<3?1.6:1),fj=.3+1.7*r*r;
-    if(t.sq&&t.sq.fp>0)return Math.round(t.sq.fp*1000)/1000;
-    if(t.sq&&t.sq.pr>0)return Math.round(t.sq.pr*250)/1000;
+    var fd=d<3?[1,.5,.25][d]:d===3?.03:.03*Math.pow(.5,d-3),fc=clamp(co/60,.4,d<3?1.6:1),fj=.3+1.7*r*r,k=budMul(t);
+    if(t.sq&&t.sq.fp>0)return Math.round(t.sq.fp*k*1000)/1000;
+    if(t.sq&&t.sq.pr>0)return Math.round(t.sq.pr*250*k)/1000;
     return Math.max(.005,Math.round(.008*t.avg*t.avg*fd*fc*fj*ESC_SALA*1000)/1000);
   }
   function upDlg(tit,what,c,l,ok){var m=$('upModal'),w=1+Math.floor(l/5);if(!m._b){m._b=1;m.addEventListener('click',function(e){var b=e.target.closest('[data-up]');if(!b&&e.target!==m)return;var f=b&&b.getAttribute('data-up')==='ok'?m._ok:null;m.classList.remove('on');m.innerHTML='';m._ok=null;if(f)f();});}m.innerHTML='<div class="dbx"><h2>'+tit+'</h2><p>¿Quieres invertir '+fmtM(c)+' para mejorar '+what+' al nivel '+(l+1)+'? La obra tardará '+w+(w>1?' semanas':' semana')+'.</p><div class="cpk"><button data-up="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button><button data-up="no"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div></div>';m.classList.add('on');m._ok=ok;}
@@ -14014,7 +14031,7 @@ var GRACIA_BANDS = [
     if(l>=20){toast('Nivel máximo alcanzado');return;}
     var c=trnCost(l);
     if((S.money||0)<c){toast('No tienes suficiente dinero');return;}
-    upDlg('NIVEL DE ENTRENAMIENTO','las instalaciones de entrenamiento',c,l,function(){S.money=Math.round((S.money-c)*1e6)/1e6;t.sq.trn=l+1;persist();renderEnt();toast('Entrenamiento en nivel '+(l+1));});
+    upDlg('NIVEL DE ENTRENAMIENTO','las instalaciones de entrenamiento',c,l,function(){S.money=Math.round((S.money-c)*1e6)/1e6;t.sq.trn=l+1;if(S.slot>=0&&saves[S.slot])saves[S.slot].trn=t.sq.trn;persist();renderEnt();toast('Entrenamiento en nivel '+(l+1));});
   });
 
   var CANSEL=null;
@@ -16759,8 +16776,10 @@ var GRACIA_BANDS = [
       +'<div style="position:absolute;left:0;top:168px;width:100%;display:flex;justify-content:center;align-items:flex-start;gap:26px">'+h+'</div>';
   }
   function ofeFichar(o,c,coste){
-    if(coste){S.bux-=coste;buxGuarda();}
     var sv=saves[S.slot];
+    if(!sv||!c)return;
+    if(sv.club&&c.name===sv.club){toast('Ya diriges a '+c.name);return;}
+    if(coste){S.bux-=coste;buxGuarda();}
     o.remove();
     dirFichar(c,{se:sv.season,div:c.div||'',mov:0,pos:0,fin:null,prem:0,sube:0});
   }
@@ -18533,6 +18552,8 @@ var GRACIA_BANDS = [
   }
   function dirFichar(c,finT){
     var i=S.slot,sv=saves[i];
+    if(!sv||!c)return;
+    if(sv.club&&c.name===sv.club){toast('Ya diriges a '+c.name);return;}
     try{promoSave();}catch(e){}
     sv.arch=sv.arch||{};
     if(sv.club&&(sv.promo||sv.can))sv.arch[sv.club]={ci:sv.ci,promo:sv.promo||null,can:sv.can||null,cantl:sv.cantl!=null?sv.cantl:null};
@@ -18584,7 +18605,7 @@ var GRACIA_BANDS = [
     F.last=S.money;
   }
   /* presupuesto estructural del club (el que viene en la base de datos) */
-  function budPr(){var t=S.career,sq=t&&t.sq;return sq&&sq.pr>0?sq.pr:Math.max(.004,budgetOf(t||S.team||{})*4);}
+  function budPr(){var t=S.career,sq=t&&t.sq;return sq&&sq.pr>0?sq.pr*budMul(t):Math.max(.004,budgetOf(t||S.team||{})*4);}
   /* base de sueldos: presupuesto del club + saldo neto de traspasos (vender sube, fichar baja) */
   function budWage(){var sve=S.slot>=0?saves[S.slot]:null,e=(sve&&sve.eco)||0;return Math.max(.004,Math.round((budPr()+e)*1e6)/1e6);}
   /* economia de futbol sala: todo en millones al año, sobre el presupuesto del club (B) */
