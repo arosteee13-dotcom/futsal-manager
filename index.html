@@ -485,7 +485,7 @@ input,select,textarea,button{font-family:inherit}
 #ccv .cc_col{display:flex;flex-direction:column;align-items:center;font-size:13px;color:#fff}#ccv .cc_col input{width:64px;height:38px;padding:2px;border-radius:4px;border:1px solid #8a8a9c;background:#fff}
 #ccv .cc_p{width:96px;display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:4px;background:#c9c9d3;color:#111;font-size:12px;font-weight:700;cursor:pointer;text-align:center}#ccv .cc_p.on{background:#fff;box-shadow:inset 0 0 0 3px #2b3fa8}
 #dbed #edCCok{display:none}#dbed.ccm #edCCok{display:flex}#dbed.ccm #edAp,#dbed.ccm #edEx,#dbed.ccm #edDl,#dbed.ccm [data-a=up],#dbed.ccm [data-a=clubform]{display:none!important}
-#dbed .e_m{position:absolute;top:0;left:0;right:0;bottom:0;z-index:60;background:rgba(0,0,12,.74);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s ease,visibility 0s linear .16s}
+#dbed .e_m{position:absolute;top:130px;left:0;right:0;bottom:0;z-index:60;background:rgba(0,0,12,.74);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s ease,visibility 0s linear .16s}
 #dbed .e_m.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .16s ease}
 #dbed .e_m .e_mb{transform:translateY(10px) scale(.96);transition:transform .22s cubic-bezier(.2,1.1,.3,1)}
 #dbed .e_m.on .e_mb{transform:none}
@@ -2154,7 +2154,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-13i</div>
+  <div id="verTag">versión 2026-12-13j</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -7791,7 +7791,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   function edSave(){
     if(ED.ccm){edS('Guardado en la plantilla de tu club. Pulsa LISTO al terminar.');return;}
     clearTimeout(ED.tm);edS('Guardando...');
-    ED.tm=setTimeout(function(){window.__idb('put','db',JSON.stringify(ED.db),function(ok){edS(ok?'Guardado. Pulsa APLICAR AL JUEGO para ver los cambios.':'No se pudo guardar en este navegador.');});},500);
+    ED.tm=setTimeout(function(){window.__idb('put','db',JSON.stringify(ED.db),function(ok){edS(ok?(ED.kmsg||'Guardado. Pulsa APLICAR AL JUEGO para ver los cambios.'):'No se pudo guardar en este navegador.');ED.kmsg=null;});},500);
   }
   function edCountry(){return ED.db.paises[ED.pi];}
   function edMergeIdx(){return (ED.merge&&ED.merge.length>1)?ED.merge:null;}
@@ -7916,6 +7916,73 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     m4.addEventListener('click',function(e){var t=e.target.closest('[data-m]');if(!t)return;var a=t.getAttribute('data-m');if(a==='x')edMClose();else if(a==='auto'){edPut(o,f,null);edMClose();edAfter(o);}else if(a==='ok')ok();});
     inp.addEventListener('keydown',function(e){if(e.key==='Enter')ok();else if(e.key==='Escape')edMClose();});
     if(!/iPhone|iPad|Android/.test(navigator.userAgent)){inp.focus();inp.select();}
+  }
+  /* ===== mover un jugador a otro club: plantilla o cantera (o dejarlo libre) ===== */
+  function edMoveClubs(){
+    var out=[],db=ED.db;
+    (db.paises||[]).forEach(function(pa,pi){(pa.divisiones||[]).forEach(function(dv,di){(dv.clubes||[]).forEach(function(cl,ci){
+      out.push({p:pi,d:di,c:ci,cl:cl,dv:dv,s:edNorm(cl.nombre||'')+' '+edNorm(cl.nombre_corto||'')+' '+edNorm(dv.nombre||'')});
+    });});});
+    return out;
+  }
+  function edMoveOpen(o){
+    if(!o)return;
+    var all=edMoveClubs(),dst='pl',srcCl=(ED.lv===3)?edClub():null;
+    var m=edMShow('Mover a otro club',
+      '<div class="e_at">Destino</div>'
+      +'<div class="e_cr" style="margin-bottom:10px">'
+        +'<div class="e_ch e_on" data-m="dst" data-v="pl">Al primer equipo</div>'
+        +'<div class="e_ch" data-m="dst" data-v="can">A la cantera</div>'
+      +'</div>'
+      +'<input id="edMI" type="text" placeholder="Buscar club..." autocomplete="off" spellcheck="false" style="text-align:left;font-size:16px;height:42px;padding:0 14px">'
+      +'<div class="e_ml" id="edMVL" style="max-height:210px"></div>'
+      +'<div class="e_mbt"><div class="e_eb e_g" data-m="x">CANCELAR</div></div>');
+    var list=m.querySelector('#edMVL'),inp=m.querySelector('#edMI');
+    function paint(){
+      var q=edNorm(inp.value),h='',n=0,tot=0,i,x;
+      if(dst==='pl'&&ED.lv!==4){
+        h+='<div class="e_mo" data-m="free"><div class="e_ri" style="width:30px;height:30px;flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:4px;background:rgba(255,255,255,.14);font-weight:800">L</div><span>Agentes libres</span></div>';
+      }
+      for(i=0;i<all.length;i++){
+        x=all[i];
+        if(x.cl===srcCl&&((dst==='can')===!!(ED.lv===3&&ED.can)))continue;
+        if(q&&x.s.indexOf(q)<0)continue;
+        tot++;if(n>=60)continue;n++;
+        h+='<div class="e_mo" data-m="club" data-p="'+x.p+'" data-d="'+x.d+'" data-c="'+x.c+'"><div class="e_ri" style="width:30px;height:30px;flex:0 0 30px">'+edLogo(x.cl.logo,x.cl.c1,x.cl.c2,30)+'</div><span>'+edEsc(x.cl.nombre)+'<small style="display:block;font-weight:600;font-size:11px;color:#b9b5ff">'+edEsc(x.dv.nombre)+'</small></span></div>';
+      }
+      if(!tot)h+='<p class="e_mu" style="padding:10px 14px">No hay ningún club con ese nombre.</p>';
+      else if(tot>n)h+='<p class="e_mu" style="padding:10px 14px">Hay '+tot+' clubes. Escribe más para afinar.</p>';
+      list.innerHTML=h;
+    }
+    paint();
+    inp.addEventListener('input',paint);
+    inp.addEventListener('keydown',function(e){if(e.key==='Escape')edMClose();});
+    m.addEventListener('click',function(e){
+      var t=e.target.closest('[data-m]');if(!t)return;
+      var a=t.getAttribute('data-m');
+      if(a==='x'){edMClose();return;}
+      if(a==='dst'){dst=t.getAttribute('data-v');[].forEach.call(m.querySelectorAll('[data-m=dst]'),function(b){b.classList.toggle('e_on',b===t);});paint();return;}
+      if(a==='free'){edMClose();edMoveDo(o,{free:1});return;}
+      if(a==='club'){edMClose();edMoveDo(o,{p:+t.getAttribute('data-p'),d:+t.getAttribute('data-d'),c:+t.getAttribute('data-c'),can:dst==='can'});return;}
+    });
+    if(!/iPhone|iPad|Android/.test(navigator.userAgent))inp.focus();
+  }
+  function edMoveDo(o,dest){
+    var src=edPlayers(),i=src.indexOf(o),tlist,tn,tcan=!!dest.can;
+    if(dest.free){ED.db.agentesLibres=ED.db.agentesLibres||[];tlist=ED.db.agentesLibres;tn='Agentes libres';tcan=false;}
+    else{
+      var pa=ED.db.paises[dest.p],dv=pa&&(pa.divisiones||[])[dest.d],tc=dv&&(dv.clubes||[])[dest.c];
+      if(!tc){edS('No se encontró ese club.');return;}
+      if(tcan){tc.canteranos=tc.canteranos||[];tlist=tc.canteranos;}else{tc.jugadores=tc.jugadores||[];tlist=tc.jugadores;}
+      tn=(tc.nombre||'')+(tcan?' · Cantera':'');
+    }
+    if(tlist===src){edS('Ese jugador ya está ahí.');return;}
+    if(i>=0)src.splice(i,1);
+    if(tlist.indexOf(o)<0)tlist.push(o);
+    ED.ji=-1;ED.obj=ED.lv===3?edClub():null;
+    edRender();edRight();
+    ED.kmsg='Movido a '+tn+'. Pulsa APLICAR AL JUEGO para verlo en las partidas.';
+    edSave();
   }
   function edSeq(o){return ['gr','pot','edad','valor','sueldo','dorsal','altura','peso'].concat(edAtKeys(o).map(function(k){return 'at.'+k;}));}
   /* edicion en la propia casilla: Enter o Tab guardan y saltan a la siguiente */
@@ -8088,7 +8155,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       var a=o.atributos||{};
       var av=ED.tab==='av';
       var B=function(a2,txt,on,off){return '<div class="e_tb'+(on?' e_on':'')+'" data-a="'+a2+'" style="cursor:pointer'+(off?';opacity:.4':'')+'">'+txt+'</div>';};
-      h='<div class="e_tabs" style="position:sticky;top:0;z-index:5;background:#12165c;padding:6px;gap:6px">'+B('prevpl','&#8249;')+B('nextpl','&#8250;')+B('tabd','Datos',!av)+B('taba','Avatar',av)+B('avcopy','Copiar cara')+B('avpaste','Pegar cara',0,!ED.clip)+'</div>'
+      h='<div class="e_tabs" style="position:sticky;top:0;z-index:5;background:#12165c;padding:6px;gap:6px">'+B('prevpl','&#8249;')+B('nextpl','&#8250;')+B('tabd','Datos',!av)+B('taba','Avatar',av)+B('avcopy','Copiar cara')+B('avpaste','Pegar cara',0,!ED.clip)+B('movepl','Mover de club')+'</div>'
         +(av?'<div class="e_cd"><div style="display:flex;align-items:center;gap:12px"><div class="e_fc" id="edHA">'+edFace(o,56)+'</div><h3>'+edEsc(o.nombre)+'</h3></div><div id="edAvC"></div></div>':edCardHTML(o))
         +(ED.lv===3?'<div class="e_eb e_g" data-a="clubform">DATOS DEL CLUB</div>':'')+'<div class="e_eb e_d" data-a="delpl">BORRAR JUGADOR</div>';
     }
@@ -8204,6 +8271,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(a==='tabd'||a==='taba'){ED.tab=a==='taba'?'av':'';edRight();return;}
     if(a==='avcopy'){ED.clip=JSON.parse(JSON.stringify(o.avatar||autoVAvatar(edPl(o),edCtx())));delete ED.clip.c1;delete ED.clip.c2;edS('Cara copiada. Ve a otro jugador y pulsa Pegar cara.');edRight();return;}
     if(a==='avpaste'){if(!ED.clip)return;o.avatar=JSON.parse(JSON.stringify(ED.clip));ED.avDraft=null;edRight();edHero();edSave();return;}
+    if(a==='movepl'){edMoveOpen(o);return;}
     if(a==='avtab'){ED.avTab=t.getAttribute('data-v');edAvCard();return;}
     if(a==='av'){
       var k2=t.getAttribute('data-k'),v=t.getAttribute('data-v');
