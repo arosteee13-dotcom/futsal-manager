@@ -2154,7 +2154,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-13l</div>
+  <div id="verTag">versión 2026-12-13m</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -11130,13 +11130,12 @@ var GRACIA_BANDS = [
         var dg=(g===catT[1]&&vac[dh[2]]>0)?dh[2]:dh.filter(function(q){return vac[q]>0;})[0];
         if(dg==null)dg=dh[0];vac[dg]--;add(n,dg);});});
     }
-    /* Preferente Catalana: suben los 2 primeros de cada uno de los 5 grupos (10 ascensos directos) y
-       bajan 10 de la División de Honor: los 3 últimos de cada grupo (9) más el peor 11º de los tres.
-       En Preferente no hay categoría inferior, así que no hay descensos efectivos (la zona roja es virtual). */
+    /* Preferente Catalana: suben a la División de Honor tantos equipos como plazas deja el descenso de DH
+       (10: los 3 últimos de cada grupo más el peor 11º). Se sube primero el campeón de cada grupo y, si
+       hay más grupos que plazas, entran los campeones con más puntos; si hay menos, los mejores segundos.
+       En Preferente no hay categoría inferior propia: los que bajan lo hacen a Primera Catalana. */
     var pf=[];for(d=0;d<T.length;d++)if(/^Preferente Catalana/.test(String(dnm[d]||'')))pf.push(d);
     if(dh.length===3&&pf.length){
-      var pU=[];
-      pf.forEach(function(g){(T[g]||[]).slice(0,2).forEach(function(n){if(n&&pU.indexOf(n)<0)pU.push(n);});});
       var pD=[],c11=[];
       dh.forEach(function(g){T[g].slice(-3).forEach(function(n){if(n)pD.push(n);});});
       dh.forEach(function(g){
@@ -11151,19 +11150,33 @@ var GRACIA_BANDS = [
       /* huecos: 3 por grupo de DH y uno más en el grupo del peor 11º */
       var vacD=dh.map(function(g){return {g:g,n:3};});
       if(c11.length){var wg=dh[c11[0].g],e2=vacD.filter(function(x){return x.g===wg;})[0];if(e2)e2.n=4;}
+      /* candidatos al ascenso: campeón y subcampeón de cada grupo de Preferente, con sus puntos */
+      var pU=[],pcan=[];
+      pf.forEach(function(g){
+        var tt=(T[g]||[]).filter(function(n){return n&&!esFilial(n);}),pm={};
+        try{catTabla(ci,g).forEach(function(r){pm[r.t.name]=r.pts;});}catch(e){}
+        [0,1].forEach(function(k){if(tt[k])pcan.push({n:tt[k],g:g,rk:k,pts:pm[tt[k]]==null?-1:pm[tt[k]]});});
+      });
+      pcan.sort(function(x,y){return (x.rk-y.rk)||(y.pts-x.pts)||(hash(x.n)-hash(y.n));});
+      var slots=pD.length;
+      pcan.slice(0,slots).forEach(function(x){if(pU.indexOf(x.n)<0)pU.push(x.n);});
       var slot=function(){for(var i2=0;i2<vacD.length;i2++){if(vacD[i2].n>0){vacD[i2].n--;return vacD[i2].g;}}return dh[0];};
       pU.forEach(function(n){if(!M.some(function(m){return m[0]===n;}))add(n,slot());});
       pD.forEach(function(n,i){if(!M.some(function(m){return m[0]===n;}))add(n,pf[i%pf.length]);});
     }
-    /* Primera Catalana (justo debajo de Preferente): suben los 5 primeros de cada grupo de Primera y
-       bajan tantos por grupo de Preferente como grupos de Primera haya (1 -> el último, 2 -> los dos últimos).
-       Así el balance cuadra: 5 x nGrupos de Primera = nGrupos de Preferente x nGrupos de Primera.
+    /* Primera Catalana (justo debajo de Preferente): suben los 5 primeros de cada grupo de Primera y bajan
+       de Preferente los mismos equipos en total, repartidos por grupos (5 grupos -> 5 por grupo; 6 grupos
+       -> 5 en el primero y 4 en el resto). Así ningún grupo cambia de tamaño.
        En Primera no hay categoría debajo: la zona roja es virtual. */
     var pc=[];for(d=0;d<T.length;d++)if(/^Primera Catalana/.test(String(dnm[d]||'')))pc.push(d);
     if(pf.length&&pc.length){
-      var pcDown=[],pcUp=[],pcK=Math.max(1,Math.min(5,pc.length));
-      pf.forEach(function(g){var tt=T[g]||[];for(var j=0;j<pcK;j++){var n0=tt[tt.length-1-j];if(n0)pcDown.push(n0);}});
+      var pcDown=[],pcUp=[];
       pc.forEach(function(g){(T[g]||[]).slice(0,5).forEach(function(n){if(n)pcUp.push(n);});});
+      var totD=pcUp.length,baseD=Math.floor(totD/pf.length),remD=totD%pf.length;
+      pf.forEach(function(g,gi){
+        var tt=T[g]||[],k=baseD+(gi<remD?1:0);
+        for(var j=1;j<=k;j++){var n0=tt[tt.length-j];if(n0)pcDown.push(n0);}
+      });
       pcDown.forEach(function(n,i){var g=pc[i%pc.length];if(n&&g!=null&&!M.some(function(m){return m[0]===n;}))add(n,g);});
       pcUp.forEach(function(n,i){var g=pf[i%pf.length];if(n&&g!=null&&!M.some(function(m){return m[0]===n;}))add(n,g);});
     }
