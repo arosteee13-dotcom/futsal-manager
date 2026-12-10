@@ -2154,7 +2154,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-14a</div>
+  <div id="verTag">versión 2026-12-14b</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -8429,7 +8429,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   var MUS_CO=[['Europa','EU'],['Sudamérica','SA'],['Norteamérica','NA'],['Asia','AS'],['Oceanía','OC'],['África','AF']];
   var MUS=[{p:'EU',pn:'Europa',co:'Europa',l:['UEFA Futsal Champions League','Copa Intercontinental Futsal']},
     {p:'ES',pn:'España',co:'Europa',l:['Liga Prime Futsal','Torneo Apertura','Torneo Clausura','Segunda División','Segunda División B','Tercera División','División de Honor Catalana','Preferente Catalana','Primera Catalana','Segunda Catalana','Copa de España','Copa Catalunya','Supercopa de España']},
-    {p:'BR',pn:'Brasil',co:'Sudamérica',l:['LNF — Liga Nacional de Futsal','Copa do Brasil de Futsal']},
+    {p:'BR',pn:'Brasil',co:'Sudamérica',l:['LFN — Liga Nacional de Futsal','Copa do Brasil de Futsal']},
     {p:'PT',pn:'Portugal',co:'Europa',l:['Liga Placard','2ª Divisão','3ª Divisão','Taça de Portugal de Futsal','Taça da Liga de Futsal','Supertaça de Futsal']},
     {p:'KZ',pn:'Kazajistán',co:'Europa',l:['Kazakhstan Futsal Championship','Kazakhstan Futsal Cup','Kazakhstan Futsal Super Cup']},
     {p:'LV',pn:'Letonia',co:'Europa',l:['Optibet Virslīga','Latvijas Kauss','Telpu futbola Superkauss']},
@@ -8854,8 +8854,12 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
 
   /* ===== Paises ===== */
   function renderCountries(){
-    $('clist').innerHTML=CTRY.map(function(c,i){
-      return '<div class="cr'+(i===S.country?' sel':'')+'" data-i="'+i+'"><div class="cf">'+flag(c.f,c.n)+'</div><div class="cn">'+c.n+'</div><div class="cs">'+stars(topStars(i),20)+'</div></div>';
+    /* paises ordenados por estrellas (las mismas del ránking), con el coeficiente como desempate */
+    var L=CTRY.map(function(c,i){return {c:c,i:i,s:topStars(i)};}).sort(function(a,b){
+      return (b.s-a.s)||(coefNow(b.i)-coefNow(a.i))||String(a.c.n).localeCompare(String(b.c.n),'es');
+    });
+    $('clist').innerHTML=L.map(function(x){
+      return '<div class="cr'+(x.i===S.country?' sel':'')+'" data-i="'+x.i+'"><div class="cf">'+flag(x.c.f,x.c.n)+'</div><div class="cn">'+x.c.n+'</div><div class="cs">'+stars(x.s,20)+'</div></div>';
     }).join('');
   }
   $('clist').addEventListener('click',function(e){
@@ -14199,7 +14203,7 @@ var GRACIA_BANDS = [
     });
     return {seeds:seeds,rondas:rondas,champ:champ};
   }
-  /* ===== Formato 12 (LNF de Brasil): 4 primeros directos a cuartos y del 5.º al 12.º juegan una
+  /* ===== Formato 12 (LFN de Brasil): 4 primeros directos a cuartos y del 5.º al 12.º juegan una
      ronda previa. Todas las eliminatorias a ida y vuelta; si la serie acaba empatada pasa el mejor
      clasificado. Los partidos de tu equipo salen de tus resultados; el resto se simulan. ===== */
   function playoffRun12(t){
