@@ -2154,7 +2154,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-14d</div>
+  <div id="verTag">versión 2026-12-14e</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -6485,6 +6485,25 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
    +'<text x="100" y="201" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.4" font-weight="700" fill="#ffe9a3">SUPERCOPA</text>'
    +'<path d="M64 207 H136 L130 222 H70 Z" fill="url(#sbg)" stroke="#7a560c" stroke-width="1"/>'
    +'<ellipse cx="100" cy="222" rx="30" ry="7" fill="url(#sbg)" stroke="#7a560c" stroke-width="1"/></svg>';
+  /* trofeo de la LNF Silver: hojas de plata con balón cromado sobre peana de madera */
+  var TRO_LNFS='<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg"><defs>'
+   +'<linearGradient id="svs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5f666e"/><stop offset=".18" stop-color="#dfe6ec"/><stop offset=".38" stop-color="#ffffff"/><stop offset=".6" stop-color="#aab3bd"/><stop offset=".82" stop-color="#eef3f7"/><stop offset="1" stop-color="#5d646c"/></linearGradient>'
+   +'<linearGradient id="svg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6310"/><stop offset=".2" stop-color="#f7d96b"/><stop offset=".4" stop-color="#fff4bd"/><stop offset=".6" stop-color="#c9981f"/><stop offset=".82" stop-color="#f0cd55"/><stop offset="1" stop-color="#7a560c"/></linearGradient>'
+   +'<linearGradient id="svw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a56a2c"/><stop offset=".45" stop-color="#c98a45"/><stop offset="1" stop-color="#7a4a1a"/></linearGradient></defs>'
+   +'<ellipse cx="100" cy="234" rx="58" ry="5" fill="#000" opacity=".28"/>'
+   +'<path d="M80 216 C64 172 56 112 60 40 L84 26 C78 112 82 170 96 216 Z" fill="url(#svs)" stroke="#5f666e" stroke-width="1.2"/>'
+   +'<path d="M92 216 C90 168 92 96 96 18 L108 18 C112 96 110 168 108 216 Z" fill="#f4f7fa" stroke="#8f979f" stroke-width="1"/>'
+   +'<path d="M108 216 C120 170 132 112 128 26 L152 40 C156 112 144 172 124 216 Z" fill="url(#svs)" stroke="#5f666e" stroke-width="1.2"/>'
+   +'<path d="M63 42 L68 96" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M137 44 L132 96" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".6"/>'
+   +'<g fill="#b9874a" opacity=".9"><path d="M62 196 L70 172 L78 196 Z"/><path d="M78 198 L86 176 L94 198 Z"/><path d="M106 198 L114 176 L122 198 Z"/><path d="M122 196 L130 172 L138 196 Z"/></g>'
+   +'<path d="M74 178 L86 172 L98 178 L110 172 L126 178 L126 190 L74 190 Z" fill="#c9954f" opacity=".95"/>'
+   +'<circle cx="100" cy="176" r="28" fill="url(#svs)" stroke="#7a838d" stroke-width="1.4"/>'
+   +'<g fill="none" stroke="#8d97a1" stroke-width="1.1" opacity=".9"><path d="M100 152 L115 163 L110 180 L90 180 L85 163 Z"/><path d="M100 152V145M115 163L127 159M110 180L118 192M90 180L82 192M85 163L73 159"/></g>'
+   +'<circle cx="100" cy="176" r="28" fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width="1.5"/>'
+   +'<ellipse cx="100" cy="214" rx="54" ry="9" fill="url(#svw)" stroke="#6b421a" stroke-width="1"/>'
+   +'<path d="M46 214 H154 L147 232 H53 Z" fill="url(#svw)" stroke="#5e3a16" stroke-width="1"/>'
+   +'<rect x="66" y="218" width="68" height="11" rx="1.5" fill="url(#svs)" stroke="#5f666e" stroke-width=".8"/>'
+   +'<text x="100" y="226" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.6" font-weight="700" fill="#3a4048">LNF SILVER</text></svg>';
   /* trofeo predeterminado: competiciones sin trofeo propio */
   var TRO_DEF='<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg"><ellipse cx="100" cy="228" rx="58" ry="6" fill="#000" opacity=".28"/><path d="M54 40H30C28 82 44 106 76 112M146 40H170C172 82 156 106 124 112" fill="none" stroke="#c9981f" stroke-width="11" stroke-linecap="round"/><path d="M50 24H150C150 92 132 130 100 134C68 130 50 92 50 24Z" fill="#e9bd3a"/><path d="M100 24H150C150 92 132 130 100 134Z" fill="#c9981f"/><rect x="46" y="18" width="108" height="12" rx="4" fill="#f7d96b"/><path d="M64 38C65 70 72 94 84 110" fill="none" stroke="#fff4bd" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="70" r="22" fill="#fff4bd"/><path d="M100 59L111 67L107 80H93L89 67Z" fill="#8a6310"/><path d="M100 59V48M111 67L121 64M107 80L113 89M93 80L87 89M89 67L79 64" stroke="#8a6310" stroke-width="2.5"/><path d="M90 132H110L114 172L128 184H72L86 172Z" fill="#c9981f"/><rect x="64" y="184" width="72" height="40" rx="5" fill="#1b2150"/><rect x="64" y="184" width="72" height="7" rx="3" fill="#f7d96b"/><rect x="80" y="200" width="40" height="15" rx="2" fill="#e9bd3a"/></svg>';
   /* copa propia por categoría: plata en Segunda, bronce en Segunda B, azul en Tercera, verde en Cuarta */
@@ -6693,6 +6712,7 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
     if(/copa am[eé]rica/i.test(nombre)&&/futsal/i.test(nombre))return troCopaAmerica();
     if(/afc futsal asian cup|copa asi[aá]tica/i.test(nombre))return troAsia();
     if(/copa africana|caf futsal africa/i.test(nombre))return troAfrica();
+    if(/^LNF Silver/i.test(nombre))return troUnico(TRO_LNFS);
     if(/^(LFN|LNF)\b/i.test(nombre))return troUnico(TRO_LFN);
     if(/^Copa do Brasil/i.test(nombre))return troUnico(TRO_COPABR);
     if(/^Supercopa do Brasil/i.test(nombre))return troUnico(TRO_SUPBR);
@@ -8486,7 +8506,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   var MUS_CO=[['Europa','EU'],['Sudamérica','SA'],['Norteamérica','NA'],['Asia','AS'],['Oceanía','OC'],['África','AF']];
   var MUS=[{p:'EU',pn:'Europa',co:'Europa',l:['UEFA Futsal Champions League','Copa Intercontinental Futsal']},
     {p:'ES',pn:'España',co:'Europa',l:['Liga Prime Futsal','Torneo Apertura','Torneo Clausura','Segunda División','Segunda División B','Tercera División','División de Honor Catalana','Preferente Catalana','Primera Catalana','Segunda Catalana','Copa de España','Copa Catalunya','Supercopa de España']},
-    {p:'BR',pn:'Brasil',co:'Sudamérica',l:['LFN — Liga Nacional de Futsal','Copa do Brasil de Futsal','Supercopa do Brasil de Futsal']},
+    {p:'BR',pn:'Brasil',co:'Sudamérica',l:['LFN — Liga Nacional de Futsal','LNF Silver','Copa do Brasil de Futsal','Supercopa do Brasil de Futsal']},
     {p:'PT',pn:'Portugal',co:'Europa',l:['Liga Placard','2ª Divisão','3ª Divisão','Taça de Portugal de Futsal','Taça da Liga de Futsal','Supertaça de Futsal']},
     {p:'KZ',pn:'Kazajistán',co:'Europa',l:['Kazakhstan Futsal Championship','Kazakhstan Futsal Cup','Kazakhstan Futsal Super Cup']},
     {p:'LV',pn:'Letonia',co:'Europa',l:['Optibet Virslīga','Latvijas Kauss','Telpu futbola Superkauss']},
@@ -10909,7 +10929,7 @@ var GRACIA_BANDS = [
   }
   /* ===== Copas inglesas (normas de Mister): FA Cup escalonada, EFL Cup, EFL Trophy y National League Cup ===== */
   var ACAD={},ING_C={};
-  var CUP_N=['Final','Semifinales','Cuartos de final','Octavos de final','Cuarta Ronda','Tercera Ronda','Segunda Ronda','Primera Ronda'],CUP_W=[40,33,27,19,12,10,8,6];
+  var CUP_N=['Final','Semifinales','Cuartos de final','Octavos de final','Dieciseisavos de final','Cuarta Ronda','Tercera Ronda','Segunda Ronda','Primera Ronda'],CUP_W=[40,33,27,19,12,10,8,6];
   var CUP_C={};
   /* ===== Copa de España de sala: previa (7.º-16.º del Apertura) en las semanas 23, 25 y 27; fase final de 8 en la 30 ===== */
   /* ---- pirámide española de futsal: filiales, clasificados a la Copa y movimientos de temporada ---- */
@@ -12045,7 +12065,7 @@ var GRACIA_BANDS = [
   }
   function cupList(ci){if(copaSala(ci))return [{k:0,label:cupName(ci)},{k:1,label:'Copa Catalunya'}];if(esIng(ci))return ingList(ci);var r0=(CTRY[ci]&&CTRY[ci].rules&&CTRY[ci].rules[0])||{},out=[{k:0,label:cupName(ci)}];(r0.copas2||[]).forEach(function(c,i){out.push({k:i+1,label:c.nombre||('Copa '+(i+2))});});return out;}
   function cupKey(n,ci){n=n||'';var L=cupList(ci==null?S.country:ci);for(var i=0;i<L.length;i++)if(n.indexOf(L[i].label+' - ')===0)return 'c'+L[i].k;if(/^Playoff de ascenso/.test(n))return 'po';return null;}
-  var CUP_N=['Final','Semifinales','Cuartos de final','Octavos de final','Cuarta Ronda','Tercera Ronda','Segunda Ronda','Primera Ronda'],CUP_W=[40,33,27,19,12,10,8,6];
+  var CUP_N=['Final','Semifinales','Cuartos de final','Octavos de final','Dieciseisavos de final','Cuarta Ronda','Tercera Ronda','Segunda Ronda','Primera Ronda'],CUP_W=[40,33,27,19,12,10,8,6];
   var CUP_C={};
   /* ===== Copa de España de sala: previa (7.º-16.º del Apertura) en las semanas 23, 25 y 27; fase final de 8 en la 30 ===== */
   function copaSala(ci){var d=clubsOf(ci)[0];return !!(d&&d.length>=14&&/Espa/i.test(supName(ci)||''));}
@@ -13141,6 +13161,7 @@ var GRACIA_BANDS = [
     if(/^Preferente Catalana$/i.test(nm))return 'precat';
     if(/^Primera Catalana$/i.test(nm))return 'pricat';
     if(/^Segunda Catalana$/i.test(nm))return 'segcat';
+    if(/^LNF Silver$/i.test(nm))return 'lfnb';
     var k=null;try{k=compClaveOf(nm,ci);}catch(e){}
     if(k)return k;
     if(/supercopa|super ?cup/i.test(nm))return 'sc';
@@ -17022,6 +17043,25 @@ var GRACIA_BANDS = [
     if(m[0]!==m[1])return m[0]>m[1]?x:y;
     return A.avg>=B.avg?x:y;
   }
+  /* Brasil: bajan los 2 últimos de la LFN y suben los 2 finalistas del playoff de la LNF Silver */
+  function brMoves(T,ci){
+    var M=[];
+    if(!T[0]||!T[1]||T[0].length<4||T[1].length<4)return M;
+    var po=null;
+    try{
+      var t0=(S.career&&S.career.ci===ci&&S.career.d===1)?S.career:{name:'__lg'+ci+'_1',ci:ci,d:1};
+      po=playoffRun(t0);
+    }catch(e){console.error(e);}
+    var fin=null;
+    if(po&&po.rondas&&po.rondas.length)for(var i=po.rondas.length-1;i>=0;i--){
+      if(/^Final/.test(po.rondas[i].n||'')&&po.rondas[i].series.length){fin=po.rondas[i].series[0];break;}
+    }
+    var up=(fin&&fin.a&&fin.b)?[fin.a.name,fin.b.name]:T[1].slice(0,2);
+    var down=T[0].slice(-2);
+    down.forEach(function(n){M.push([n,0,1]);});
+    up.slice(0,2).forEach(function(n){if(down.indexOf(n)<0)M.push([n,1,0]);});
+    return M;
+  }
   /* Final de temporada: 3 últimos de cada división bajan; 2 primeros de la inferior + ganador del playoff 3º-6º
      (semis 3ºv6º y 4ºv5º, final a partido único en casa del mejor sembrado) suben. Si una división tiene menos
      de 6 clubes, o un club ya se mueve en otro cruce, el par se salta. */
@@ -17223,6 +17263,7 @@ var GRACIA_BANDS = [
       if(copaSala(ci)&&nd>9)mv=salaMoves(T,ci);
       if(esPT2(ci)){var S0=S.week;S.week=999;try{mv=pt2Moves(ci,T).concat(pt3Moves(ci,T));}finally{S.week=S0;}}
       if(c.f==='DE'&&nd===5)mv=deMoves(T,ci);
+      if(c.f==='BR'&&nd>1)mv=brMoves(T,ci);
       /* sin movimientos especiales (Portugal/Cataluña), se mueven todas las parejas de divisiones */
       if(!mv.length)for(d=0;d<nd-1;d++){
         var top=T[d],bot=T[d+1];
