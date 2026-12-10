@@ -2154,7 +2154,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-14c</div>
+  <div id="verTag">versión 2026-12-14d</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -6464,6 +6464,27 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
    +'<ellipse cx="100" cy="214" rx="42" ry="8" fill="url(#cbg)" stroke="#6b4a10" stroke-width="1"/>'
    +'<rect x="74" y="194" width="52" height="11" rx="1.5" fill="#2a2a2a" opacity=".5"/>'
    +'<text x="100" y="202" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.4" font-weight="700" fill="#f7d96b">COPA DO BRASIL</text></svg>';
+  /* trofeo de la Supercopa do Brasil: balón dorado sobre columna negra estriada y base ornamentada */
+  var TRO_SUPBR='<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg"><defs>'
+   +'<linearGradient id="sbg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a560c"/><stop offset=".18" stop-color="#f2c94c"/><stop offset=".36" stop-color="#fff3b0"/><stop offset=".58" stop-color="#d4a018"/><stop offset=".8" stop-color="#f7d96b"/><stop offset="1" stop-color="#6f4d08"/></linearGradient>'
+   +'<radialGradient id="sbb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffe9a3"/><stop offset=".45" stop-color="#e8b52c"/><stop offset="1" stop-color="#8a6310"/></radialGradient>'
+   +'<linearGradient id="sbk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#05060a"/><stop offset=".35" stop-color="#31353d"/><stop offset=".6" stop-color="#0c0e13"/><stop offset="1" stop-color="#000000"/></linearGradient></defs>'
+   +'<ellipse cx="100" cy="232" rx="52" ry="5" fill="#000" opacity=".28"/>'
+   +'<circle cx="100" cy="52" r="31" fill="url(#sbb)" stroke="#8a6310" stroke-width="1.4"/>'
+   +'<g fill="none" stroke="#8a6310" stroke-width="1.1" opacity=".85"><path d="M100 21 L114 33 L109 51 L91 51 L86 33 Z"/><path d="M100 21V12M114 33L126 29M109 51L117 63M91 51L83 63M86 33L74 29"/><path d="M100 51 L113 58 L109 76 L91 76 L87 58 Z" opacity=".6"/></g>'
+   +'<circle cx="100" cy="52" r="31" fill="none" stroke="#fff6cf" stroke-opacity=".45" stroke-width="1.6"/>'
+   +'<rect x="84" y="82" width="32" height="9" rx="2" fill="url(#sbg)" stroke="#7a560c" stroke-width="1"/>'
+   +'<path d="M88 91 H112 L108 172 H92 Z" fill="url(#sbk)" stroke="#000" stroke-width="1"/>'
+   +'<path d="M94 96 V166 M100 94 V168 M106 96 V166" stroke="url(#sbg)" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>'
+   +'<circle cx="100" cy="124" r="12" fill="url(#sbg)" stroke="#7a560c" stroke-width="1"/><circle cx="100" cy="124" r="7" fill="#123"/>'
+   +'<ellipse cx="100" cy="172" rx="31" ry="7" fill="url(#sbg)" stroke="#7a560c" stroke-width="1"/>'
+   +'<path d="M72 172 H128 L136 190 H64 Z" fill="url(#sbg)" stroke="#7a560c" stroke-width="1.1"/>'
+   +'<g fill="none" stroke="#7a560c" stroke-width="1" opacity=".55"><path d="M74 176 H126M70 180 H130M68 184 H132"/></g>'
+   +'<rect x="62" y="190" width="76" height="17" rx="3" fill="url(#sbg)" stroke="#7a560c" stroke-width="1.1"/>'
+   +'<rect x="74" y="194" width="52" height="9" rx="1.5" fill="#20242c" opacity=".62"/>'
+   +'<text x="100" y="201" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.4" font-weight="700" fill="#ffe9a3">SUPERCOPA</text>'
+   +'<path d="M64 207 H136 L130 222 H70 Z" fill="url(#sbg)" stroke="#7a560c" stroke-width="1"/>'
+   +'<ellipse cx="100" cy="222" rx="30" ry="7" fill="url(#sbg)" stroke="#7a560c" stroke-width="1"/></svg>';
   /* trofeo predeterminado: competiciones sin trofeo propio */
   var TRO_DEF='<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg"><ellipse cx="100" cy="228" rx="58" ry="6" fill="#000" opacity=".28"/><path d="M54 40H30C28 82 44 106 76 112M146 40H170C172 82 156 106 124 112" fill="none" stroke="#c9981f" stroke-width="11" stroke-linecap="round"/><path d="M50 24H150C150 92 132 130 100 134C68 130 50 92 50 24Z" fill="#e9bd3a"/><path d="M100 24H150C150 92 132 130 100 134Z" fill="#c9981f"/><rect x="46" y="18" width="108" height="12" rx="4" fill="#f7d96b"/><path d="M64 38C65 70 72 94 84 110" fill="none" stroke="#fff4bd" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="70" r="22" fill="#fff4bd"/><path d="M100 59L111 67L107 80H93L89 67Z" fill="#8a6310"/><path d="M100 59V48M111 67L121 64M107 80L113 89M93 80L87 89M89 67L79 64" stroke="#8a6310" stroke-width="2.5"/><path d="M90 132H110L114 172L128 184H72L86 172Z" fill="#c9981f"/><rect x="64" y="184" width="72" height="40" rx="5" fill="#1b2150"/><rect x="64" y="184" width="72" height="7" rx="3" fill="#f7d96b"/><rect x="80" y="200" width="40" height="15" rx="2" fill="#e9bd3a"/></svg>';
   /* copa propia por categoría: plata en Segunda, bronce en Segunda B, azul en Tercera, verde en Cuarta */
@@ -6674,6 +6695,7 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
     if(/copa africana|caf futsal africa/i.test(nombre))return troAfrica();
     if(/^(LFN|LNF)\b/i.test(nombre))return troUnico(TRO_LFN);
     if(/^Copa do Brasil/i.test(nombre))return troUnico(TRO_COPABR);
+    if(/^Supercopa do Brasil/i.test(nombre))return troUnico(TRO_SUPBR);
     if(/^Futsal-Regionalliga$/i.test(nombre))return troUnico(TRO_REG);
     if(/champions league/i.test(nombre)&&/futsal|uefa/i.test(nombre))return troUnico(TRO_UCL);
     if(nombre===IC_N)return troUnico(TRO_IC);
@@ -8464,7 +8486,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   var MUS_CO=[['Europa','EU'],['Sudamérica','SA'],['Norteamérica','NA'],['Asia','AS'],['Oceanía','OC'],['África','AF']];
   var MUS=[{p:'EU',pn:'Europa',co:'Europa',l:['UEFA Futsal Champions League','Copa Intercontinental Futsal']},
     {p:'ES',pn:'España',co:'Europa',l:['Liga Prime Futsal','Torneo Apertura','Torneo Clausura','Segunda División','Segunda División B','Tercera División','División de Honor Catalana','Preferente Catalana','Primera Catalana','Segunda Catalana','Copa de España','Copa Catalunya','Supercopa de España']},
-    {p:'BR',pn:'Brasil',co:'Sudamérica',l:['LFN — Liga Nacional de Futsal','Copa do Brasil de Futsal']},
+    {p:'BR',pn:'Brasil',co:'Sudamérica',l:['LFN — Liga Nacional de Futsal','Copa do Brasil de Futsal','Supercopa do Brasil de Futsal']},
     {p:'PT',pn:'Portugal',co:'Europa',l:['Liga Placard','2ª Divisão','3ª Divisão','Taça de Portugal de Futsal','Taça da Liga de Futsal','Supertaça de Futsal']},
     {p:'KZ',pn:'Kazajistán',co:'Europa',l:['Kazakhstan Futsal Championship','Kazakhstan Futsal Cup','Kazakhstan Futsal Super Cup']},
     {p:'LV',pn:'Letonia',co:'Europa',l:['Optibet Virslīga','Latvijas Kauss','Telpu futbola Superkauss']},
@@ -12276,7 +12298,64 @@ var GRACIA_BANDS = [
     jugar('Final',wF,[[w3[0],w3[1]]],true);
     CUPT_C={k:key,r:rounds};return rounds;
   }
+  /* ===== Supercopa do Brasil de Futsal: 6 equipos (2 grupos de 3), semifinales cruzadas y final ===== */
+  var CUP_SBR={k:'',r:null};
+  function esBR(ci){return !!(CTRY[ci]&&CTRY[ci].f==='BR');}
+  function sbrParts(ci,sv,cp){
+    var d0=clubsOf(ci)[0]||[],byName={},out=[],seen={};
+    d0.forEach(function(c){byName[c.name]=c;});
+    function add(n){if(!n||seen[n]||out.length>=6)return;var c=byName[n]||findClubByName(n);if(!c)return;seen[n]=1;out.push(c);}
+    var ch=sv&&sv.champ&&sv.champ[ci];
+    if(ch){
+      /* campeón y subcampeón de la LFN, campeón y subcampeón de la Copa, y los siguientes de la LFN */
+      var tb=ch.tabla||[];
+      [ch.liga,tb[1],ch.copa,ch.copaSub,tb[2],tb[0]].forEach(add);
+      d0.slice().sort(function(a,b){return (b.avg||0)-(a.avg||0);}).forEach(function(c){add(c.name);});
+    }else{
+      (cp.grupos||[]).forEach(function(g){g.forEach(add);});
+    }
+    return out.slice(0,6);
+  }
+  function cupSuperBR(ci){
+    var sv=S.slot>=0&&saves[S.slot],se=(sv&&sv.season)||'2026/27',res=curRes()||[],
+        r0=((CTRY[ci]||{}).rules||[])[0]||{},cp=(r0.copas2||[])[0]||{},
+        me=(S.career&&S.career.ci===ci&&!S.career.nat)?S.career.name:'',
+        key=ci+'|'+se+'|'+res.length+'|'+me;
+    if(CUP_SBR.k===key)return CUP_SBR.r;
+    var label=cp.nombre||'Supercopa do Brasil de Futsal',weeks=cp.semanas||[9,11,13,16,18],parts=sbrParts(ci,sv,cp),out=[];
+    if(parts.length<6){CUP_SBR={k:key,r:[]};return [];}
+    var A=parts.slice(0,3),B=parts.slice(3,6),tb={};
+    A.concat(B).forEach(function(c){tb[c.name]={c:c,p:0,f:0,d:0};});
+    function juego(nom,w,h,a){
+      var r=res.filter(function(q){return q.w===w&&q.n===label+' - '+nom&&((q.h===h.name&&q.a===a.name)||(q.h===a.name&&q.a===h.name));})[0],g;
+      if(r){var inv=r.h!==h.name;g=inv?[r.ga,r.gh]:[r.gh,r.ga];}
+      else g=miniSim(h,a,rngOf(hash('sbr|'+se+'|'+nom+'|'+h.name+'|'+a.name)));
+      var win=g[0]>g[1]?h:g[1]>g[0]?a:((me&&(h.name===me||a.name===me))?(h.name===me?h:a):(rngOf(hash('sbrp|'+se+'|'+nom+'|'+h.name+'|'+a.name))()<.5?h:a));
+      var x=tb[h.name],y=tb[a.name];
+      if(x&&y){x.f+=g[0];x.d+=g[0]-g[1];y.f+=g[1];y.d+=g[1]-g[0];if(g[0]>g[1])x.p+=3;else if(g[1]>g[0])y.p+=3;else{x.p++;y.p++;}}
+      return {h:h,a:a,gh:g[0],ga:g[1],win:win,real:!!r};
+    }
+    var pend=false,i;
+    var pairs=[[[A[0],A[1]],[B[0],B[1]]],[[A[0],A[2]],[B[0],B[2]]],[[A[1],A[2]],[B[1],B[2]]]];
+    for(i=0;i<3;i++){
+      var nom='Fase de grupos - J'+(i+1),ms=[];
+      pairs[i].forEach(function(pr){var m=juego(nom,weeks[i],pr[0],pr[1]);if(me&&!m.real&&(m.h.name===me||m.a.name===me))pend=true;ms.push(m);});
+      out.push({n:nom,w:weeks[i],ms:ms});
+    }
+    function ordena(g){return g.slice().sort(function(a,b){
+      var x=tb[a.name],y=tb[b.name];
+      return y.p-x.p||y.d-x.d||y.f-x.f||(hash(a.name+'#sbr')-hash(b.name+'#sbr'));});}
+    if(pend){CUP_SBR={k:key,r:out};return out;}
+    var oA=ordena(A),oB=ordena(B);
+    var sf=[juego('Semifinal',weeks[3],oA[0],oB[1]),juego('Semifinal',weeks[3],oB[0],oA[1])];
+    out.push({n:'Semifinal',w:weeks[3],ms:sf});
+    if(me&&sf.some(function(m){return !m.real&&(m.h.name===me||m.a.name===me);})){CUP_SBR={k:key,r:out};return out;}
+    var fi=juego('Final',weeks[4],sf[0].win,sf[1].win);
+    out.push({n:'Final',w:weeks[4],ms:[fi]});
+    CUP_SBR={k:key,r:out};return out;
+  }
   function cupOf(ci,k){
+    if(k===1&&esBR(ci))return cupSuperBR(ci);
     if(k===1&&copaSala(ci))return cupCat(ci);
     if(!k&&copaSala(ci))return cupSala(ci);
     if(!k&&((((CTRY[ci]||{}).rules||[])[0]||{}).copa||{}).cruces==='tabla')return cupTabla(ci);
