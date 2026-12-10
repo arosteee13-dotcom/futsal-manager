@@ -2154,7 +2154,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-12p</div>
+  <div id="verTag">versión 2026-12-12q</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -9161,7 +9161,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     $('canModal').innerHTML='<div class="dbx"><span class="pcl" data-can-act="x" title="Cerrar">&times;</span><h2>CANTERANO</h2>'
       +plcHTML(p,t.sq,{grl:seen?p.ovr:null,pot:pot,vis:vis})
       +'<div class="ccn">'+nota+'</div>'
-      +'<div class="pbt"><button data-can-act="ok" title="Cerrar">'+IC_CHK+'</button>'
+      +'<div class="pbt"><button data-can-act="ok" title="Hacer una oferta de traspaso">'+IC_LOAN+'</button>'
       +(hayOjeador()?'<button data-can-act="scout"'+(seen?' disabled':'')+' title="Informe del ojeador">'+IC_LUP+'</button>':'')+'</div></div>';
     $('canModal').className='on';
   }
@@ -9197,9 +9197,11 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       +plcHTML(p,t.sq,{labs:at.map(function(x){return x.k;}),vals:at.map(function(x){return x.v;}),grl:kn.o?p.ovr:null,pot:kn.pot?[pot,pot]:null,vis:kn.a})
       +'<div class="ccn">'+(own?(p.ced?('Cedido por '+esc(p.ced)+' · pagas el '+(p.wh!=null?p.wh:50)+'% de su ficha.'):(enCedibles(t.sq,p)?'En lista de cedibles · todos los datos a la vista.':'Tu jugador: todos los datos a la vista.')):(kn.pot?'Jugador rival: ya lo tienes ojeado.':(hayOjeador()?'Jugador rival: pulsa la lupa para enviar a un ojeador.':'Jugador rival: no tienes ojeadores contratados.')))+'</div>'
       +'<div class="pbt">'
-      +(own?(p.ced?'':'<button data-can-act="cedible" title="Ofrecer en cesión">'+IC_LOAN+'</button>'):'<button data-can-act="pedirced" title="Pedir cesión">'+IC_LOAN+'</button>')
-      +'<button data-can-act="x" title="Cerrar">'+IC_CHK+'</button>'
-      +(own||kn.pot||!hayOjeador()?'':'<button data-can-act="plscout" title="Ojear jugador">'+IC_LUP+'</button>')+'</div></div>';
+      +(own?(p.ced?'':'<button data-can-act="cedible" title="Ofrecer en cesión">'+IC_CLK+'</button>')
+        :'<button data-can-act="pedirtr" title="Hacer una oferta de traspaso">'+IC_LOAN+'</button>'
+        +'<button data-can-act="pedirced" title="Pedir cesión">'+IC_CLK+'</button>'
+        +(kn.pot||!hayOjeador()?'':'<button data-can-act="plscout" title="Ojear jugador">'+IC_LUP+'</button>'))
+      +'</div></div>';
     $('canModal').className='on';
   }
   /* cierre suave del modal: mantiene la clase .off hasta que acaba la animación */
@@ -14876,6 +14878,12 @@ var GRACIA_BANDS = [
         return;
       }
       canClose();if(cur==='cant')renderCantTeam(S.cantT);return;
+    }
+    if(act==='pedirtr'){
+      var pcT=S.plCard;if(!pcT)return;
+      var tT=pcT.t,pT=pcT.p;canClose();
+      setTimeout(function(){S.brX={p:pT,t:tT};openBuy();},190);
+      return;
     }
     if(act==='cedible'||act==='pedirced'){
       var pc0=S.plCard;if(!pc0)return;
