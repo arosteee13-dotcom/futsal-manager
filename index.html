@@ -2154,7 +2154,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-13j</div>
+  <div id="verTag">versión 2026-12-13k</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -7935,13 +7935,14 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
         +'<div class="e_ch" data-m="dst" data-v="can">A la cantera</div>'
       +'</div>'
       +'<input id="edMI" type="text" placeholder="Buscar club..." autocomplete="off" spellcheck="false" style="text-align:left;font-size:16px;height:42px;padding:0 14px">'
-      +'<div class="e_ml" id="edMVL" style="max-height:210px"></div>'
+      +'<div class="e_ml" id="edMVL" style="height:216px;max-height:none;overscroll-behavior:contain"></div>'
       +'<div class="e_mbt"><div class="e_eb e_g" data-m="x">CANCELAR</div></div>');
-    var list=m.querySelector('#edMVL'),inp=m.querySelector('#edMI');
+    var list=m.querySelector('#edMVL'),inp=m.querySelector('#edMI'),box=m.querySelector('.e_mb');
+    if(box){box.style.overflow='hidden';box.style.maxHeight='none';}
     function paint(){
       var q=edNorm(inp.value),h='',n=0,tot=0,i,x;
       if(dst==='pl'&&ED.lv!==4){
-        h+='<div class="e_mo" data-m="free"><div class="e_ri" style="width:30px;height:30px;flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:4px;background:rgba(255,255,255,.14);font-weight:800">L</div><span>Agentes libres</span></div>';
+        h+='<div class="e_mo" data-m="free"><div class="e_ri" style="width:30px;height:30px;flex:0 0 30px;display:flex;align-items:center;justify-content:center;border-radius:4px;background:rgba(255,255,255,.14);font-weight:800">L</div><span>Agentes libres<small style="display:block;font-weight:600;font-size:11px;color:#b9b5ff">Sin equipo</small></span></div>';
       }
       for(i=0;i<all.length;i++){
         x=all[i];
