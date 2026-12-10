@@ -2154,7 +2154,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-13m</div>
+  <div id="verTag">versión 2026-12-13n</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -11181,19 +11181,31 @@ var GRACIA_BANDS = [
       pcUp.forEach(function(n,i){var g=pf[i%pf.length];if(n&&g!=null&&!M.some(function(m){return m[0]===n;}))add(n,g);});
     }
     /* Segunda Catalana (debajo de Primera): suben 2 por grupo + el ganador del playoff de cada grupo (3)
-       y bajan los 3 ultimos de cada grupo de Primera (15). */
+       y de Primera bajan los mismos equipos en total, repartidos por grupos (5 grupos -> 3 por grupo;
+       6 grupos -> 3,3,3,2,2,2). Cada grupo de Segunda recibe tantos como sube: nadie cambia de tamaño. */
     var sc=[];for(d=0;d<T.length;d++)if(/^Segunda Catalana/.test(String(dnm[d]||'')))sc.push(d);
     if(pc.length&&sc.length){
       var PO2=null;try{PO2=catPlayoffS2(ci);}catch(e){console.error(e);}
+      var ups=[];
       sc.forEach(function(g,gi){
         var tt=T[g]||[];
-        tt.slice(0,2).forEach(function(n){if(n&&pc[gi%pc.length]!=null&&!M.some(function(m){return m[0]===n;}))add(n,pc[gi%pc.length]);});
+        tt.slice(0,2).forEach(function(n){if(n)ups.push({n:n,g:gi});});
         var w=PO2&&PO2.win?PO2.win[g]:null;
-        if(w&&pc[gi%pc.length]!=null&&!M.some(function(m){return m[0]===w;}))add(w,pc[gi%pc.length]);
+        if(w)ups.push({n:w,g:gi});
       });
+      var rbase=Math.floor(ups.length/pc.length),rrem=ups.length%pc.length,
+          rj=pc.map(function(g,j){return rbase+(j<rrem?1:0);}),cap=rj.slice();
+      ups.forEach(function(u){
+        for(var j=0;j<pc.length;j++){var jj=(u.g+j)%pc.length;
+          if(cap[jj]>0){cap[jj]--;if(!M.some(function(m){return m[0]===u.n;}))add(u.n,pc[jj]);return;}}
+      });
+      var need={};sc.forEach(function(g,gi){need[g]=ups.filter(function(u){return u.g===gi;}).length;});
+      var dslot=function(){for(var q2=0;q2<sc.length;q2++){if(need[sc[q2]]>0)return sc[q2];}return sc[0];};
       pc.forEach(function(g,gi){
-        var tt=T[g]||[],dst=sc[gi%sc.length];
-        for(var j=1;j<=3;j++){var n0=tt[tt.length-j];if(n0&&dst!=null&&!M.some(function(m){return m[0]===n0;}))add(n0,dst);}
+        var tt=T[g]||[];
+        for(var j=1;j<=rj[gi];j++){var n0=tt[tt.length-j];if(!n0)continue;
+          var dst=dslot();need[dst]--;
+          if(!M.some(function(m){return m[0]===n0;}))add(n0,dst);}
       });
     }
     /* cascada: un filial nunca puede estar en la misma división que su primer equipo ni por encima */
