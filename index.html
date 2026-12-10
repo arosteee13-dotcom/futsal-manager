@@ -2154,7 +2154,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-14b</div>
+  <div id="verTag">versión 2026-12-14c</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -6431,6 +6431,39 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
       +'<text x="100" y="'+(baseTop+17.5)+'" text-anchor="middle" font-family="Georgia,serif" font-size="7" font-weight="700" letter-spacing="1" fill="#2a2418">'+(gold?'SUPERCOPA':'COPA CATALUNYA')+'</text>';
     return '<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">'+defs+h+'</svg>';
   }
+  /* trofeo de la LFN de Brasil: tres hojas doradas y negras con balón cromado sobre peana de madera */
+  var TRO_LFN='<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg"><defs>'
+   +'<linearGradient id="lfng" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b4a10"/><stop offset=".18" stop-color="#e8be58"/><stop offset=".38" stop-color="#fff3c4"/><stop offset=".6" stop-color="#c79a34"/><stop offset=".82" stop-color="#f2d883"/><stop offset="1" stop-color="#6a4a11"/></linearGradient>'
+   +'<linearGradient id="lfnk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#05070a"/><stop offset=".3" stop-color="#3a3f46"/><stop offset=".55" stop-color="#0b0d11"/><stop offset=".8" stop-color="#2a2e34"/><stop offset="1" stop-color="#000000"/></linearGradient>'
+   +'<linearGradient id="lfns" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#dfe6ec"/><stop offset=".6" stop-color="#9aa4ae"/><stop offset=".85" stop-color="#eef3f7"/><stop offset="1" stop-color="#767f89"/></linearGradient>'
+   +'<linearGradient id="lfnw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a56a2c"/><stop offset=".45" stop-color="#c98a45"/><stop offset="1" stop-color="#7a4a1a"/></linearGradient></defs>'
+   +'<ellipse cx="100" cy="234" rx="58" ry="5" fill="#000" opacity=".28"/>'
+   +'<path d="M80 216 C64 172 56 112 60 44 L84 30 C78 112 82 170 96 216 Z" fill="url(#lfng)" stroke="#6b4a10" stroke-width="1.2"/>'
+   +'<path d="M92 216 C90 168 92 98 96 22 L108 22 C112 98 110 168 108 216 Z" fill="url(#lfnk)" stroke="#000000" stroke-width="1"/>'
+   +'<path d="M108 216 C120 170 132 112 128 30 L152 44 C156 112 144 172 124 216 Z" fill="url(#lfng)" stroke="#6b4a10" stroke-width="1.2"/>'
+   +'<path d="M63 46 L68 96" stroke="#fff8d8" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M137 48 L132 96" stroke="#fff8d8" stroke-width="3" stroke-linecap="round" opacity=".55"/>'
+   +'<circle cx="100" cy="185" r="28" fill="url(#lfns)" stroke="#7a838d" stroke-width="1.4"/>'
+   +'<g fill="none" stroke="#8d97a1" stroke-width="1.1" opacity=".9"><path d="M100 161 L115 172 L110 189 L90 189 L85 172 Z"/><path d="M100 161V154M115 172L127 168M110 189L118 201M90 189L82 201M85 172L73 168"/></g>'
+   +'<circle cx="100" cy="185" r="28" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.5"/>'
+   +'<ellipse cx="100" cy="220" rx="52" ry="9" fill="url(#lfnw)" stroke="#6b421a" stroke-width="1"/>'
+   +'<path d="M48 220 H152 L146 236 H54 Z" fill="url(#lfnw)" stroke="#5e3a16" stroke-width="1"/>'
+   +'<rect x="72" y="224" width="56" height="10" rx="1.5" fill="url(#lfng)" stroke="#6b4a10" stroke-width=".8"/>'
+   +'<text x="100" y="231.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="6" font-weight="700" fill="#4a3208">LFN</text></svg>';
+  /* trofeo de la Copa do Brasil: balón de plata y copa dorada */
+  var TRO_COPABR='<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg"><defs>'
+   +'<linearGradient id="cbg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b4a10"/><stop offset=".18" stop-color="#e8be58"/><stop offset=".38" stop-color="#fff3c4"/><stop offset=".6" stop-color="#c79a34"/><stop offset=".82" stop-color="#f2d883"/><stop offset="1" stop-color="#6a4a11"/></linearGradient>'
+   +'<linearGradient id="cbs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#dfe6ec"/><stop offset=".6" stop-color="#9aa4ae"/><stop offset=".85" stop-color="#eef3f7"/><stop offset="1" stop-color="#767f89"/></linearGradient></defs>'
+   +'<ellipse cx="100" cy="234" rx="52" ry="5" fill="#000" opacity=".28"/>'
+   +'<circle cx="100" cy="45" r="21" fill="url(#cbs)" stroke="#7a838d" stroke-width="1.2"/>'
+   +'<g fill="none" stroke="#8d97a1" stroke-width="1" opacity=".9"><path d="M100 26 L110 34 L106 47 L94 47 L90 34 Z"/><path d="M100 26V20M110 34L119 31M106 47L112 57M94 47L88 57M90 34L81 31"/></g>'
+   +'<path d="M72 60 H128 C128 96 116 118 100 126 C84 118 72 96 72 60 Z" fill="url(#cbg)" stroke="#6b4a10" stroke-width="1.2"/>'
+   +'<ellipse cx="100" cy="60" rx="28" ry="5" fill="#8a6310" opacity=".45"/>'
+   +'<path d="M74 66 C76 94 84 110 96 118" fill="none" stroke="#fff8d8" stroke-width="3.4" stroke-linecap="round" opacity=".5"/>'
+   +'<path d="M94 126 H106 L110 176 H90 Z" fill="url(#cbg)" stroke="#6b4a10" stroke-width="1"/>'
+   +'<path d="M70 176 H130 L142 214 H58 Z" fill="url(#cbg)" stroke="#6b4a10" stroke-width="1.2"/>'
+   +'<ellipse cx="100" cy="214" rx="42" ry="8" fill="url(#cbg)" stroke="#6b4a10" stroke-width="1"/>'
+   +'<rect x="74" y="194" width="52" height="11" rx="1.5" fill="#2a2a2a" opacity=".5"/>'
+   +'<text x="100" y="202" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.4" font-weight="700" fill="#f7d96b">COPA DO BRASIL</text></svg>';
   /* trofeo predeterminado: competiciones sin trofeo propio */
   var TRO_DEF='<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg"><ellipse cx="100" cy="228" rx="58" ry="6" fill="#000" opacity=".28"/><path d="M54 40H30C28 82 44 106 76 112M146 40H170C172 82 156 106 124 112" fill="none" stroke="#c9981f" stroke-width="11" stroke-linecap="round"/><path d="M50 24H150C150 92 132 130 100 134C68 130 50 92 50 24Z" fill="#e9bd3a"/><path d="M100 24H150C150 92 132 130 100 134Z" fill="#c9981f"/><rect x="46" y="18" width="108" height="12" rx="4" fill="#f7d96b"/><path d="M64 38C65 70 72 94 84 110" fill="none" stroke="#fff4bd" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="70" r="22" fill="#fff4bd"/><path d="M100 59L111 67L107 80H93L89 67Z" fill="#8a6310"/><path d="M100 59V48M111 67L121 64M107 80L113 89M93 80L87 89M89 67L79 64" stroke="#8a6310" stroke-width="2.5"/><path d="M90 132H110L114 172L128 184H72L86 172Z" fill="#c9981f"/><rect x="64" y="184" width="72" height="40" rx="5" fill="#1b2150"/><rect x="64" y="184" width="72" height="7" rx="3" fill="#f7d96b"/><rect x="80" y="200" width="40" height="15" rx="2" fill="#e9bd3a"/></svg>';
   /* copa propia por categoría: plata en Segunda, bronce en Segunda B, azul en Tercera, verde en Cuarta */
@@ -6639,6 +6672,8 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
     if(/copa am[eé]rica/i.test(nombre)&&/futsal/i.test(nombre))return troCopaAmerica();
     if(/afc futsal asian cup|copa asi[aá]tica/i.test(nombre))return troAsia();
     if(/copa africana|caf futsal africa/i.test(nombre))return troAfrica();
+    if(/^(LFN|LNF)\b/i.test(nombre))return troUnico(TRO_LFN);
+    if(/^Copa do Brasil/i.test(nombre))return troUnico(TRO_COPABR);
     if(/^Futsal-Regionalliga$/i.test(nombre))return troUnico(TRO_REG);
     if(/champions league/i.test(nombre)&&/futsal|uefa/i.test(nombre))return troUnico(TRO_UCL);
     if(nombre===IC_N)return troUnico(TRO_IC);
