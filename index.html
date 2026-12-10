@@ -2154,7 +2154,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-12q</div>
+  <div id="verTag">versión 2026-12-13a</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -11098,6 +11098,22 @@ var GRACIA_BANDS = [
       pcDown.forEach(function(n,i){var g=pc[i%pc.length];if(n&&g!=null&&!M.some(function(m){return m[0]===n;}))add(n,g);});
       pcUp.forEach(function(n,i){var g=pf[i%pf.length];if(n&&g!=null&&!M.some(function(m){return m[0]===n;}))add(n,g);});
     }
+    /* Segunda Catalana (debajo de Primera): suben 2 por grupo + el ganador del playoff de cada grupo (3)
+       y bajan los 3 ultimos de cada grupo de Primera (15). */
+    var sc=[];for(d=0;d<T.length;d++)if(/^Segunda Catalana/.test(String(dnm[d]||'')))sc.push(d);
+    if(pc.length&&sc.length){
+      var PO2=null;try{PO2=catPlayoffS2(ci);}catch(e){console.error(e);}
+      sc.forEach(function(g,gi){
+        var tt=T[g]||[];
+        tt.slice(0,2).forEach(function(n){if(n&&pc[gi%pc.length]!=null&&!M.some(function(m){return m[0]===n;}))add(n,pc[gi%pc.length]);});
+        var w=PO2&&PO2.win?PO2.win[g]:null;
+        if(w&&pc[gi%pc.length]!=null&&!M.some(function(m){return m[0]===w;}))add(w,pc[gi%pc.length]);
+      });
+      pc.forEach(function(g,gi){
+        var tt=T[g]||[],dst=sc[gi%sc.length];
+        for(var j=1;j<=3;j++){var n0=tt[tt.length-j];if(n0&&dst!=null&&!M.some(function(m){return m[0]===n0;}))add(n0,dst);}
+      });
+    }
     /* cascada: un filial nunca puede estar en la misma división que su primer equipo ni por encima */
     var fin={},orig={};
     for(d=0;d<T.length;d++)T[d].forEach(function(n){fin[n]=d;orig[n]=d;});
@@ -12003,7 +12019,7 @@ var GRACIA_BANDS = [
     return out.slice(0,4);
   }
   function cupCat(ci){
-    var cy=CTRY[ci],dvs=clubsOf(ci),dn=cy.dn||[],sv=S.slot>=0&&saves[S.slot],se=(sv&&sv.season)||'2026/27',cn=(S.career&&S.career.ci===ci)?S.career.name:'',res=curRes(),label='Copa Catalunya',G=[[],[],[],[],[],[],[]];
+    var cy=CTRY[ci],dvs=clubsOf(ci),dn=cy.dn||[],sv=S.slot>=0&&saves[S.slot],se=(sv&&sv.season)||'2026/27',cn=(S.career&&S.career.ci===ci)?S.career.name:'',res=curRes(),label='Copa Catalunya',G=[[],[],[],[],[],[],[],[]];
     var ck=ci+'|'+se+'|'+cn+'|'+res.length+'|'+dvs.map(function(d){return d.length;}).join(',');if(CAT_C.k===ck){CAT_LAST4=CAT_C.l4||[];return CAT_C.r;}
     CAT_PIR.forEach(function(n){CAT_SEEN[n]=1;});
     dvs.forEach(function(dv,di){var nm=String(dn[di]||''),dh=/^Divisi.n de Honor Catalana/.test(nm),t3=/^Tercera Divisi.n - Grupo [12]$/.test(nm);
@@ -12016,6 +12032,7 @@ var GRACIA_BANDS = [
       if(/^Divisi.n de Honor Catalana/.test(nm))tier=4;
       else if(/^Preferente Catalana/.test(nm))tier=5;
       else if(/Primera Catalana/.test(nm))tier=6;
+      else if(/Segunda Catalana/.test(nm))tier=7;
       else if(/^Tercera Divisi.n/.test(nm))tier=3;
       else if(di===0)tier=0;
       else if(di===1)tier=1;
@@ -12024,7 +12041,7 @@ var GRACIA_BANDS = [
       (dv||[]).forEach(function(c){if(c&&c.sq&&CAT_SEEN[c.name]&&!esFilial(c.name))G[tier].push(c);});
     });
     var rounds=[];
-    function tierOf(c){for(var t=0;t<7;t++)if(G[t].indexOf(c)>=0)return t;return 6;}
+    function tierOf(c){for(var t=0;t<8;t++)if(G[t].indexOf(c)>=0)return t;return 7;}
     /* una ronda elimina hasta llegar a `target`; los mejores (por division) se llevan los exentos */
     function play(nom,w,target,neu){
       var k=Math.max(0,alive.length-target);if(!k)return;
@@ -12048,7 +12065,7 @@ var GRACIA_BANDS = [
        2) Segunda Ronda: entran Tercera Division y Segunda B.
        3) Tercera Ronda: ultima criba de los catalanes.
        4) Dieciseisavos: entran Primera y Segunda; desde ahi octavos, cuartos y Final Four. */
-    var alive=G[4].concat(G[5],G[6]);
+    var alive=G[4].concat(G[5],G[6],G[7]||[]);
     play('Primera Ronda',5,Math.ceil(alive.length/2));
     alive=alive.concat(G[3],G[2]);
     play('Segunda Ronda',9,Math.ceil(alive.length/2));
@@ -12327,8 +12344,17 @@ var GRACIA_BANDS = [
     /* Playoff de ascenso de los segundos (DH Catalana y Preferente): semanas 32 y 33 */
     if(!t.nat&&S.career&&S.career.name===t.name&&t.ci!=null&&t.d!=null&&((S.week||1)>=31||ligaHecha(t))){
       var _dn=String(((CTRY[t.ci]||{}).dn||[])[t.d]||''),
-          _k=/^Divisi[o\u00f3]n de Honor Catalana/.test(_dn)?'dh':/^Preferente Catalana/.test(_dn)?'pf':null;
-      if(_k){var _po=catPlayoff(t.ci,_k);
+          _k=/^Divisi[o\u00f3]n de Honor Catalana/.test(_dn)?'dh':/^Preferente Catalana/.test(_dn)?'pf':/^Segunda Catalana/.test(_dn)?'s2':null;
+      if(_k==='s2'){
+        var _po2=catPlayoffS2(t.ci);
+        if(_po2)_po2.rounds.forEach(function(rd){
+          if(rd.grp!=null&&rd.grp!==t.d)return;
+          rd.ms.forEach(function(m){
+            if(m.h.name===t.name)rows.push({w:rd.w,c:'copa',n:rd.n,o:m.a,h:1});
+            else if(m.a.name===t.name)rows.push({w:rd.w,c:'copa',n:rd.n,o:m.h,h:0});
+          });
+        });
+      }else if(_k){var _po=catPlayoff(t.ci,_k);
         if(_po)_po.rounds.forEach(function(rd){rd.ms.forEach(function(m){
           if(m.h.name===t.name)rows.push({w:rd.w,c:'copa',n:rd.n,o:m.a,h:1});
           else if(m.a.name===t.name)rows.push({w:rd.w,c:'copa',n:rd.n,o:m.h,h:0});
@@ -16626,7 +16652,7 @@ var GRACIA_BANDS = [
     return out.map(function(r){return r.t.name;});
   }
   /* Playoff de ascenso de los segundos de grupo (DH Catalana y Preferente): semanas 32 y 33 */
-  var CAT_PO={};
+  var CAT_PO={},CAT_PO2={};
   function catTabla(ci,g){var w0=S.week;S.week=999;try{return tableOf({name:'__lg'+ci+'_'+g,ci:ci,d:g});}finally{S.week=w0;}}
   function catPlayoff(ci,kind){
     var sv=S.slot>=0&&saves[S.slot],se=(sv&&sv.season)||'2026/27',res=curRes(),
@@ -16671,6 +16697,37 @@ var GRACIA_BANDS = [
     var gan=ko(fin,'Final',34);
     var out={rounds:rounds,winner:gan[0]?gan[0].p:null};
     CAT_PO={k:ck,r:out};return out;
+  }
+  /* Playoff de ascenso de Segunda Catalana: en cada grupo juegan 3º-6º y 4º-5º a partido unico
+     (semana 32) y la final (semana 33). Solo sube el campeon de cada grupo: 2 directos + 1 playoff. */
+  function catPlayoffS2(ci){
+    var sv=S.slot>=0&&saves[S.slot],se=(sv&&sv.season)||'2026/27',res=curRes(),
+        ck=ci+'|s2|'+se+'|'+res.length+'|'+(S.week||1);
+    if(CAT_PO2.k===ck)return CAT_PO2.r;
+    var dvs=clubsOf(ci),dn=(CTRY[ci]&&CTRY[ci].dn)||[],gs=[],i;
+    for(i=0;i<dvs.length;i++)if(/^Segunda Catalana/.test(String(dn[i]||'')))gs.push(i);
+    if(!gs.length){CAT_PO2={k:ck,r:null};return null;}
+    var label='Playoff de ascenso a Primera',yo=(S.career&&S.career.name)||null,rounds=[],win={};
+    gs.forEach(function(g){
+      var rows=catTabla(ci,g),six=rows.slice(2,6);
+      if(six.length<4)return;
+      function juego(h,a,nom,w){
+        var rg=rngOf(hash('po2|'+ci+'|'+se+'|'+g+'|'+nom+'|'+h.t.name+'|'+a.t.name)),m=miniSim(h.t,a.t,rg),
+            wn=m[0]>m[1]?h:m[1]>m[0]?a:(rg()<.5?h:a);
+        if(yo&&(h.t.name===yo||a.t.name===yo)){
+          var r=res.filter(function(x){return x.n===label+' - '+nom&&((x.h===h.t.name&&x.a===a.t.name)||(x.h===a.t.name&&x.a===h.t.name));})[0];
+          if(r){var inv=r.h!==h.t.name;m=inv?[r.ga,r.gh]:[r.gh,r.ga];wn=(difRes(r)*(inv?-1:1))>0?h:a;}
+          else wn=h.t.name===yo?h:a;
+        }
+        rounds.push({w:w,n:label+' - '+nom,ms:[{h:h.t,a:a.t,gh:m[0],ga:m[1],win:wn.t}],grp:g});
+        return wn;
+      }
+      var a1=juego(six[0],six[3],'Semifinal 1',33),a2=juego(six[1],six[2],'Semifinal 2',33);
+      var cam=juego(a1,a2,'Final',34);
+      win[g]=cam.t?cam.t.name:null;
+    });
+    var out={rounds:rounds,win:win};
+    CAT_PO2={k:ck,r:out};return out;
   }
   function lgWin(x,y,key){
     var A=findClubByName(x),B=findClubByName(y),m=miniSim(A,B,rngOf(hash('po|'+key)));
