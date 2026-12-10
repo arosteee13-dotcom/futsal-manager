@@ -2154,7 +2154,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-13z</div>
+  <div id="verTag">versión 2026-12-14a</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -3795,6 +3795,7 @@ window.__BOOT=function(){
     },
     PY:function(){ return fH(['#D52B1E','#FFFFFF','#0038A8']) + fC(15,10,2.2,'#009739'); },
     BO:function(){ return fH(['#D52B1E','#F9E300','#007934']); },
+    BR:function(){ return '<rect width="30" height="20" fill="#009C3B"/><path d="M15 2.7L27.3 10 15 17.3 2.7 10Z" fill="#FFDF00"/><circle cx="15" cy="10" r="4.1" fill="#002776"/><path d="M11.3 9.2q4.2-2 7.4.4" stroke="#ffffff" stroke-width="1.2" fill="none"/>'; },
     MX:function(){ return fV(['#006847','#FFFFFF','#CE1126']) + fC(15,9.6,1.9,'#8C5B2E') + fC(15,12.4,1,'#4C7A34'); },
     US:function(){
       var s = fR(0,0,30,20,'#FFFFFF'), h = 20/13, i, j, ch = h*7;
@@ -8428,6 +8429,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   var MUS_CO=[['Europa','EU'],['Sudamérica','SA'],['Norteamérica','NA'],['Asia','AS'],['Oceanía','OC'],['África','AF']];
   var MUS=[{p:'EU',pn:'Europa',co:'Europa',l:['UEFA Futsal Champions League','Copa Intercontinental Futsal']},
     {p:'ES',pn:'España',co:'Europa',l:['Liga Prime Futsal','Torneo Apertura','Torneo Clausura','Segunda División','Segunda División B','Tercera División','División de Honor Catalana','Preferente Catalana','Primera Catalana','Segunda Catalana','Copa de España','Copa Catalunya','Supercopa de España']},
+    {p:'BR',pn:'Brasil',co:'Sudamérica',l:['LNF — Liga Nacional de Futsal','Copa do Brasil de Futsal']},
     {p:'PT',pn:'Portugal',co:'Europa',l:['Liga Placard','2ª Divisão','3ª Divisão','Taça de Portugal de Futsal','Taça da Liga de Futsal','Supertaça de Futsal']},
     {p:'KZ',pn:'Kazajistán',co:'Europa',l:['Kazakhstan Futsal Championship','Kazakhstan Futsal Cup','Kazakhstan Futsal Super Cup']},
     {p:'LV',pn:'Letonia',co:'Europa',l:['Optibet Virslīga','Latvijas Kauss','Telpu futbola Superkauss']},
@@ -10430,7 +10432,7 @@ var GRACIA_BANDS = [
         });}}catch(e){}
       persist();}
     if(t.sq){t.sq.acad=null;t.sq.acadK=null;if(!t.sq.xi0)t.sq.xi0=t.sq.xi.slice();t.sq.tac=null;t.sq.dors=null;t.sq.yel={};t.sq.susp={};t.sq.fit={};t.sq.trn=null;t.sq.cantl=null;t.sq.can=null;t.sq.xi=t.sq.xi0.slice();}
-    S.career=t;S.seen=0;S.offFor=null;S.money=null;S.loans=[];S.kit=0;S.week=1;S.oj=null;S.hubKeep=0;S.hubSL=0;S.hubTab=0;S.cantSeen={};S.cantT=null;
+    S.career=t;if(t.ci!=null)S.country=t.ci;S.seen=0;S.offFor=null;S.money=null;S.loans=[];S.kit=0;S.week=1;S.oj=null;S.hubKeep=0;S.hubSL=0;S.hubTab=0;S.cantSeen={};S.cantT=null;
     try{filAjusta();}catch(e){console.error(e);}
     startLoans(t);
     if(t.nat){
@@ -12488,12 +12490,19 @@ var GRACIA_BANDS = [
     }
     /* playoffs por el título: rondas que te quedan, sin rival hasta que se sepa */
     if(!t.nat&&S.career&&S.career.name===t.name&&esPO(t)){
-      var poP=ligaAcabada(t)?playoffRun(t):null,poQ=[],poLost=false,poK;
+      var poP=ligaAcabada(t)?playoffRun(t):null,poQ=[],poLost=false,poK,
+          _pF=reglasDe(t).playoffs||{},poN=['Cuartos de final','Semifinales','Final'],poK0=0;
+      if(_pF.formato==='12'){
+        poN=['Ronda previa','Cuartos de final','Semifinales','Final'];
+        /* los 4 primeros no juegan la ronda previa */
+        if(poP){var _mi=-1;poP.seeds.forEach(function(x,i){if(x.name===t.name)_mi=i;});
+          if(_mi>=0&&_mi<(_pF.directos||4))poK0=1;}
+      }
       if(!poP||poP.seeds.some(function(x){return x.name===t.name;})){
         if(poP)poP.rondas.forEach(function(rd){rd.series.forEach(function(x){if((x.a.name===t.name||x.b.name===t.name)&&x.win&&x.win.name!==t.name)poLost=true;});});
-        if(!poLost)for(poK=0;poK<3;poK++){
+        if(!poLost)for(poK=poK0;poK<poN.length;poK++){
           var poHas=poP&&poP.rondas[poK]&&poP.rondas[poK].series.some(function(x){return x.a.name===t.name||x.b.name===t.name;});
-          if(!poHas)poQ.push({w:poWeek(t,poK,0),c:'copa',n:'Playoff por el título - '+['Cuartos de final','Semifinal','Final'][poK]});
+          if(!poHas)poQ.push({w:poWeek(t,poK,0),c:'copa',n:'Playoff por el título - '+poN[poK]});
         }
       }
       rows=rows.concat(poQ);
@@ -13617,7 +13626,7 @@ var GRACIA_BANDS = [
     return UCL_EQ;
   }
   /* la Champions real de 32 se mantiene mientras solo haya España y Portugal */
-  function uclOn(){return CTRY.length<2||CTRY.every(function(c){return c.f==='ES'||c.f==='PT'||c.f==='KZ'||c.f==='LV'||c.f==='DE';});}
+  function uclOn(){var u=[];CTRY.forEach(function(c,i){if(esUefa(i))u.push(c);});return u.length<2||u.every(function(c){return c.f==='ES'||c.f==='PT'||c.f==='KZ'||c.f==='LV'||c.f==='DE';});}
   function ptClubes(){var out=[];CTRY.forEach(function(c,ci){if(c.f==='PT')out=clubsOf(ci)[0]||[];});return out;}
   function uclPais(){for(var i=0;i<CTRY.length;i++)if(CTRY[i].f==='ES')return i;return 0;}
   /* grupos reales de la primera temporada */
@@ -14140,18 +14149,22 @@ var GRACIA_BANDS = [
     tableFase(t,'A').slice(0,2).forEach(add);tableFase(t,'T').forEach(add);
     return Q;
   }
-  /* ===== Playoffs por el título: 8 equipos, cuartos, semifinales y final al mejor de 3 ===== */
-  /* Orden: campeones de Apertura y Clausura, subcampeones y, hasta 8, la acumulada. Entre iguales decide la acumulada. */
+  /* ===== Playoffs por el título: cuartos, semifinales y final (al mejor de 3 o a ida y vuelta) ===== */
+  /* Orden: campeones de Apertura y Clausura, subcampeones y, hasta 8, la acumulada.
+     reglas.playoffs.equipos permite ampliar el cuadro (p. ej. 12: 4 directos + 8 en ronda previa). */
   function poSembrados(t){
-    var w0=S.week,A,T;S.week=999;
+    var w0=S.week,A,T,r0=reglasDe(t).playoffs||{},cap=r0.equipos||8;S.week=999;
     try{A=esApCl(t)?tableFase(t,'A'):[];T=tableFase(t,'T');}finally{S.week=w0;}
     var dentro={},n=0;
-    A.slice(0,2).concat(T).forEach(function(r){if(n<8&&!dentro[r.t.name]){dentro[r.t.name]=1;n++;}});
+    if(!esApCl(t))return T.slice(0,cap).map(function(r){return r.t;});
+    A.slice(0,2).concat(T).forEach(function(r){if(n<cap&&!dentro[r.t.name]){dentro[r.t.name]=1;n++;}});
     /* el cuadro se siembra por la tabla acumulada */
     return T.filter(function(r){return dentro[r.t.name];}).map(function(r){return r.t;});
   }
   /* Los partidos de tu equipo salen de tus resultados; el resto se simulan. Una serie tuya sin acabar detiene el cuadro. */
   function playoffRun(t){
+    var r0=reglasDe(t).playoffs||{};
+    if(r0.formato==='12')return playoffRun12(t);
     var seeds=poSembrados(t),res=curRes(),PW=poIni(schedOf(t).length),rondas=[],champ=null;
     if(seeds.length<8)return {seeds:seeds,rondas:rondas,champ:null};
     var cur=[[0,7],[3,4],[1,6],[2,5]].map(function(p){return [seeds[p[0]],seeds[p[1]]];});
@@ -14184,6 +14197,65 @@ var GRACIA_BANDS = [
       }
       return true;
     });
+    return {seeds:seeds,rondas:rondas,champ:champ};
+  }
+  /* ===== Formato 12 (LNF de Brasil): 4 primeros directos a cuartos y del 5.º al 12.º juegan una
+     ronda previa. Todas las eliminatorias a ida y vuelta; si la serie acaba empatada pasa el mejor
+     clasificado. Los partidos de tu equipo salen de tus resultados; el resto se simulan. ===== */
+  function playoffRun12(t){
+    var pp=reglasDe(t).playoffs||{},seeds=poSembrados(t),res=curRes(),
+        se=(S.slot>=0&&saves[S.slot]&&saves[S.slot].season)||'2026/27',
+        directos=pp.directos||4,ws=pp.semanas||[],rondas=[],champ=null,
+        nSem=Math.max(1,pp.al_mejor_de||1);
+    if(seeds.length<directos+2)return {seeds:seeds,rondas:rondas,champ:null};
+    function weekFor(k,l){var b=(ws[k]!=null?ws[k]:poIni(schedOf(t).length)+k*2);return b+(l||0);}
+    function serie(a,b,nom,k){
+      var mine=a.name===t.name||b.name===t.name,s={a:a,b:b,ga:0,gb:0,g:[],win:null},i;
+      for(i=0;i<2;i++){
+        var hm=i?b:a,aw=i?a:b,w=weekFor(k,i),n='Playoff por el título - '+nom+(pp.ida_vuelta!==0?' (partido '+(i+1)+')':''),
+            m={h:hm,a:aw,w:w,n:n,gh:null,ga:null,win:null};
+        s.g.push(m);
+        if(mine){
+          var q=res.filter(function(r){return r.n===n&&((r.h===hm.name&&r.a===aw.name)||(r.h===aw.name&&r.a===hm.name));})[0];
+          if(!q)break;
+          var inv=q.h!==hm.name;m.gh=inv?q.ga:q.gh;m.ga=inv?q.gh:q.ga;
+          m.win=m.gh>m.ga?hm:m.gh<m.ga?aw:(hash(hm.name+'|'+aw.name+'|'+se)<hash(aw.name+'|'+hm.name+'|'+se)?hm:aw);
+        }else{
+          var rg=rngOf(hash(n+'|'+hm.name+'|'+aw.name+'|'+se)),g=miniSim(hm,aw,rg);
+          m.gh=g[0];m.ga=g[1];m.win=m.gh>m.ga?hm:m.gh<m.ga?aw:(rg()<.5?hm:aw);
+        }
+        if(hm===a){s.ga+=m.gh;s.gb+=m.ga;}else{s.ga+=m.ga;s.gb+=m.gh;}
+      }
+      if(s.g.length<2){
+        if(mine)return s;                      /* mi serie sin terminar: se para el cuadro */
+        if(s.ga!==s.gb)return s;
+      }
+      if(s.ga!==s.gb)s.win=s.ga>s.gb?a:b;
+      else s.win=seeds.indexOf(a)<=seeds.indexOf(b)?a:b;   /* empate: pasa el mejor clasificado */
+      return s;
+    }
+    var pre=[],i,ini=directos;
+    if(seeds.length>directos){
+      var np=Math.min(seeds.length-directos,seeds.length-directos);
+      for(i=0;i<np/2;i++)pre.push(serie(seeds[directos+i],seeds[seeds.length-1-i],'Ronda previa',0));
+      rondas.push({n:'Ronda previa',series:pre});
+      if(pre.some(function(s){return !s.win;}))return {seeds:seeds,rondas:rondas,champ:null};
+    }
+    var qf=[],w=[];
+    for(i=0;i<pre.length;i++)w.push(pre[i].win);
+    /* 1.º-8.º, 4.º-5.º, 2.º-7.º, 3.º-6.º (los puestos 5-8 salen de la ronda previa) */
+    qf=[serie(seeds[0],w[w.length-1],'Cuartos de final',1),
+        serie(seeds[3],w[0],'Cuartos de final',1),
+        serie(seeds[1],w[w.length-2],'Cuartos de final',1),
+        serie(seeds[2],w[1],'Cuartos de final',1)];
+    rondas.push({n:'Cuartos de final',series:qf});
+    if(qf.some(function(s){return !s.win;}))return {seeds:seeds,rondas:rondas,champ:null};
+    var sf=[serie(qf[0].win,qf[1].win,'Semifinales',2),serie(qf[2].win,qf[3].win,'Semifinales',2)];
+    rondas.push({n:'Semifinales',series:sf});
+    if(sf.some(function(s){return !s.win;}))return {seeds:seeds,rondas:rondas,champ:null};
+    var fi=[serie(sf[0].win,sf[1].win,'Final',3)];
+    rondas.push({n:'Final',series:fi});
+    champ=fi[0].win||null;
     return {seeds:seeds,rondas:rondas,champ:champ};
   }
   function ligaAcabada(t){
