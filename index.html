@@ -5970,6 +5970,7 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
     if(s==='serie a futsal')return 'itliga';
     if(s==='coppa italia futsal')return 'itcup';
     if(s==='supercoppa italiana')return 'itsup';
+    if(/^serie a2 elite/.test(s))return 'ita2';
     if(s==='supertaca de futsal')return 'ptsup';
     if(/torneo apertura|torneo clausura/.test(s))return 'ptapert';
     if(/liga prime|^primera division|^liga$|^playoffs?/.test(s))return 'liga';
@@ -6278,6 +6279,25 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
         +P('M88 168 H112 L118 180 H82Z',S1,' stroke="#646b77" stroke-width="1"')
         +E(100,184,30,7,B)+E(100,190,36,8,S1)+E(100,198,42,8,S1)+E(100,205,38,6,B)
         +R(58,206,84,30,'#4a1420',3)+R(74,211,52,19,'#1f3fa8',2)+L('M82 218 H118 M86 224 H114','#e7eaf0',1.6,.85);
+    }else if(k==='ita2'){
+      /* Serie A2 Élite: copa de plata de cuerpo acanalado, dos asas, cintas tricolor y peana cúbica negra con placa */
+      d=d.replace('</defs>',lg('a',['#6b7280','#e5e7eb','#ffffff','#9ca3af','#e5e7eb','#4b5563'])+'</defs>');
+      var Ag=U('a'),KA=' stroke="#6b7280" stroke-width="1"';
+      h+=L('M64 64 C30 54 24 104 80 130','#9ca3af',8)+L('M136 64 C170 54 176 104 120 130','#9ca3af',8)
+        +L('M64 64 C33 56 27 101 78 128','#e5e7eb',3)+L('M136 64 C167 56 173 101 122 128','#e5e7eb',3);
+      [[36,0],[149,1]].forEach(function(q){
+        ['#16a34a','#f8fafc','#dc2626'].forEach(function(col,j){
+          h+=P('M'+(q[0]+j*5)+' 78 h5 l'+(q[1]?4:-4)+' 56 l'+(q[1]?-2:2)+' '+(48+j*4)+' h-5 l'+(q[1]?-2:2)+' '+(-48-j*4)+'Z',col);
+        });
+      });
+      h+=P('M60 46 H140 C140 100 128 134 108 146 H92 C72 134 60 100 60 46Z',Ag,KA)
+        +L('M72 60 C74 98 82 124 94 142','#fff',4,.85)+L('M86 60 C87 98 91 124 97 144','#6b7280',3,.6)
+        +L('M93 60 V142','#fff',3,.7)+L('M107 60 V142','#9ca3af',3,.9)+L('M114 60 C113 98 109 124 103 144','#fff',3,.7)
+        +L('M128 60 C126 98 118 124 106 142','#6b7280',3,.6)
+        +R(56,40,88,10,Ag,4)+E(100,40,44,6,Ag)+E(100,40,36,3.5,'#6b7280')+R(61,56,78,5,Ag,2)
+        +P('M92 146 H108 L105 160 Q114 167 105 174 L109 184 H91 L95 174 Q86 167 95 160Z',Ag,KA)+E(100,186,24,6,Ag)
+        +R(70,188,60,40,'#111827',2)+P('M70 188 L78 182 H122 L130 188Z','#374151')+L('M71 189 H129','#4b5563',2)
+        +R(82,200,36,16,'#e5e7eb',1)+L('M88 205 H112','#9ca3af',2)+L('M92 210 H108','#9ca3af',2);
     }else if(k==='itsup'){
       /* Supercoppa Italiana Futsal: copa de plata con asas finas, tapa con piña, cintas tricolor y peana negra escalonada */
       d=d.replace('</defs>',lg('s',['#6b7280','#e5e7eb','#ffffff','#9ca3af','#e5e7eb','#4b5563'])+'</defs>');
@@ -8566,7 +8586,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     {p:'ES',pn:'España',co:'Europa',l:['Liga Prime Futsal','Torneo Apertura','Torneo Clausura','Segunda División','Segunda División B','Tercera División','División de Honor Catalana','Preferente Catalana','Primera Catalana','Segunda Catalana','Copa de España','Copa Catalunya','Supercopa de España']},
     {p:'BR',pn:'Brasil',co:'Sudamérica',l:['LFN — Liga Nacional de Futsal','LNF Silver','Copa do Brasil de Futsal','Supercopa do Brasil de Futsal']},
     {p:'PT',pn:'Portugal',co:'Europa',l:['Liga Placard','2ª Divisão','3ª Divisão','Taça de Portugal de Futsal','Taça da Liga de Futsal','Supertaça de Futsal']},
-    {p:'IT',pn:'Italia',co:'Europa',l:['Serie A Futsal','Coppa Italia Futsal','Supercoppa Italiana']},
+    {p:'IT',pn:'Italia',co:'Europa',l:['Serie A Futsal','Coppa Italia Futsal','Supercoppa Italiana','Serie A2 Élite']},
     {p:'KZ',pn:'Kazajistán',co:'Europa',l:['Kazakhstan Futsal Championship','Kazakhstan Futsal Cup','Kazakhstan Futsal Super Cup']},
     {p:'LV',pn:'Letonia',co:'Europa',l:['Optibet Virslīga','Latvijas Kauss','Telpu futbola Superkauss']},
     {p:'DE',pn:'Alemania',co:'Europa',l:['Futsal-Bundesliga','DFB-Futsal-Pokal']}];
@@ -9116,7 +9136,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var C=CTRY[ci];if(C._lv)return C._lv;
     var lv=[],map={},dn=C.dn||[],i;
     for(i=0;i<C.d;i++){
-      var nm=String(dn[i]||''),m=/^(.*?)\s+-\s+(?:Grupo|S[ée]rie)\s+(\d+|[ABC]|Açores)$/i.exec(nm),n=m?m[1]:nm,g=m?(+m[2]||m[2]):1;
+      var nm=String(dn[i]||''),m=/^(.*?)\s+-\s+(?:Grupo|Girone|S[ée]rie)\s+(\d+|[ABC]|Açores)$/i.exec(nm),n=m?m[1]:nm,g=m?(+m[2]||m[2]):1;
       var de=/^Futsal-Regionalliga\s+(.+)$/i.exec(nm);if(de){n='Futsal-Regionalliga';g=deGrpLb(de[1]);}
       var k=n.toLowerCase(),e=map[k];if(!e){e={n:n,ix:[]};map[k]=e;lv.push(e);}
       e.ix.push(i);
@@ -11079,6 +11099,51 @@ var GRACIA_BANDS = [
     up.forEach(function(u){if(FI[u.n]!=null)M.push([u.n,u.g,0]);});
     return M;
   }
+  /* ===== Italia: Serie A <-> Serie A2 Élite (Girone A y B) =====
+     Suben los 2 campeones de grupo y el ganador del playoff entre los 2º-5º (8 equipos, partido único).
+     Bajan los 2 últimos de la Serie A y el perdedor del playout entre los dos que van por encima. */
+  var IT_NPO='Playoff de ascenso a Serie A',IT_NPL='Playout Serie A';
+  function esIT2(ci){return !!(CTRY[ci]&&CTRY[ci].f==='IT'&&CTRY[ci].d===3);}
+  function itPO(ci,T){
+    var sv=(S.slot>=0&&saves[S.slot])||{},res=curRes(),cn=(S.career&&S.career.ci===ci)?S.career.name:'';
+    T=T||[0,1,2].map(function(d){return lgTable(ci,d);});
+    var A=T[1],B=T[2],a=T[0],n=a.length,w1=ligaFin(26),wPl=poIni((n%2?n:n-1)*2);
+    function partido(h,x,nom,w){
+      var H=findClubByName(h),X=findClubByName(x),m={h:H,a:X,w:w,n:nom,gh:null,ga:null,pk:null,win:null,real:0};
+      var q=(h===cn||x===cn)?res.filter(function(r){return r.n===nom&&((r.h===h&&r.a===x)||(r.h===x&&r.a===h));})[0]:null;
+      if(q){var inv=q.h!==h;m.gh=inv?q.ga:q.gh;m.ga=inv?q.gh:q.ga;m.win=(difRes(q)*(inv?-1:1))>0?H:X;m.real=1;return m;}
+      var rg=rngOf(hash(nom+'|'+h+'|'+x+'|'+(sv.season||''))),g=miniSim(H,X,rg);
+      if(g[0]===g[1])m.pk=sorteaTanda(rg).pk;
+      m.gh=g[0];m.ga=g[1];m.win=(g[0]-g[1]||m.pk[0]-m.pk[1])>0?H:X;return m;
+    }
+    var rounds=[],cur=[[A[1],B[4]],[B[2],A[3]],[B[1],A[4]],[A[2],B[3]]];
+    ['Cuartos de final','Semifinales','Final'].forEach(function(nom,k){
+      var ms=cur.map(function(p){return partido(p[0],p[1],IT_NPO+' - '+nom,w1+k);});
+      rounds.push({n:nom,w:w1+k,ms:ms});
+      var nx=[];for(var i=0;i+1<ms.length;i+=2)nx.push([ms[i].win.name,ms[i+1].win.name]);cur=nx;
+    });
+    var pl=partido(a[n-4],a[n-3],IT_NPL,wPl);
+    return {rounds:rounds,win:rounds[2].ms[0].win.name,pl:pl,plLose:(pl.win===pl.h?pl.a:pl.h).name};
+  }
+  /* partidos del playoff / playout que le tocan a tu club (la ronda siguiente solo si ganaste la anterior) */
+  function itFilas(t,rows){
+    var P=itPO(t.ci);
+    function add(m){
+      if(m.h.name!==t.name&&m.a.name!==t.name)return;
+      var h=m.h.name===t.name?1:0;rows.push({w:m.w,c:'copa',n:m.n,o:h?m.a:m.h,h:h});
+    }
+    if(t.d===0){add(P.pl);return;}
+    var vivo=true;
+    P.rounds.forEach(function(rd){if(!vivo)return;rd.ms.forEach(function(m){
+      if(m.h.name!==t.name&&m.a.name!==t.name)return;add(m);vivo=m.real&&m.win.name===t.name;});});
+  }
+  function itMoves(T,ci){
+    var w0=S.week,P,M=[];S.week=999;try{P=itPO(ci,T);}finally{S.week=w0;}
+    var up=[{n:T[1][0],g:1},{n:T[2][0],g:2},{n:P.win,g:T[1].indexOf(P.win)>=0?1:2}],down=T[0].slice(-2).concat([P.plLose]),huecos=up.map(function(u){return u.g;}).sort();
+    down.forEach(function(n,i){M.push([n,0,huecos[i]]);});
+    up.forEach(function(u){M.push([u.n,u.g,0]);});
+    return M;
+  }
   function zonaTercera(t,i,col){
     if(!t||!/^Tercera Divisi[oó]n/.test(String(t.div||'')))return col;
     return i===0?'#8686d0':col==='#c26060'?col:'#8a8a99';
@@ -12172,7 +12237,7 @@ var GRACIA_BANDS = [
     var vivos=[0,7,3,4,1,6,2,5].map(function(i){return T[i];});
     /* Italia, primera temporada: los 8 de la Coppa son los de la liga real (Meta Catania, L84, Napoli, Roma, Eboli, Sala, Genzano, Abate) */
     var sv1=S.slot>=0&&saves[S.slot],first1=!sv1||(sv1.year||1)<=1;
-    if(CTRY[ci].f==='IT'&&first1){var F1=['Meta Catania','L84 Torino','Napoli Futsal','Roma 1927 Futsal','Feldi Eboli','Sporting Sala Consilina','Ecocity Genzano','ASD Sandro Abate'].map(function(nm){return d.filter(function(c){return c.name===nm;})[0];});if(F1.every(Boolean)){T=F1;vivos=[4,2,1,6,0,7,5,3].map(function(i){return T[i];});}}
+    if(CTRY[ci].f==='IT'&&first1){var F1=['Meta Catania','L84 Torino','Napoli Futsal','Roma 1927 Futsal','Feldi Eboli','Sala Consilina','Ecocity Genzano','Sandro Abate'].map(function(nm){return d.filter(function(c){return c.name===nm;})[0];});if(F1.every(Boolean)){T=F1;vivos=[4,2,1,6,0,7,5,3].map(function(i){return T[i];});}}
     /* Final Eight en sede única (Italia): una pista por temporada */
     var sede=CTRY[ci].f==='IT'?sedeIT('f8'):'';
     ['Cuartos de final','Semifinales','Final'].forEach(function(nom){
@@ -12579,7 +12644,7 @@ var GRACIA_BANDS = [
       rows.push({w:2,c:'ami',n:'Amistoso',o:ams[1],h:1});
     }
     var cn=t.nat?(t.conf||'Torneo'):(t.div||LGN[t.flag]||'Liga');
-    var _pp=pospuestos(),_liga=String(cn).replace(/\s*-\s*Grupo\s+\S+$/i,'');
+    var _pp=pospuestos(),_liga=String(cn).replace(/\s*-\s*(?:Grupo|Girone)\s+\S+$/i,'');
     sc.forEach(function(rd,r){
       rd.forEach(function(pr){
         var w=semLiga(r,sc.length),pa=_pp[pr[0].name],pb=_pp[pr[1].name];
@@ -12594,6 +12659,7 @@ var GRACIA_BANDS = [
       if(m.h.name===t.name)rows.push({w:rd.w,c:'copa',n:cu.label+' - '+rd.n,o:m.a,h:1,neu:rd.neu,sede:rd.sede});
       else if(m.a.name===t.name)rows.push({w:rd.w,c:'copa',n:cu.label+' - '+rd.n,o:m.h,h:0,neu:rd.neu,sede:rd.sede});
     });});});
+    if(!t.nat&&S.career&&S.career.name===t.name&&t.ci!=null&&t.d!=null&&esIT2(t.ci)&&((S.week||1)>=ligaFin(26)||ligaHecha(t))){try{itFilas(t,rows);}catch(e){console.error(e);}}
     /* Playoff de ascenso de los segundos (DH Catalana y Preferente): semanas 32 y 33 */
     if(!t.nat&&S.career&&S.career.name===t.name&&t.ci!=null&&t.d!=null&&((S.week||1)>=31||ligaHecha(t))){
       var _dn=String(((CTRY[t.ci]||{}).dn||[])[t.d]||''),
@@ -13275,7 +13341,7 @@ var GRACIA_BANDS = [
   function deGrpLb(n){var s=String(n||'');if(/^west$/i.test(s))return 'W';if(/^nordost/i.test(s))return 'ND';if(/^nord$/i.test(s))return 'N';if(/^bayern/i.test(s))return 'B';return s;}
   /* las divisiones de una misma competición se agrupan por nombre, aunque en la base no estén seguidas:
      así "Preferente Catalana - Grupo 6" cuenta como grupo 6 de Preferente y no como otra división */
-  function wtiers(ci){var out=[],map={};clubsOf(ci).forEach(function(dv,d){var nm=String(dv[0].div),m=nm.match(/^(.*?)\s+-\s+(?:Grupo|S[ée]rie)\s+(\d+|[ABC]|Açores)$/i),n=m?m[1]:nm,g=m?(+m[2]||m[2]):1;var de=/^Futsal-Regionalliga\s+(.+)$/i.exec(nm);if(de){n='Futsal-Regionalliga';g=deGrpLb(de[1]);}var k=n.toLowerCase(),l=map[k];if(!l){l={n:n,ds:[],gr:[]};map[k]=l;out.push(l);}l.ds.push(d);l.gr.push(g);});return out;}
+  function wtiers(ci){var out=[],map={};clubsOf(ci).forEach(function(dv,d){var nm=String(dv[0].div),m=nm.match(/^(.*?)\s+-\s+(?:Grupo|Girone|S[ée]rie)\s+(\d+|[ABC]|Açores)$/i),n=m?m[1]:nm,g=m?(+m[2]||m[2]):1;var de=/^Futsal-Regionalliga\s+(.+)$/i.exec(nm);if(de){n='Futsal-Regionalliga';g=deGrpLb(de[1]);}var k=n.toLowerCase(),l=map[k];if(!l){l={n:n,ds:[],gr:[]};map[k]=l;out.push(l);}l.ds.push(d);l.gr.push(g);});return out;}
   function wtierOf(T,d){for(var i=0;i<T.length;i++)if(T[i].ds.indexOf(d)>=0)return i;return 0;}
   function stepCd(k){
     if(S.wl){var T=wtiers(S.wl.ci),i0=wtierOf(T,S.wl.d),i1=Math.max(0,Math.min(T.length-1,i0+k));if(i1===i0)return;var c0=S.career,mio=c0&&!c0.nat&&c0.ci===S.wl.ci&&T[i1].ds.indexOf(c0.d)>=0;S.wl.d=mio?c0.d:T[i1].ds[0];S.wl.tab='liga';$('clasBody').scrollTop=0;renderWorld();return;}
@@ -17323,6 +17389,7 @@ var GRACIA_BANDS = [
       if(esPT2(ci)){var S0=S.week;S.week=999;try{mv=pt2Moves(ci,T).concat(pt3Moves(ci,T));}finally{S.week=S0;}}
       if(c.f==='DE'&&nd===5)mv=deMoves(T,ci);
       if(c.f==='BR'&&nd>1)mv=brMoves(T,ci);
+      if(esIT2(ci))mv=itMoves(T,ci);
       /* sin movimientos especiales (Portugal/Cataluña), se mueven todas las parejas de divisiones */
       if(!mv.length)for(d=0;d<nd-1;d++){
         var top=T[d],bot=T[d+1];
@@ -17337,7 +17404,7 @@ var GRACIA_BANDS = [
       }
       /* un club que acaba de bajar no suele volver a bajar: en la division de abajo es de los fuertes.
          Si la temporada pasada ya descendio, solo baja otra vez si queda el ultimo de la tabla. */
-      if(mv.length&&sv&&sv.downLast){
+      if(mv.length&&sv&&sv.downLast&&c.f!=='IT'){
         mv.forEach(function(m){
           if(m[2]!==m[1]+1)return;
           if(sv.downLast.indexOf(m[0])<0)return;
