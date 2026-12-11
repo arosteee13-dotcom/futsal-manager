@@ -2262,7 +2262,7 @@ window.__avApply=function(db){var S=window.__AVS;(function w(o){if(!o||typeof o!
 </script>
 <script>/* sueldo en miles: por debajo de 1.000 € se escribe en euros */
 window.salTx=function(v){return v<1?Math.round(v*1000)+' €':v+' mil €';};</script>
-<script>window.cedTag=function(p){return p&&p.ced?' <i title="Cedido por '+String(p.ced).replace(/[&<>"]/g,'')+'" style="display:inline-block;font:700 11px sans-serif;font-style:normal;background:#eab308;color:#1a1200;border-radius:4px;padding:1px 4px;vertical-align:middle">CED</i>':'';};</script>
+<script>window.cedTag=function(p){var t=function(tx,tt,bg){return ' <i title="'+tt+'" style="display:inline-block;font:700 11px sans-serif;font-style:normal;background:'+bg+';color:#1a1200;border-radius:4px;padding:1px 4px;vertical-align:middle">'+tx+'</i>';};return !p?'':p.ced?t('CED','Cedido por '+String(p.ced).replace(/[&<>"]/g,''),'#eab308'):p.tra?t('TRA','Transferible','#7be0a0'):p.cbl?t('CBL','Cedible','#8ecbff'):'';};</script>
 <script>
 /* ===== personajes.js ===== */
 /* personajes.js - Golazo: motor de personajes pixel 32x32 (PF) + aspecto por nacionalidad (PFPais) */
@@ -3633,8 +3633,11 @@ const PFVPais = (() => {
       if (cache.size > 4000) cache.clear();
       cache.set(key, s);
     }
-    return s;
+    /* cada copia con ids propios: si se repiten y el primero esta en una pantalla oculta, la cara sale sin color */
+    const sfx = 'c' + (++copia);
+    return s.replace(/(id="|url\(#|href="#)(v\d+)/g, '$1$2' + sfx);
   }
+  let copia = 0;
   return { svg, cache };
 })();
 
@@ -6904,15 +6907,16 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
      reducido: los atributos y el potencial se reconstruyen con el generador del juego. */
   function compactaSave(sv,duro){
     if(!sv||typeof sv!=='object')return 0;
-    var n=0,A=sv.aip,k,e,L,o,max=duro?2:3,cur=parseInt(sv.season,10)||0,win=duro?2:3;
+    var n=0,A=sv.aip,k,e,L,o,cur=parseInt(sv.season,10)||0;
     if(A&&typeof A==='object'){
       for(k in A){
         e=A[k];if(!e||!e.list||!e.list.length)continue;
-        L=[];
+        L=[];var F=[];
         e.list.forEach(function(q){
           if(!q||!q.nom)return;
-          /* los ascensos de canteranos viejos ya no hacen falta: la plantilla se recompone sola */
-          if(cur&&q.sy&&(parseInt(q.sy,10)||0)<cur-win)return;
+          if(q.mk){F.push(q);return;}
+          /* cada apunte es un jugador de la plantilla: solo sin espacio se sueltan los viejos */
+          if(duro&&cur&&q.sy&&(parseInt(q.sy,10)||0)<cur-2)return;
           o={nom:q.nom,pos:q.pos,nac:q.nac,edad:q.edad,ovr:q.ovr,n:q.n,sy:q.sy,canq:1};
           if(q.pot!=null)o.pot=q.pot;
           if(q.sec)o.sec=q.sec;
@@ -6921,13 +6925,15 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
           if(q.agN)o.agN=q.agN;
           L.push(o);
         });
-        if(L.length>max)L=L.slice(L.length-max);
+        if(duro&&L.length>2)L=L.slice(-2);
+        if(duro&&F.length>8)F=F.slice(-8);
+        L=F.concat(L);
         if(L.length!==e.list.length)n+=e.list.length-L.length;
         e.list=L;
         if(!L.length)delete A[k];
       }
     }
-    if(sv.retAll&&sv.retAll.length>(duro?600:1500)){sv.retAll=sv.retAll.slice(-(duro?600:1500));n++;}
+    if(sv.retAll&&sv.retAll.length>(duro?600:20000)){sv.retAll=sv.retAll.slice(-(duro?600:20000));n++;}
     if(duro){
       if(sv.arch){for(k in sv.arch)if(k!==sv.club)delete sv.arch[k];}
       if(sv.evo){var ks=Object.keys(sv.evo);if(ks.length>500)ks.slice(0,ks.length-500).forEach(function(x){delete sv.evo[x];});}
@@ -7014,7 +7020,8 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   var DIVN=['Primera','Segunda','Tercera','Cuarta','Quinta','Sexta'];
   var DATA=[{"code":"ENG","n":"Inglaterra","coef":90,"divs":[[{"n":"Harbourgate United","c":"Liverpool","a":"#b3202a","b":"#f5f5f5"},{"n":"Northvale City","c":"Mánchester","a":"#2aa6a0","b":"#0c2a3a"},{"n":"Royal Thames FC","c":"Londres","a":"#1c3f94","b":"#e8c24a"},{"n":"Ironbridge Town","c":"Birmingham","a":"#e0792b","b":"#1b1b1b"},{"n":"Kingsmoor Rovers","c":"Newcastle","a":"#222a35","b":"#e8e8e8"},{"n":"Ashgrove Athletic","c":"Mánchester","a":"#6b2fa0","b":"#f2d34e"},{"n":"Brookside FC","c":"Londres","a":"#0f7a5a","b":"#f2f2f2"},{"n":"Marlowe Wanderers","c":"Londres","a":"#d9d9e3","b":"#5a1e6e"},{"n":"Calderdale Town","c":"Leeds","a":"#2f7fb5","b":"#f5e6a8"},{"n":"Seagate FC","c":"Brighton","a":"#e8734a","b":"#14304a"},{"n":"Greenwood Foresters","c":"Nottingham","a":"#7a1f1f","b":"#e8d9a0"},{"n":"Wirral Rovers","c":"Liverpool","a":"#2a8f9e","b":"#f5f5f5"},{"n":"Dockland Ironworks FC","c":"Londres","a":"#4a4a5a","b":"#e8a33d"},{"n":"Ridgeway Town","c":"Wolverhampton","a":"#2e5a3a","b":"#e8c24a"},{"n":"Estuary Town","c":"Southampton","a":"#8a2040","b":"#e8e8e8"},{"n":"Pennine Athletic","c":"Sheffield","a":"#1f6f4f","b":"#f2c230"},{"n":"Fenland City","c":"Norwich","a":"#e0792b","b":"#3a2a5a"},{"n":"Avonmouth FC","c":"Bristol","a":"#1b8a8a","b":"#f2c230"},{"n":"Humber Albion","c":"Hull","a":"#5a2a82","b":"#f0c040"},{"n":"Peakland County","c":"Derby","a":"#c46a1a","b":"#1d3a5a"}],[{"n":"Wearside AFC","c":"Sunderland","a":"#d4202c","b":"#ffffff"},{"n":"Fosse Rovers","c":"Leicester","a":"#1c3f94","b":"#f2c230"},{"n":"Bell Green United","c":"Coventry","a":"#0b6e4f","b":"#ffffff"},{"n":"Potteries Athletic","c":"Stoke","a":"#b3202a","b":"#e8e8e8"},{"n":"Abertawe City","c":"Swansea","a":"#ffffff","b":"#111111"},{"n":"Taff Rovers","c":"Cardiff","a":"#1c3f94","b":"#f2c230"},{"n":"Teeside Works","c":"Middlesbrough","a":"#d4202c","b":"#ffffff"},{"n":"Ribble Athletic","c":"Preston","a":"#ffffff","b":"#1c3f94"},{"n":"Darwen Rovers","c":"Blackburn","a":"#1c3f94","b":"#ffffff"},{"n":"Horwich Town","c":"Bolton","a":"#ffffff","b":"#0b6e4f"},{"n":"Orwell Athletic","c":"Ipswich","a":"#1c3f94","b":"#ffffff"},{"n":"Solent Rovers","c":"Portsmouth","a":"#1c3f94","b":"#f2c230"},{"n":"Mayflower Rovers","c":"Plymouth","a":"#0b6e4f","b":"#ffffff"},{"n":"Kennet Town","c":"Reading","a":"#1c3f94","b":"#ffffff"},{"n":"Chiltern Rovers","c":"Luton","a":"#d4202c","b":"#ffffff"},{"n":"Dearne Valley","c":"Barnsley","a":"#d4202c","b":"#ffffff"},{"n":"Don Valley FC","c":"Rotherham","a":"#b3202a","b":"#ffffff"},{"n":"Danum Rovers","c":"Doncaster","a":"#1c3f94","b":"#f2c230"},{"n":"Isis United","c":"Oxford","a":"#1c3f94","b":"#ffffff"},{"n":"Exe Rovers","c":"Exeter","a":"#d4202c","b":"#ffffff"}],[{"n":"Redcliffe United","c":"Bristol","a":"#C8102E","b":"#FFFFFF"},{"n":"Calderbank City","c":"Wakefield","a":"#0B1F3A","b":"#F2C14E"},{"n":"Kingsbury Town","c":"Swindon","a":"#7A1F3D","b":"#E8D3A2"},{"n":"Ashfield Rovers","c":"Peterborough","a":"#1F5A3C","b":"#F5F0E6"},{"n":"Northgate Athletic","c":"Northampton","a":"#3B2E7E","b":"#C9B6E4"},{"n":"Seaburn FC","c":"Cheltenham","a":"#007A87","b":"#FFD166"},{"n":"Foundry Wanderers","c":"Shrewsbury","a":"#4A4A4A","b":"#F2A65A"},{"n":"Beaconhill County","c":"Walsall","a":"#8C1C13","b":"#D9C7A7"},{"n":"Romanfield Town","c":"Colchester","a":"#12355B","b":"#E63946"},{"n":"Dockyard Athletic","c":"Gillingham","a":"#005F73","b":"#EE9B00"},{"n":"Railworks FC","c":"Crewe","a":"#2D2A32","b":"#FFB703"},{"n":"Merseybank Rovers","c":"Birkenhead","a":"#003049","b":"#FCBF49"},{"n":"Pierview United","c":"Southend","a":"#1D3557","b":"#F1FAEE"},{"n":"Chalkfield Town","c":"High Wycombe","a":"#6A4C93","b":"#FFCA3A"},{"n":"Millstone Wanderers","c":"Accrington","a":"#B5651D","b":"#FDF6E3"},{"n":"Saltmarsh City","c":"Fleetwood","a":"#0F4C5C","b":"#E0FBFC"},{"n":"Bayview Athletic","c":"Morecambe","a":"#E76F51","b":"#264653"},{"n":"Fenwick Rovers","c":"Cambridge","a":"#22223B","b":"#F2E9E4"},{"n":"Brayford County","c":"Lincoln","a":"#9E2A2B","b":"#FFF3B0"},{"n":"Brewery Town","c":"Burton upon Trent","a":"#5F0F40","b":"#F4D35E"},{"n":"Colliery United","c":"Wigan","a":"#8D0801","b":"#F2CC8F"},{"n":"Sandcastle FC","c":"Blackpool","a":"#FF6B35","b":"#004E64"},{"n":"Fishgate Rovers","c":"Grimsby","a":"#00509E","b":"#FFFFFF"},{"n":"Ironstone City","c":"Scunthorpe","a":"#3D405B","b":"#F2CC8F"}],[{"n":"Headland Town","c":"Hartlepool","a":"#1B4965","b":"#CAE9FF"},{"n":"Borderfield United","c":"Carlisle","a":"#5C2A2A","b":"#E9D8A6"},{"n":"Slatehill Rovers","c":"Barrow","a":"#3D405B","b":"#F2CC8F"},{"n":"Uskbridge County","c":"Newport","a":"#264653","b":"#E9C46A"},{"n":"Gatwick Athletic","c":"Crawley","a":"#023047","b":"#FFB703"},{"n":"Sixhills Town","c":"Stevenage","a":"#6D213C","b":"#F4EBD0"},{"n":"Maldonfield City","c":"Chelmsford","a":"#386641","b":"#F2E8CF"},{"n":"Palmtree Rovers","c":"Torquay","a":"#0B7A75","b":"#FFD97D"},{"n":"Glovefield United","c":"Yeovil","a":"#7F5539","b":"#DDB892"},{"n":"Brynwood Town","c":"Wrexham","a":"#A4161A","b":"#F5F3F4"},{"n":"Deevale Athletic","c":"Chester","a":"#003B73","b":"#BFD7EA"},{"n":"Piecehall FC","c":"Halifax","a":"#4B2E2E","b":"#E6B8A2"},{"n":"Broadheath City","c":"Altrincham","a":"#005F73","b":"#94D2BD"},{"n":"Weaverfield Town","c":"Kidderminster","a":"#7B2CBF","b":"#E0AAFF"},{"n":"Whitecross Rovers","c":"Hereford","a":"#9B2226","b":"#EEE2DF"},{"n":"Quarryhill United","c":"Darlington","a":"#1D3557","b":"#A8DADC"},{"n":"Sanddune Athletic","c":"Southport","a":"#F4A261","b":"#264653"},{"n":"Whitecliff Town","c":"Dover","a":"#1B263B","b":"#F1FAEE"},{"n":"Hopfield Rovers","c":"Maidstone","a":"#588157","b":"#DAD7CD"},{"n":"Chesil City","c":"Weymouth","a":"#0077B6","b":"#FFD166"},{"n":"Flitchfield Town","c":"Braintree","a":"#6A040F","b":"#FDF0D5"},{"n":"Castlehill FC","c":"Tamworth","a":"#2B2D42","b":"#EF233C"},{"n":"Thermfield Athletic","c":"Bath","a":"#4361EE","b":"#F8F9FA"},{"n":"Isisbridge United","c":"Oxford","a":"#001219","b":"#E9D8A6"}]]},{"code":"ES","n":"España","coef":86,"divs":[[{"n":"Real Albufera CF","c":"Valencia","a":"#0f2f57","b":"#f2b705"},{"n":"Real Retiro CF","c":"Madrid","a":"#5a1d8c","b":"#f5c542"},{"n":"CA Guadalquivir","c":"Sevilla","a":"#1d1d1b","b":"#f08a00"},{"n":"Atlético Cierzo CF","c":"Zaragoza","a":"#7a1230","b":"#e8b923"},{"n":"CD Altos Hornos","c":"Bilbao","a":"#0e5a3a","b":"#f4f4f0"},{"n":"Real Club Rías Altas","c":"Vigo","a":"#0b7c86","b":"#f2f2ee"},{"n":"Atlético Pisuerga","c":"Valladolid","a":"#1b3f8b","b":"#f2f2ee"},{"n":"Real Club Cuencas Mineras","c":"Oviedo","a":"#222222","b":"#d62828"},{"n":"Club Deportivo Tramontana","c":"Palma","a":"#f4c20d","b":"#1a237e"},{"n":"Unión Deportiva Alisios","c":"Las Palmas","a":"#e5b800","b":"#0b6e4f"},{"n":"Real Club Huerta Viva","c":"Murcia","a":"#2f9e44","b":"#f2f2ee"},{"n":"Club Deportivo Vallés Textil","c":"Sabadell","a":"#1c6dd0","b":"#f2f2ee"},{"n":"Unión Deportiva Vía de la Plata","c":"Cáceres","a":"#111111","b":"#f2f2ee"},{"n":"Club Atlético Iruña","c":"Pamplona","a":"#c1121f","b":"#14213d"},{"n":"Real Club Campiña","c":"Córdoba","a":"#14803c","b":"#f2f2ee"},{"n":"Unión Deportiva Reino de León","c":"León","a":"#c8102e","b":"#f2f2ee"},{"n":"Club Deportivo Benacantil","c":"Alicante","a":"#1098ad","b":"#f2f2ee"},{"n":"Real Club Marismeño","c":"Huelva","a":"#1864ab","b":"#f2f2ee"},{"n":"Unión Deportiva Cid Campeador","c":"Burgos","a":"#7f4f24","b":"#f2f2ee"},{"n":"Real Club Viñedos","c":"Logroño","a":"#6d1a36","b":"#f2f2ee"}],[{"n":"Ribera FC","c":"Puerto Alcor","a":"#8c1d2f","b":"#e0b44a"},{"n":"UD Torre Blanca","c":"Villaluz","a":"#1e4d8c","b":"#ffffff"},{"n":"CD Marea Alta","c":"Cádiz","a":"#14325c","b":"#ffffff"},{"n":"UD Llanura","c":"Valladolid","a":"#2f6b3a","b":"#e8d27a"},{"n":"CD Ebro Norte","c":"Zaragoza","a":"#1d4e89","b":"#ffffff"},{"n":"CD Sol del Sur","c":"Málaga","a":"#1b3a5c","b":"#f2a900"},{"n":"SD Ría Vieja","c":"Bilbao","a":"#b3202a","b":"#ffffff"},{"n":"CD Alcazaba","c":"Almería","a":"#5a357f","b":"#f0c96a"},{"n":"CD Punta Larga","c":"A Coruña","a":"#0e5f63","b":"#eef4f1"},{"n":"CD Peña del Mar","c":"Santander","a":"#c2551b","b":"#f5e9d6"},{"n":"CD Tarraco","c":"Tarragona","a":"#2a2c33","b":"#d8b25c"},{"n":"CD Salinas","c":"Torrevieja","a":"#c96a7a","b":"#f7f1ea"},{"n":"CD Mancha Alta","c":"Alcázar de San Juan","a":"#6d7f4b","b":"#f2e9d4"},{"n":"CD Almendro","c":"Almendralejo","a":"#a8325e","b":"#ffeef3"},{"n":"CD Sierra Nevada","c":"Granada","a":"#7fb0d9","b":"#ffffff"},{"n":"CD Costa Brava","c":"Palafrugell","a":"#e8b92a","b":"#1b2a4a"},{"n":"CD Delta","c":"Deltebre","a":"#2f7a5a","b":"#eef6f0"},{"n":"CD Pirineo","c":"Jaca","a":"#43536b","b":"#f2f5fa"},{"n":"CD Arlanza","c":"Aranda de Duero","a":"#6d7278","b":"#8f2f3c"},{"n":"CD Atlántico","c":"Las Palmas","a":"#1d3f7a","b":"#f2c230"},{"n":"CD Aljarafe","c":"Sanlúcar la Mayor","a":"#4e5d33","b":"#e9eadf"},{"n":"CD Sar del Norte","c":"Santiago de Compostela","a":"#4a5a4a","b":"#e8e2d2"}],[{"n":"Atlético Linares","c":"Linares","a":"#15a3a3","b":"#f2c230"},{"n":"Atlético Mérida","c":"Mérida","a":"#f2c230","b":"#ffffff"},{"n":"SD Teruel","c":"Teruel","a":"#5a2d82","b":"#f2c230"},{"n":"Atlético Soria","c":"Soria","a":"#5a2d82","b":"#4aa3df"},{"n":"CD Cuenca","c":"Cuenca","a":"#0b6e4f","b":"#f2c230"},{"n":"SD Lugo","c":"Lugo","a":"#15a3a3","b":"#ffffff"},{"n":"Club Deportivo Ourense","c":"Ourense","a":"#d4202c","b":"#ffffff"},{"n":"UD Ponferrada","c":"Ponferrada","a":"#15a3a3","b":"#f2c230"},{"n":"Atlético Ávila","c":"Ávila","a":"#0b6e4f","b":"#e8e8e8"},{"n":"SD Segovia","c":"Segovia","a":"#15a3a3","b":"#111111"},{"n":"UD Talavera","c":"Talavera","a":"#f2c230","b":"#0b6e4f"},{"n":"Racing de Alcoy","c":"Alcoy","a":"#1c3f94","b":"#4aa3df"},{"n":"CD Antequera","c":"Antequera","a":"#5a2d82","b":"#e8e8e8"},{"n":"Club Deportivo Motril","c":"Motril","a":"#c2551b","b":"#111111"},{"n":"UD Laredo","c":"Laredo","a":"#1c3f94","b":"#4aa3df"},{"n":"Club Deportivo Estepona","c":"Estepona","a":"#15a3a3","b":"#ffffff"},{"n":"Club Deportivo Denia","c":"Denia","a":"#0b6e4f","b":"#e8e8e8"},{"n":"SD Vinaròs","c":"Vinaròs","a":"#d4202c","b":"#4aa3df"},{"n":"SD Tudela","c":"Tudela","a":"#5a2d82","b":"#111111"},{"n":"Atlético Barbastro","c":"Barbastro","a":"#d4202c","b":"#ffffff"}],[{"n":"Real Aguilar","c":"Aguilar","a":"#0b6e4f","b":"#ffffff"},{"n":"CD Belmonte","c":"Belmonte","a":"#0b6e4f","b":"#0b6e4f"},{"n":"Racing de Caravaca","c":"Caravaca","a":"#d4202c","b":"#4aa3df"},{"n":"SD Daroca","c":"Daroca","a":"#c2551b","b":"#e8e8e8"},{"n":"Club Deportivo Écija","c":"Écija","a":"#15a3a3","b":"#0b6e4f"},{"n":"CF Fraga","c":"Fraga","a":"#f2c230","b":"#f2c230"},{"n":"CD Gandesa","c":"Gandesa","a":"#1c3f94","b":"#f2c230"},{"n":"CF Huéscar","c":"Huéscar","a":"#d4202c","b":"#f2c230"},{"n":"SD Illescas","c":"Illescas","a":"#d4202c","b":"#0b6e4f"},{"n":"CF Jumilla","c":"Jumilla","a":"#d4202c","b":"#4aa3df"},{"n":"UD Loja","c":"Loja","a":"#15a3a3","b":"#ffffff"},{"n":"Racing de Monzón","c":"Monzón","a":"#b3202a","b":"#111111"},{"n":"SD Nájera","c":"Nájera","a":"#1c3f94","b":"#e8e8e8"},{"n":"Atlético Ocaña","c":"Ocaña","a":"#b3202a","b":"#0b6e4f"},{"n":"SD Puebla","c":"Puebla","a":"#d4202c","b":"#4aa3df"},{"n":"Real Requena","c":"Requena","a":"#1c3f94","b":"#f2c230"},{"n":"SD Sagunto","c":"Sagunto","a":"#0b6e4f","b":"#e8e8e8"},{"n":"CF Tortosa","c":"Tortosa","a":"#5a2d82","b":"#ffffff"},{"n":"Real Utiel","c":"Utiel","a":"#d4202c","b":"#111111"},{"n":"Atlético Villena","c":"Villena","a":"#1c3f94","b":"#111111"}]]},{"code":"IT","n":"Italia","coef":80,"divs":[[{"n":"AC Aurora Turín","c":"Turín","a":"#1a1a2e","b":"#e8e8f0"},{"n":"Atlético Lombardo","c":"Milán","a":"#0b3a8c","b":"#101820"},{"n":"Roma Capitale SC","c":"Roma","a":"#8a1c2b","b":"#f0b429"},{"n":"US Partenope","c":"Nápoles","a":"#4a9be0","b":"#ffffff"},{"n":"Virtus Adriatica","c":"Bolonia","a":"#a5282c","b":"#0e2a52"},{"n":"Florentia FC","c":"Florencia","a":"#5a2d82","b":"#f2e9d8"},{"n":"Genova Marina","c":"Génova","a":"#a8232e","b":"#f0e6d2"},{"n":"Trinacria Palermo","c":"Palermo","a":"#d4531f","b":"#f7e4c9"},{"n":"Arena Verona FC","c":"Verona","a":"#1d3f7a","b":"#f2c230"},{"n":"Sardegna Cagliari","c":"Cagliari","a":"#1b3a5c","b":"#e8c24a"},{"n":"Bergamo Alpina","c":"Bérgamo","a":"#1c4f9c","b":"#ffffff"},{"n":"Parma Ducale","c":"Parma","a":"#1b2a4a","b":"#f2c230"},{"n":"Friuli Udine","c":"Údine","a":"#111111","b":"#f2f2f2"},{"n":"Bari Vecchia","c":"Bari","a":"#b3202a","b":"#ffffff"},{"n":"Catania Etna","c":"Catania","a":"#1b6e9c","b":"#f2c230"},{"n":"Livorno Tirreno","c":"Livorno","a":"#7a1f2b","b":"#f2e9d6"},{"n":"Perugia Grifone","c":"Perugia","a":"#b3202a","b":"#ffffff"},{"n":"Trieste Alabarda","c":"Trieste","a":"#2f6b3a","b":"#f2e9d6"},{"n":"Lecce Salento","c":"Lecce","a":"#b3202a","b":"#f2c230"},{"n":"Ancona Conero","c":"Ancona","a":"#1d4e89","b":"#f2d34e"}],[{"n":"Leonessa Brescia","c":"Brescia","a":"#1c3f94","b":"#ffffff"},{"n":"Canarini Modena","c":"Módena","a":"#f2c230","b":"#111111"},{"n":"Pescara Adriatica","c":"Pescara","a":"#4aa3df","b":"#ffffff"},{"n":"Salerno Ippocampo","c":"Salerno","a":"#7a1f3d","b":"#ffffff"},{"n":"Frosinone Ciociaria","c":"Frosinone","a":"#f2c230","b":"#1c3f94"},{"n":"Cittadella Mura","c":"Cittadella","a":"#7a1f3d","b":"#ffffff"},{"n":"Cremona Torrazzo","c":"Cremona","a":"#b3202a","b":"#ffffff"},{"n":"Como Lario","c":"Como","a":"#1c3f94","b":"#ffffff"},{"n":"Monza Parco","c":"Monza","a":"#d4202c","b":"#ffffff"},{"n":"Pisa Tirrenia","c":"Pisa","a":"#111111","b":"#1c3f94"},{"n":"Reggio Emilia Tricolore","c":"Reggio Emilia","a":"#d4202c","b":"#ffffff"},{"n":"Vicenza Berica","c":"Vicenza","a":"#b3202a","b":"#ffffff"},{"n":"Empoli Arno","c":"Empoli","a":"#1c3f94","b":"#ffffff"},{"n":"Terni Acciaio","c":"Terni","a":"#b3202a","b":"#111111"},{"n":"Cesena Cavalluccio","c":"Cesena","a":"#ffffff","b":"#111111"},{"n":"Spezia Golfo","c":"La Spezia","a":"#ffffff","b":"#111111"},{"n":"Avellino Irpinia","c":"Avellino","a":"#0b6e4f","b":"#ffffff"},{"n":"Catanzaro Squali","c":"Catanzaro","a":"#f2c230","b":"#1c3f94"},{"n":"Potenza Lucania","c":"Potenza","a":"#b3202a","b":"#ffffff"},{"n":"Siena Torre","c":"Siena","a":"#111111","b":"#ffffff"}],[{"n":"AC Alessandria Nuova","c":"Alessandria","a":"#8B1A1A","b":"#F2E8CF"},{"n":"Virtus Padova","c":"Padua","a":"#1B3A6B","b":"#E63946"},{"n":"Aurora Vicenza","c":"Vicenza","a":"#F4A300","b":"#2D2A6E"},{"n":"Emilia Modena FC","c":"Módena","a":"#6A1B9A","b":"#FFD166"},{"n":"Fortitudo Reggio","c":"Reggio Emilia","a":"#C1121F","b":"#003049"},{"n":"Riviera Cesena","c":"Cesena","a":"#0077B6","b":"#CAF0F8"},{"n":"Adriatica Pescara","c":"Pescara","a":"#023E8A","b":"#FFB703"},{"n":"Daunia Foggia","c":"Foggia","a":"#B5651D","b":"#F5F5DC"},{"n":"Lucania Potenza","c":"Potenza","a":"#2D6A4F","b":"#D8F3DC"},{"n":"Brutium Catanzaro","c":"Catanzaro","a":"#D90429","b":"#FFD60A"},{"n":"Kroton FC","c":"Crotone","a":"#003566","b":"#FFC300"},{"n":"Magna Grecia Taranto","c":"Tarento","a":"#1D3557","b":"#E9C46A"},{"n":"Pontina Latina","c":"Latina","a":"#386641","b":"#F2E8CF"},{"n":"Aurora Rimini","c":"Rímini","a":"#00B4D8","b":"#FFFFFF"},{"n":"Etruria Arezzo","c":"Arezzo","a":"#7F4F24","b":"#E9D8A6"},{"n":"Terra di Siena","c":"Siena","a":"#450A0A","b":"#F4F1DE"},{"n":"Mura Lucca","c":"Lucca","a":"#264653","b":"#E9C46A"},{"n":"Dinamo Pistoia","c":"Pistoia","a":"#3A0CA3","b":"#4CC9F0"},{"n":"Lario Como","c":"Como","a":"#0B525B","b":"#E0FBFC"},{"n":"Prealpina Varese","c":"Varese","a":"#5A189A","b":"#F72585"}]]},{"code":"DE","n":"Alemania","coef":78,"divs":[[{"n":"FC Teutoburgo","c":"Bielefeld","a":"#2f5d3a","b":"#efe6cf"},{"n":"SC Breisgau","c":"Friburgo","a":"#b3202a","b":"#f5f0e6"},{"n":"1. FC Franken","c":"Núremberg","a":"#7a1f2b","b":"#e8d9a0"},{"n":"SV Ruhrstadt","c":"Bochum","a":"#1d4e89","b":"#f2c230"},{"n":"FC Domstadt","c":"Colonia","a":"#8a1c2b","b":"#f7f3ea"},{"n":"SC Westfalia","c":"Dortmund","a":"#d9a800","b":"#111111"},{"n":"FC Isar","c":"Múnich","a":"#1c3f94","b":"#ffffff"},{"n":"SV Hanseatic","c":"Hamburgo","a":"#0b6e4f","b":"#ffffff"},{"n":"SG Elbflorenz","c":"Dresde","a":"#1a1a1a","b":"#d9b44a"},{"n":"FC Pfalz","c":"Kaiserslautern","a":"#c8102e","b":"#ffffff"},{"n":"SC Leine","c":"Hannover","a":"#0f7a5a","b":"#ffffff"},{"n":"SV Weser","c":"Bremen","a":"#1a7a3c","b":"#ffffff"},{"n":"VfL Schwarzwald","c":"Stuttgart","a":"#2f4a3a","b":"#f0e6cf"},{"n":"SG Sachsenring","c":"Leipzig","a":"#d4202c","b":"#1a2a5a"},{"n":"SC Spree","c":"Berlín","a":"#2a3d7a","b":"#e8e8f0"},{"n":"FC Emscher","c":"Gelsenkirchen","a":"#1b6fa8","b":"#ffffff"},{"n":"FC Fugger","c":"Augsburgo","a":"#6d2c2c","b":"#e8c24a"},{"n":"KSV Förde","c":"Kiel","a":"#123b6e","b":"#ffffff"},{"n":"FC Rhenania","c":"Maguncia","a":"#a8232e","b":"#f0e6d2"},{"n":"VfL Aller","c":"Wolfsburgo","a":"#2f6b3a","b":"#f2e9d6"}],[{"n":"SC Rheinufer","c":"Düsseldorf","a":"#1c3f94","b":"#ffffff"},{"n":"SV Fächerstadt","c":"Karlsruhe","a":"#f2c230","b":"#1c3f94"},{"n":"SC Senneblick","c":"Paderborn","a":"#1c3f94","b":"#ffffff"},{"n":"SpVgg Ronhof","c":"Fürth","a":"#0b6e4f","b":"#ffffff"},{"n":"FC Erzberg","c":"Aue","a":"#5a2d82","b":"#ffffff"},{"n":"SV Hardtwald","c":"Sandhausen","a":"#111111","b":"#d4202c"},{"n":"FC Brenzstadt","c":"Heidenheim","a":"#1c3f94","b":"#d4202c"},{"n":"SV Rosenhöhe","c":"Darmstadt","a":"#1c3f94","b":"#ffffff"},{"n":"FC Hafenkiez","c":"Hamburgo","a":"#7a1f3d","b":"#ffffff"},{"n":"SSV Donaublick","c":"Ratisbona","a":"#0b6e4f","b":"#ffffff"},{"n":"FC Schanz","c":"Ingolstadt","a":"#d4202c","b":"#111111"},{"n":"BTSV Löwenstadt","c":"Braunschweig","a":"#f2c230","b":"#1c3f94"},{"n":"VfL Hasepark","c":"Osnabrück","a":"#0b6e4f","b":"#ffffff"},{"n":"FC Kochertal","c":"Aalen","a":"#111111","b":"#f2c230"},{"n":"FC Spreewald","c":"Cottbus","a":"#d4202c","b":"#ffffff"},{"n":"SV Warnow","c":"Rostock","a":"#1c3f94","b":"#ffffff"},{"n":"FC Saalestadt","c":"Jena","a":"#f2c230","b":"#111111"},{"n":"Rot-Weiß Domplatz","c":"Erfurt","a":"#d4202c","b":"#ffffff"},{"n":"SV Wupper","c":"Wuppertal","a":"#1c3f94","b":"#ffffff"},{"n":"FC Ruhrort","c":"Duisburgo","a":"#d4202c","b":"#1c3f94"}],[{"n":"Kaiserstadt Aachen","c":"Aquisgrán","a":"#FFD100","b":"#000000"},{"n":"FC Dom Osnabrück","c":"Osnabrück","a":"#003049","b":"#D62828"},{"n":"SC Elba Magdeburg","c":"Magdeburgo","a":"#2A9D8F","b":"#E9C46A"},{"n":"SC Ostsee Rostock","c":"Rostock","a":"#0077B6","b":"#FFFFFF"},{"n":"FC Spree Cottbus","c":"Cottbus","a":"#C1121F","b":"#FDF0D5"},{"n":"FC Dom Erfurt","c":"Erfurt","a":"#6A4C93","b":"#FFCA3A"},{"n":"SV Saale Jena","c":"Jena","a":"#1B4332","b":"#95D5B2"},{"n":"FC Industrie Chemnitz","c":"Chemnitz","a":"#495057","b":"#FFBA08"},{"n":"SV Mulde Zwickau","c":"Zwickau","a":"#003566","b":"#FFC300"},{"n":"Adler Halle","c":"Halle","a":"#D90429","b":"#EDF2F4"},{"n":"SV Havel Potsdam","c":"Potsdam","a":"#023E8A","b":"#FFD60A"},{"n":"SC Förde Kiel","c":"Kiel","a":"#002855","b":"#E63946"},{"n":"FC Trave Lübeck","c":"Lübeck","a":"#8D0801","b":"#F2E8CF"},{"n":"SV Hunte Oldenburg","c":"Oldenburg","a":"#1D3557","b":"#A8DADC"},{"n":"Emsland FC","c":"Meppen","a":"#2D6A4F","b":"#F4A261"},{"n":"FC Neckar Mannheim","c":"Mannheim","a":"#00509E","b":"#FFFFFF"},{"n":"FC Saarland","c":"Saarbrücken","a":"#370617","b":"#FFBA08"},{"n":"SV Mosel Trier","c":"Tréveris","a":"#7B2CBF","b":"#F1FAEE"},{"n":"FC Main Würzburg","c":"Wurzburgo","a":"#B5651D","b":"#FFF3B0"},{"n":"SV Lausitz Bautzen","c":"Bautzen","a":"#006D77","b":"#FFDDD2"}]]},{"code":"FR","n":"Francia","coef":64,"divs":[[{"n":"FC Volcania","c":"Clermont-Ferrand","a":"#1f3b5c","b":"#e8b92a"},{"n":"Union Bourgogne","c":"Auxerre","a":"#7a1f2b","b":"#f0e6cf"},{"n":"Stade Champenois","c":"Reims","a":"#1c3f94","b":"#f2c230"},{"n":"FC Garrigue","c":"Montpellier","a":"#c2551b","b":"#f5e9d6"},{"n":"Atlantique FC","c":"Nantes","a":"#0f7a5a","b":"#ffffff"},{"n":"SC Lutèce","c":"París","a":"#0a1f44","b":"#d4202c"},{"n":"FC Rhône","c":"Lyon","a":"#1c3f94","b":"#d4202c"},{"n":"Phocée FC","c":"Marsella","a":"#4aa3df","b":"#ffffff"},{"n":"FC Garonne","c":"Burdeos","a":"#5a2d82","b":"#e8e8f0"},{"n":"SC Capitole","c":"Toulouse","a":"#7a1f3d","b":"#e8c24a"},{"n":"FC Alsace","c":"Estrasburgo","a":"#0b6e4f","b":"#ffffff"},{"n":"FC Baie des Anges","c":"Niza","a":"#4aa3df","b":"#f2c230"},{"n":"Artois FC","c":"Lens","a":"#d4202c","b":"#f2c230"},{"n":"Flandre FC","c":"Lille","a":"#c8102e","b":"#14213d"},{"n":"Stade Iroise","c":"Brest","a":"#1b3a5c","b":"#e8c24a"},{"n":"FC Anjou","c":"Angers","a":"#111111","b":"#f2f2f2"},{"n":"FC Armor","c":"Rennes","a":"#111111","b":"#d4202c"},{"n":"FC Ducs","c":"Dijon","a":"#6d2c2c","b":"#e8c24a"},{"n":"FC Alpes","c":"Grenoble","a":"#2f6b3a","b":"#e8d27a"},{"n":"FC Lorraine","c":"Metz","a":"#6d7f4b","b":"#f2e9d4"}],[{"n":"Porte Océane FC","c":"El Havre","a":"#1c3f94","b":"#ffffff"},{"n":"Stade Normand","c":"Caen","a":"#b3202a","b":"#ffffff"},{"n":"Picardie United","c":"Amiens","a":"#111111","b":"#f2c230"},{"n":"Aube FC","c":"Troyes","a":"#1c3f94","b":"#ffffff"},{"n":"Escaut FC","c":"Valenciennes","a":"#d4202c","b":"#ffffff"},{"n":"Île Corse FC","c":"Ajaccio","a":"#ffffff","b":"#1c3f94"},{"n":"Cap Corse SC","c":"Bastia","a":"#1c3f94","b":"#ffffff"},{"n":"Nemausus FC","c":"Nîmes","a":"#d4202c","b":"#ffffff"},{"n":"Biterre FC","c":"Béziers","a":"#1c3f94","b":"#f2c230"},{"n":"Béarn FC","c":"Pau","a":"#0b6e4f","b":"#ffffff"},{"n":"Rouergue FC","c":"Rodez","a":"#d4202c","b":"#f2c230"},{"n":"Berry FC","c":"Châteauroux","a":"#1c3f94","b":"#ffffff"},{"n":"Loire FC","c":"Orléans","a":"#f2c230","b":"#111111"},{"n":"Touraine FC","c":"Tours","a":"#1c3f94","b":"#ffffff"},{"n":"Bresse FC","c":"Bourg-en-Bresse","a":"#0b6e4f","b":"#f2c230"},{"n":"Lac FC","c":"Annecy","a":"#4aa3df","b":"#ffffff"},{"n":"Mayenne FC","c":"Laval","a":"#d4202c","b":"#ffffff"},{"n":"Cornouaille FC","c":"Quimper","a":"#111111","b":"#ffffff"},{"n":"Golfe FC","c":"Vannes","a":"#1c3f94","b":"#ffffff"},{"n":"Roussillon FC","c":"Perpiñán","a":"#f2c230","b":"#b3202a"}],[{"n":"FC Rouen Nord","c":"Ruán","a":"#8B1E3F","b":"#F2C14E"},{"n":"US Caen Littoral","c":"Caen","a":"#0B3D91","b":"#E8E8E8"},{"n":"AC Havre Atlantique","c":"El Havre","a":"#005F73","b":"#EE9B00"},{"n":"CS Orléans Val","c":"Orleans","a":"#3A0CA3","b":"#F72585"},{"n":"Tours FC Touraine","c":"Tours","a":"#1B4332","b":"#95D5B2"},{"n":"Poitiers Athletic Club","c":"Poitiers","a":"#6A040F","b":"#FFBA08"},{"n":"Limoges FC Porcelaine","c":"Limoges","a":"#264653","b":"#E9C46A"},{"n":"Grenoble Alpes FC","c":"Grenoble","a":"#023E8A","b":"#CAF0F8"},{"n":"Chambéry Savoie FC","c":"Chambéry","a":"#7F5539","b":"#DDB892"},{"n":"Annecy Lac United","c":"Annecy","a":"#0077B6","b":"#90E0EF"},{"n":"Besançon Racing","c":"Besanzón","a":"#9D0208","b":"#FFD60A"},{"n":"Mulhouse Alsace FC","c":"Mulhouse","a":"#2D6A4F","b":"#F7F7F7"},{"n":"Colmar FC Vignes","c":"Colmar","a":"#560BAD","b":"#B5179E"},{"n":"Troyes Champagne FC","c":"Troyes","a":"#FFB703","b":"#023047"},{"n":"Nancy Lorraine SC","c":"Nancy","a":"#14213D","b":"#FCA311"},{"n":"Valenciennes Hainaut FC","c":"Valenciennes","a":"#D00000","b":"#FFFFFF"},{"n":"Boulogne Côte FC","c":"Boulogne-sur-Mer","a":"#457B9D","b":"#F1FAEE"},{"n":"Amiens Picardie Union","c":"Amiens","a":"#386641","b":"#FEFAE0"}]]},{"code":"PT","n":"Portugal","coef":54,"divs":[[{"n":"SL Dragões do Tejo","c":"Lisboa","a":"#b3202a","b":"#ffffff"},{"n":"FC Invicta","c":"Oporto","a":"#0b3a8c","b":"#ffffff"},{"n":"Sporting Alfama","c":"Lisboa","a":"#1a7a3c","b":"#ffffff"},{"n":"SC Minho","c":"Braga","a":"#c8102e","b":"#ffffff"},{"n":"Vitória do Sado","c":"Setúbal","a":"#1b6e3a","b":"#ffffff"},{"n":"Académica Mondego","c":"Coimbra","a":"#111111","b":"#ffffff"},{"n":"SC Ria de Aveiro","c":"Aveiro","a":"#f2c230","b":"#1c3f94"},{"n":"Afonso Henriques FC","c":"Guimarães","a":"#ffffff","b":"#1c3f94"},{"n":"Farense Algarve","c":"Faro","a":"#0b6e4f","b":"#ffffff"},{"n":"Portimonense Sul","c":"Portimão","a":"#111111","b":"#ffffff"},{"n":"SC Lis","c":"Leiria","a":"#1c3f94","b":"#f2c230"},{"n":"Viriatos FC","c":"Viseu","a":"#7a1f3d","b":"#ffffff"},{"n":"Lusitano Évora","c":"Évora","a":"#d4202c","b":"#f2c230"},{"n":"CF Atlântico Madeira","c":"Funchal","a":"#0b6e4f","b":"#d4202c"},{"n":"Açores FC","c":"Ponta Delgada","a":"#1c3f94","b":"#ffffff"},{"n":"Flávia Chaves","c":"Chaves","a":"#d4202c","b":"#ffffff"},{"n":"Serra Estrela FC","c":"Covilhã","a":"#0b6e4f","b":"#f2c230"},{"n":"Scalabitano FC","c":"Santarém","a":"#f2c230","b":"#111111"}],[{"n":"Grupo Desportivo de Braga Norte","c":"Braga","a":"#9B2226","b":"#EAE2B7"},{"n":"Sporting de Guimarães","c":"Guimarães","a":"#1D3557","b":"#A8DADC"},{"n":"Clube Naval de Setúbal","c":"Setúbal","a":"#006D77","b":"#83C5BE"},{"n":"Grupo Desportivo de Évora","c":"Évora","a":"#6A4C93","b":"#F2E9E4"},{"n":"Beja Atlético Clube","c":"Beja","a":"#BC6C25","b":"#FFF3B0"},{"n":"Sporting de Faro","c":"Faro","a":"#0077B6","b":"#FFD166"},{"n":"Portimão FC Marítimo","c":"Portimão","a":"#023E8A","b":"#CAF0F8"},{"n":"Aveiro FC Ria","c":"Aveiro","a":"#2A9D8F","b":"#E9C46A"},{"n":"Académica de Coimbra Sul","c":"Coímbra","a":"#1B263B","b":"#FCA311"},{"n":"Leiria União Desportiva","c":"Leiria","a":"#9D0208","b":"#FFFFFF"},{"n":"Viseu FC Beira Alta","c":"Viseu","a":"#386641","b":"#DDA15E"},{"n":"Guarda Clube Serra","c":"Guarda","a":"#4A4E69","b":"#F2E9E4"},{"n":"Bragança FC Nordeste","c":"Braganza","a":"#5F0F40","b":"#FB8B24"},{"n":"Chaves Atlético","c":"Chaves","a":"#007F5F","b":"#D9ED92"},{"n":"Vila Real FC Douro","c":"Vila Real","a":"#6B0504","b":"#FFBA08"},{"n":"Santarém SC Ribatejo","c":"Santarém","a":"#FFB703","b":"#023047"},{"n":"Caldas SC Rainha","c":"Caldas da Rainha","a":"#7209B7","b":"#F72585"},{"n":"Funchal Marítimo Atlântico","c":"Funchal","a":"#0081A7","b":"#FDFCDC"}]]},{"code":"NL","n":"Países Bajos","coef":52,"divs":[[{"n":"AFC Amstelland","c":"Ámsterdam","a":"#e03a3e","b":"#ffffff"},{"n":"Lichtstad FC","c":"Eindhoven","a":"#f28c28","b":"#ffffff"},{"n":"Maasvogels Rotterdam","c":"Róterdam","a":"#1c3f94","b":"#ffffff"},{"n":"AZ Noordzee","c":"Alkmaar","a":"#c8102e","b":"#ffffff"},{"n":"FC Utrecht Dom","c":"Utrecht","a":"#7a1f3d","b":"#e8e8e8"},{"n":"ADO Residentie","c":"La Haya","a":"#f2c230","b":"#0b6e4f"},{"n":"FC Grunn","c":"Groninga","a":"#0b6e4f","b":"#ffffff"},{"n":"Baronie FC","c":"Breda","a":"#d4202c","b":"#ffffff"},{"n":"Gelre FC","c":"Arnhem","a":"#1c3f94","b":"#ffffff"},{"n":"Noviomagus FC","c":"Nijmegen","a":"#d4202c","b":"#0b6e4f"},{"n":"FC Twenthe","c":"Enschede","a":"#d4202c","b":"#ffffff"},{"n":"Friesland SC","c":"Heerenveen","a":"#1c3f94","b":"#ffffff"},{"n":"Hertogdom FC","c":"Leeuwarden","a":"#f2c230","b":"#1c3f94"},{"n":"Koningsstad FC","c":"Tilburg","a":"#d4202c","b":"#ffffff"},{"n":"Mosae FC","c":"Maastricht","a":"#d4202c","b":"#f2c230"},{"n":"Overijssel FC","c":"Zwolle","a":"#1c3f94","b":"#ffffff"},{"n":"IJssel FC","c":"Deventer","a":"#d4202c","b":"#f2c230"},{"n":"Spaarne FC","c":"Haarlem","a":"#1c3f94","b":"#ffffff"}],[{"n":"HFC Haarlem Noord","c":"Haarlem","a":"#1B3A6B","b":"#E8B33C"},{"n":"VV Leiden Oranje","c":"Leiden","a":"#D6451F","b":"#F2EDE4"},{"n":"FC Delft Vermeer","c":"Delft","a":"#2C5F8A","b":"#D9A441"},{"n":"SC Dordrecht Driehoek","c":"Dordrecht","a":"#0F4C5C","b":"#F4A259"},{"n":"VV Gouda Kaasstad","c":"Gouda","a":"#7A2E1F","b":"#F1D27A"},{"n":"HFC Alkmaar Noordzee","c":"Alkmaar","a":"#123C69","b":"#E4572E"},{"n":"FC Den Helder Marsdiep","c":"Den Helder","a":"#1F6E8C","b":"#F2F2F2"},{"n":"VV Leeuwarden Elfsteden","c":"Leeuwarden","a":"#1D3557","b":"#F1C453"},{"n":"FC Groningen Hoge Wierde","c":"Groningen","a":"#1B7A4B","b":"#EDE6D6"},{"n":"SC Assen Drenthe","c":"Assen","a":"#3A2E5F","b":"#C9A227"},{"n":"VV Emmen Veenkolonie","c":"Emmen","a":"#5C4033","b":"#A8D08D"},{"n":"FC Zwolle Delta","c":"Zwolle","a":"#0B4F6C","b":"#F2B134"},{"n":"HFC Deventer IJssel","c":"Deventer","a":"#8C2F39","b":"#F4E3C1"},{"n":"VV Arnhem Rijnvallei","c":"Arnhem","a":"#264653","b":"#E9C46A"},{"n":"FC Nimega Waalstad","c":"Nimega","a":"#3D405B","b":"#81B29A"},{"n":"SC Bolduque Hertog","c":"Bolduque","a":"#6A1B2A","b":"#E8D5A1"},{"n":"VV Tilburgo Textiel","c":"Tilburgo","a":"#2E5E4E","b":"#DDB771"},{"n":"HFC Breda Nassau","c":"Breda","a":"#12355B","b":"#E07A5F"},{"n":"FC Maastricht Mosa","c":"Maastricht","a":"#5B2A86","b":"#F2C14E"},{"n":"VV Venlo Maasvallei","c":"Venlo","a":"#1E6091","b":"#D9ED92"}]]},{"code":"BE","n":"Bélgica","coef":42,"divs":[[{"n":"Royal Brabant FC","c":"Bruselas","a":"#5a2d82","b":"#ffffff"},{"n":"KRC Escaut","c":"Gante","a":"#0b6e4f","b":"#ffffff"},{"n":"Club Amberes Puerto","c":"Amberes","a":"#c8102e","b":"#ffffff"},{"n":"Standard Mosana","c":"Lieja","a":"#d4202c","b":"#101820"},{"n":"Union Hainaut","c":"Charleroi","a":"#1a1a1a","b":"#f7d117"},{"n":"Brujas Puerto","c":"Brujas","a":"#1c3f94","b":"#ffffff"},{"n":"Lovaina Universidad","c":"Lovaina","a":"#7a1f3d","b":"#ffffff"},{"n":"Malinas Catedral","c":"Malinas","a":"#f2c230","b":"#111111"},{"n":"Namur Citadelle","c":"Namur","a":"#0b6e4f","b":"#ffffff"},{"n":"Mons Borinage","c":"Mons","a":"#111111","b":"#f2c230"},{"n":"Kortrijk Leie","c":"Cortrique","a":"#d4202c","b":"#ffffff"},{"n":"Ostende Dique","c":"Ostende","a":"#1c3f94","b":"#ffffff"},{"n":"Hasselt Limburgo","c":"Hasselt","a":"#0b6e4f","b":"#f2c230"},{"n":"Sint-Truiden Haspengouw","c":"Sint-Truiden","a":"#f2c230","b":"#1c3f94"},{"n":"Eupen Ardenne","c":"Eupen","a":"#1c3f94","b":"#ffffff"},{"n":"Wavre Brabant","c":"Wavre","a":"#7a1f3d","b":"#f2c230"},{"n":"Roeselare Mandel","c":"Roeselare","a":"#d4202c","b":"#111111"},{"n":"Aalst Dender","c":"Aalst","a":"#f2c230","b":"#0b6e4f"}],[{"n":"KVV Malinas Dijle","c":"Malinas","a":"#B03A2E","b":"#F4E3D7"},{"n":"RCS Lovaina Academia","c":"Lovaina","a":"#1B4079","b":"#E8C547"},{"n":"KVV Hasselt Kempen","c":"Hasselt","a":"#2F6B3C","b":"#E9DFC4"},{"n":"FC Genk Mijn","c":"Genk","a":"#1C1C1C","b":"#C9A227"},{"n":"RCS Tongeren Ambiorix","c":"Tongeren","a":"#5A3E2B","b":"#D9C7A7"},{"n":"RFC Lieja Ourthe","c":"Lieja","a":"#8B1E3F","b":"#F2D7D5"},{"n":"RCS Namur Citadelle","c":"Namur","a":"#264653","b":"#E9C46A"},{"n":"KVV Charleroi Noir","c":"Charleroi","a":"#111111","b":"#F4A300"},{"n":"RCS Mons Borinage","c":"Mons","a":"#6A4C93","b":"#F1E3D3"},{"n":"KVV Tournai Escaut","c":"Tournai","a":"#1E6091","b":"#D9ED92"},{"n":"FC Kortrijk Leie","c":"Kortrijk","a":"#B03A2E","b":"#F2E8CF"},{"n":"KVV Roeselare Mandel","c":"Roeselare","a":"#2A9D8F","b":"#E9C46A"},{"n":"RCS Ostende Kursaal","c":"Ostende","a":"#0B4F6C","b":"#F4F1DE"},{"n":"FC Brujas Reie","c":"Brujas","a":"#1D3557","b":"#E63946"},{"n":"KVV Gante Leieoever","c":"Gante","a":"#3D5A40","b":"#DDBEA9"},{"n":"RCS Aalst Dender","c":"Aalst","a":"#7F2A2A","b":"#F2C14E"},{"n":"KVV Dendermonde Schelde","c":"Dendermonde","a":"#264653","b":"#A8DADC"},{"n":"RCS Sint-Niklaas Waas","c":"Sint-Niklaas","a":"#1B4079","b":"#F4A259"}]]},{"code":"TR","n":"Turquía","coef":36,"divs":[[{"n":"Boğaz Spor Kulübü","c":"Estambul","a":"#f7c600","b":"#0b2a6b"},{"n":"İstanbul Kartal","c":"Estambul","a":"#111111","b":"#ffffff"},{"n":"Galata Aslanları","c":"Estambul","a":"#d4202c","b":"#f7c600"},{"n":"Ege Spor","c":"Esmirna","a":"#0b3a8c","b":"#d4202c"},{"n":"Trabzon Karadeniz","c":"Trebisonda","a":"#7a1f3d","b":"#4aa3df"},{"n":"Ankara Başkent","c":"Ankara","a":"#d4202c","b":"#ffffff"},{"n":"Bursa Yeşil","c":"Bursa","a":"#0b6e4f","b":"#ffffff"},{"n":"Antalya Akdeniz","c":"Antalya","a":"#1c3f94","b":"#ffffff"},{"n":"Konya Selçuk","c":"Konya","a":"#0b6e4f","b":"#f2c230"},{"n":"Adana Çukurova","c":"Adana","a":"#d4202c","b":"#1c3f94"},{"n":"Gaziantep Fıstık","c":"Gaziantep","a":"#7a1f3d","b":"#f2c230"},{"n":"Kayseri Erciyes","c":"Kayseri","a":"#f2c230","b":"#111111"},{"n":"Samsun Karadeniz","c":"Samsun","a":"#d4202c","b":"#ffffff"},{"n":"Denizli Horoz","c":"Denizli","a":"#ffffff","b":"#111111"},{"n":"Malatya Kayısı","c":"Malatya","a":"#f2c230","b":"#7a1f3d"},{"n":"Erzurum Doğu","c":"Erzurum","a":"#1c3f94","b":"#ffffff"},{"n":"Mersin Liman","c":"Mersin","a":"#0b6e4f","b":"#ffffff"},{"n":"Sivas Yiğido","c":"Sivas","a":"#d4202c","b":"#ffffff"}]]},{"code":"SCO","n":"Escocia","coef":30,"divs":[[{"n":"Clydeside FC","c":"Glasgow","a":"#0b6e4f","b":"#ffffff"},{"n":"Govan Blue FC","c":"Glasgow","a":"#1c3f94","b":"#ffffff"},{"n":"Heartlands Edinburgh","c":"Edimburgo","a":"#7a1f3d","b":"#ffffff"},{"n":"Granite City FC","c":"Aberdeen","a":"#d4202c","b":"#ffffff"},{"n":"Tayside United","c":"Dundee","a":"#f28c28","b":"#111111"},{"n":"Inverness Caledonia","c":"Inverness","a":"#1c3f94","b":"#d4202c"},{"n":"Perth Tay","c":"Perth","a":"#1c3f94","b":"#ffffff"},{"n":"Motherwell Acero","c":"Motherwell","a":"#f2c230","b":"#7a1f3d"},{"n":"Paisley Abbey","c":"Paisley","a":"#111111","b":"#ffffff"},{"n":"Kilmarnock Ayrshire","c":"Kilmarnock","a":"#1c3f94","b":"#ffffff"},{"n":"Ayr Burns","c":"Ayr","a":"#ffffff","b":"#111111"},{"n":"Falkirk Kelpies","c":"Falkirk","a":"#0b6e4f","b":"#f2c230"},{"n":"Livingston Almond","c":"Livingston","a":"#f2c230","b":"#111111"},{"n":"Dunfermline Abadía","c":"Dunfermline","a":"#111111","b":"#ffffff"},{"n":"Stirling Wallace","c":"Stirling","a":"#1c3f94","b":"#f2c230"},{"n":"Hamilton Avon","c":"Hamilton","a":"#d4202c","b":"#ffffff"},{"n":"Greenock Clyde","c":"Greenock","a":"#1c3f94","b":"#ffffff"},{"n":"Kirkcaldy Forth","c":"Kirkcaldy","a":"#f2c230","b":"#1c3f94"}]]},{"code":"AT","n":"Austria","coef":28,"divs":[[{"n":"SK Donauhof","c":"Viena","a":"#7a1f3d","b":"#ffffff"},{"n":"FC Salzbach","c":"Salzburgo","a":"#d4202c","b":"#ffffff"},{"n":"Wiener Violetten","c":"Viena","a":"#5a2d82","b":"#ffffff"},{"n":"Grazer Mur","c":"Graz","a":"#111111","b":"#ffffff"},{"n":"LASK Linzer","c":"Linz","a":"#111111","b":"#d4202c"},{"n":"Innsbruck Tirol","c":"Innsbruck","a":"#d4202c","b":"#ffffff"},{"n":"Klagenfurt Wörther","c":"Klagenfurt","a":"#f2c230","b":"#1c3f94"},{"n":"Villach Drau","c":"Villach","a":"#1c3f94","b":"#ffffff"},{"n":"Wels Traun","c":"Wels","a":"#0b6e4f","b":"#ffffff"},{"n":"Steyr Enns","c":"Steyr","a":"#111111","b":"#f2c230"},{"n":"Wiener Neustadt","c":"Wiener Neustadt","a":"#d4202c","b":"#ffffff"},{"n":"St. Pölten Traisen","c":"St. Pölten","a":"#1c3f94","b":"#f2c230"},{"n":"Mattersburg Burgenland","c":"Mattersburg","a":"#0b6e4f","b":"#d4202c"},{"n":"Ried Innviertel","c":"Ried","a":"#111111","b":"#ffffff"},{"n":"Altach Rheintal","c":"Altach","a":"#f2c230","b":"#111111"},{"n":"Hartberg Estiria","c":"Hartberg","a":"#1c3f94","b":"#ffffff"},{"n":"Wolfsberg Lavanttal","c":"Wolfsberg","a":"#d4202c","b":"#111111"},{"n":"Bregenz Bodensee","c":"Bregenz","a":"#1c3f94","b":"#ffffff"}]]},{"code":"GR","n":"Grecia","coef":27,"divs":[[{"n":"Atlas Pireo","c":"El Pireo","a":"#d4202c","b":"#ffffff"},{"n":"Atenas Dorada","c":"Atenas","a":"#f7c600","b":"#111111"},{"n":"Aris Salónica","c":"Salónica","a":"#f7c600","b":"#111111"},{"n":"Panhelénico FC","c":"Atenas","a":"#0b6e4f","b":"#ffffff"},{"n":"Macedonia Éxito","c":"Salónica","a":"#111111","b":"#ffffff"},{"n":"Patras Acaya","c":"Patras","a":"#d4202c","b":"#ffffff"},{"n":"Heraclión Creta","c":"Heraclión","a":"#1c3f94","b":"#f2c230"},{"n":"Larisa Tesalia","c":"Larisa","a":"#0b6e4f","b":"#ffffff"},{"n":"Volos Pelión","c":"Volos","a":"#f2c230","b":"#111111"},{"n":"Ioánina Epiro","c":"Ioánina","a":"#7a1f3d","b":"#ffffff"},{"n":"Kavala Egeo","c":"Kavala","a":"#1c3f94","b":"#ffffff"},{"n":"Rodas Dodecaneso","c":"Rodas","a":"#0b6e4f","b":"#f2c230"},{"n":"Chania Kriti","c":"Chania","a":"#1c3f94","b":"#d4202c"},{"n":"Serres Macedonia","c":"Serres","a":"#d4202c","b":"#111111"},{"n":"Kalamata Mesenia","c":"Kalamata","a":"#0b6e4f","b":"#ffffff"},{"n":"Lamia Ftiótide","c":"Lamia","a":"#f2c230","b":"#0b6e4f"},{"n":"Trikala Tesalia","c":"Trikala","a":"#1c3f94","b":"#ffffff"},{"n":"Xanthi Tracia","c":"Xanthi","a":"#7a1f3d","b":"#f2c230"}]]},{"code":"CH","n":"Suiza","coef":26,"divs":[[{"n":"BSC Berna","c":"Berna","a":"#f7c600","b":"#111111"},{"n":"FC Limmat","c":"Zúrich","a":"#1c3f94","b":"#ffffff"},{"n":"Servette Lemán","c":"Ginebra","a":"#7a1f3d","b":"#ffffff"},{"n":"FC Rheinfall","c":"Basilea","a":"#d4202c","b":"#1c3f94"},{"n":"FC Luzern Alpen","c":"Lucerna","a":"#1c3f94","b":"#ffffff"},{"n":"Lausana Léman","c":"Lausana","a":"#1c3f94","b":"#ffffff"},{"n":"Lugano Ceresio","c":"Lugano","a":"#111111","b":"#ffffff"},{"n":"Sion Ródano","c":"Sion","a":"#d4202c","b":"#ffffff"},{"n":"Thun Aare","c":"Thun","a":"#1c3f94","b":"#d4202c"},{"n":"St. Gallen Alpstein","c":"St. Gallen","a":"#0b6e4f","b":"#ffffff"},{"n":"Aarau Jura","c":"Aarau","a":"#d4202c","b":"#ffffff"},{"n":"Neuchâtel Lago","c":"Neuchâtel","a":"#f2c230","b":"#1c3f94"},{"n":"Friburgo Sarine","c":"Friburgo","a":"#1c3f94","b":"#ffffff"},{"n":"Winterthur Töss","c":"Winterthur","a":"#d4202c","b":"#111111"},{"n":"Schaffhausen Rin","c":"Schaffhausen","a":"#0b6e4f","b":"#f2c230"},{"n":"Yverdon Baulmes","c":"Yverdon","a":"#1c3f94","b":"#f2c230"},{"n":"Bellinzona Castelli","c":"Bellinzona","a":"#d4202c","b":"#ffffff"},{"n":"Wil Fürstenland","c":"Wil","a":"#0b6e4f","b":"#ffffff"}]]},{"code":"DK","n":"Dinamarca","coef":25,"divs":[[{"n":"FC Øresund","c":"Copenhague","a":"#ffffff","b":"#1c3f94"},{"n":"Vestegnen IF","c":"Brøndby","a":"#f7c600","b":"#1c3f94"},{"n":"Jutlandia Medio","c":"Herning","a":"#d4202c","b":"#111111"},{"n":"AGF Aarhus Vikings","c":"Aarhus","a":"#ffffff","b":"#1c3f94"},{"n":"Odense Fyn BK","c":"Odense","a":"#1c3f94","b":"#ffffff"},{"n":"Aalborg Limfjord","c":"Aalborg","a":"#d4202c","b":"#ffffff"},{"n":"Esbjerg Vadehav","c":"Esbjerg","a":"#1c3f94","b":"#ffffff"},{"n":"Randers Gudenå","c":"Randers","a":"#0b6e4f","b":"#f2c230"},{"n":"Kolding Slot","c":"Kolding","a":"#f2c230","b":"#111111"},{"n":"Horsens Bygholm","c":"Horsens","a":"#7a1f3d","b":"#ffffff"},{"n":"Silkeborg Sø","c":"Silkeborg","a":"#1c3f94","b":"#f2c230"},{"n":"Viborg Domkirke","c":"Viborg","a":"#d4202c","b":"#111111"},{"n":"Næstved Suså","c":"Næstved","a":"#0b6e4f","b":"#ffffff"},{"n":"Fredericia Vold","c":"Fredericia","a":"#d4202c","b":"#ffffff"},{"n":"Vejle Fjord","c":"Vejle","a":"#1c3f94","b":"#ffffff"},{"n":"Holstebro Storå","c":"Holstebro","a":"#111111","b":"#f2c230"},{"n":"Slagelse Trelleborg","c":"Slagelse","a":"#f2c230","b":"#d4202c"},{"n":"Helsingør Kronborg","c":"Helsingør","a":"#1c3f94","b":"#f2c230"}]]},{"code":"CZ","n":"Chequia","coef":22,"divs":[[{"n":"Slavia Vltava","c":"Praga","a":"#b3202a","b":"#ffffff"},{"n":"Sparta Karlín","c":"Praga","a":"#1c3f94","b":"#f2c230"},{"n":"FC Moravia Brno","c":"Brno","a":"#0b6e4f","b":"#ffffff"},{"n":"Viktoria Plzeň","c":"Pilsen","a":"#c8102e","b":"#ffffff"},{"n":"Baník Ostrava","c":"Ostrava","a":"#111111","b":"#d4202c"},{"n":"Olomouc Haná","c":"Olomouc","a":"#1c3f94","b":"#ffffff"},{"n":"Liberec Nisa","c":"Liberec","a":"#f2c230","b":"#1c3f94"},{"n":"Hradec Králové Labe","c":"Hradec Králové","a":"#0b6e4f","b":"#ffffff"},{"n":"České Budějovice Vltava","c":"České Budějovice","a":"#111111","b":"#f2c230"},{"n":"Jablonec Nisou","c":"Jablonec","a":"#0b6e4f","b":"#f2c230"},{"n":"Mladá Boleslav Škoda","c":"Mladá Boleslav","a":"#0b6e4f","b":"#ffffff"},{"n":"Teplice Termal","c":"Teplice","a":"#f2c230","b":"#1c3f94"},{"n":"Zlín Baťa","c":"Zlín","a":"#1c3f94","b":"#d4202c"},{"n":"Slovácko Vino","c":"Uherské Hradiště","a":"#7a1f3d","b":"#ffffff"},{"n":"Příbram Uran","c":"Příbram","a":"#111111","b":"#0b6e4f"},{"n":"Karviná Carbón","c":"Karviná","a":"#111111","b":"#d4202c"},{"n":"Opava Silesia","c":"Opava","a":"#f2c230","b":"#111111"},{"n":"Vršovice FC","c":"Praga","a":"#0b6e4f","b":"#ffffff"}]]},{"code":"NO","n":"Noruega","coef":20,"divs":[[{"n":"Rosenborg Trondheim","c":"Trondheim","a":"#ffffff","b":"#111111"},{"n":"Viking Stavanger","c":"Stavanger","a":"#0b3a8c","b":"#ffffff"},{"n":"Brann Bergen","c":"Bergen","a":"#d4202c","b":"#ffffff"},{"n":"Lillestrøm FK","c":"Lillestrøm","a":"#f2c230","b":"#111111"},{"n":"Tromsø Nord","c":"Tromsø","a":"#1c3f94","b":"#ffffff"},{"n":"Oslo Fjord","c":"Oslo","a":"#1c3f94","b":"#ffffff"},{"n":"Drammen Elv","c":"Drammen","a":"#0b6e4f","b":"#ffffff"},{"n":"Fredrikstad Øst","c":"Fredrikstad","a":"#d4202c","b":"#ffffff"},{"n":"Sarpsborg Glomma","c":"Sarpsborg","a":"#1c3f94","b":"#f2c230"},{"n":"Kristiansand Sør","c":"Kristiansand","a":"#f2c230","b":"#111111"},{"n":"Sandnes Sand","c":"Sandnes","a":"#0b6e4f","b":"#f2c230"},{"n":"Haugesund Havn","c":"Haugesund","a":"#ffffff","b":"#1c3f94"},{"n":"Ålesund Fjell","c":"Ålesund","a":"#d4202c","b":"#ffffff"},{"n":"Molde Rosa","c":"Molde","a":"#1c3f94","b":"#d4202c"},{"n":"Bodø Nordlys","c":"Bodø","a":"#111111","b":"#f2c230"},{"n":"Hamar Mjøsa","c":"Hamar","a":"#0b6e4f","b":"#ffffff"},{"n":"Kongsvinger Skog","c":"Kongsvinger","a":"#7a1f3d","b":"#ffffff"},{"n":"Raufoss Industri","c":"Raufoss","a":"#f2c230","b":"#111111"}]]},{"code":"PL","n":"Polonia","coef":19,"divs":[[{"n":"Legia Warszawa","c":"Varsovia","a":"#0b6e4f","b":"#ffffff"},{"n":"Lech Poznań","c":"Poznań","a":"#1c3f94","b":"#ffffff"},{"n":"Wisła Kraków","c":"Cracovia","a":"#d4202c","b":"#ffffff"},{"n":"Górnik Zabrze","c":"Zabrze","a":"#111111","b":"#d4202c"},{"n":"Śląsk Wrocław","c":"Breslavia","a":"#0f7a5a","b":"#f2c230"},{"n":"ŁKS Włókniarz","c":"Łódź","a":"#d4202c","b":"#ffffff"},{"n":"Neptun Gdańsk","c":"Gdańsk","a":"#1c3f94","b":"#ffffff"},{"n":"Szczecin Port","c":"Szczecin","a":"#0b6e4f","b":"#ffffff"},{"n":"Brda Bydgoszcz","c":"Bydgoszcz","a":"#f2c230","b":"#1c3f94"},{"n":"Lublin Koziołek","c":"Lublin","a":"#0b6e4f","b":"#ffffff"},{"n":"Katowice Kuźnia","c":"Katowice","a":"#111111","b":"#f2c230"},{"n":"Białystok Żubr","c":"Białystok","a":"#0b6e4f","b":"#f2c230"},{"n":"Gdynia Bałtyk","c":"Gdynia","a":"#1c3f94","b":"#f2c230"},{"n":"Częstochowa Jasna","c":"Częstochowa","a":"#f2c230","b":"#111111"},{"n":"Radom Orzeł","c":"Radom","a":"#d4202c","b":"#ffffff"},{"n":"Toruń Copernicus","c":"Toruń","a":"#1c3f94","b":"#f2c230"},{"n":"Kielce Łysica","c":"Kielce","a":"#d4202c","b":"#111111"},{"n":"Resovia Rzeszów","c":"Rzeszów","a":"#d4202c","b":"#1c3f94"}]]},{"code":"UA","n":"Ucrania","coef":18,"divs":[[{"n":"Dynamo Dnipro","c":"Dnipró","a":"#1c3f94","b":"#ffffff"},{"n":"Shakhtar Donetsk","c":"Donetsk","a":"#f28c28","b":"#111111"},{"n":"Zorya Luhansk","c":"Lugansk","a":"#111111","b":"#f2c230"},{"n":"Karpaty Lviv","c":"Leópolis","a":"#0b6e4f","b":"#ffffff"},{"n":"Chornomorets Odesa","c":"Odesa","a":"#1c3f94","b":"#ffffff"},{"n":"Kiev Sofía","c":"Kiev","a":"#1c3f94","b":"#f2c230"},{"n":"Járkov Metal","c":"Járkov","a":"#d4202c","b":"#111111"},{"n":"Zaporizhia Dniéper","c":"Zaporizhia","a":"#0b6e4f","b":"#ffffff"},{"n":"Kryvyi Rih Hierro","c":"Kryvyi Rih","a":"#111111","b":"#d4202c"},{"n":"Mykolaiv Mar","c":"Mykolaiv","a":"#1c3f94","b":"#ffffff"},{"n":"Mariúpol Azov","c":"Mariúpol","a":"#0b6e4f","b":"#d4202c"},{"n":"Vinnytsia Podolia","c":"Vinnytsia","a":"#f2c230","b":"#1c3f94"},{"n":"Poltava Campo","c":"Poltava","a":"#f2c230","b":"#0b6e4f"},{"n":"Chernihiv Desna","c":"Chernihiv","a":"#7a1f3d","b":"#ffffff"},{"n":"Cherkasy Lis","c":"Cherkasy","a":"#0b6e4f","b":"#ffffff"},{"n":"Zhytomyr Polissia","c":"Zhytomyr","a":"#1c3f94","b":"#f2c230"},{"n":"Sumy Pslo","c":"Sumy","a":"#d4202c","b":"#ffffff"},{"n":"Rivne Volyn","c":"Rivne","a":"#f2c230","b":"#111111"}]]},{"code":"HR","n":"Croacia","coef":17,"divs":[[{"n":"Hajduk Split","c":"Split","a":"#ffffff","b":"#1c3f94"},{"n":"Dinamo Zagreb","c":"Zagreb","a":"#1c3f94","b":"#ffffff"},{"n":"Rijeka Kantrida","c":"Rijeka","a":"#ffffff","b":"#d4202c"},{"n":"Osijek Slavonija","c":"Osijek","a":"#1c3f94","b":"#ffffff"},{"n":"Zadar Dalmacija","c":"Zadar","a":"#0b6e4f","b":"#f2c230"},{"n":"Varaždin Varteks","c":"Varaždin","a":"#1c3f94","b":"#ffffff"},{"n":"Šibenik San Miguel","c":"Šibenik","a":"#d4202c","b":"#ffffff"},{"n":"Pula Arena","c":"Pula","a":"#f2c230","b":"#111111"},{"n":"Dubrovnik Ragusa","c":"Dubrovnik","a":"#1c3f94","b":"#ffffff"},{"n":"Karlovac Kupa","c":"Karlovac","a":"#0b6e4f","b":"#f2c230"},{"n":"Brod Sava","c":"Slavonski Brod","a":"#d4202c","b":"#1c3f94"},{"n":"Vinkovci Bosut","c":"Vinkovci","a":"#0b6e4f","b":"#ffffff"},{"n":"Sisak Kupa","c":"Sisak","a":"#111111","b":"#f2c230"},{"n":"Bjelovar Bilogora","c":"Bjelovar","a":"#1c3f94","b":"#ffffff"},{"n":"Koprivnica Podravka","c":"Koprivnica","a":"#d4202c","b":"#ffffff"},{"n":"Čakovec Međimurje","c":"Čakovec","a":"#0b6e4f","b":"#f2c230"},{"n":"Virovitica Drava","c":"Virovitica","a":"#7a1f3d","b":"#ffffff"},{"n":"Požega Zlatna","c":"Požega","a":"#f2c230","b":"#7a1f3d"}]]},{"code":"RS","n":"Serbia","coef":16,"divs":[[{"n":"Crvena Zvezda","c":"Belgrado","a":"#d4202c","b":"#ffffff"},{"n":"Partizan Hum","c":"Belgrado","a":"#111111","b":"#ffffff"},{"n":"Vojvodina Novi Sad","c":"Novi Sad","a":"#d4202c","b":"#1c3f94"},{"n":"Radnički Niš","c":"Niš","a":"#1c3f94","b":"#f2c230"},{"n":"Čukarički Banovo","c":"Belgrado","a":"#0b6e4f","b":"#ffffff"},{"n":"Kragujevac Šumadija","c":"Kragujevac","a":"#d4202c","b":"#1c3f94"},{"n":"Subotica Palić","c":"Subotica","a":"#0b6e4f","b":"#f2c230"},{"n":"Zrenjanin Begej","c":"Zrenjanin","a":"#1c3f94","b":"#ffffff"},{"n":"Pančevo Dunav","c":"Pančevo","a":"#111111","b":"#f2c230"},{"n":"Čačak Morava","c":"Čačak","a":"#f2c230","b":"#0b6e4f"},{"n":"Kraljevo Ibar","c":"Kraljevo","a":"#7a1f3d","b":"#ffffff"},{"n":"Novi Pazar Sandžak","c":"Novi Pazar","a":"#0b6e4f","b":"#ffffff"},{"n":"Leskovac Dubočica","c":"Leskovac","a":"#d4202c","b":"#ffffff"},{"n":"Valjevo Kolubara","c":"Valjevo","a":"#1c3f94","b":"#f2c230"},{"n":"Vranje Jug","c":"Vranje","a":"#111111","b":"#d4202c"},{"n":"Šabac Sava","c":"Šabac","a":"#f2c230","b":"#1c3f94"},{"n":"Užice Zlatibor","c":"Užice","a":"#0b6e4f","b":"#f2c230"},{"n":"Smederevo Tvrdjava","c":"Smederevo","a":"#7a1f3d","b":"#f2c230"}]]},{"code":"CY","n":"Chipre","coef":15,"divs":[[{"n":"APOEL Nicosia","c":"Nicosia","a":"#f2c230","b":"#1c3f94"},{"n":"Omonia Nicosia","c":"Nicosia","a":"#0b6e4f","b":"#ffffff"},{"n":"AEL Limassol","c":"Limassol","a":"#1c3f94","b":"#f2c230"},{"n":"AEK Larnaca","c":"Lárnaca","a":"#f2c230","b":"#111111"},{"n":"Apollon Limassol","c":"Limassol","a":"#ffffff","b":"#1c3f94"},{"n":"Pafos Afrodita","c":"Pafos","a":"#1c3f94","b":"#ffffff"},{"n":"Famagusta Varosha","c":"Famagusta","a":"#0b6e4f","b":"#f2c230"},{"n":"Paralimni Kokkino","c":"Paralimni","a":"#d4202c","b":"#ffffff"},{"n":"Ayia Napa Costa","c":"Ayia Napa","a":"#4aa3df","b":"#ffffff"},{"n":"Lakatamia Ciudad","c":"Lakatamia","a":"#f2c230","b":"#111111"},{"n":"Strovolos Verde","c":"Strovolos","a":"#0b6e4f","b":"#ffffff"},{"n":"Polemidia Oeste","c":"Kato Polemidia","a":"#7a1f3d","b":"#ffffff"},{"n":"Deryneia Frontera","c":"Deryneia","a":"#d4202c","b":"#1c3f94"},{"n":"Lefka Mina","c":"Lefka","a":"#111111","b":"#f2c230"},{"n":"Kyrenia Castillo","c":"Kyrenia","a":"#1c3f94","b":"#ffffff"},{"n":"Protaras Sol","c":"Protaras","a":"#f2c230","b":"#d4202c"},{"n":"Polis Crisoquo","c":"Polis","a":"#0b6e4f","b":"#f2c230"},{"n":"Aradippou Campo","c":"Aradippou","a":"#d4202c","b":"#ffffff"}]]},{"code":"IL","n":"Israel","coef":14,"divs":[[{"n":"Maccabi Tel Aviv","c":"Tel Aviv","a":"#f2c230","b":"#1c3f94"},{"n":"Hapoel Tel Aviv","c":"Tel Aviv","a":"#d4202c","b":"#ffffff"},{"n":"Beitar Jerusalem","c":"Jerusalén","a":"#111111","b":"#f2c230"},{"n":"Maccabi Haifa","c":"Haifa","a":"#0b6e4f","b":"#ffffff"},{"n":"Hapoel Beer Sheva","c":"Beerseba","a":"#d4202c","b":"#ffffff"},{"n":"Netanya Costa","c":"Netanya","a":"#f2c230","b":"#1c3f94"},{"n":"Ashdod Puerto","c":"Ashdod","a":"#1c3f94","b":"#ffffff"},{"n":"Petah Tikva HaMoshava","c":"Petah Tikva","a":"#d4202c","b":"#ffffff"},{"n":"Rishon LeZion Vino","c":"Rishon LeZion","a":"#7a1f3d","b":"#f2c230"},{"n":"Holon Arena","c":"Holon","a":"#0b6e4f","b":"#ffffff"},{"n":"Bnei Brak Ciudad","c":"Bnei Brak","a":"#111111","b":"#f2c230"},{"n":"Hadera Emek","c":"Hadera","a":"#0b6e4f","b":"#f2c230"},{"n":"Kfar Saba Sharon","c":"Kfar Saba","a":"#1c3f94","b":"#ffffff"},{"n":"Nazareth Galil","c":"Nazaret","a":"#d4202c","b":"#f2c230"},{"n":"Acre Bahía","c":"Acre","a":"#1c3f94","b":"#ffffff"},{"n":"Ramat Gan Parque","c":"Ramat Gan","a":"#f2c230","b":"#0b6e4f"},{"n":"Tiberias Kineret","c":"Tiberíades","a":"#4aa3df","b":"#ffffff"},{"n":"Eilat Mar Rojo","c":"Eilat","a":"#d4202c","b":"#4aa3df"}]]},{"code":"SE","n":"Suecia","coef":13,"divs":[[{"n":"IFK Göteborg","c":"Gotemburgo","a":"#1c3f94","b":"#ffffff"},{"n":"Malmö FF","c":"Malmö","a":"#4aa3df","b":"#ffffff"},{"n":"AIK Solna","c":"Estocolmo","a":"#111111","b":"#f2c230"},{"n":"Djurgården IF","c":"Estocolmo","a":"#0b6e4f","b":"#ffffff"},{"n":"IFK Norrköping","c":"Norrköping","a":"#ffffff","b":"#1c3f94"},{"n":"Uppsala Domkyrka","c":"Uppsala","a":"#1c3f94","b":"#ffffff"},{"n":"Västerås Mälaren","c":"Västerås","a":"#0b6e4f","b":"#f2c230"},{"n":"Örebro Svartån","c":"Örebro","a":"#d4202c","b":"#ffffff"},{"n":"Linköping Cloetta","c":"Linköping","a":"#f2c230","b":"#1c3f94"},{"n":"Helsingborg Öresund","c":"Helsingborg","a":"#d4202c","b":"#1c3f94"},{"n":"Jönköping Vättern","c":"Jönköping","a":"#0b6e4f","b":"#ffffff"},{"n":"Sundsvall Norrland","c":"Sundsvall","a":"#111111","b":"#f2c230"},{"n":"Umeå Björk","c":"Umeå","a":"#1c3f94","b":"#ffffff"},{"n":"Gävle Geten","c":"Gävle","a":"#d4202c","b":"#f2c230"},{"n":"Borås Textil","c":"Borås","a":"#7a1f3d","b":"#ffffff"},{"n":"Halmstad Tylösand","c":"Halmstad","a":"#0b6e4f","b":"#f2c230"},{"n":"Kalmar Slott","c":"Kalmar","a":"#f2c230","b":"#d4202c"},{"n":"Karlstad Klarälven","c":"Karlstad","a":"#1c3f94","b":"#ffffff"}]]},{"code":"HU","n":"Hungría","coef":12,"divs":[[{"n":"Ferencváros","c":"Budapest","a":"#0b6e4f","b":"#ffffff"},{"n":"Újpest Lila","c":"Budapest","a":"#5a2d82","b":"#ffffff"},{"n":"Debrecen Hajdú","c":"Debrecen","a":"#d4202c","b":"#ffffff"},{"n":"Videoton Fehérvár","c":"Székesfehérvár","a":"#d4202c","b":"#1c3f94"},{"n":"Honvéd Kispest","c":"Budapest","a":"#d4202c","b":"#111111"},{"n":"Győr Rába","c":"Győr","a":"#0b6e4f","b":"#ffffff"},{"n":"Szeged Tisza","c":"Szeged","a":"#1c3f94","b":"#ffffff"},{"n":"Miskolc Diósgyőr","c":"Miskolc","a":"#d4202c","b":"#ffffff"},{"n":"Pécs Zsolnay","c":"Pécs","a":"#7a1f3d","b":"#f2c230"},{"n":"Szombathely Haladás","c":"Szombathely","a":"#f2c230","b":"#111111"},{"n":"Kecskemét Mercedes","c":"Kecskemét","a":"#111111","b":"#f2c230"},{"n":"Nyíregyháza Nyír","c":"Nyíregyháza","a":"#1c3f94","b":"#ffffff"},{"n":"Zalaegerszeg Zala","c":"Zalaegerszeg","a":"#0b6e4f","b":"#f2c230"},{"n":"Veszprém Balaton","c":"Veszprém","a":"#4aa3df","b":"#ffffff"},{"n":"Békéscsaba Körös","c":"Békéscsaba","a":"#d4202c","b":"#f2c230"},{"n":"Eger Castillo","c":"Eger","a":"#7a1f3d","b":"#ffffff"},{"n":"Kaposvár Somogy","c":"Kaposvár","a":"#0b6e4f","b":"#ffffff"},{"n":"Sopron Lővér","c":"Sopron","a":"#f2c230","b":"#0b6e4f"}]]},{"code":"RO","n":"Rumanía","coef":11,"divs":[[{"n":"Steaua Bucarest","c":"Bucarest","a":"#d4202c","b":"#1c3f94"},{"n":"Dinamo Bucarest","c":"Bucarest","a":"#d4202c","b":"#ffffff"},{"n":"CFR Cluj","c":"Cluj-Napoca","a":"#7a1f3d","b":"#ffffff"},{"n":"Universitatea Craiova","c":"Craiova","a":"#1c3f94","b":"#ffffff"},{"n":"Rapid Giulești","c":"Bucarest","a":"#7a1f3d","b":"#ffffff"},{"n":"Timișoara Bega","c":"Timișoara","a":"#7a1f3d","b":"#ffffff"},{"n":"Iași Copou","c":"Iași","a":"#1c3f94","b":"#ffffff"},{"n":"Constanța Marea","c":"Constanța","a":"#0b6e4f","b":"#4aa3df"},{"n":"Brașov Carpați","c":"Brașov","a":"#f2c230","b":"#111111"},{"n":"Sibiu Turnu","c":"Sibiu","a":"#d4202c","b":"#ffffff"},{"n":"Oradea Crisul","c":"Oradea","a":"#0b6e4f","b":"#f2c230"},{"n":"Arad Muresul","c":"Arad","a":"#7a1f3d","b":"#f2c230"},{"n":"Ploiești Petrol","c":"Ploiești","a":"#111111","b":"#f2c230"},{"n":"Pitești Argeș","c":"Pitești","a":"#1c3f94","b":"#ffffff"},{"n":"Bacău Siret","c":"Bacău","a":"#f2c230","b":"#1c3f94"},{"n":"Galați Dunărea","c":"Galați","a":"#0b6e4f","b":"#ffffff"},{"n":"Târgu Mureș Platou","c":"Târgu Mureș","a":"#d4202c","b":"#1c3f94"},{"n":"Baia Mare Maramureș","c":"Baia Mare","a":"#111111","b":"#0b6e4f"}]]},{"code":"BG","n":"Bulgaria","coef":10,"divs":[[{"n":"Levski Sofía","c":"Sofía","a":"#1c3f94","b":"#ffffff"},{"n":"CSKA Sofía","c":"Sofía","a":"#d4202c","b":"#ffffff"},{"n":"Ludogorets Razgrad","c":"Razgrad","a":"#0b6e4f","b":"#f2c230"},{"n":"Botev Plovdiv","c":"Plovdiv","a":"#f2c230","b":"#111111"},{"n":"Cherno More Varna","c":"Varna","a":"#1c3f94","b":"#111111"},{"n":"Burgas Mar","c":"Burgas","a":"#1c3f94","b":"#ffffff"},{"n":"Ruse Danubio","c":"Ruse","a":"#f2c230","b":"#111111"},{"n":"Stara Zagora Trakia","c":"Stara Zagora","a":"#0b6e4f","b":"#f2c230"},{"n":"Pleven Storgozia","c":"Pleven","a":"#d4202c","b":"#ffffff"},{"n":"Sliven Sinite","c":"Sliven","a":"#1c3f94","b":"#d4202c"},{"n":"Dobrich Dobrudja","c":"Dobrich","a":"#f2c230","b":"#0b6e4f"},{"n":"Shumen Madara","c":"Shumen","a":"#7a1f3d","b":"#ffffff"},{"n":"Pernik Carbón","c":"Pernik","a":"#111111","b":"#d4202c"},{"n":"Haskovo Rodopi","c":"Haskovo","a":"#0b6e4f","b":"#ffffff"},{"n":"Yambol Tundzha","c":"Yambol","a":"#d4202c","b":"#f2c230"},{"n":"Pazardzhik Maritsa","c":"Pazardzhik","a":"#1c3f94","b":"#ffffff"},{"n":"Blagoevgrad Pirin","c":"Blagoevgrad","a":"#0b6e4f","b":"#f2c230"},{"n":"Veliko Tarnovo Tsarevets","c":"Veliko Tarnovo","a":"#7a1f3d","b":"#f2c230"}]]},{"code":"SK","n":"Eslovaquia","coef":9,"divs":[[{"n":"Slovan Bratislava","c":"Bratislava","a":"#1c3f94","b":"#ffffff"},{"n":"Spartak Trnava","c":"Trnava","a":"#d4202c","b":"#111111"},{"n":"MŠK Žilina","c":"Žilina","a":"#0b6e4f","b":"#f2c230"},{"n":"DAC Dunajská","c":"Dunajská Streda","a":"#f2c230","b":"#1c3f94"},{"n":"Trenčín Morava","c":"Trenčín","a":"#1c3f94","b":"#d4202c"},{"n":"Košice Východ","c":"Košice","a":"#1c3f94","b":"#f2c230"},{"n":"Nitra Zobor","c":"Nitra","a":"#0b6e4f","b":"#ffffff"},{"n":"Ružomberok Váh","c":"Ružomberok","a":"#d4202c","b":"#ffffff"},{"n":"Banská Bystrica Hron","c":"Banská Bystrica","a":"#f2c230","b":"#111111"},{"n":"Prešov Torysa","c":"Prešov","a":"#7a1f3d","b":"#ffffff"},{"n":"Poprad Tatry","c":"Poprad","a":"#4aa3df","b":"#ffffff"},{"n":"Michalovce Zemplín","c":"Michalovce","a":"#0b6e4f","b":"#f2c230"},{"n":"Zlaté Moravce Vinohrady","c":"Zlaté Moravce","a":"#f2c230","b":"#0b6e4f"},{"n":"Senica Záhorie","c":"Senica","a":"#1c3f94","b":"#ffffff"},{"n":"Skalica Vino","c":"Skalica","a":"#7a1f3d","b":"#f2c230"},{"n":"Komárno Danubio","c":"Komárno","a":"#0b6e4f","b":"#ffffff"},{"n":"Levice Tekov","c":"Levice","a":"#d4202c","b":"#111111"},{"n":"Humenné Laborec","c":"Humenné","a":"#1c3f94","b":"#d4202c"}]]},{"code":"AZ","n":"Azerbaiyán","coef":8,"divs":[[{"n":"Qarabağ Ağdam","c":"Bakú","a":"#111111","b":"#ffffff"},{"n":"Neftçi Bakú","c":"Bakú","a":"#d4202c","b":"#ffffff"},{"n":"Qəbələ FK","c":"Qəbələ","a":"#0b6e4f","b":"#f2c230"},{"n":"Zirə Bakú","c":"Bakú","a":"#f2c230","b":"#111111"},{"n":"Sabah Bakú","c":"Bakú","a":"#1c3f94","b":"#ffffff"},{"n":"Gəncə Kəpəz","c":"Gəncə","a":"#d4202c","b":"#ffffff"},{"n":"Sumqayıt Xəzər","c":"Sumqayıt","a":"#1c3f94","b":"#ffffff"},{"n":"Mingəçevir Kür","c":"Mingəçevir","a":"#0b6e4f","b":"#f2c230"},{"n":"Şəki İpək","c":"Şəki","a":"#7a1f3d","b":"#f2c230"},{"n":"Lənkəran Talış","c":"Lənkəran","a":"#0b6e4f","b":"#ffffff"},{"n":"Şamaxı Şirvan","c":"Şamaxı","a":"#f2c230","b":"#111111"},{"n":"Şəmkir Qərb","c":"Şəmkir","a":"#1c3f94","b":"#d4202c"},{"n":"Naxçıvan Araz","c":"Naxçıvan","a":"#d4202c","b":"#f2c230"},{"n":"Quba Alma","c":"Quba","a":"#0b6e4f","b":"#f2c230"},{"n":"Qusar Qafqaz","c":"Qusar","a":"#1c3f94","b":"#ffffff"},{"n":"Salyan Kür","c":"Salyan","a":"#f2c230","b":"#0b6e4f"},{"n":"Tovuz Şəms","c":"Tovuz","a":"#111111","b":"#f2c230"},{"n":"Bərdə Qarabağ","c":"Bərdə","a":"#7a1f3d","b":"#ffffff"}]]},{"code":"IE","n":"Irlanda","coef":7,"divs":[[{"n":"Shamrock Rovers","c":"Dublín","a":"#0b6e4f","b":"#ffffff"},{"n":"Bohemians Dublín","c":"Dublín","a":"#d4202c","b":"#111111"},{"n":"Dundalk Louth","c":"Dundalk","a":"#111111","b":"#ffffff"},{"n":"Cork City","c":"Cork","a":"#d4202c","b":"#ffffff"},{"n":"Sligo Rovers","c":"Sligo","a":"#111111","b":"#d4202c"},{"n":"Galway Tribes","c":"Galway","a":"#7a1f3d","b":"#ffffff"},{"n":"Limerick Shannon","c":"Limerick","a":"#0b6e4f","b":"#ffffff"},{"n":"Waterford Suir","c":"Waterford","a":"#1c3f94","b":"#ffffff"},{"n":"Bray Wicklow","c":"Bray","a":"#f2c230","b":"#0b6e4f"},{"n":"Drogheda Boyne","c":"Drogheda","a":"#d4202c","b":"#ffffff"},{"n":"Wexford Slaney","c":"Wexford","a":"#7a1f3d","b":"#f2c230"},{"n":"Athlone Midlands","c":"Athlone","a":"#1c3f94","b":"#ffffff"},{"n":"Longford Royal","c":"Longford","a":"#0b6e4f","b":"#f2c230"},{"n":"Cobh Harbour","c":"Cobh","a":"#d4202c","b":"#1c3f94"},{"n":"Shelbourne Dublín","c":"Dublín","a":"#d4202c","b":"#ffffff"},{"n":"St. Patricks Dublín","c":"Dublín","a":"#1c3f94","b":"#ffffff"},{"n":"Finn Harps Ballybofey","c":"Ballybofey","a":"#f2c230","b":"#1c3f94"},{"n":"Derry Foyle","c":"Derry","a":"#d4202c","b":"#ffffff"}]]},{"code":"RU","n":"Rusia","coef":6,"divs":[[{"n":"Spartak Moscú","c":"Moscú","a":"#d4202c","b":"#ffffff"},{"n":"CSKA Moscú","c":"Moscú","a":"#d4202c","b":"#1c3f94"},{"n":"Zenit Neva","c":"San Petersburgo","a":"#1c3f94","b":"#4aa3df"},{"n":"Lokomotiv Moscú","c":"Moscú","a":"#d4202c","b":"#0b6e4f"},{"n":"Rubin Kazán","c":"Kazán","a":"#7a1f3d","b":"#ffffff"},{"n":"Krasnodar Kuban","c":"Krasnodar","a":"#0b6e4f","b":"#f2c230"},{"n":"Rostov Don","c":"Rostov","a":"#1c3f94","b":"#ffffff"},{"n":"Sochi Palm","c":"Sochi","a":"#d4202c","b":"#f2c230"},{"n":"Ekaterimburgo Ural","c":"Ekaterimburgo","a":"#111111","b":"#f2c230"},{"n":"Novosibirsk Sibir","c":"Novosibirsk","a":"#1c3f94","b":"#ffffff"},{"n":"Samara Volga","c":"Samara","a":"#0b6e4f","b":"#ffffff"},{"n":"Nizhni Nóvgorod Oka","c":"Nizhni Nóvgorod","a":"#d4202c","b":"#1c3f94"},{"n":"Ufa Bashkir","c":"Ufa","a":"#f2c230","b":"#0b6e4f"},{"n":"Volgogrado Stalingrado","c":"Volgogrado","a":"#f2c230","b":"#111111"},{"n":"Saransk Mordovia","c":"Saransk","a":"#d4202c","b":"#ffffff"},{"n":"Tula Arsenal","c":"Tula","a":"#111111","b":"#d4202c"},{"n":"Kaliningrado Báltico","c":"Kaliningrado","a":"#1c3f94","b":"#ffffff"},{"n":"Vladivostok Zarya","c":"Vladivostok","a":"#0b6e4f","b":"#f2c230"}]]}];
   var IMPON=false;try{IMPON=!!window.__IMP&&localStorage.getItem('golazo_pack')!=='ficticios';}catch(e){IMPON=!!window.__IMP;}
-  if(IMPON){try{DATA=window.__IMP.DATA;FZONA=window.__IMP.zonas||FZONA;Object.keys(window.__IMP.SQ).forEach(function(k){SQ[k]=window.__IMP.SQ[k];});Object.keys(window.__IMP.EXT).forEach(function(k){CLUBES_EXT[k]=window.__IMP.EXT[k];});FILDEP=window.__IMP.fildep||{};}catch(e){IMPON=false;window.__IMP=null;}}
+  var LIBRES_DB=[];
+  if(IMPON){try{LIBRES_DB=window.__IMP.libres||[];DATA=window.__IMP.DATA;FZONA=window.__IMP.zonas||FZONA;Object.keys(window.__IMP.SQ).forEach(function(k){SQ[k]=window.__IMP.SQ[k];});Object.keys(window.__IMP.EXT).forEach(function(k){CLUBES_EXT[k]=window.__IMP.EXT[k];});FILDEP=window.__IMP.fildep||{};}catch(e){IMPON=false;window.__IMP=null;}}
   var FCF_LOGO='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjcwNSAyODUgNTA4IDUwOCI+PGRlZnM+PHN0eWxlPi5jbHMtMXtmaWxsOiNmMzAwMDA7fTwvc3R5bGU+PC9kZWZzPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTExNzMuMTcsNTQwLjE3YzAsMTE3LjU0LTk1LjYzLDIxMy4xNy0yMTMuMTcsMjEzLjE3Uzc0Ni44Myw2NTcuNzEsNzQ2LjgzLDU0MC4xN2gtMzNhMjQ2LjE3LDI0Ni4xNywwLDEsMCw0OTIuMzQsMFoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik05MjAuNTUsMzg5LjUzYzM3LjUtMTcuMSw4MC41OC0xNi42MSwxMTUuNjEtNS45MmExNzMuNTYsMTczLjU2LDAsMCwwLTc1LjQ4LTE3LjI3Yy05Ni4yLDAtMTc0LjEsNzguMTItMTc0LjE1LDE3NC42NSwwLDY0LjEzLDMzLjcxLDExOC40LDg0Ljg1LDE0OC40OUEyOC40LDI4LjQsMCwwLDAsODg3LDY5NC40MWMxMy44MSwwLDIzLjg0LTEwLjE5LDIzLjg0LTI0LDAtOC44OC00LTE1LjYzLTExLjE4LTIxLjM4LTUwLjE2LTM4LjMyLTc3LjEzLTEwMS42My02My0xNjIuMTVDODQ3LjIxLDQ0MS42Niw4NzkuNDQsNDA2LjgsOTIwLjU1LDM4OS41M1oiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMTI1LjQ1LDUxMy42OWMtMjMuMTgtNTIuMy04MC40MS03Ni44LTEyNy43Ny01NC45My0yOC4yOSwxMy4xNi00OS41LDQ0LjU3LTUyLjEzLDcwLjcxLS44Miw1LjQzLjMzLDEwLjY5LDMuMTIsMTYsNi43NSwxMi4zMywyMS4wNSwxNS43OCwzMi44OSw4LjU1LDYuNTgtNC4xMSw5LjA1LTEwLjM2LDEyLjUtMTguOTEsOC43Mi0yMiwzMS41Ny00OC42OCw2OC45LTQyLjkyYTY2LjM4LDY2LjM4LDAsMCwxLDM2LDE3LjkybC44Mi44MmE3Ni40OCw3Ni40OCwwLDAsMSwxMC4zNiwxMi4zNGMuMTYuMTYuMTYuMzMuMzMuNDlhLjg2Ljg2LDAsMCwxLC4zMy42NmMxMy44MSwyMC43MiwxOS4yNCw0NS43MSwxMyw3NS42NEMxMTMzLjM1LDU3My4yMiwxMTM4Ljk0LDU0NC4xMSwxMTI1LjQ1LDUxMy42OVoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik05NDIuOTIsNTk2LjI0YzAtOC4yMi02LjA5LTE2Ljk0LTYuMDktMTYuOTQtMTkuNTctMzEuMDgtMjQuMzMtNzQuMzMtMy43OC0xMDkuODUsMjEuNzEtMzcuMzMsNjMtNTQuOTIsMTA0LjU5LTQ4LjY4LDMyLjIzLDMuNzksNjUsMjUsODUuMzUsNTguNTVhMTI2Ljg5LDEyNi44OSwwLDAsMC0xNC4xNS0yNS44MmMtNDMuMjUtNTkuMzctMTI3LjYxLTc0LjE3LTE4Ni4zMS0zMC4yNkM4NjQsNDY3LjE1LDg1MS4xNiw1NDYuMDgsODk0LjA4LDYwNS40NWExOS41NiwxOS41NiwwLDAsMCwyLjE0LDIuNjNjNC40NCw2LjI1LDEzLjgxLDEyLDIyLDEyQzkzMi4wNiw2MjAuMjUsOTQyLjc1LDYwOS44OSw5NDIuOTIsNTk2LjI0WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTEwODguNDUsNjUwLjUxYzI4LTM4LjgxLDI0LTkxLjkzLTMuMTItMTExLTIxLjM4LTE1LjEyLTQ2Ljg3LTEzLjgxLTYyLTEuMTUtOS43LDcuNzMtMTQuMTQsMjAuODktOC4wNiwzMi4wNyw5LjM4LDE3Ljc2LDI3LDguMzksNDEuNDQsMTUuMjksMjkuMjgsMTMuODItMTMuODEsMTI1LjQ4LTEyNywxMjZDOTI5Ljc2LDcxMS44NCwxMDMwLjksNzMwLjQzLDEwODguNDUsNjUwLjUxWiIvPjwvc3ZnPgo=';
   var CTRY=DATA.map(function(c){return {n:c.n,f:c.code,d:c.divs.length,coef:c.coef,raw:c.divs,rules:c.rules,dlogo:(c.dnames||[]).map(function(nm,i){return /^(Divisi[o\u00f3]n de Honor|Preferente|Primera|Segunda) Catalana/.test(nm||'')?FCF_LOGO:((c.dlogo||[])[i]||null);}),comps:(c.code==='ES'&&!(c.comps||[]).some(function(x){return x&&x.clave==='catcup';}))?(c.comps||[]).concat([{clave:'catcup',nombre:'Copa Catalunya',logo:FCF_LOGO}]):c.comps,dn:c.dnames};});
   var CAT_HIST={'Barça':12,'Catgas':4,'Club Manresa FS':1};
@@ -8864,6 +8871,13 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     }
     list.innerHTML=h;list.scrollTop=top;
   }
+  /* clave de un club en los apuntes de la partida: la copia europea de un club que tambien juega en liga lleva la suya */
+  function ck(t){return (t&&t.sq&&String(t.sq.id).indexOf('ucl_')===0&&findClub({club:t.name}))?t.name+'#ucl':t.name;}
+  function clubDeClave(k,ci){
+    var eu=/#ucl$/.test(k),nm=eu?k.slice(0,-4):k,g=eu?null:findClub({club:nm,ci:ci});
+    if(!g&&uclOn()){var U=uclClubes();if(U[nm])g={t:U[nm]};}
+    return g&&g.t;
+  }
   function findClub(sv){
     /* partida de solo seleccion: el "club" es la seleccion que dirige */
     if(sv&&sv.natOnly&&sv.natTeam){try{var nt=natTeam(sv.natTeam);if(nt&&nt.sq){return {t:nt,ci:(nt.ci!=null?nt.ci:0)};}}catch(e){}}
@@ -8894,16 +8908,18 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     (sv.sold||[]).concat(sv.libres||[]).concat((sv.loan||[]).map(function(l){return typeof l==='object'?l.p[1]:l;})).forEach(function(nm){var q=f.t.sq&&f.t.sq.pl,k;if(!q)return;for(k=0;k<q.length;k++)if(q[k].nom===nm){if((sv.libres||[]).indexOf(nm)>=0){sv.libresD=sv.libresD||{};if(!sv.libresD[nm])sv.libresD[nm]=JSON.parse(JSON.stringify(q[k]));}f.t.sq.xi=f.t.sq.xi.filter(function(x){return x!==q[k].n;});q.splice(k,1);f.t.sq._rows=null;break;}});
     try{(sv.left||[]).forEach(function(x){
       if(!x||!x.n||!x.club)return;
-      var g=(x.ci!=null)?findClub({club:x.club,ci:x.ci}):findClub({club:x.club});
-      if(!g||!g.t||g.t===f.t||!g.t.sq||!g.t.sq.pl)return;
-      var qq=g.t.sq.pl.filter(function(z){return z.nom!==x.n;});
-      if(qq.length!==g.t.sq.pl.length){g.t.sq.pl=qq;g.t.sq._rows=null;}
+      var g=clubDeClave(x.club,x.ci);
+      if(!g||g===f.t||!g.sq||!g.sq.pl)return;
+      var qq=g.sq.pl.filter(function(z){return z.nom!==x.n;});
+      if(qq.length!==g.sq.pl.length){g.sq.pl=qq;g.sq._rows=null;}
     });}catch(e){console.error(e);}
     (sv.bought||[]).forEach(function(b){var q=f.t.sq&&f.t.sq.pl,k,c,ci,dv;if(!q||!b||!b.p)return;for(k=0;k<q.length;k++)if(q[k].nom===b.p.nom)return;
       for(ci=0;ci<CTRY.length;ci++)clubsOf(ci).forEach(function(div){div.forEach(function(t){if(t===f.t||!t.sq||!t.sq.pl)return;for(k=0;k<t.sq.pl.length;k++)if(t.sq.pl[k].nom===b.p.nom){t.sq.xi=t.sq.xi.filter(function(z){return z!==t.sq.pl[k].n;});t.sq.pl.splice(k,1);t.sq._rows=null;break;}});});
       q.push(b.p);f.t.sq._rows=null;});
     try{promoAplica(f.t.sq,sv.promo);}catch(e){console.error(e);}
-    try{Object.keys(sv.aip||{}).forEach(function(nm){var a=sv.aip[nm],g=a&&findClub({club:nm,ci:a.ci});if(!g&&uclOn()){var U=uclClubes();if(U[nm])g={t:U[nm],ci:U[nm].ci};}if(g&&g.t&&g.t.sq)promoAplica(g.t.sq,a.list);});}catch(e){console.error(e);}
+    /* primero se van los retirados de la base: si no, un juvenil con su mismo nombre no llega a entrar */
+    try{ajustaAgregados(sv);quitaRetirados(sv);}catch(e){console.error(e);}
+    try{Object.keys(sv.aip||{}).forEach(function(nm){var a=sv.aip[nm],g=a&&clubDeClave(nm,a.ci);if(g&&g.sq)promoAplica(g.sq,a.list);});}catch(e){console.error(e);}
     try{loadEvo(f.t.sq,sv.evo);}catch(e){console.error(e);}
     try{loadEvoMundo(sv);}catch(e){console.error(e);}
     try{ajustaAgregados(sv);}catch(e){console.error(e);}
@@ -8912,7 +8928,6 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     try{if(f.t.sq.can&&canSync(f.t))canSave();}catch(e){console.error(e);}
     try{compactaSave(sv);}catch(e){console.error(e);}
     try{syncAvataresMundo();}catch(e){console.error(e);}
-    try{if(reparaMundo(sv))persist();}catch(e){console.error(e);}
     try{
       if(sv.sqFix&&sv.sqFix.club===sv.club&&sv.sqFix.sq&&f.t&&f.t.sq){
         var _en=(sv.edadN||0);
@@ -12000,78 +12015,263 @@ var GRACIA_BANDS = [
       +'<div class="smb"><div data-sm="bidview" style="display:flex;align-items:center;justify-content:center;padding:0 20px;height:46px;border-radius:7px;background:linear-gradient(135deg,#1a3a8f,#4a2f8a);color:#fff;font-weight:700;font-size:15px;letter-spacing:.02em;cursor:pointer">VER OFERTAS</div></div></div>');
   }
   /* ===== Mercado de la IA: los clubes rivales fichan entre ellos en cada ventana ===== */
-  function aiDrop(sv,nom){
-    if(!sv||!sv.aip)return;
-    Object.keys(sv.aip).forEach(function(k){
-      var e=sv.aip[k];if(!e||!e.list)return;
-      e.list=e.list.filter(function(q){return !q||q.nom!==nom;});
-      if(!e.list.length)delete sv.aip[k];
+  /* los nombres se repiten entre clubes: solo se olvida el apunte del club afectado */
+  function mktOlvida(sv,club,nom){
+    var e=sv.aip&&sv.aip[club];if(!e||!e.list)return;
+    e.list=e.list.filter(function(q){return !q||q.nom!==nom;});
+    if(!e.list.length)delete sv.aip[club];
+  }
+  /* puestos que audita la IA (alas y universales cuentan juntos): mínimo obligatorio e ideal máximo */
+  var MKT_P={POR:{min:2,max:3,pos:'POR'},DEF:{min:2,max:3,pos:'DFC'},ALA:{min:4,max:6,pos:'MC'},DEL:{min:2,max:3,pos:'DC'}};
+  function mktG(p){var k=lineaDe(p.pos).k;return (k==='MED'||k==='UNI')?'ALA':k;}
+  function mktCuenta(t){var c={POR:0,DEF:0,ALA:0,DEL:0};t.sq.pl.forEach(function(p){c[mktG(p)]++;});return c;}
+  function mktNomina(t){var s=0;t.sq.pl.forEach(function(p){s+=ctrBase(p)*(p.ced&&p.mk?.5:1);});return s;}
+  /* excedentes: más de 15 en plantilla o más del ideal en un puesto. Primero los que menos juegan
+     (fuera del cinco y peor media); los jóvenes salen cedidos y el resto transferibles */
+  function mktExcedentes(t){
+    var sq=t.sq,xi=sq.xi||[],c=mktCuenta(t),tot=sq.pl.length-15,L=[];
+    sq.pl.forEach(function(p){delete p.tra;delete p.cbl;});
+    sq.pl.filter(function(p){return !p.ced;}).sort(function(a,b){
+      return (xi.indexOf(a.n)>=0?1:0)-(xi.indexOf(b.n)>=0?1:0)||a.ovr-b.ovr;
+    }).forEach(function(p){
+      var g=mktG(p),M=MKT_P[g];
+      if(!(c[g]>M.max||(tot>0&&c[g]>M.min)))return;
+      if((p.edad||25)<=22)p.cbl=1;else p.tra=1;
+      c[g]--;tot--;L.push(p);
     });
+    return L;
+  }
+  function mktQuitaLeft(sv,nom,club){sv.left=(sv.left||[]).filter(function(x){return !(x&&x.n===nom&&x.club===club);});}
+  /* saca a un jugador de un club rival y lo deja apuntado para que no reaparezca al recargar */
+  function mktSaca(sv,t,p){
+    removePl(t,p);mktOlvida(sv,ck(t),p.nom);
+    if(p.canq)(sv.aipV=sv.aipV||{})[p.nom]=1;
+    mktQuitaLeft(sv,p.nom,ck(t));
+    sv.left.push({n:p.nom,club:ck(t),ci:t.ci});
+    if(sv.left.length>3000)sv.left=sv.left.slice(-3000);
+  }
+  function mktPone(sv,t,p,cedDe){
+    var cp=JSON.parse(JSON.stringify(p));
+    cp.n=freeNum(t.sq);cp.sy=sv.season||'';cp.agN=sv.edadN||0;cp.mk=1;cp.canq=0;
+    delete cp.ced;delete cp.inj;delete cp.susp;delete cp.tra;delete cp.cbl;
+    if(cedDe)cp.ced=cedDe;
+    mktOlvida(sv,ck(t),cp.nom);mktQuitaLeft(sv,cp.nom,ck(t));
+    t.sq.pl.push(cp);t.sq._rows=null;S.busAll=null;
+    var A=sv.aip=sv.aip||{};
+    var K=ck(t);(A[K]=A[K]||{ci:t.ci,list:[]}).list.push(JSON.parse(JSON.stringify(cp)));
+    return cp;
+  }
+  /* último recurso: subir a un juvenil (primero los canteranos reales de la base) */
+  function mktCantera(t,g,sv){
+    var sq=t.sq,usado={},V=(sv&&sv.aipV)||{};
+    sq.pl.forEach(function(p){usado[p.nom]=1;});
+    var r=(sq.canq||[]).filter(function(q){return q.pos&&mktG(q)===g&&!usado[q.nom]&&!V[q.nom];})
+      .sort(function(a,b){return b.ovr-a.ovr;})[0],q;
+    if(r){
+      q={nom:r.nom,pos:r.pos,nac:r.nac,edad:Math.max(16,r.edad||18),ovr:r.ovr,pot:Math.max(r.ovr,Math.round(((r.plo||r.ovr)+(r.phi||r.ovr))/2)),n:freeNum(sq)};
+      if(r.pie)q.pie=r.pie;if(r.sec)q.sec=r.sec;if(r.av)q.av=JSON.parse(JSON.stringify(r.av));
+    }else q=juvenilPara(t,g==='POR'?1:0,MKT_P[g].pos);
+    q.canq=1;
+    if(sv){
+      q.sy=sv.season;q.agN=sv.edadN||0;
+      var A=sv.aip=sv.aip||{},K=ck(t);
+      (A[K]=A[K]||{ci:t.ci,list:[]}).list.push(JSON.parse(JSON.stringify(q)));
+    }
+    sq.pl.push(q);sq._rows=null;
+    return q;
+  }
+  /* ningún club se queda por debajo del mínimo en ningún puesto */
+  function mktCubre(t,sv){
+    if(!t||!t.sq||!t.sq.pl||!t.sq.pl.length||t.nat)return 0;
+    var c=mktCuenta(t),n=0;
+    Object.keys(MKT_P).forEach(function(g){while(c[g]<MKT_P[g].min){mktCantera(t,g,sv);c[g]++;n++;}});
+    return n;
+  }
+  /* al acabar la temporada los cedidos entre rivales vuelven a su club */
+  function mktVuelta(sv){
+    var M=sv&&sv.mkt;if(!M)return;
+    Object.keys(M.free||{}).forEach(function(n){var p=M.free[n];p.edad=(p.edad||25)+1;if(p.edad>35)delete M.free[n];});
+    if(!M.ces||!M.ces.length)return;
+    M.ces.forEach(function(l){
+      var a=findClub({club:l.to,ci:l.ci}),b=findClub({club:l.from,ci:l.ci});
+      if(!a||!b||!a.t.sq||!b.t.sq||a.t===S.career)return;
+      var p=a.t.sq.pl.filter(function(q){return q.nom===l.nom;})[0];
+      if(!p)return;
+      mktSaca(sv,a.t,p);
+      if(b.t!==S.career)mktPone(sv,b.t,p);
+    });
+    M.ces=[];
   }
   function aiMarket(sv){
     if(!sv||!S.career||S.career.nat)return 0;
     var w=S.week||1,win=w<=4?'ini':(w>=22&&w<=25?'mit':'');
     if(!win)return 0;
-    var key=(sv.season||'')+'|'+win;
-    if(sv.aim===key)return 0;
-    var t=S.career,ci0=t.ci!=null?t.ci:S.country,divs=null;
+    var yo=S.career,ci0=yo.ci!=null?yo.ci:S.country,divs=null;
     try{divs=clubsOf(ci0);}catch(e){return 0;}
     if(!divs||!divs.length)return 0;
-    sv.aim=key;
-    var d0=t.d||0,R=[];
+    var R=[],lvDiv={};
     divs.forEach(function(dv,d){
-      if(Math.abs(d-d0)>1)return;
+      var s=0,n=0;
       (dv||[]).forEach(function(c){
-        if(!c||c===t||!c.sq||!c.sq.pl)return;
-        if(c.sq.pl.length<12||c.sq.pl.length>19)return;
-        R.push(c);
+        if(!c||c===yo||c.nat||!c.sq||!c.sq.pl||!c.sq.pl.length)return;
+        R.push(c);s+=clubNivel(c);n++;
+      });
+      lvDiv[d]=n?s/n:50;
+    });
+    var vent=(sv.season||'')+'|'+win,key=vent+'|'+w;
+    if(sv.aim===key){
+      if(S._mktF!==key){S._mktF=key;R.forEach(mktExcedentes);}
+      return 0;
+    }
+    sv.aim=key;S._mktF=key;
+    var M=sv.mkt=sv.mkt||{free:{},ces:[]},abre=M.win!==vent;
+    if(abre){M.win=vent;M.eco={};}
+    var rg=rngOf(hash('aim|'+key+'|'+(yo.name||''))),mov=0,log=[];
+    var orden=R.map(function(t){return [rg(),t];}).sort(function(a,b){return a[0]-b[0];}).map(function(x){return x[1];});
+    R.forEach(mktExcedentes);
+    /* agentes libres: los que sueltan los rivales, los que se fueron de tu club y los de la base */
+    var enClub={};
+    clubsMundo().forEach(function(t){t.sq.pl.forEach(function(p){enClub[p.nom]=1;});});
+    (S.loans||[]).forEach(function(l){if(l&&l.p)enClub[l.p[1]]=1;});
+    yo.sq.pl.forEach(function(p){delete M.free[p.nom];});
+    Object.keys(sv.libresD||{}).forEach(function(n){if(!enClub[n]&&!M.free[n]&&!(sv.aipV||{})[n])M.free[n]=sv.libresD[n];});
+    LIBRES_DB.forEach(function(r){
+      var n=r&&r.nombre;if(!n||!r.gr||enClub[n]||M.free[n]||(sv.aipV||{})[n])return;
+      var tk=r.posiciones&&r.posiciones[0],ps=IMPPOS[tk]?tk:(r.pos==='GK'?'POR':r.pos==='DF'?'DFC':r.pos==='FW'?'DC':'MC');
+      var ed=r.nacido?2026+(sv.edadN||0)-r.nacido:27;
+      M.free[n]={nom:n,pos:canonPos(ps),nac:IMPN[r.nac]||r.nac||'ES',edad:ed,ovr:r.gr,pot:r.pot||r.gr,pie:r.pie||'D'};
+    });
+    /* caja de la ventana y techo de sueldos: el 48 % del presupuesto o, si la plantilla es corta,
+       lo que costaría tener uno más (mínimo 14) con sueldos como los que ya paga */
+    function eco(t){
+      if(M.eco[t.name])return M.eco[t.name];
+      var n=mktNomina(t),l=t.sq.pl.length;
+      return (M.eco[t.name]={c:budgetOf(t)*.3,s:Math.max(budgetOf(t)*480,n/l*Math.max(l+1,14))});
+    }
+    function hueco(t){return eco(t).s-mktNomina(t);}
+    /* media admisible para el club: la suya y la de su división */
+    function rango(t){var l=clubNivel(t),d=lvDiv[t.d||0]||l;return {lo:Math.min(l,d)-8,hi:Math.min(l+5,d+6)};}
+    function suelta(t,p){
+      var q=JSON.parse(JSON.stringify(p));delete q.tra;delete q.cbl;delete q.canq;
+      mktSaca(sv,t,p);M.free[q.nom]=q;
+    }
+    function apunta(p,de,a,como){
+      mov++;
+      log.push(p.nom+' ('+posTx(p.pos)+' '+p.ovr+') '+(de?'de '+de+' a ':'a ')+a+(como?' · '+como:''));
+    }
+    function ficha(a,p,b,tipo){
+      var nom=p.nom;
+      if(a.sq.pl.some(function(z){return z.nom===nom;}))return false;
+      if(tipo==='libre'){mktPone(sv,a,p);delete M.free[nom];apunta(p,'',a.name,'libre');return true;}
+      if(tipo==='cedido'){
+        mktSaca(sv,b,p);mktPone(sv,a,p,b.name);
+        M.ces.push({nom:nom,from:b.name,to:a.name,ci:ci0});
+      }else{
+        var f=valorDe(p);eco(a).c-=f;eco(b).c+=f;
+        mktSaca(sv,b,p);mktPone(sv,a,p);
+      }
+      apunta(p,b.name,a.name,tipo==='cedido'?'cedido':fmtM(valorDe(p)));
+      return true;
+    }
+    /* mejor candidato para un puesto, por orden: libre, transferible, cedible y suplente de un club con margen */
+    function busca(a,g){
+      var rn=rango(a),h=hueco(a),caja=eco(a).c,tengo={};
+      a.sq.pl.forEach(function(p){tengo[p.nom]=1;});
+      function vale(p){return mktG(p)===g&&p.ovr>=rn.lo&&p.ovr<=rn.hi&&!tengo[p.nom];}
+      var libre=null;
+      Object.keys(M.free).forEach(function(n){
+        var p=M.free[n];if(vale(p)&&ctrBase(p)<=h&&(!libre||p.ovr>libre.ovr))libre=p;
+      });
+      if(libre)return {p:libre,tipo:'libre'};
+      var tra=null,ced=null,sup=null;
+      R.forEach(function(b){
+        if(b===a)return;
+        var cb=null,xi=b.sq.xi||[];
+        b.sq.pl.forEach(function(p){
+          if(p.ced||!vale(p))return;
+          cb=cb||mktCuenta(b);if(cb[g]<=MKT_P[g].min)return;
+          var s=ctrBase(p),f=valorDe(p);
+          if(p.tra){if(f<=caja&&s<=h&&(!tra||p.ovr>tra.p.ovr))tra={p:p,b:b,tipo:'traspaso'};}
+          else if(p.cbl){if(s*.5<=h&&(!ced||p.ovr>ced.p.ovr))ced={p:p,b:b,tipo:'cedido'};}
+          else if(xi.indexOf(p.n)<0&&f*1.2<=caja&&s<=h&&(!sup||p.ovr>sup.p.ovr))sup={p:p,b:b,tipo:'traspaso'};
+        });
+      });
+      return tra||ced||sup;
+    }
+    function aligera(){
+      orden.forEach(function(b){
+        b.sq.pl.filter(function(p){return p.tra||p.cbl;}).forEach(function(p){
+          var g=mktG(p),c=mktCuenta(b);
+          if(c[g]>MKT_P[g].min&&b.sq.pl.length>18)suelta(b,p);
+        });
+      });
+    }
+    if(abre)aligera();
+    /* 1) carencias: primero los puestos sin nadie (crítica) y luego los que no llegan al mínimo (alta) */
+    [0,1].forEach(function(vuelta){
+      orden.forEach(function(a){
+        Object.keys(MKT_P).forEach(function(g){
+          var c=mktCuenta(a)[g];
+          if(vuelta===0&&c)return;
+          while(c<MKT_P[g].min){
+            var x=busca(a,g);
+            /* no llega: se libera sueldo soltando excedentes, de uno en uno y como mucho dos */
+            for(var s0=0;!x&&s0<2;s0++){
+              var sob=a.sq.pl.filter(function(p){return p.tra||p.cbl;})[0];
+              if(!sob)break;
+              suelta(a,sob);x=busca(a,g);
+            }
+            if(!x){
+              /* urgencia sin dinero: el libre más barato de su nivel o un juvenil */
+              var rn=rango(a),barato=null;
+              Object.keys(M.free).forEach(function(n){
+                var p=M.free[n];
+                if(mktG(p)===g&&p.ovr>=rn.lo-8&&p.ovr<=rn.hi&&ctrBase(p)<=Math.max(hueco(a),1)&&(!barato||ctrBase(p)<ctrBase(barato)))barato=p;
+              });
+              if(barato)x={p:barato,tipo:'libre'};
+            }
+            if(!x||!ficha(a,x.p,x.b,x.tipo))mktCantera(a,g,sv);
+            c++;
+          }
+        });
       });
     });
-    if(R.length<4)return 0;
-    var rg=rngOf(hash('aim|'+key+'|'+(t.name||''))),n=Math.min(16,Math.max(6,Math.round(R.length*.3))),mov=0,log=[];
-    var MINC={POR:2,DEF:4,MED:3,DEL:2},SOBRA={POR:3,DEF:5,MED:5,DEL:3};
-    for(var it=0;it<n;it++){
-      var a=R[Math.floor(rg()*R.length)];if(!a||!a.sq)continue;
-      var cnt={POR:0,DEF:0,MED:0,DEL:0},sum={POR:0,DEF:0,MED:0,DEL:0};
-      a.sq.pl.forEach(function(p){var kk=lineaDe(p.pos).k;if(cnt[kk]==null)return;cnt[kk]++;sum[kk]+=(p.ovr||50);});
-      var need=null;
-      ['POR','DEF','MED','DEL'].forEach(function(kk){
-        if(!cnt[kk])return;
-        var avg=sum[kk]/cnt[kk],score=avg-(cnt[kk]<MINC[kk]?8:0);
-        if(!need||score<need.score)need={k:kk,avg:avg,score:score};
-      });
-      if(!need)continue;
-      var from=null,pick=null,q;
-      for(q=0;q<R.length&&!pick;q++){
-        var b=R[q];if(!b||b===a||!b.sq||b.sq.pl.length<=13)continue;
-        var lin=b.sq.pl.filter(function(p){return lineaDe(p.pos).k===need.k&&!p.ced;});
-        if(lin.length<=(SOBRA[need.k]||4))continue;
-        for(var j=0;j<lin.length&&!pick;j++){
-          var p=lin[j];
-          /* primero se busca un suplente; si no lo hay, un titular con sobreoferta clara en su línea */
-          if((b.sq.xi||[]).indexOf(p.n)>=0&&lin.length<=(SOBRA[need.k]||4)+1)continue;
-          var ov=p.ovr||50;
-          if(ov<need.avg-1||ov>need.avg+8)continue;
-          if(a.sq.pl.some(function(z){return z.nom===p.nom;}))continue;
-          pick=p;from=b;
+    /* 2) al abrir la ventana: salida a excedentes y libres hacia clubes por debajo del ideal */
+    if(abre){
+      var tope=Math.max(12,Math.round(R.length*.2));
+      var compradores=orden.slice();
+      function coloca(p,b,tipo){
+        var g=mktG(p);
+        for(var i=0;i<compradores.length;i++){
+          var a=compradores[i];
+          if(a===b||a.sq.pl.length>=15)continue;
+          var rn=rango(a);if(p.ovr<rn.lo+2||p.ovr>rn.hi)continue;
+          if(mktCuenta(a)[g]>=MKT_P[g].max)continue;
+          var s=ctrBase(p)*(tipo==='cedido'?.5:1);
+          if(s>hueco(a)||(tipo==='traspaso'&&valorDe(p)>eco(a).c))continue;
+          if(ficha(a,p,b,tipo)){compradores.splice(i,1);return true;}
         }
+        return false;
       }
-      if(!pick||!from)continue;
-      var cp=JSON.parse(JSON.stringify(pick));
-      cp.n=freeNum(a.sq);cp.sy=(sv.season||'');cp.agN=sv.edadN||0;
-      delete cp.ced;delete cp.inj;delete cp.susp;cp.canq=0;
-      try{removePl(from,pick);}catch(e){continue;}
-      a.sq.pl.push(cp);a.sq._rows=null;
-      sv.aip=sv.aip||{};sv.left=sv.left||[];
-      aiDrop(sv,cp.nom);
-      sv.aip[a.name]=sv.aip[a.name]||{ci:a.ci,list:[]};
-      sv.aip[a.name].list=sv.aip[a.name].list||[];
-      sv.aip[a.name].list.push(JSON.parse(JSON.stringify(cp)));
-      sv.left.push({n:cp.nom,club:from.name,ci:from.ci});
-      if(sv.left.length>600)sv.left=sv.left.slice(-600);
-      mov++;log.push(cp.nom+' ('+posTx(cp.pos)+' '+cp.ovr+') de '+from.name+' a '+a.name);
+      var hechos=0;
+      orden.forEach(function(b){
+        if(hechos>=tope)return;
+        b.sq.pl.filter(function(p){return p.tra||p.cbl;}).forEach(function(p){
+          var g=mktG(p),c=mktCuenta(b);
+          if(hechos>=tope||c[g]<=MKT_P[g].min||(c[g]<=MKT_P[g].max&&b.sq.pl.length<=15))return;
+          if(coloca(p,b,p.cbl?'cedido':'traspaso'))hechos++;
+        });
+      });
+      Object.keys(M.free).sort(function(a,b){return M.free[b].ovr-M.free[a].ovr;}).slice(0,tope).forEach(function(n){coloca(M.free[n],null,'libre');});
     }
-    if(mov)sv.aiNews={w:w,se:sv.season||'',n:mov,list:log.slice(0,6)};
+    /* los clubes de otros países (Europa) también cubren todos los puestos */
+    clubsMundo().forEach(function(t){if(t!==yo)mktCubre(t,sv);});
+    var fk=Object.keys(M.free);if(fk.length>150)fk.slice(0,fk.length-150).forEach(function(n){delete M.free[n];});
+    if(mov){
+      var n0=sv.aiNews&&sv.aiNews.se===(sv.season||'')&&!abre?sv.aiNews:null;
+      sv.aiNews={w:w,se:sv.season||'',n:mov+(n0?n0.n:0),list:log.concat(n0?n0.list:[]).slice(0,8)};
+    }
+    persist();
     return mov;
   }
   function aiNewsNow(){
@@ -12088,7 +12288,7 @@ var GRACIA_BANDS = [
     var n=aiNewsNow();if(!n)return;
     var fila='display:flex;align-items:center;gap:8px;min-height:30px;padding:6px 10px;margin-top:3px;background:#e4e4ec;border-radius:4px;color:#17173a;font-size:15px;text-align:left';
     smShow('<div class="smc w2 top" style="width:540px"><div class="smx" data-sm="close">'+IC_X.replace('stroke="#fff"','stroke="#2a3a8f"')+'</div><h2 style="padding:0 50px">Mercado de fichajes</h2>'
-      +'<div class="smt">Se han cerrado '+n.n+' traspasos entre clubes.</div>'
+      +'<div class="smt">Se han cerrado '+n.n+' movimientos entre clubes.</div>'
       +'<div style="max-height:300px;overflow-y:auto;margin:6px 14px 16px">'+(n.list||[]).map(function(x){return '<div style="'+fila+'">'+esc(x)+'</div>';}).join('')+'</div></div>');
   }
 
@@ -13283,6 +13483,7 @@ var GRACIA_BANDS = [
   }
   function compClaveOf(nm,ci){
     var a=compsOf(ci),i;
+    nm=String(nm||'').replace(/ - Girone [A-D]$/,'');
     for(i=0;i<a.length;i++)if(a[i].nombre===nm)return a[i].clave;
     var E=euroNames();
     if(nm===E.cl)return 'ucl';if(nm===E.cc)return 'uel';if(nm===E.ec)return 'uecl';if(nm===E.sc)return 'sce';
@@ -18444,13 +18645,14 @@ var GRACIA_BANDS = [
     var sq=t&&t.sq;if(!sq||!sq.pl||!sq.pl.length)return 0;
     var lim=(t===S.career)?18:20,add=0,need=[['POR',2,'POR'],['DEF',4,'DFC'],['MED',3,'MC'],['DEL',2,'DC']];
     if(sv)sv.aip=sv.aip||{};
+    if(t!==S.career){add=mktCubre(t,sv);need=[];}
     var cnt={};sq.pl.forEach(function(p){var k=lineaDe(p.pos).k;cnt[k]=(cnt[k]||0)+1;});
     need.forEach(function(w){
       while((cnt[w[0]]||0)<w[1]&&sq.pl.length<lim+3){
         var q=juvenilPara(t,w[2]==='POR'?1:0,w[2]);q.canq=1;
         if(sv){q.sy=sv.season;if(t!==S.career)q.agN=sv.edadN||0;}
         sq.pl.push(q);cnt[w[0]]=(cnt[w[0]]||0)+1;add++;
-        if(sv&&t!==S.career)(sv.aip[t.name]=sv.aip[t.name]||{ci:t.ci,list:[]}).list.push(JSON.parse(JSON.stringify(q)));
+        if(sv&&t!==S.career)(sv.aip[ck(t)]=sv.aip[ck(t)]||{ci:t.ci,list:[]}).list.push(JSON.parse(JSON.stringify(q)));
       }
     });
     /* si sobran jugadores de una linea (p.ej. todo alas) se sueltan los peores sobrantes
@@ -18461,17 +18663,15 @@ var GRACIA_BANDS = [
       sq.pl.forEach(function(p){var k=lineaDe(p.pos).k,cap=Math.max(nd[k]||1,caps[k]||1);
         if((cnt[k]||0)<=cap)return;
         if(sq.pl.length<=12)return;
-        if(sq.pl.length<=lim&&(cnt[k]||0)<=cap)return;
+        if(t!==S.career&&mktG(p)==='ALA'&&mktCuenta(t).ALA<=MKT_P.ALA.min)return;
+        if(sq.pl.length<=lim)return;
         if(!cand||p.ovr<cand.p.ovr)cand={p:p,k:k};});
       if(!cand)break;
-      removePl(t,cand.p);cnt[cand.k]--;add--;
+      if(sv&&t!==S.career)mktSaca(sv,t,cand.p);else removePl(t,cand.p);
+      cnt[cand.k]--;add--;
     }
     if(add)sq._rows=null;
     return add;
-  }
-  function reparaMundo(sv){
-    var n=0;try{clubsMundo().forEach(function(t){if(t!==S.career)try{n+=reparaSquad(t,sv);}catch(e){}});}catch(e){console.error(e);}
-    return n;
   }
   function retira(t,p){
     var sq=t.sq;
@@ -18518,12 +18718,12 @@ var GRACIA_BANDS = [
   function quitaRetirados(sv){
     if(!sv||!sv.retAll||!sv.retAll.length)return;
     var by={};
-    clubsMundo().forEach(function(t){by[t.name]=t;});
+    clubsMundo().forEach(function(t){by[ck(t)]=t;});
     sv.retAll.forEach(function(x){
       var t=by[x[0]];if(!t||!t.sq)return;
       for(var k=0;k<t.sq.pl.length;k++){
         var p=t.sq.pl[k];
-        if(p.nom!==x[1])continue;
+        if(p.nom!==x[1]||(x[3]!=null&&p.e0!=null&&p.e0!==x[3]))continue;
         /* solo se retira al que de verdad tenia esa edad: un juvenil nuevo con el mismo nombre se queda */
         var okEdad=(x[2]!=null)?((p.edad||25)>=x[2]-1):((p.edad||25)>=33);
         if(okEdad){retira(t,p);break;}
@@ -18550,7 +18750,9 @@ var GRACIA_BANDS = [
       });
       bajas.forEach(function(p){
         ret.push({t:t.name,p:p.nom,e:p.edad});retira(t,p);
-        if(sv)sv.retAll.push([t.name,p.nom,p.edad]);
+        if(sv&&t!==S.career)mktOlvida(sv,ck(t),p.nom);
+        /* los juveniles rivales salen de sus apuntes (retira): solo hace falta recordar al resto */
+        if(sv&&!(p.canq&&t!==S.career))sv.retAll.push([ck(t),p.nom,p.edad,p.e0]);
       });
       var add=0;
       function mete(porFijo){
@@ -18558,7 +18760,7 @@ var GRACIA_BANDS = [
         if(sv){q.sy=seasonEnd||sv.season;if(t!==S.career)q.agN=sv.edadN;}
         sq.pl.push(q);sq._rows=null;add++;nuevos++;
         if(t===S.career)S.hubCan.push({nom:q.nom,pos:q.pos,ovr:q.ovr,cov:1});
-        if(sv&&t!==S.career)(sv.aip[t.name]=sv.aip[t.name]||{ci:t.ci,list:[]}).list.push(JSON.parse(JSON.stringify(q)));
+        if(sv&&t!==S.career)(sv.aip[ck(t)]=sv.aip[ck(t)]||{ci:t.ci,list:[]}).list.push(JSON.parse(JSON.stringify(q)));
       }
       if(t===S.career)S.hubCan=S.hubCan||[];
       if(!sq.pl.some(function(p){return p.pos==='POR';}))mete(1);
@@ -18566,7 +18768,7 @@ var GRACIA_BANDS = [
       if(t===S.career){nuevosMios=add;mios=ret.filter(function(r){return r.t===t.name;});}
       if(t!==S.career)try{reparaSquad(t,sv);}catch(e){}
     });
-    if(sv&&sv.retAll.length>3000)sv.retAll=sv.retAll.slice(-3000);
+    if(sv&&sv.retAll.length>20000)sv.retAll=sv.retAll.slice(-20000);
     try{if(sv)compactaSave(sv);}catch(e){console.error(e);}
     try{equilibraMundo(sv);}catch(e){console.error(e);}
     if(sv)sv.ren={};
@@ -18682,6 +18884,7 @@ var GRACIA_BANDS = [
     sv.year=(sv.year||1)+1;sv.euRec=null;
     S.week=1;sv.week=1;
     S._tbK=S._schK=S._stK=S._eK=S._cbK=S._calK=null;S._cal=null;S._es=null;S._eu=null;
+    try{mktVuelta(sv);}catch(e){console.error(e);}
     try{envejeceMundo(sv,seasonEnd);}catch(e){console.error(e);}
     try{compactaSave(sv);}catch(e){console.error(e);}
     try{tempPrep(sv,dirA);if(sv.finT&&gala)sv.finT.gala=gala;if(sv.finT&&resu)sv.finT.res=resu;}catch(e){console.error(e);}
@@ -19069,7 +19272,9 @@ var GRACIA_BANDS = [
     var sq=t.sq,k,sv=(S.slot>=0&&saves[S.slot]);
     S.busAll=null;
     if(t===S.career&&sv&&sv.promo)sv.promo=sv.promo.filter(function(q){return q.nom!==p.nom;});
-    for(k=0;k<sq.pl.length;k++)if(sq.pl[k].nom===p.nom){sq.xi=sq.xi.filter(function(x){return x!==sq.pl[k].n;});sq.pl.splice(k,1);break;}
+    /* hay plantillas con dos del mismo nombre: primero se busca ese jugador y, si no, el nombre */
+    var yo=sq.pl.indexOf(p);
+    for(k=yo<0?0:yo;k<sq.pl.length;k++)if(sq.pl[k].nom===p.nom){sq.xi=sq.xi.filter(function(x){return x!==sq.pl[k].n;});sq.pl.splice(k,1);break;}
     sq._rows=null;
     if(S.offs)S.offs=S.offs.filter(function(x){return x.p.nom!==p.nom;});
   }
@@ -19084,7 +19289,7 @@ var GRACIA_BANDS = [
         var q=JSON.parse(JSON.stringify(p));
         q.n=freeNum(club.sq);q.sy=(sv&&sv.season)||'';q.agN=(sv&&sv.edadN)||0;delete q.ced;
         club.sq.pl.push(q);club.sq._rows=null;
-        if(sv){sv.aip=sv.aip||{};sv.aip[club.name]=sv.aip[club.name]||{ci:club.ci,list:[]};sv.aip[club.name].list=sv.aip[club.name].list||[];sv.aip[club.name].list.push(JSON.parse(JSON.stringify(q)));}
+        if(sv){sv.aip=sv.aip||{};var K=ck(club);sv.aip[K]=sv.aip[K]||{ci:club.ci,list:[]};sv.aip[K].list=sv.aip[K].list||[];sv.aip[K].list.push(JSON.parse(JSON.stringify(q)));}
       }
     }catch(e){console.error(e);}
     removePl(S.career||S.team,p);addMoney(price,'sold',p.nom);
@@ -19444,6 +19649,7 @@ var GRACIA_BANDS = [
   function addPlayer(p,fromClub,price,loan){
     S.busAll=null;
     S.lastBuy={from:fromClub,price:price,nom:p.nom};
+    delete p.tra;delete p.cbl;
     var own=S.career||S.team,sq=own.sq,k;
     /* canterano de un club rival: sale de su cantera y entra directo a tu primer equipo */
     if(S.buy&&S.buy.x&&S.buy.x.p===p&&S.buy.x.can){
@@ -19461,7 +19667,7 @@ var GRACIA_BANDS = [
     if(loan)p.ced=fromClub.name;else delete p.ced;
     p.n=numFichaje(sq,p);sq.pl.push(p);sq._rows=null;
     S.money=rnd2((S.money||0)-price);chipMoney(S.money);finMov('fic',(loan?'Cesión de ':'Fichaje de ')+p.nom,-price);
-    if(S.slot>=0&&saves[S.slot]){var sv=saves[S.slot];if(sv.ctr)delete sv.ctr[p.nom];if(fromClub&&fromClub.name){(sv.left=sv.left||[]).push({n:p.nom,club:fromClub.name,ci:fromClub.ci});if(sv.left.length>600)sv.left=sv.left.slice(-600);}if(!loan)sv.ctr=Object.assign(sv.ctr||{},{[p.nom]:[ctrAno(sv)+(p.edad>=31?1:3),ctrMia(p)]});sv.bought=(sv.bought||[]).concat([{p:JSON.parse(JSON.stringify(p)),from:fromClub.name,loan:loan||0,endW:loan?loanEndW(loan):0}]);sv.money=S.money;persist();}
+    if(S.slot>=0&&saves[S.slot]){var sv=saves[S.slot];if(sv.ctr)delete sv.ctr[p.nom];if(fromClub&&fromClub.name){mktOlvida(sv,ck(fromClub),p.nom);(sv.left=sv.left||[]).push({n:p.nom,club:ck(fromClub),ci:fromClub.ci});if(sv.left.length>3000)sv.left=sv.left.slice(-3000);}if(!loan)sv.ctr=Object.assign(sv.ctr||{},{[p.nom]:[ctrAno(sv)+(p.edad>=31?1:3),ctrMia(p)]});sv.bought=(sv.bought||[]).concat([{p:JSON.parse(JSON.stringify(p)),from:fromClub.name,loan:loan||0,endW:loan?loanEndW(loan):0}]);sv.money=S.money;persist();}
     if(S.buy&&S.buy.x){S.buy.x.t=own;}
   }
 
