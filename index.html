@@ -2159,7 +2159,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-14r</div>
+  <div id="verTag">versión 2026-12-14s</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -6651,6 +6651,50 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
    +'<path d="M64 207 H136 L130 222 H70 Z" fill="url(#sbg)" stroke="#7a560c" stroke-width="1"/>'
    +'<ellipse cx="100" cy="222" rx="30" ry="7" fill="url(#sbg)" stroke="#7a560c" stroke-width="1"/></svg>';
   /* trofeo de la LNF Silver: hojas de plata con balón cromado sobre peana de madera */
+  /* trofeos RFEF de futsal (Joyería Alegre): columna conica estriada abierta, base negra con aro
+     metalico y placa con el escudo de la RFEF. Cambian el metal y el tamaño segun la division. */
+  var RFEF_SV=['#6B7280','#D1D5DB','#FFFFFF','#E5E7EB','#F8FAFC','#C4CAD1','#6B7280'],
+      RFEF_AGED=['#7A560C','#C79A34','#E8C766','#A67C1A','#D4AF37','#8A6620'],
+      RFEF_GOLD=['#8A6310','#F0D67A','#FFF4BD','#D4AF37','#F7E39B','#7A560C'],
+      RFEF_BRONZE=['#5E2A05','#B45309','#D97706','#92400E','#C2600C','#4A2204'],
+      RFEF_PLATA=['#7C8591','#B9C0C8','#E2E6EA','#9CA3AF','#F1F3F5','#6B7280'];
+  function rfefCrest(cx,cy,sc){
+    return '<g transform="translate('+cx+' '+cy+') scale('+sc+')">'
+      +'<path d="M-9 -10 h18 v8 c0 7 -5 11 -9 13 -4 -2 -9 -6 -9 -13 z" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.2"/>'
+      +'<path d="M-6 -7 h3 v12 h-3 z" fill="#C8102E"/><path d="M-3 -7 h6 v12 h-6 z" fill="#FACC15"/><path d="M3 -7 h3 v12 h-3 z" fill="#C8102E"/>'
+      +'<path d="M-9 -10 h18 v3 h-18 z" fill="#C8102E"/>'
+      +'<path d="M-7 -12 l2 -4 2 4 h-4 z M-1 -13 l2 -4 2 4 h-4 z M5 -12 l2 -4 2 4 h-4 z" fill="#D4AF37"/><rect x="-8" y="-9.4" width="16" height="1.6" fill="#D4AF37"/>'
+      +'<text x="0" y="9" text-anchor="middle" font-family="Arial,sans-serif" font-size="4.6" font-weight="700" fill="#0F172A">RFEF</text></g>';
+  }
+  function troRFEF(sv,ac,sc){
+    var u='r'+(++TRO_UID),st=function(a){return a.map(function(c,i){return '<stop offset="'+(i/(a.length-1)).toFixed(2)+'" stop-color="'+c+'"/>';}).join('');},
+        fl='',i,x0,x1;
+    for(i=1;i<10;i++){
+      x0=84+(i/10)*32;x1=52+(i/10)*96;
+      fl+='<path d="M'+x0.toFixed(1)+' 198 C'+(x0+2).toFixed(1)+' 156 '+(x1-6).toFixed(1)+' 96 '+x1.toFixed(1)+' 56"/>';
+    }
+    return '<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg"><defs>'
+      +'<linearGradient id="sv'+u+'" x1="0" y1="0" x2="1" y2="0">'+st(sv)+'</linearGradient>'
+      +'<linearGradient id="ac'+u+'" x1="0" y1="0" x2="1" y2="0">'+st(ac)+'</linearGradient>'
+      +'<linearGradient id="bk'+u+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F2937"/><stop offset=".55" stop-color="#111827"/><stop offset="1" stop-color="#0B0F17"/></linearGradient>'
+      +'</defs><g transform="translate(100 248) scale('+sc+') translate(-100 -248)">'
+      +'<ellipse cx="100" cy="240" rx="54" ry="6" fill="#000" opacity=".3"/>'
+      +'<path d="M62 198 H138 L133 230 H67 Z" fill="url(#bk'+u+')" stroke="#05070A" stroke-width="1.1"/>'
+      +'<ellipse cx="100" cy="230" rx="33" ry="6.5" fill="#0B0F17"/>'
+      +'<ellipse cx="100" cy="198" rx="38" ry="8" fill="#1B2230" stroke="#0B0F17" stroke-width="1"/>'
+      +'<ellipse cx="100" cy="210" rx="37" ry="8" fill="none" stroke="url(#ac'+u+')" stroke-width="3"/>'
+      +'<path d="M84 200 C88 150 64 92 58 52 H142 C136 92 112 150 116 200 Z" fill="url(#sv'+u+')" stroke="#6B7280" stroke-width="1.1"/>'
+      +'<g fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity=".45">'+fl+'</g>'
+      +'<g fill="none" stroke="#0F172A" stroke-width=".9" opacity=".22">'+fl.replace(/M([0-9.]+)/g,function(m){return 'M'+(+m.slice(1)+1.6).toFixed(1);})+'</g>'
+      +'<ellipse cx="100" cy="52" rx="42" ry="10" fill="#0B0F17"/>'
+      +'<ellipse cx="100" cy="52" rx="42" ry="10" fill="none" stroke="url(#ac'+u+')" stroke-width="3.4"/>'
+      +'<ellipse cx="100" cy="50.5" rx="35" ry="6.5" fill="none" stroke="#FFFFFF" stroke-width="1" opacity=".3"/>'
+      +'<path d="M100 150 L100 176" stroke="#0F172A" stroke-width="1" opacity=".2"/>'
+      +'<ellipse cx="100" cy="100" rx="26" ry="21" fill="url(#ac'+u+')" stroke="#4A3A10" stroke-width="1.2"/>'
+      +'<ellipse cx="100" cy="100" rx="22" ry="17.5" fill="#F8FAFC" opacity=".92"/>'
+      +rfefCrest(100,100,1.0)
+      +'</g></svg>';
+  }
   /* trofeo de la Copa de Kazajistan: copa alta de columnas doradas con filigrana y peana de marmol */
   var TRO_KZCUP='<svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg"><defs>'
    +'<linearGradient id="kzc1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A560C"/><stop offset=".18" stop-color="#E8C766"/><stop offset=".4" stop-color="#FFF3C0"/><stop offset=".62" stop-color="#D9AE3C"/><stop offset=".84" stop-color="#F7E39B"/><stop offset="1" stop-color="#6E4E0A"/></linearGradient>'
@@ -6957,6 +7001,9 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
     if(/copa am[eé]rica/i.test(nombre)&&/futsal/i.test(nombre))return troCopaAmerica();
     if(/afc futsal asian cup|copa asi[aá]tica/i.test(nombre))return troAsia();
     if(/copa africana|caf futsal africa/i.test(nombre))return troAfrica();
+    if(/^Segunda Divisi[oó]n B( FS)?( - Grupo .*)?$/i.test(nombre))return troRFEF(RFEF_PLATA,RFEF_AGED,0.80);
+    if(/^Segunda Divisi[oó]n( FS)?( - Grupo .*)?$/i.test(nombre))return troRFEF(RFEF_SV,RFEF_GOLD,0.90);
+    if(/^Tercera Divisi[oó]n( FS)?( - Grupo .*)?$/i.test(nombre))return troRFEF(RFEF_PLATA,RFEF_BRONZE,0.70);
     if(/^Kazakhstan Futsal Cup$/i.test(nombre))return troUnico(TRO_KZCUP);
     if(/^Supercoppa Sammarinese/i.test(nombre))return troUnico(TRO_SUPSM);
     if(/^Titano Futsal Cup/i.test(nombre))return troUnico(TRO_TITANO);
