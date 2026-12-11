@@ -9885,7 +9885,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     Object.keys(q).forEach(function(k){if(q[k]>0)ks.push(k);});
     ks.sort(function(a,b){var ia=-1,ib=-1;tt.forEach(function(c,i){if(c.clave===a)ia=i;if(c.clave===b)ib=i;});return (ia<0?99:ia)-(ib<0?99:ib);});
     ks.forEach(function(k,i){
-      var c=cm[k],g=cl[k],nm=(c&&c.nombre)||(g&&g.nombre)||k,
+      var c=cm[k],g=cl[k],nm=(c&&c.nombre)||(g&&g.nombre)||({dhcat:'Divisi\u00f3n de Honor Catalana',precat:'Preferente Catalana',pricat:'Primera Catalana',segcat:'Segunda Catalana',de_reg:'Futsal-Regionalliga',lfnb:'LNF Silver',catcup:'Copa Catalunya',kingcup:'Copa del Rey'})[k]||k,
         lg=tfsKind(nm)?null:(c&&c.logo)||(g&&/^(ucl|uel|sce|wc|ifc|ic|cf|cofed|ecl|cwc)$/.test(k)&&g.logo)||null;
       troG.push({c:nm,n:q[k],imp:1});
       h+='<div class="tc" data-k="'+i+'"><div class="ic">'+trofeo(nm)+(lg?'<img src="'+lg+'" referrerpolicy="no-referrer" onload="this.parentNode.firstChild.style.visibility=\'hidden\'" onerror="this.remove()" style="position:absolute;left:50%;bottom:0;height:170px;max-width:170px;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))">':'')+'<div class="ct">'+q[k]+'</div></div><div class="nm">'+esc(nm)+'</div></div>';
