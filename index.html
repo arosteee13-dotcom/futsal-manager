@@ -2158,7 +2158,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-14h</div>
+  <div id="verTag">versión 2026-12-14i</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -9344,7 +9344,10 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(wq||mq)h+='<div title="'+(wq?'Lesionado':'Sancionado')+'" style="position:absolute;left:356px;top:5px;height:20px;display:inline-flex;align-items:center;gap:2px;background:#fff;color:#222;border-radius:3px;padding:0 3px;font-size:12px;font-weight:800">'+(wq?'<svg width="14" height="14" viewBox="-12 -10 24 25"><circle cx="0" cy="0" r="10" fill="#e0412a" stroke="#fff" stroke-width="1"/><path d="M0 -4.5v9M-4.5 0h9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>':'<svg width="10" height="14" viewBox="0 0 34 40"><rect x="8" y="2" width="18" height="26" rx="2" fill="#e0412a" transform="rotate(8 17 15)"/></svg>')+(wq||mq)+'</div>';
     var kn=know(p,S.team);
     p.at.forEach(function(a,k){h+='<div class="at" style="left:'+(ACX[k]-22)+'px"><span class="ab" style="background:none;color:'+(kn.a[k]?atCl(a.v):'#6b6b80')+'">'+(kn.a[k]?dltW(a.v,(p.atRaw&&p.atAnt&&typeof p.atRaw[k]==='number')?p.atRaw[k]-p.atAnt[k]:0):'?')+'</span></div>';});
-    var pt=kn.pot?'<div class="gb" style="left:724px;background:none;color:'+atCl(potOf(p))+'">'+dltW(potOf(p),dPot(p))+'</div>':'<div class="gb" style="left:724px;background:none;color:#6b6b80">?</div>';
+    var pr0=kn.pot?potView(p,S.team):null,
+        pt=!pr0?'<div class="gb" style="left:724px;background:none;color:#6b6b80">?</div>'
+          :pr0[0]===pr0[1]?'<div class="gb" style="left:724px;background:none;color:'+atCl(pr0[0])+'">'+dltW(pr0[0],dPot(p))+'</div>'
+          :'<div class="gb" style="left:714px;width:64px;background:none;font-size:15px;color:#1a1a6e">'+pr0[0]+'-'+pr0[1]+'</div>';
     if(!kn.o)return h+'<div class="gb" style="left:672px;background:none;color:#6b6b80">?</div>'+pt+'</div>';
     return h+'<div class="gb" style="left:672px;background:none;color:'+atCl(p.ovr)+'">'+dltW(p.ovr,dOvr(p))+'</div>'+pt+'</div>';
   }
@@ -9536,7 +9539,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       smShow('<div class="smc w2 top" style="width:560px"><div class="smq">?</div><h2>Sin ojeadores</h2><div class="smt">'+(hayOjeador()?'Todos tus ojeadores están ocupados.':'No tienes ningún ojeador contratado.')+'<br>¿Deseas gestionar los ojeadores del club?</div><div class="smb"><b data-sm="scgo">'+IC_CHK+'</b><b data-sm="scx">'+IC_X+'</b></div></div>');
       return;
     }
-    var w=Math.max(1,6-sc.q);
+    var w=Math.max(2,6-sc.q);
     sc.busy={k:key,nom:p.nom,club:t.name,end:(S.week||1)+w};
     saveOj();
     toast('Ojeador '+sc.nom+' asignado a '+p.nom+': informe en '+w+' semana(s)');
@@ -9551,7 +9554,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     /* si viene de una selección, el título de la ficha muestra el club del jugador */
     var ttl=(p.club&&p.clubId)?'<span class="ch2">'+clubCrest(p.clubId,26)+'<b>'+esc(p.club)+'</b></span>':esc(t.name);
     $('canModal').innerHTML='<div class="dbx"><span class="pcl" data-can-act="x" title="Cerrar">&times;</span><h2>'+ttl+'</h2>'
-      +plcHTML(p,t.sq,{labs:at.map(function(x){return x.k;}),vals:at.map(function(x){return x.v;}),grl:kn.o?p.ovr:null,pot:kn.pot?[pot,pot]:null,vis:kn.a})
+      +plcHTML(p,t.sq,{labs:at.map(function(x){return x.k;}),vals:at.map(function(x){return x.v;}),grl:kn.o?p.ovr:null,pot:kn.pot?(own?[pot,pot]:potView(p,t)):null,vis:kn.a})
       +'<div class="ccn">'+(own?(p.ced?('Cedido por '+esc(p.ced)+' · pagas el '+(p.wh!=null?p.wh:50)+'% de su ficha.'):(enCedibles(t.sq,p)?'En lista de cedibles · todos los datos a la vista.':'Tu jugador: todos los datos a la vista.')):(kn.pot?'Jugador rival: ya lo tienes ojeado.':(hayOjeador()?'Jugador rival: pulsa la lupa para enviar a un ojeador.':'Jugador rival: no tienes ojeadores contratados.')))+'</div>'
       +'<div class="pbt">'
       +(own?(p.ced?'':'<button data-can-act="cedible" title="Ofrecer en cesión">'+IC_CLK+'</button>')
@@ -10851,6 +10854,29 @@ var GRACIA_BANDS = [
     if(rr<sq*10+30+sq*5){var a=[];for(i=0;i<6;i++)a.push(hash(p.nom+'b'+i)%100<45?1:0);return {a:a,o:0,lvl:1,pot:0};}
     return none;
   }
+  /* precision (0-5) del informe que tienes de un jugador de otro club:
+     manda el del ojeador que lo vio, y si no, el del mejor ojeador de la casa un punto por debajo */
+  function ojqOf(p,t){
+    var key=p.nom+'|'+((t&&t.name)||''),o=null;
+    try{o=ojState();}catch(e){}
+    if(!o)return 0;
+    if(o.known&&o.known[key])return (o.kq&&o.kq[key]!=null)?+o.kq[key]:4;
+    var oj=ojBy(o,'oje');return oj?Math.max(0,(oj.q||0)-1):0;
+  }
+  /* el potencial exacto solo se ve cuando el jugador es tuyo; fuera de casa, una horquilla
+     del ancho que permita el informe del ojeador (nunca un numero clavado) */
+  function potRange(p,q){
+    var pt=potOf(p);
+    if(q>=6)return [pt,pt];
+    var e=acadErr(q)||15,lo=Math.max(p.ovr,Math.floor(pt-e)),hi=Math.min(99,Math.ceil(pt+e));
+    if(hi-lo<2)hi=Math.min(99,lo+2);
+    return [lo,hi];
+  }
+  /* en tu club el potencial es exacto; fuera, horquilla */
+  function potView(p,t){
+    if(t&&S.career&&t.name===S.career.name)return [potOf(p),potOf(p)];
+    return potRange(p,ojqOf(p,t));
+  }
   var OJ_COL=['#3a5a8c','#6b4a2f','#2f6b4a','#7a2f3a','#555b66','#8a6a2a'];
   function ojAvatar(x){
     var col=OJ_COL[hash(x.nom+'c')%OJ_COL.length];
@@ -11031,11 +11057,11 @@ var GRACIA_BANDS = [
     S.brX=x;
     var ab=function(a){var n=a.n;return n==='Ritmo'?'VEL':(a.k||n.slice(0,3).toUpperCase());};
     var cell=function(i){return '<div><span>'+ab(at[i])+'</span><b>'+(kn.a[i]?at[i].v:'?')+'</b></div>';};
-    var pn=potOf(p),pest=(x.can&&kn.pot)?acadEst(p,kn.q):null;
+    var pn=potOf(p),pest=(x.can&&kn.pot)?acadEst(p,kn.q):null,prng=kn.pot&&!x.can?potView(p,t):null;
     var cc=function(q){return q==='FB'?LINEAS[1].col:lineaDe(q).col;},secs=posSec(p);
     var bd=function(i){var v=kn.a[i]?at[i].v:'?';return '<div><i>'+ab(at[i])+'</i><b class="a"'+(kn.a[i]?' style="background:none;color:'+atCl(at[i].v)+'"':' style="background:none;color:#6b6b80"')+'>'+v+'</b></div>';};
     var h='<div class="bx"><span class="cl" data-bm="x">&times;</span><h2>¿NEGOCIAR JUGADOR?</h2>'
-      +plcHTML(p,t.sq,{labs:at.map(function(x){return x.k;}),vals:at.map(function(x){return x.v;}),vis:kn.a.map(function(x){return x?1:0;}),grl:kn.o?p.ovr:null,pot:kn.pot?(x.can?(pest?[pest.lo,pest.hi]:null):[pn,pn]):null,num:p.n})
+      +plcHTML(p,t.sq,{labs:at.map(function(x){return x.k;}),vals:at.map(function(x){return x.v;}),vis:kn.a.map(function(x){return x?1:0;}),grl:kn.o?p.ovr:null,pot:kn.pot?(x.can?(pest?[pest.lo,pest.hi]:null):prng):null,num:p.n})
       +indivHTML(p)
       +'<div class="pbt"><button data-bm="ok" title="Hacer una oferta de traspaso">'+IC_LOAN+'</button><button data-bm="loan" title="Pedir cesión">'+IC_CLK+'</button><button data-bm="scout"'+(kn.pot?' disabled':'')+' title="'+(hayOjeador()?'Ojear jugador':'Necesitas contratar un ojeador')+'">'+IC_LUP+'</button></div></div>';
     $('brModal').innerHTML=h;$('brModal').style.zIndex='';$('brModal').className='on';
@@ -20013,7 +20039,7 @@ var GRACIA_BANDS = [
       smShow('<div class="smc w2 top" style="width:560px"><div class="smq">?</div><h2>Ojeadores</h2><div class="smt">'+(hayOjeador()?'Todos tus ojeadores están ocupados. ¿Deseas<br>gestionar los ojeadores del club?':'No tienes ningún ojeador contratado.<br>¿Quieres contratar uno para ojear al jugador?')+'</div><div class="smb"><b data-sm="scgo">'+IC_CHK+'</b><b data-sm="scx">'+IC_X+'</b></div></div>');
       return;
     }
-    var w=Math.max(1,6-sc.q);
+    var w=Math.max(2,6-sc.q);
     sc.busy={k:key,nom:x.p.nom,club:x.t.name,end:(S.week||1)+w};
     saveOj();
     smShow('<div class="smc w2 top" style="width:560px">'+IC_LUPB+'<h2>Ojeador asignado</h2><div class="smt">El ojeador '+esc(sc.nom)+' fue asignado<br>a este jugador y volverá con su informe<br>en '+w+' semana(s).</div><div class="smb"><b data-sm="scok">'+IC_CHK+'</b></div></div>');
@@ -20032,8 +20058,9 @@ var GRACIA_BANDS = [
   }
   function endScout(h,pend){
     var b=h.busy,o=S.oj;if(!b)return;
-    if(b.list){b.list.forEach(function(z){o.known[z.nom+'|'+z.club]=1;});h.last={search:1,list:b.list};if(pend)o.pend=(o.pend||[]).concat([{ojn:h.nom,search:1,list:b.list}]);}
-    else{o.known[b.k]=1;h.last={nom:b.nom,club:b.club};if(pend)o.pend=(o.pend||[]).concat([{nom:b.nom,club:b.club,ojn:h.nom}]);}
+    o.kq=o.kq||{};
+    if(b.list){b.list.forEach(function(z){o.known[z.nom+'|'+z.club]=1;o.kq[z.nom+'|'+z.club]=h.q||3;});h.last={search:1,list:b.list};if(pend)o.pend=(o.pend||[]).concat([{ojn:h.nom,search:1,list:b.list}]);}
+    else{o.known[b.k]=1;o.kq[b.k]=h.q||3;h.last={nom:b.nom,club:b.club};if(pend)o.pend=(o.pend||[]).concat([{nom:b.nom,club:b.club,ojn:h.nom}]);}
     h.busy=null;
   }
   function showSearchList(list){
