@@ -2154,7 +2154,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-14f</div>
+  <div id="verTag">versión 2026-12-14g</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -9031,8 +9031,9 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       $('dvUp').classList.toggle('off',P.li<=0);
       $('dvDn').classList.toggle('off',P.li>=P.lv.length-1);
       $('dvg').className=ng>1?'on':'';
-      var sr=/S[ée]rie (\S+)$/.exec((CTRY[S.country].dn||[])[S.div]||''),derl=/^Futsal-Regionalliga\s+(.+)$/i.exec((CTRY[S.country].dn||[])[S.div]||'');
-      $('dvgLb').textContent=sr?(sr[1]==='Açores'?'AÇ':sr[1]):derl?deGrpLb(derl[1]):P.gi+1;
+      var dnm=(CTRY[S.country].dn||[])[S.div]||'';
+      var sr=/S[ée]rie (\S+)$/.exec(dnm),derl=/^Futsal-Regionalliga\s+(.+)$/i.exec(dnm),gr=/-\s*Grupo\s+(\d+)$/i.exec(dnm);
+      $('dvgLb').textContent=sr?(sr[1]==='Açores'?'AÇ':sr[1]):derl?deGrpLb(derl[1]):gr?gr[1]:P.gi+1;
       $('dvgUp').classList.toggle('off',P.gi<=0);
       $('dvgDn').classList.toggle('off',P.gi>=ng-1);
     }
