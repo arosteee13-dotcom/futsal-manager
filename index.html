@@ -2159,7 +2159,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-14k</div>
+  <div id="verTag">versión 2026-12-14l</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -7135,15 +7135,32 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
      - Defensa = porteros + cierres, Medio = alas, Ataque = pivots (o las alas en un 4-0 sin pivot)
      - cada linea: 70 % la media de sus titulares y 30 % la de su banquillo;
        si la linea no tiene banquillo, cuenta solo el 100 % de los titulares */
-  function linesOf(pl,st){
+  function linesOf(pl,st,tac){
     pl=pl||[];st=st||[];
-    var inSt={},i;
+    var inSt={},slotL={},i;
     function key(p){return p.n!=null?'n'+p.n:'m'+p.nom;}
+    function grpPos(pos){var k=lineaDe(pos).k;return k==='DEL'?'A':(k==='POR'||k==='DEF')?'D':'M';}
     st.forEach(function(p){if(p)inSt[key(p)]=1;});
-    var G={D:[],M:[],A:[]},B={D:[],M:[],A:[]};
-    function grp(p){var k=lineaDe(p.pos).k;return k==='DEL'?'A':(k==='POR'||k==='DEF')?'D':'M';}
-    pl.forEach(function(p){var g=grp(p),v=p.ovr||0;(inSt[key(p)]?G:B)[g].push(v);});
-    function av(a){var sum=0,n=a.length;for(var j=0;j<n;j++)sum+=a[j];return n?sum/n:0;}
+    /* el hueco que ocupa cada titular del cinco (CIE / ALA / PIV) manda para los universales */
+    try{
+      if(tac&&tac.xi&&tac.f&&FORMS[tac.f])tac.xi.forEach(function(n,k){
+        var sl=FORMS[tac.f][k];if(sl&&n!=null)slotL['n'+n]=grpPos(sl[0]);
+      });
+    }catch(e){}
+    var G={D:[],M:[],A:[]},B={D:[],M:[],A:[]}; /* cada entrada es {v:media, w:peso} */
+    pl.forEach(function(p){
+      var v=p.ovr||0,esT=!!inSt[key(p)],dst=esT?G:B;
+      if(p.pos==='UNI'){
+        /* en el cinco titular el universal suma entero a la linea de su hueco;
+           en el resto de la plantilla reparte su media entre las tres lineas */
+        var g=esT?slotL[key(p)]:null;
+        if(g)dst[g].push({v:v,w:1});
+        else{dst.D.push({v:v,w:.33});dst.M.push({v:v,w:.34});dst.A.push({v:v,w:.33});}
+      }else dst[grpPos(p.pos)].push({v:v,w:1});
+    });
+    /* media ponderada entre la suma de pesos de la linea: si un equipo no tiene
+       jugadores puros de un puesto, los universales siguen sosteniendo esa linea */
+    function av(a){var sum=0,w=0;for(var j=0;j<a.length;j++){sum+=a[j].v*a[j].w;w+=a[j].w;}return w>0?sum/w:0;}
     function line(g){
       var a=G[g],b=B[g];
       if(a.length&&b.length)return av(a)*0.7+av(b)*0.3;
@@ -7154,7 +7171,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var piv=G.A.length>0;
     var def=Math.round(line('D')),med=Math.round(line('M')),ata=Math.round(piv?line('A'):line('M'));
     if(!def||!med||!ata){
-      var all=pl.length?av(pl.map(function(p){return p.ovr||0;})):0;
+      var all=0;if(pl.length){var s0=0;pl.forEach(function(p){s0+=p.ovr||0;});all=s0/pl.length;}
       if(!def)def=Math.round(all);
       if(!med)med=Math.round(all);
       if(!ata)ata=Math.round(all);
@@ -7169,7 +7186,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       var rest=pl.filter(function(p){return st.indexOf(p)<0;});
       five(rest).forEach(function(p){if(st.length<5&&st.indexOf(p)<0)st.push(p);});
     }
-    return linesOf(pl,st);
+    return linesOf(pl,st,tac);
   }
   /* medias de una selección a partir de su convocatoria (se cachean por país) */
   var NAT_ST={};
@@ -7196,7 +7213,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
         if(!t.cat&&t.city&&String(t.city).trim().toLowerCase()!=='españa'&&catCities()[String(t.city).trim().toLowerCase()])t.cat=1;
         var sq=SQ[x.n];
         if(sq){
-          var q=sqStats(sq);t.def=q.def;t.med=q.med;t.ata=q.ata;t.avg=(q.def+q.med+q.ata)/3;t.st=starsOf(t.avg);
+          var q=sqStats(sq,sq.tac);t.def=q.def;t.med=q.med;t.ata=q.ata;t.avg=(q.def+q.med+q.ata)/3;t.st=starsOf(t.avg);
           t.cost=Math.max(5,Math.round((t.avg-45)*2.5));t.sq=sq;t.color=sq.c1;t.fg=sq.c2;
         }
         return t;
