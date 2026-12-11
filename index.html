@@ -9075,8 +9075,29 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   }
   function abr(n){
     var R=[['Real Club Deportivo ','RCD '],['Real Club ','RC '],['Unión Deportiva ','UD '],['Club Atlético ','CA '],['Club Deportivo ','CD '],['Sociedad Deportiva ','SD '],['Agrupación Deportiva ','AD '],['Club de Fútbol ','CF '],['Atlético Club ','AC ']];
-    for(var i=0;i<R.length;i++)if(n.indexOf(R[i][0])===0)return R[i][1]+n.slice(R[i][0].length);
-    return n;
+    for(var i=0;i<R.length;i++)if(n.indexOf(R[i][0])===0){n=R[i][1]+n.slice(R[i][0].length);break;}
+    return corto(n);
+  }
+  /* nombre de tarjeta: como mucho 16 caracteres sin contar espacios; el filial conserva su B/C */
+  var CORTOS={'Saviatesta Mantova':'Mantova','Sporting Altamarca':'Altamarca'};
+  function corto(n){
+    n=String(n||'');
+    if(CORTOS[n])return CORTOS[n];
+    var largo=function(x){return x.replace(/\s/g,'').length;};
+    if(largo(n)<=16)return n;
+    var m=/^(.*?)(\s+["“']?[BCD]["”']?)$/.exec(n),fil=m?' '+m[2].replace(/[^BCD]/g,''):'',x=m?m[1]:n,max=16-largo(fil);
+    [/\s+(19|20)\d\d$/,/\s*\([^)]*\)/,/\s+(C5|C\.5|Calcio [Aa] 5|Calcio a Cinque)(?=\s|$)/,/^(A\.?S\.?D\.?|S\.?S\.?D\.?|A\.C\.R\.|F\.?C\.?D\.?)\s+/,
+     /(^|\s)(F\.?S\.?F?\.?|CFS|C\.F\.S\.|FSF|CF|FC|CD|C\.D\.|AD|A\.D\.|CE|AE|UD|SD|Club)(?=\s|$)/,/(^|\s)(Futsal|F[úu]tbol Sala|Futbol Sala)(?=\s|$)/].forEach(function(re){
+      if(largo(x)>max){var y=x.replace(re,'').trim();if(largo(y)>=4)x=y;}
+    });
+    var w=x.split(/\s+/),i,orden=[];
+    for(i=1;i<w.length-1;i++)orden.push(i);
+    if(w.length>1)orden.push(0);
+    for(i=0;i<orden.length&&largo(w.join(' '))>max;i++){var k=orden[i];if(w[k].length>3)w[k]=w[k].charAt(0)+'.';}
+    while(w.length>1&&largo(w.join(' '))>max)w.pop();
+    x=w.join(' ');
+    if(largo(x)>max)x=x.slice(0,max-1)+'.';
+    return x+fil;
   }
   /* buscador de equipos de la pantalla de clubes: filtra por nombre en todas las divisiones del país */
   function tsqNorm(x){try{return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}catch(e){return String(x||'').toLowerCase();}}
