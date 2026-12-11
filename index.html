@@ -2159,7 +2159,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-14q</div>
+  <div id="verTag">versión 2026-12-14r</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -6651,7 +6651,26 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
    +'<path d="M64 207 H136 L130 222 H70 Z" fill="url(#sbg)" stroke="#7a560c" stroke-width="1"/>'
    +'<ellipse cx="100" cy="222" rx="30" ry="7" fill="url(#sbg)" stroke="#7a560c" stroke-width="1"/></svg>';
   /* trofeo de la LNF Silver: hojas de plata con balón cromado sobre peana de madera */
-  /* trofeo de la Supercoppa Sammarinese: copa alta de plata con dos asas grandes y peana granate */
+  /* trofeo de la Copa de Kazajistan: copa alta de columnas doradas con filigrana y peana de marmol */
+  var TRO_KZCUP='<svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg"><defs>'
+   +'<linearGradient id="kzc1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A560C"/><stop offset=".18" stop-color="#E8C766"/><stop offset=".4" stop-color="#FFF3C0"/><stop offset=".62" stop-color="#D9AE3C"/><stop offset=".84" stop-color="#F7E39B"/><stop offset="1" stop-color="#6E4E0A"/></linearGradient>'
+   +'<linearGradient id="kzc2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A6620"/><stop offset=".5" stop-color="#C79A34"/><stop offset="1" stop-color="#6B4A10"/></linearGradient>'
+   +'<linearGradient id="kzb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3E241C"/><stop offset=".35" stop-color="#6B4436"/><stop offset=".7" stop-color="#4A2A20"/><stop offset="1" stop-color="#2A150F"/></linearGradient>'
+   +'<linearGradient id="kzb2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A5A46"/><stop offset="1" stop-color="#43241A"/></linearGradient>'
+   +'<clipPath id="kzclip"><path d="M44 50 C54 120 74 190 82 212 H118 C126 190 146 120 156 50 Z"/></clipPath></defs>'
+   +'<ellipse cx="100" cy="248" rx="52" ry="6" fill="#000" opacity=".3"/>'
+   +'<path d="M56 210 H144 L138 218 H62 Z" fill="url(#kzb2)" stroke="#2A150F" stroke-width="1"/>'
+   +'<path d="M62 218 H138 L133 246 H67 Z" fill="url(#kzb)" stroke="#2A150F" stroke-width="1"/>'
+   +'<rect x="74" y="226" width="52" height="13" rx="1.5" fill="url(#kzc2)" stroke="#6B4A10" stroke-width=".8"/>'
+   +'<path d="M58 211 H142" stroke="url(#kzc1)" stroke-width="3"/>'
+   +'<path d="M44 50 C54 120 74 190 82 212 H118 C126 190 146 120 156 50 Z" fill="url(#kzc2)" opacity=".92"/>'
+   +'<g clip-path="url(#kzclip)"><g fill="url(#kzc1)" stroke="#6E4E0A" stroke-width=".55"><path d="M84.8 212 C83.8 160 41.6 96 43.6 50 L56.4 50 C58.4 96 92.2 160 91.2 212 Z"/><path d="M88.8 212 C87.8 160 58.3 96 60.3 50 L73.1 50 C75.1 96 96.2 160 95.2 212 Z"/><path d="M92.8 212 C91.8 160 74.9 96 76.9 50 L89.7 50 C91.7 96 100.2 160 99.2 212 Z"/><path d="M96.8 212 C95.8 160 91.6 96 93.6 50 L106.4 50 C108.4 96 104.2 160 103.2 212 Z"/><path d="M100.8 212 C99.8 160 108.3 96 110.3 50 L123.1 50 C125.1 96 108.2 160 107.2 212 Z"/><path d="M104.8 212 C103.8 160 124.9 96 126.9 50 L139.7 50 C141.7 96 112.2 160 111.2 212 Z"/><path d="M108.8 212 C107.8 160 141.6 96 143.6 50 L156.4 50 C158.4 96 116.2 160 115.2 212 Z"/></g>'
+   +'<g fill="none" stroke="#6B4A10" stroke-width="1.3" opacity=".5"><path d="M66.6 70 q7 18 0 36 q-7 18 0 36 q7 18 0 36"/><path d="M83.3 70 q7 18 0 36 q-7 18 0 36 q7 18 0 36"/><path d="M99.9 70 q7 18 0 36 q-7 18 0 36 q7 18 0 36"/><path d="M116.6 70 q7 18 0 36 q-7 18 0 36 q7 18 0 36"/><path d="M133.3 70 q7 18 0 36 q-7 18 0 36 q7 18 0 36"/><path d="M149.9 70 q7 18 0 36 q-7 18 0 36 q7 18 0 36"/></g>'
+   +'<g fill="none" stroke="#FFF6D0" stroke-width="1.1" opacity=".45"><path d="M60 66 C72 124 86 182 92 206"/><path d="M134 66 C124 124 112 182 106 206"/></g></g>'
+   +'<g fill="url(#kzc1)" stroke="#6E4E0A" stroke-width=".7"><path d="M43.6 51 Q48.0 40 50.0 30 Q52.0 40 56.4 51 Z"/><path d="M60.3 51 Q64.7 37 66.7 24 Q68.7 37 73.1 51 Z"/><path d="M76.9 51 Q81.3 39 83.3 28 Q85.3 39 89.7 51 Z"/><path d="M93.6 51 Q98.0 36 100.0 21 Q102.0 36 106.4 51 Z"/><path d="M110.3 51 Q114.7 39 116.7 27 Q118.7 39 123.1 51 Z"/><path d="M126.9 51 Q131.3 37 133.3 23 Q135.3 37 139.7 51 Z"/><path d="M143.6 51 Q148.0 40 150.0 29 Q152.0 40 156.4 51 Z"/><ellipse cx="50.0" cy="50" rx="6.4" ry="3.8"/><ellipse cx="66.7" cy="50" rx="6.4" ry="3.8"/><ellipse cx="83.3" cy="50" rx="6.4" ry="3.8"/><ellipse cx="100.0" cy="50" rx="6.4" ry="3.8"/><ellipse cx="116.7" cy="50" rx="6.4" ry="3.8"/><ellipse cx="133.3" cy="50" rx="6.4" ry="3.8"/><ellipse cx="150.0" cy="50" rx="6.4" ry="3.8"/></g>'
+   +'<path d="M44 50 C54 120 74 190 82 212 H118 C126 190 146 120 156 50 Z" fill="none" stroke="#6E4E0A" stroke-width="1.4"/>'
+   +'<path d="M46 50 q54 -10 108 0" fill="none" stroke="#8A6620" stroke-width="2" opacity=".55"/>'
+   +'</svg>';  /* trofeo de la Supercoppa Sammarinese: copa alta de plata con dos asas grandes y peana granate */
   var TRO_SUPSM='<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg"><defs>'
    +'<linearGradient id="spsv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6B7280"/><stop offset=".10" stop-color="#D6DAE0"/><stop offset=".26" stop-color="#FFFFFF"/><stop offset=".42" stop-color="#E5E7EB"/><stop offset=".56" stop-color="#FDFDFE"/><stop offset=".72" stop-color="#C4CAD1"/><stop offset=".88" stop-color="#EDEFF2"/><stop offset="1" stop-color="#6B7280"/></linearGradient>'
    +'<linearGradient id="spdk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A1010"/><stop offset=".28" stop-color="#9B2226"/><stop offset=".6" stop-color="#7A1A1D"/><stop offset="1" stop-color="#3B0C0C"/></linearGradient>'
@@ -6938,6 +6957,7 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
     if(/copa am[eé]rica/i.test(nombre)&&/futsal/i.test(nombre))return troCopaAmerica();
     if(/afc futsal asian cup|copa asi[aá]tica/i.test(nombre))return troAsia();
     if(/copa africana|caf futsal africa/i.test(nombre))return troAfrica();
+    if(/^Kazakhstan Futsal Cup$/i.test(nombre))return troUnico(TRO_KZCUP);
     if(/^Supercoppa Sammarinese/i.test(nombre))return troUnico(TRO_SUPSM);
     if(/^Titano Futsal Cup/i.test(nombre))return troUnico(TRO_TITANO);
     if(/^Campionato Sammarinese/i.test(nombre))return troUnico(TRO_SMF);
