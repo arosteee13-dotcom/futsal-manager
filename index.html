@@ -2262,6 +2262,7 @@ window.__avApply=function(db){var S=window.__AVS;(function w(o){if(!o||typeof o!
 </script>
 <script>/* sueldo en miles: por debajo de 1.000 € se escribe en euros */
 window.salTx=function(v){return v<1?Math.round(v*1000)+' €':v+' mil €';};</script>
+<script>window.ARW=function(d,n){var P={l:'12,0 12,14 0,7',r:'0,0 0,14 12,7',u:'0,12 14,12 7,0',d:'0,0 14,0 7,12'},w=(d==='u'||d==='d')?14:12,h=(d==='u'||d==='d')?12:14,o='';for(var i=0;i<(n||1);i++)o+='<svg viewBox="0 0 '+w+' '+h+'" style="width:'+(w*.9)+'px;height:'+(h*.9)+'px;vertical-align:middle;pointer-events:none"><polygon points="'+P[d]+'" fill="currentColor"/></svg>';return o;};</script>
 <script>window.cedTag=function(p){var t=function(tx,tt,bg){return ' <i title="'+tt+'" style="display:inline-block;font:700 11px sans-serif;font-style:normal;background:'+bg+';color:#1a1200;border-radius:4px;padding:1px 4px;vertical-align:middle">'+tx+'</i>';};return !p?'':p.ced?t('CED','Cedido por '+String(p.ced).replace(/[&<>"]/g,''),'#eab308'):p.tra?t('TRA','Transferible','#7be0a0'):p.cbl?t('CBL','Cedible','#8ecbff'):'';};</script>
 <script>
 /* ===== personajes.js ===== */
@@ -9616,7 +9617,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       return d*(x-y)||(b.nota-a.nota);
     });
     var ic={pj:'<svg viewBox="0 0 24 24" width="20" height="20" fill="#7fd6e8"><path d="M8 3 2 6l2 5 3-1v11h10V10l3 1 2-5-6-3c-1 2-7 2-8 0z"/></svg>',g:'<svg width="20" height="20"><use href="#i-ball"/></svg>',a:'<svg width="28" height="28" viewBox="0 0 34 34"><path d="M4 22l18-8 8 4v6H4z" fill="#e8483c"/><path d="M4 22h26v3H4z" fill="#fff"/></svg>',y:'<svg width="16" height="22" viewBox="0 0 16 22" style="transform:rotate(8deg)"><rect x="1" y="1" width="14" height="20" rx="2" fill="#f5d90a" stroke="#8a7a00" stroke-width="1"/></svg>',r:'<svg width="16" height="22" viewBox="0 0 16 22" style="transform:rotate(8deg)"><rect x="1" y="1" width="14" height="20" rx="2" fill="#e0222a" stroke="#7a0e12" stroke-width="1"/></svg>',mvp:'<span style="color:#ff9f1a;font-size:18px">&#9733;</span>',nota:'<svg width="26" height="26" viewBox="0 0 34 34"><circle cx="17" cy="19" r="10" fill="#d9822b"/><path d="M11 3h12l-4 9h-4z" fill="#d12e2e"/></svg>'},
-      ar=function(c){return k===c?'<i style="font-style:normal;font-size:10px;line-height:1;margin-left:2px;vertical-align:1px">'+(d>0?'&#9650;':'&#9660;')+'</i>':'';},
+      ar=function(c){return k===c?'<i style="font-style:normal;font-size:10px;line-height:1;margin-left:2px;vertical-align:1px">'+(d>0?ARW('u'):ARW('d'))+'</i>':'';},
       h='<div class="eh"><span data-es="pos" class="'+(k==='pos'?'on':'')+'">POS'+ar('pos')+'</span><span></span><span data-es="nac" class="'+(k==='nac'?'on':'')+'">NAC'+ar('nac')+'</span><span data-es="nom" class="'+(k==='nom'?'on':'')+'" style="text-align:left;padding-left:6px;justify-content:flex-start">JUGADOR'+ar('nom')+'</span>';
     h+='<span data-es="ovr" class="'+(k==='ovr'?'on':'')+'">GRL'+ar('ovr')+'</span>';
     ['pj','g','a','y','r','mvp','nota'].forEach(function(c){h+='<span data-es="'+c+'" class="'+(k===c?'on':'')+'">'+ic[c]+ar(c)+'</span>';});
@@ -9676,7 +9677,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       return dir*d||(y.a-x.a)||(x.n<y.n?-1:1);}).slice(0,30);
     var SC='grid-template-columns:50px 36px 40px 1fr 44px 44px 44px 44px 44px 54px 60px';
     var ic={pj:'<svg viewBox="0 0 24 24" width="20" height="20" fill="#7fd6e8"><path d="M8 3 2 6l2 5 3-1v11h10V10l3 1 2-5-6-3c-1 2-7 2-8 0z"/></svg>',g:'<svg width="20" height="20"><use href="#i-ball"/></svg>',a:'<svg width="28" height="28" viewBox="0 0 34 34"><path d="M4 22l18-8 8 4v6H4z" fill="#e8483c"/><path d="M4 22h26v3H4z" fill="#fff"/></svg>',y:'<svg width="16" height="22" viewBox="0 0 16 22" style="transform:rotate(8deg)"><rect x="1" y="1" width="14" height="20" rx="2" fill="#f5d90a" stroke="#8a7a00" stroke-width="1"/></svg>',r:'<svg width="16" height="22" viewBox="0 0 16 22" style="transform:rotate(8deg)"><rect x="1" y="1" width="14" height="20" rx="2" fill="#e0412a" stroke="#7a1a10" stroke-width="1"/></svg>',t:'<svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="#ffd24a" stroke="#8a6a00" stroke-width="1"/><path d="M7 5H3.5v2A3.5 3.5 0 0 0 7 10.5M17 5h3.5v2A3.5 3.5 0 0 1 17 10.5" fill="none" stroke="#8a6a00" stroke-width="1.4"/><rect x="10.5" y="13" width="3" height="4" fill="#ffd24a"/><rect x="7.5" y="17" width="9" height="3" rx="1" fill="#ffd24a" stroke="#8a6a00" stroke-width="1"/></svg>'};
-    var hd=function(key,lab){return '<span data-lsort="'+key+'" class="'+(k===key?'on':'')+'">'+lab+(k===key?(dir>0?' &#9650;':' &#9660;'):'')+'</span>';};
+    var hd=function(key,lab){return '<span data-lsort="'+key+'" class="'+(k===key?'on':'')+'">'+lab+(k===key?(dir>0?' '+ARW('u'):' '+ARW('d')):'')+'</span>';};
     var h='<div class="eh" style="'+SC+'">'+hd('pos','POS')+'<span></span>'+hd('nac','NAC')+'<span data-lsort="nom" class="'+(k==='nom'?'on':'')+'" style="text-align:left;padding-left:6px">JUGADOR</span>'
       +hd('a',ic.pj)+hd('g',ic.g)+hd('s',ic.a)+hd('y',ic.y)+hd('r',ic.r)+hd('ns','TEMP.')+hd('tn',ic.t)+'</div>';
     if(!rows.length)h+='<div class="pend" style="margin-top:40px">Aún no hay leyendas: un jugador necesita al menos 3 temporadas completas en el club</div>';
@@ -10813,7 +10814,7 @@ var GRACIA_BANDS = [
     else if(x.role==='ent')job='Trabajo actual:<b>Sugerir el once</b>';
     else if(x.role==='fis')job='Trabajo actual:<b>Reduce las lesiones</b>';
     else if(x.busy)job='Trabajo actual:<b>'+esc(x.busy.nom)+'</b><div class="jr">'+IC_TMR(left)+'<span style="cursor:default">SEMANAS</span><i></i><span data-oj="done" data-i="'+i+'"><svg width="26" height="26"><use href="#i-coin"/></svg>'+left+'</span><i></i><span data-oj="cancel" data-i="'+i+'">'+IC_XC+'CANCELAR</span></div><div class="cmp" data-oj="done" data-i="'+i+'">¡Completar ya!</div>';
-    else job='<b class="ojA">OJEADOR DISPONIBLE</b><button class="asg" data-oj="assign">ASIGNAR ▶</button>';
+    else job='<b class="ojA">OJEADOR DISPONIBLE</b><button class="asg" data-oj="assign">ASIGNAR '+ARW('r')+'</button>';
     return '<div class="ojw"><div class="lf"><span class="rb">'+OJ_ROLES[x.role]+'</span><div class="nn">'+flagSVG(x.fl,28)+'<span>'+esc(x.nom)+'</span></div><div class="av">'+ojAvatar(x)+'</div></div>'
       +'<div class="rt"><div class="jb'+(x.role==='oje'&&!x.busy?' jbA':'')+'">'+job+'</div><div class="bt2"><div class="st">'+ojRows(x,x.role)+'</div>'
       +'<div class="btc"><button class="dp" data-oj="fire" data-i="'+i+'">DESPEDIR</button>'+(x.role==='ana'?'<button class="rp" data-oj="rep">ÚLTIMO INFORME</button>':x.role!=='oje'?'':x.busy?'<button class="rp off" data-oj="none">ÚLTIMO INFORME · '+left+' sem.</button>':x.last?'<button class="rp" data-oj="lrep" data-i="'+i+'">ÚLTIMO INFORME</button>':'<button class="rp off" data-oj="none">ÚLTIMO INFORME</button>')+'</div></div></div></div>';
@@ -10822,7 +10823,7 @@ var GRACIA_BANDS = [
     var cl=function(v){return Math.max(1,Math.min(5,v));},h0=hash(x.nom);
     var c=ojCost(x,S.ojHire),cost=c<1?Math.round(c*1000)+'K':c+'M';
     return '<div class="ojw"><div class="lf"><span class="rb">Candidato</span><div class="nn">'+flagSVG(x.fl,28)+'<span>'+esc(x.nom)+'</span></div><div class="av">'+ojAvatar(x)+'</div></div>'
-      +'<div class="rt"><div class="jb jbA"><b class="ojA">CANDIDATO DISPONIBLE</b><button class="asg" data-oj="hire" data-i="'+i+'">CONTRATAR €'+cost+' ▶</button></div>'
+      +'<div class="rt"><div class="jb jbA"><b class="ojA">CANDIDATO DISPONIBLE</b><button class="asg" data-oj="hire" data-i="'+i+'">CONTRATAR €'+cost+' '+ARW('r')+'</button></div>'
       +'<div class="bt2"><div class="st">'+ojRows(x,S.ojHire)+'</div></div></div></div>';
   }
   function renderOj(){
@@ -10904,14 +10905,14 @@ var GRACIA_BANDS = [
     var f=S.bus||(S.bus={nom:'',pos:0,val:0,age:0,nac:0,flt:0});
     busAll();
     var fr=function(lbl,ctl){return '<div class="fr"><div class="fl">'+lbl+'</div>'+ctl+'</div>';};
-    var cyc=function(key,txt){return '<div class="fv"><button data-bus="'+key+'" data-d="-1">&#9664;</button><span>'+txt+'</span><button data-bus="'+key+'" data-d="1">&#9654;</button></div>';};
+    var cyc=function(key,txt){return '<div class="fv"><button data-bus="'+key+'" data-d="-1">'+ARW('l')+'</button><span>'+txt+'</span><button data-bus="'+key+'" data-d="1">'+ARW('r')+'</button></div>';};
     var h='<div style="height:6px"></div>'
       +fr('Nombre','<input id="busNom" placeholder="Toca aquí para escribir" value="'+esc(f.nom)+'">')
       +'<div id="busMeta" class="meta" style="position:static;margin:-6px 0 14px 200px;width:660px;text-align:right"></div>'
       +fr('Posición',cyc('pos',f.pos?BUS_POS[f.pos]:'Cualquiera'))
       +fr('Valoración',cyc('val',BUS_VAL[f.val][0]))
       +fr('Edad',cyc('age',BUS_AGE[f.age][0]))
-      +fr('Nacionalidad','<div class="fv" data-bus="nacopen" style="cursor:pointer"><button style="pointer-events:none">&#9660;</button><span>'+(f.nac?nacName(S.busNacs[f.nac]):'Cualquiera')+'</span><button style="pointer-events:none;visibility:hidden">&#9654;</button></div>')
+      +fr('Nacionalidad','<div class="fv" data-bus="nacopen" style="cursor:pointer"><button style="pointer-events:none">'+ARW('d')+'</button><span>'+(f.nac?nacName(S.busNacs[f.nac]):'Cualquiera')+'</span><button style="pointer-events:none;visibility:hidden">&#9654;</button></div>')
       +fr('Filtro',cyc('flt',BUS_FLT[f.flt]))
       +'';
     $('busBody').innerHTML=h;
@@ -10934,7 +10935,7 @@ var GRACIA_BANDS = [
     });
     for(var e=S.busShow.length;e<pp;e++)h+='<div class="bqr" style="cursor:default"></div>';
     if(!arr.length)h+='<div style="text-align:center;padding:40px;font-size:20px">Sin resultados</div>';
-    h+='<div class="bqp"><button data-pg="first"'+(pg<1?' disabled':'')+'>&#9664;&#9664;</button><button data-pg="prev"'+(pg<1?' disabled':'')+'>&#9664;</button><span>Página '+(pg+1)+' de '+np+'</span><button data-pg="next"'+(pg>=np-1?' disabled':'')+'>&#9654;</button><button data-pg="last"'+(pg>=np-1?' disabled':'')+'>&#9654;&#9654;</button></div>';
+    h+='<div class="bqp"><button data-pg="first"'+(pg<1?' disabled':'')+'>'+ARW('l',2)+'</button><button data-pg="prev"'+(pg<1?' disabled':'')+'>'+ARW('l')+'</button><span>Página '+(pg+1)+' de '+np+'</span><button data-pg="next"'+(pg>=np-1?' disabled':'')+'>'+ARW('r')+'</button><button data-pg="last"'+(pg>=np-1?' disabled':'')+'>'+ARW('r',2)+'</button></div>';
     $('brBody').innerHTML=h;
   }
   /* cierre con animacion del modal de jugador del mercado */
@@ -10956,7 +10957,7 @@ var GRACIA_BANDS = [
     var h='<div class="bx"><span class="cl" data-bm="x">&times;</span><h2>¿NEGOCIAR JUGADOR?</h2>'
       +plcHTML(p,t.sq,{labs:at.map(function(x){return x.k;}),vals:at.map(function(x){return x.v;}),vis:kn.a.map(function(x){return x?1:0;}),grl:kn.o?p.ovr:null,pot:kn.pot?(x.can?(pest?[pest.lo,pest.hi]:null):[pn,pn]):null,num:p.n})
       +indivHTML(p)
-      +'<div class="pbt"><button data-bm="ok">&#10003;</button><button data-bm="loan" title="Pedir cesión">'+IC_LOAN+'</button>'+(hayOjeador()?'<button data-bm="scout"'+(kn.pot?' disabled':'')+'>'+IC_LUP+'</button>':'')+'</div></div>';
+      +'<div class="pbt"><button data-bm="ok" title="Hacer una oferta de traspaso">'+IC_LOAN+'</button><button data-bm="loan" title="Pedir cesión">'+IC_CLK+'</button><button data-bm="scout"'+(kn.pot?' disabled':'')+' title="'+(hayOjeador()?'Ojear jugador':'Necesitas contratar un ojeador')+'">'+IC_LUP+'</button></div></div>';
     $('brModal').innerHTML=h;$('brModal').style.zIndex='';$('brModal').className='on';
   }
   var BP_XY={PIV:[50,18],ALA:[50,42.7],CIE:[50,67.3],POR:[50,92]};
@@ -13202,6 +13203,7 @@ var GRACIA_BANDS = [
   function compLogoFor(ci,nm,d){
     var c=CTRY[ci!=null?ci:S.country],i,n;if(!c)return null;
     if(/^Copa Catalunya/i.test(String(nm||'')))return CAT_LOGO;
+    var itl=itCoppaLogo(nm);if(itl)return itl;
     var pl=ptLogo(nm,ci!=null?ci:S.country);if(pl)return pl;
     var L=c.comps||[],code=c.f||c.code;
     for(i=0;i<L.length;i++){n=L[i]&&L[i].nombre;if(n&&L[i].logo&&(n===nm||(nm&&nm.length>4&&(nm.indexOf(n)>=0||n.indexOf(nm)>=0))))return L[i].logo;}
@@ -13639,7 +13641,29 @@ var GRACIA_BANDS = [
   /* liga de otro país (tarjeta Ligas del mundo): clasificación, divisiones y Liga de Campeones */
   var CUPS={"ES":["Copa de España","Supercopa de España"],"ENG":["Copa de Inglaterra","Copa de la Liga Inglesa","Supercopa de Inglaterra"],"IT":["Copa de Italia","Supercopa de Italia"],"DE":["Copa de Alemania"],"FR":["Copa de Francia","Supercopa de Francia"],"PT":["Copa de Portugal","Supercopa de Portugal"],"NL":["Copa de los Países Bajos","Supercopa de los Países Bajos"],"BE":["Copa de Bélgica","Supercopa de Bélgica"],"TR":["Copa de Turquía","Supercopa de Turquía"],"SCO":["Copa de Escocia","Supercopa de Escocia"],"AT":["Copa de Austria","Supercopa de Austria"],"GR":["Copa de Grecia","Supercopa de Grecia"],"CH":["Copa de Suiza","Supercopa de Suiza"],"DK":["Copa de Dinamarca","Supercopa de Dinamarca"],"CZ":["Copa de Chequia","Supercopa de Chequia"],"NO":["Copa de Noruega","Supercopa de Noruega"],"PL":["Copa de Polonia","Supercopa de Polonia"],"UA":["Copa de Ucrania","Supercopa de Ucrania"],"HR":["Copa de Croacia","Supercopa de Croacia"],"RS":["Copa de Serbia","Supercopa de Serbia"],"CY":["Copa de Chipre","Supercopa de Chipre"],"IL":["Copa de Israel","Supercopa de Israel"],"SE":["Copa de Suecia","Supercopa de Suecia"],"HU":["Copa de Hungría","Supercopa de Hungría"],"RO":["Copa de Rumanía","Supercopa de Rumanía"],"BG":["Copa de Bulgaria","Supercopa de Bulgaria"],"SK":["Copa de Eslovaquia","Supercopa de Eslovaquia"],"AZ":["Copa de Azerbaiyán","Supercopa de Azerbaiyán"],"IE":["Copa de Irlanda","Supercopa de Irlanda"],"RU":["Copa de Rusia","Supercopa de Rusia"]};
   function wcups(ci){var cy=CTRY[ci];if(!cy)return [];var out=[],F=CUPS[cy.f]||[],cm={};(cy.comps||[]).forEach(function(c){if(c&&c.clave&&c.nombre)cm[c.clave]=c.nombre;});var cup=cm.cup||F[0],lc=cm.lc||F.filter(function(n){return /copa de la liga|league cup|efl cup/i.test(n);})[0],sc=cm.sc||F.filter(function(n){return isSupName(n);})[0];[cup,(copaSala(ci)?'Copa Catalunya':null),lc,sc].forEach(function(n){if(n&&out.indexOf(n)<0)out.push(n);});if(!out.length)out=F.slice();((cy.rules&&cy.rules[0]&&cy.rules[0].copas2)||[]).forEach(function(c){if(c&&c.nombre&&out.indexOf(c.nombre)<0)out.push(c.nombre);});return out;}
-  function wcup(){var W=S.wl;if(!W||W.ci==null||W.view!=='tabla'||!/^c\d+$/.test(W.tab||''))return null;return wcups(W.ci)[+W.tab.slice(1)]||null;}
+  /* copas de la división que se está viendo: cada liga de Italia tiene la suya (Coppa Italia Futsal / A2 Élite / A2) */
+  function wcupsT(ci,d){
+    var all=wcups(ci),cy=CTRY[ci],r0=(cy&&cy.rules&&cy.rules[0])||{},c2=(r0.copas2||[]).filter(function(c){return c&&c.mitad&&c.nombre;});
+    if(!c2.length)return all;
+    var names=c2.map(function(c){return c.nombre;}),ti=wtierOf(wtiers(ci),d||0);
+    return ti===0?all.filter(function(n){return names.indexOf(n)<0;}):(c2[ti-1]?[c2[ti-1].nombre]:[]);
+  }
+  /* logos propios de las Coppa Italia de futsal (SVG): no dependen de una web externa */
+  var IT_COPPA_LOGO={};
+  function itCoppaLogo(nm){
+    var n=String(nm||'');if(!/^Coppa Italia/i.test(n))return null;
+    var sub=/[ée]lite/i.test(n)?'A2 ÉLITE':/A2/i.test(n)?'SERIE A2':'FUTSAL',col=/[ée]lite/i.test(n)?'#7a1f9e':/A2/i.test(n)?'#0b7a5a':'#0033CC';
+    if(IT_COPPA_LOGO[sub])return IT_COPPA_LOGO[sub];
+    var sv='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240"><defs><clipPath id="c"><path d="M14 12H186V150Q180 200 100 232Q20 200 14 150Z"/></clipPath></defs>'
+      +'<path d="M14 12H186V150Q180 200 100 232Q20 200 14 150Z" fill="#FFFFFF"/>'
+      +'<g clip-path="url(#c)"><rect x="0" y="178" width="200" height="14" fill="#16A34A"/><rect x="0" y="192" width="200" height="12" fill="#FFFFFF"/><rect x="0" y="204" width="200" height="36" fill="#DC2626"/></g>'
+      +'<path d="M14 12H186V150Q180 200 100 232Q20 200 14 150Z" fill="none" stroke="#D4AF37" stroke-width="8" stroke-linejoin="round"/>'
+      +'<circle cx="100" cy="54" r="30" fill="'+col+'"/><circle cx="100" cy="54" r="25" fill="none" stroke="#FFFFFF" stroke-width="2"/><circle cx="100" cy="50" r="10" fill="#FFFFFF"/><path d="M100 44l6 4-2 7h-8l-2-7z" fill="'+col+'"/>'
+      +'<g font-family="Arial,Helvetica,sans-serif" font-weight="900" text-anchor="middle"><text x="100" y="73" font-size="10" fill="#FFFFFF">FIGC</text>'
+      +'<g fill="'+col+'"><text x="100" y="112" font-size="28" textLength="146" lengthAdjust="spacingAndGlyphs">COPPA</text><text x="100" y="142" font-size="28" textLength="146" lengthAdjust="spacingAndGlyphs">ITALIA</text><text x="100" y="170" font-size="'+(sub.length>8?22:26)+'" textLength="'+(sub.length>8?120:110)+'" lengthAdjust="spacingAndGlyphs">'+sub+'</text></g></g></svg>';
+    return IT_COPPA_LOGO[sub]='data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(sv)));
+  }
+  function wcup(){var W=S.wl;if(!W||W.ci==null||W.view!=='tabla'||!/^c\d+$/.test(W.tab||''))return null;return wcupsT(W.ci,W.d)[+W.tab.slice(1)]||null;}
   function cupBr(ci,nm){
     var key=ci+'|'+nm;
     if(isSupName(nm)&&!/continental/i.test(nm)){var SB0=supBracket(ci),mm0=function(m){return {a:m.h,b:m.a,g:[m.gh,m.ga],w:m.win,pen:m.gh===m.ga};};return [{n:SB0.one?'Final':'Semifinales',w:5,m:SB0.sf.map(mm0)}].concat(SB0.fi?[{n:'Final',w:5,m:[mm0(SB0.fi)]}]:[]);}
@@ -14533,7 +14557,7 @@ var GRACIA_BANDS = [
     if(cy){W.d=Math.max(0,Math.min(divs.length-1,W.d||0));}
     var TI=cy?wtiers(W.ci):[],ti=cy?wtierOf(TI,W.d):0,tr=TI[ti];
     var tabs='';
-    var cn=cy?wcups(W.ci):[];
+    var cn=cy?wcupsT(W.ci,W.d):[];
     if(cy){
       tabs='<div style="display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;white-space:nowrap">'
         +[['liga',tr.n]].concat(cn.map(function(n,i){return ['c'+i,n];})).map(function(x){var on=tab===x[0];return '<button data-wlt="'+x[0]+'" style="border:0;border-radius:4px;padding:8px 16px;font-size:16px;font-weight:700;color:#fff;cursor:pointer;background:'+(on?'#2b3fa8':'rgba(255,255,255,.16)')+'">'+esc(x[1])+'</button>';}).join('')+'</div>';
@@ -14846,6 +14870,7 @@ var GRACIA_BANDS = [
     return best;
   }
   function renderClas(t0){
+    $('clasBody').classList.remove('natHub'); /* si no, la tabla hereda el flex del hub de selecciones y las filas se apilan en horizontal */
     $('cgv').style.display='none';
     $('tacTab').style.display=(S.wl&&S.wl.view==='paises')?'none':'';
     if(S.cmpB){$('cdv').style.display='none';compHead('Clasificaciones');var cy9=$('clasBody').scrollTop,ck9=S.cmpB.n;$('clasBody').innerHTML=compClasHTML();$('clasBody').scrollTop=S._ck9===ck9?cy9:0;S._ck9=ck9;return;}
@@ -15301,7 +15326,7 @@ var GRACIA_BANDS = [
     var f={},l={},fa=[],la=[];
     Object.keys(SQ).forEach(function(k){(SQ[k].pl||[]).forEach(function(p){
       if(p.nac!==code)return;var w=p.nom.split(' ');if(w.length<2)return;
-      if(!f[w[0]]){f[w[0]]=1;fa.push(w[0]);}var ap=w.slice(1).join(' ');if(!l[ap]){l[ap]=1;la.push(ap);}
+      if(!f[w[0]]){f[w[0]]=1;fa.push(w[0]);}var ap=w.slice(1).join(' ');if(/arostegui/i.test(ap))return;if(!l[ap]){l[ap]=1;la.push(ap);}
     });});
     if(!fa.length){fa=['Alex','Marc','Leo','Dani'];la=['Ruiz','Costa','Silva','Moreno'];}
     return CAN_NAMES[code]={f:fa,l:la};
@@ -19681,7 +19706,7 @@ var GRACIA_BANDS = [
     var sc=null;o.hired.forEach(function(h){if(h.role==='oje'&&!h.busy&&!sc)sc=h;});
     $('brModal').className='';
     if(!sc){
-      smShow('<div class="smc w2 top" style="width:560px"><div class="smq">?</div><h2>Ojeadores</h2><div class="smt">No hay ojeadores disponibles. ¿Deseas<br>gestionar los ojeadores del club?</div><div class="smb"><b data-sm="scgo">'+IC_CHK+'</b><b data-sm="scx">'+IC_X+'</b></div></div>');
+      smShow('<div class="smc w2 top" style="width:560px"><div class="smq">?</div><h2>Ojeadores</h2><div class="smt">'+(hayOjeador()?'Todos tus ojeadores están ocupados. ¿Deseas<br>gestionar los ojeadores del club?':'No tienes ningún ojeador contratado.<br>¿Quieres contratar uno para ojear al jugador?')+'</div><div class="smb"><b data-sm="scgo">'+IC_CHK+'</b><b data-sm="scx">'+IC_X+'</b></div></div>');
       return;
     }
     var w=Math.max(1,6-sc.q);
