@@ -2159,7 +2159,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-14l</div>
+  <div id="verTag">versión 2026-12-14m</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -6651,6 +6651,26 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
    +'<path d="M64 207 H136 L130 222 H70 Z" fill="url(#sbg)" stroke="#7a560c" stroke-width="1"/>'
    +'<ellipse cx="100" cy="222" rx="30" ry="7" fill="url(#sbg)" stroke="#7a560c" stroke-width="1"/></svg>';
   /* trofeo de la LNF Silver: hojas de plata con balón cromado sobre peana de madera */
+  /* trofeo del Campionato Sammarinese: copa conica estriada en plata pulida con rebordes de oro */
+  var TRO_SMF='<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg"><defs>'
+   +'<linearGradient id="smfsv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7C8591"/><stop offset=".10" stop-color="#D1D5DB"/><stop offset=".26" stop-color="#FFFFFF"/><stop offset=".44" stop-color="#E5E7EB"/><stop offset=".62" stop-color="#FFFFFF"/><stop offset=".80" stop-color="#C8CDD4"/><stop offset="1" stop-color="#7C8591"/></linearGradient>'
+   +'<linearGradient id="smfgg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A6E1E"/><stop offset=".2" stop-color="#E8C86A"/><stop offset=".38" stop-color="#FFF0B8"/><stop offset=".6" stop-color="#D4AF37"/><stop offset=".82" stop-color="#F5DE94"/><stop offset="1" stop-color="#8A6E1E"/></linearGradient>'
+   +'<linearGradient id="smfdk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3040"/><stop offset="1" stop-color="#0E1116"/></linearGradient></defs>'
+   +'<ellipse cx="100" cy="231" rx="54" ry="6" fill="#000" opacity=".3"/>'
+   +'<path d="M58 206 H142 L134 226 H66 Z" fill="url(#smfdk)" stroke="#05070A" stroke-width="1.2"/>'
+   +'<rect x="66" y="218" width="68" height="9" rx="2" fill="#2A3040" stroke="#05070A" stroke-width="1"/>'
+   +'<rect x="88" y="196" width="24" height="12" rx="3" fill="url(#smfgg)" stroke="#8A6E1E" stroke-width="1"/>'
+   +'<path d="M95 196 H105 L103.5 148 H96.5 Z" fill="url(#smfgg)" stroke="#8A6E1E" stroke-width="1"/>'
+   +'<path d="M58 50 H142 L118 146 H82 Z" fill="url(#smfsv)" stroke="#8A929C" stroke-width="1.1"/>'
+   +'<g fill="none" stroke="#9CA3AF" stroke-width="1" opacity=".55"><path d="M66.4 53 L85.6 144"/><path d="M76.5 53 L89.9 144"/><path d="M86.6 53 L94.2 144"/><path d="M96.6 53 L98.6 144"/><path d="M106.7 53 L102.9 144"/><path d="M116.8 53 L107.2 144"/><path d="M126.9 53 L111.5 144"/><path d="M135.3 53 L115.1 144"/></g>'
+   +'<g fill="none" stroke="#FFFFFF" stroke-width="1.7" opacity=".6"><path d="M71.4 51 L87.8 145"/><path d="M91.6 51 L96.4 145"/><path d="M111.8 51 L105.0 145"/></g>'
+   +'<path d="M70 96 q30 10 60 0" stroke="#D4AF37" stroke-width="2.2" fill="none"/>'
+   +'<rect x="80" y="140" width="40" height="9" rx="3" fill="url(#smfgg)" stroke="#8A6E1E" stroke-width="1"/>'
+   +'<ellipse cx="100" cy="50" rx="42" ry="10.5" fill="url(#smfgg)" stroke="#8A6E1E" stroke-width="1.1"/>'
+   +'<ellipse cx="100" cy="50" rx="35.5" ry="6.6" fill="#0E1116" opacity=".58"/>'
+   +'<ellipse cx="100" cy="49" rx="35.5" ry="5.8" fill="none" stroke="#FFF0B8" stroke-width=".9" opacity=".65"/>'
+   +'<path d="M66 52.5 q34 8 68 0" stroke="#FFF6D0" stroke-width="1.4" fill="none" opacity=".7"/>'
+   +'</svg>';
   var TRO_LNFS='<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg"><defs>'
    +'<linearGradient id="svs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5f666e"/><stop offset=".18" stop-color="#dfe6ec"/><stop offset=".38" stop-color="#ffffff"/><stop offset=".6" stop-color="#aab3bd"/><stop offset=".82" stop-color="#eef3f7"/><stop offset="1" stop-color="#5d646c"/></linearGradient>'
    +'<linearGradient id="svg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6310"/><stop offset=".2" stop-color="#f7d96b"/><stop offset=".4" stop-color="#fff4bd"/><stop offset=".6" stop-color="#c9981f"/><stop offset=".82" stop-color="#f0cd55"/><stop offset="1" stop-color="#7a560c"/></linearGradient>'
@@ -6877,6 +6897,7 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
     if(/copa am[eé]rica/i.test(nombre)&&/futsal/i.test(nombre))return troCopaAmerica();
     if(/afc futsal asian cup|copa asi[aá]tica/i.test(nombre))return troAsia();
     if(/copa africana|caf futsal africa/i.test(nombre))return troAfrica();
+    if(/^Campionato Sammarinese/i.test(nombre))return troUnico(TRO_SMF);
     if(/^LNF Silver/i.test(nombre))return troUnico(TRO_LNFS);
     if(/^(LFN|LNF)\b/i.test(nombre))return troUnico(TRO_LFN);
     if(/^Copa do Brasil/i.test(nombre))return troUnico(TRO_COPABR);
@@ -8690,6 +8711,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   var MUS=[{p:'EU',pn:'Europa',co:'Europa',l:['UEFA Futsal Champions League','Copa Intercontinental Futsal']},
     {p:'ES',pn:'España',co:'Europa',l:['Liga Prime Futsal','Torneo Apertura','Torneo Clausura','Segunda División','Segunda División B','Tercera División','División de Honor Catalana','Preferente Catalana','Primera Catalana','Segunda Catalana','Copa de España','Copa Catalunya','Supercopa de España']},
     {p:'BR',pn:'Brasil',co:'Sudamérica',l:['LFN — Liga Nacional de Futsal','LNF Silver','Copa do Brasil de Futsal','Supercopa do Brasil de Futsal']},
+    {p:'SM',pn:'San Marino',co:'Europa',l:['Campionato Sammarinese di Futsal']},
     {p:'PT',pn:'Portugal',co:'Europa',l:['Liga Placard','2ª Divisão','3ª Divisão','Taça de Portugal de Futsal','Taça da Liga de Futsal','Supertaça de Futsal']},
     {p:'IT',pn:'Italia',co:'Europa',l:['Serie A Futsal','Serie A2 Élite','Serie A2','Serie B','Coppa Italia Futsal','Coppa Italia Serie A2 Élite','Coppa Italia Serie A2','Supercoppa Italiana']},
     {p:'KZ',pn:'Kazajistán',co:'Europa',l:['Kazakhstan Futsal Championship','Kazakhstan Futsal Cup','Kazakhstan Futsal Super Cup']},
@@ -9193,7 +9215,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     return corto(n);
   }
   /* nombre de tarjeta: como mucho 16 caracteres sin contar espacios; el filial conserva su B/C */
-  var CORTOS={'Saviatesta Mantova':'Mantova','Sporting Altamarca':'Altamarca',"Energy Saving Futsal":"Energy Saving","Imolese 1919 Futsal":"Imolese","Antenore Sport Padova":"Antenore Padova","Modena Cavezzo Futsal":"Modena Cavezzo","Altovicentino Futsal":"Altovicentino","Leonessa Futsal RSA":"Leonessa","Buldog T.N.T. Lucrezia":"Buldog Lucrezia","Italservice Pesaro":"Pesaro","Foligno Futsal Grifoni":"Foligno Grifoni","Virtus Libera Isola d'Ischia":"Virtus Ischia","Duelle Futsal Cetraro":"Duelle Cetraro","Bitonto Futsal Club":"Bitonto","Itria Football Club":"Itria","Casertana Futsal Club":"Casertana","1983 Roma 3Z History":"Roma 3Z","Promostand Regalbuto":"Regalbuto","GEAR Piazza Armerina":"Piazza Armerina","Marsala Futsal 2012":"Marsala","Futsal Mazara 2020":"Mazara"};
+  var CORTOS={'SS Folgore/Falciano':'Folgore/Falciano','Saviatesta Mantova':'Mantova','Sporting Altamarca':'Altamarca',"Energy Saving Futsal":"Energy Saving","Imolese 1919 Futsal":"Imolese","Antenore Sport Padova":"Antenore Padova","Modena Cavezzo Futsal":"Modena Cavezzo","Altovicentino Futsal":"Altovicentino","Leonessa Futsal RSA":"Leonessa","Buldog T.N.T. Lucrezia":"Buldog Lucrezia","Italservice Pesaro":"Pesaro","Foligno Futsal Grifoni":"Foligno Grifoni","Virtus Libera Isola d'Ischia":"Virtus Ischia","Duelle Futsal Cetraro":"Duelle Cetraro","Bitonto Futsal Club":"Bitonto","Itria Football Club":"Itria","Casertana Futsal Club":"Casertana","1983 Roma 3Z History":"Roma 3Z","Promostand Regalbuto":"Regalbuto","GEAR Piazza Armerina":"Piazza Armerina","Marsala Futsal 2012":"Marsala","Futsal Mazara 2020":"Mazara"};
   function corto(n){
     n=String(n||'');
     if(CORTOS[n])return CORTOS[n];
@@ -9208,8 +9230,10 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     for(i=1;i<w.length-1;i++)orden.push(i);
     if(w.length>1)orden.push(0);
     for(i=0;i<orden.length&&largo(w.join(' '))>max;i++){var k=orden[i];if(w[k].length>3)w[k]=w[k].charAt(0)+'.';}
-    while(w.length>1&&largo(w.join(' '))>max)w.pop();
+    while(w.length>1&&largo(w.join(' '))>max&&largo(w.slice(0,-1).join(' '))>=4)w.pop();
     x=w.join(' ');
+    /* nunca dejar el nombre en dos letras: mejor recortar la palabra mas larga */
+    if(largo(x)<4){var li=0;w.forEach(function(y,j){if(y.length>w[li].length)li=j;});w[li]=w[li].slice(0,max-1)+'.';x=w.join(' ');}
     if(largo(x)>max)x=x.slice(0,max-1)+'.';
     return x+fil;
   }
@@ -14337,6 +14361,7 @@ var GRACIA_BANDS = [
     itClubes().forEach(function(t){t.flag='IT';UCL_EQ[t.name]=t;});
     frClubes().forEach(function(t){t.flag='FR';UCL_EQ[t.name]=t;});
     CTRY.forEach(function(c,ci){if(c.f==='KZ')(clubsOf(ci)[0]||[]).forEach(function(t){if(t.name==='Kairat Almaty'||t.name==='FC Semey'){t.flag='KZ';UCL_EQ[t.name]=t;}});});
+    CTRY.forEach(function(c,ci){if(c.f==='SM')(clubsOf(ci)[0]||[]).forEach(function(t){t.flag='SM';UCL_EQ[t.name]=t;});});
     UCL_CLUBES.concat(UCL_PRE.filter(function(c){return !UCL_CLUBES.some(function(x){return x[0]===c[0];});})).concat(IC_CLUBES).forEach(function(c){
       if(UCL_EQ[c[0]])return;
       var rg=rngOf(hash('ucl|'+c[0])+7),nm=UCL_NOM[c[2]][0].split(' '),ap=UCL_NOM[c[2]][1].split(' '),usados={};
@@ -14420,7 +14445,7 @@ var GRACIA_BANDS = [
     return UCL_EQ;
   }
   /* la Champions real de 32 se mantiene mientras solo haya España y Portugal */
-  function uclOn(){var u=[];CTRY.forEach(function(c,i){if(esUefa(i))u.push(c);});return u.length<2||u.every(function(c){return c.f==='ES'||c.f==='PT'||c.f==='KZ'||c.f==='LV'||c.f==='DE'||c.f==='IT'||c.f==='FR';});}
+  function uclOn(){var u=[];CTRY.forEach(function(c,i){if(esUefa(i))u.push(c);});return u.length<2||u.every(function(c){return c.f==='ES'||c.f==='PT'||c.f==='KZ'||c.f==='LV'||c.f==='DE'||c.f==='IT'||c.f==='FR'||c.f==='SM';});}
   function ptClubes(){var out=[];CTRY.forEach(function(c,ci){if(c.f==='PT')out=clubsOf(ci)[0]||[];});return out;}
   function itClubes(){var out=[];CTRY.forEach(function(c){if(c.f==='IT'&&c.comps)out=clubsOf(CTRY.indexOf(c))[0]||[];});return out;}
   function frClubes(){var out=[];CTRY.forEach(function(c,ci){if(c.f==='FR'&&c.comps)out=clubsOf(ci)[0]||[];});return out;}
@@ -14471,7 +14496,13 @@ var GRACIA_BANDS = [
       UCL_CUOTA.forEach(function(q){principal.forEach(function(n){if(dir.length<cap&&X[n].flag===q[0]&&dir.indexOf(n)<0&&(uso[q[0]]||0)<q[1]){dir.push(n);uso[q[0]]=(uso[q[0]]||0)+1;}});});
       /* si no hay clubes de ligas con plaza para llenar las 24 directas, entran los mejores que queden (así la Champions sigue en 32) */
       principal.forEach(function(n){if(dir.length<cap&&dir.indexOf(n)<0)dir.push(n);});
-      var bolsa=UCL_PRE.map(function(c){return c[0];}).concat(principal).filter(function(n){return dir.indexOf(n)<0;}).slice(0,32),mez=baraja(bolsa);
+      var bolsa=UCL_PRE.map(function(c){return c[0];}).concat(principal).filter(function(n){return dir.indexOf(n)<0;}).slice(0,32);
+      /* San Marino: el campeon de su liga va a la ronda preliminar */
+      var smq=null;CTRY.forEach(function(c,ci){if(c.f!=='SM')return;
+        [sv&&sv.champ&&sv.champ[ci]&&sv.champ[ci].liga].concat((clubsOf(ci)[0]||[]).slice().sort(function(a,b){return b.avg-a.avg;}).map(function(x){return x.name;})).forEach(function(n){if(!smq&&n&&X[n])smq=n;});
+      });
+      if(smq&&bolsa.indexOf(smq)<0)bolsa=[smq].concat(bolsa).slice(0,32);
+      var mez=baraja(bolsa);
       P=[0,1,2,3,4,5,6,7].map(function(i){return mez.slice(i*4,i*4+4);});
       fuera=dir.concat(uclPrelim(se,P,function(n){return X[n];}).map(function(g){return gtab(g,999)[0].t.name;}));
     }
