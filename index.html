@@ -5968,7 +5968,7 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
     if(/^dfb-futsal-(cup|pokal)/.test(s))return 'decup';
     if(s==='liga placard')return 'ptliga';
     if(s==='serie a futsal')return 'itliga';
-    if(s==='coppa italia futsal')return 'itcup';
+    if(/^coppa italia (futsal|serie a2( [eé]lite)?)$/.test(s))return 'itcup';
     if(s==='supercoppa italiana')return 'itsup';
     if(/^serie a2 elite/.test(s))return 'ita2';
     if(s==='supertaca de futsal')return 'ptsup';
@@ -12303,6 +12303,41 @@ var GRACIA_BANDS = [
     rounds=cupMask(rounds,label,cn);
     return rounds;
   }
+  /* Coppa Italia de la A2 Élite y de la A2: los 4 primeros de cada grupo al acabar la primera vuelta, a partido único y Final Four en sede única */
+  var CMIT={};
+  function copaMitadDe(ci,k){return k?((((CTRY[ci]&&CTRY[ci].rules&&CTRY[ci].rules[0])||{}).copas2||[])[k-1]||{}).mitad||null:null;}
+  /* copa de una categoría que no es la de tu equipo: no sale en tu calendario ni en tus directos */
+  function copaAjena(ci,k,t){var m=copaMitadDe(ci,k);return !!(m&&t&&t.d!=null&&m!==(t.d>=3?'a2':t.d>=1?'elite':''));}
+  function cupMitad(ci,k,mit){
+    var dvs=clubsOf(ci),gr=mit==='a2'?[3,4,5,6]:[1,2];
+    var w=semLiga(12,26)+1;
+    if(dvs.length<7||(S.week||1)<w)return [];
+    var sv=(S.slot>=0&&saves[S.slot])||{},se=sv.season||'',cn=S.career?S.career.name:'',key=[ci,k,se,S.slot,cn].join('|');
+    var Q=CMIT[key];
+    if(!Q)Q=CMIT[key]=gr.map(function(d){return tableFase(dvs[d][0],'A').slice(0,4).map(function(x){return x.t;});});
+    var vivos=[];
+    for(var g=0;g<Q.length;g+=2){var A=Q[g],B=Q[g+1];vivos.push(A[0],B[3],B[1],A[2]);}
+    for(g=0;g<Q.length;g+=2){A=Q[g];B=Q[g+1];vivos.push(B[0],A[3],A[1],B[2]);}
+    var label=cupList(ci)[k].label,res=curRes(),rounds=[],sede=sedeIT(label);
+    function sem(x){while(isFifaWeek(x))x++;return x;}
+    var w2=sem(w+2),wF=sem(w2+3);
+    (mit==='a2'?[['Octavos de final',w],['Cuartos de final',w2],['Semifinales',wF],['Final',wF]]:[['Cuartos de final',w],['Semifinales',wF],['Final',wF]]).forEach(function(R){
+      var nom=R[0],ff=nom==='Semifinales'||nom==='Final',ms=[],nx=[];
+      for(var i=0;i<vivos.length;i+=2){
+        var h=vivos[i],a=vivos[i+1],rg=rngOf(hash('cm|'+label+'|'+nom+'|'+h.name+'|'+a.name+'|'+se)),gl=miniSim(h,a,rg),pk=null;
+        if(gl[0]===gl[1])pk=sorteaTanda(rg).pk;
+        var win=(gl[0]-gl[1]||pk[0]-pk[1])>0?h:a;
+        if(cn&&(h.name===cn||a.name===cn)){
+          var q=res.filter(function(x){return x.n===label+' - '+nom;})[0];
+          if(q){var inv=q.h!==h.name;gl=inv?[q.ga,q.gh]:[q.gh,q.ga];pk=q.pk?(inv?[q.pk[1],q.pk[0]]:q.pk):null;win=(difRes(q)*(inv?-1:1))>0?h:a;}
+          else{win=h.name===cn?h:a;pk=null;}
+        }
+        ms.push({h:h,a:a,gh:gl[0],ga:gl[1],win:win,pk:pk});nx.push(win);
+      }
+      rounds.push({w:R[1],n:nom,ms:ms,neu:ff,sede:ff?sede:''});vivos=nx;
+    });
+    return cupMask(rounds,label,cn);
+  }
   /* Copa Catalunya: clubes catalanes no filiales, de la División de Honor Catalana a Primera; partido único y entradas escalonadas */
   var CAT_PIR=['Barça','Catgas','Mataró Futsal','Sala 5 Martorell','AE Les Corts FS','CCR Castelldefels','Canet FS','Club Manresa FS','Hospitalet Bellsport','Natació Sabadell','Ripollet','Sant Joan Despí CFS'],CAT_SEEN={},CAT_C={},CAT_LAST4=[];
   /* primera Final Four de una partida nueva: catalanes de Primera + los 2 mejores catalanes de Segunda/Segunda B */
@@ -12502,6 +12537,7 @@ var GRACIA_BANDS = [
   }
   function cupOf(ci,k){
     if(k===1&&esBR(ci))return cupSuperBR(ci);
+    if(copaMitadDe(ci,k))return cupMitad(ci,k,copaMitadDe(ci,k));
     if(k===1&&copaSala(ci))return cupCat(ci);
     if(!k&&copaSala(ci))return cupSala(ci);
     if(!k&&((((CTRY[ci]||{}).rules||[])[0]||{}).copa||{}).cruces==='tabla')return cupTabla(ci);
@@ -12641,6 +12677,7 @@ var GRACIA_BANDS = [
     function add(w,n,x,lnk){var k=w+'|'+n;if(has[k])return;has[k]=1;rows.push({w:w,c:'info',n:n,x:x||null,lnk:lnk||null});}
     try{
       cupList(ci).forEach(function(cu){
+        if(copaAjena(ci,cu.k,S.career))return;
         cupOf(ci,cu.k).forEach(function(rd){if(!rd.hide)add(rd.w,cu.label+' - '+rd.n);});
       });
       /* eliminatorias europeas: si ya has caido, quedan las fechas en el calendario para seguir el cuadro */
@@ -13405,6 +13442,8 @@ var GRACIA_BANDS = [
   function cupBr(ci,nm){
     var key=ci+'|'+nm;
     if(isSupName(nm)&&!/continental/i.test(nm)){var SB0=supBracket(ci),mm0=function(m){return {a:m.h,b:m.a,g:[m.gh,m.ga],w:m.win,pen:m.gh===m.ga};};return [{n:SB0.one?'Final':'Semifinales',w:5,m:SB0.sf.map(mm0)}].concat(SB0.fi?[{n:'Final',w:5,m:[mm0(SB0.fi)]}]:[]);}
+    var km=cupList(ci).filter(function(x){return x.label===nm&&copaMitadDe(ci,x.k);})[0];
+    if(km)return cupOf(ci,km.k).map(function(rd){return {n:rd.n,w:rd.w,m:rd.ms.map(function(m){return {a:m.h,b:m.a,g:[m.gh,m.ga],w:m.win,pen:!!m.pk};})};});
     if(copaSala(ci)&&nm==='Copa Catalunya')return cupCat(ci).map(function(rd){return {n:rd.n,w:rd.w,m:rd.ms.map(function(m){return {a:m.h,b:m.a,g:[m.gh,m.ga],w:m.win,pen:m.gh!=null&&m.gh===m.ga};})};});
     if(nm===cupName(ci)&&((((CTRY[ci]||{}).rules||[])[0]||{}).copa||{}).corte)return cupOf(ci).map(function(rd){return {n:rd.n,w:rd.w,m:rd.ms.map(function(m){return {a:m.h,b:m.a,g:[m.gh,m.ga],w:m.win,pen:!!m.pk};})};});
     if(copaSala(ci)&&nm===cupName(ci))return cupSala(ci).map(function(rd){return {n:rd.n,w:rd.w,m:rd.ms.map(function(m){return {a:m.h,b:m.a,g:[m.gh,m.ga],w:m.win,pen:m.gh!=null&&m.gh===m.ga};})};});
@@ -15929,7 +15968,7 @@ var GRACIA_BANDS = [
     var sc=schedOf(t),r=rondaDe(w,sc.length),out=[];
     if(r>=0&&r<sc.length)sc[r].forEach(function(pr){out.push({h:pr[0],a:pr[1],me:pr[0].name===t.name||pr[1].name===t.name});});
     var ci=t.ci!=null?t.ci:S.country;
-    if(!t.nat&&ci!=null)cupList(ci).forEach(function(cu){cupOf(ci,cu.k).forEach(function(rd){if(rd.w===w)rd.ms.forEach(function(m){out.push({h:m.h,a:m.a,me:m.h.name===t.name||m.a.name===t.name,cup:cu.label+' - '+rd.n,gh:m.gh,ga:m.ga});});});});
+    if(!t.nat&&ci!=null)cupList(ci).forEach(function(cu){if(copaAjena(ci,cu.k,t))return;cupOf(ci,cu.k).forEach(function(rd){if(rd.w===w)rd.ms.forEach(function(m){out.push({h:m.h,a:m.a,me:m.h.name===t.name||m.a.name===t.name,cup:cu.label+' - '+rd.n,gh:m.gh,ga:m.ga});});});});
       if(!t.nat&&ci!=null&&w===5){var sn2=supName(ci);
       if(sn2){var SB2=supBracket(ci),lst=SB2.sf.map(function(m){return {m:m,n:supSfN(sn2,SB2)};});
         if(SB2.fi)lst=lst.concat([{m:SB2.fi,n:sn2}]);
@@ -16078,7 +16117,7 @@ var GRACIA_BANDS = [
             }
           }
         }
-        cupList(ci).forEach(function(cu){cupOf(ci,cu.k).forEach(function(rd){if(rd.w===w&&!rd.ms.some(function(m){return m.h.name===t.name||m.a.name===t.name;}))out.push(mk(cu.label+' - '+rd.n,fl,rd.ms.map(function(m){return {h:m.h,a:m.a,gh:m.gh,ga:m.ga,win:m.win,pk:m.pk};})));});});
+        cupList(ci).forEach(function(cu){if(copaAjena(ci,cu.k,t))return;cupOf(ci,cu.k).forEach(function(rd){if(rd.w===w&&!rd.ms.some(function(m){return m.h.name===t.name||m.a.name===t.name;}))out.push(mk(cu.label+' - '+rd.n,fl,rd.ms.map(function(m){return {h:m.h,a:m.a,gh:m.gh,ga:m.ga,win:m.win,pk:m.pk};})));});});
       }
       var E=euro(),sc=E.sc[0];
       if(sc.w===w){var m0=sc.m[0];if(m0.a.name!==t.name&&m0.b.name!==t.name)out.push(mk(euroName('sce','Supercopa de Europa'),'EU',[{h:m0.a,a:m0.b,gh:m0.g[0],ga:m0.g[1],win:m0.w}]));}
