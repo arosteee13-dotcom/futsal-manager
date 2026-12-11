@@ -2159,7 +2159,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-14s</div>
+  <div id="verTag">versión 2026-12-14t</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -6651,6 +6651,43 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
    +'<path d="M64 207 H136 L130 222 H70 Z" fill="url(#sbg)" stroke="#7a560c" stroke-width="1"/>'
    +'<ellipse cx="100" cy="222" rx="30" ry="7" fill="url(#sbg)" stroke="#7a560c" stroke-width="1"/></svg>';
   /* trofeo de la LNF Silver: hojas de plata con balón cromado sobre peana de madera */
+  /* trofeos de la 2.a y 3.a Division portuguesas: copa clasica de plata con interior dorado,
+     asas curvas, escudo rojo de la FPF en el cuello y peana escalonada de madera */
+  function troPTS(sc){
+    var u='p'+(++TRO_UID),st=function(a){return a.map(function(c,i){return '<stop offset="'+(i/(a.length-1)).toFixed(2)+'" stop-color="'+c+'"/>';}).join('');};
+    return '<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg"><defs>'
+      +'<linearGradient id="ps'+u+'" x1="0" y1="0" x2="1" y2="0">'+st(['#7C8591','#C9CFD6','#FFFFFF','#E5E7EB','#F8FAFC','#B7BEC7','#7C8591'])+'</linearGradient>'
+      +'<linearGradient id="pg'+u+'" x1="0" y1="0" x2="1" y2="0">'+st(['#8A6310','#E8C766','#FFF4BD','#D4AF37','#F7E39B','#7A560C'])+'</linearGradient>'
+      +'<linearGradient id="pw'+u+'" x1="0" y1="0" x2="1" y2="0">'+st(['#4A1F08','#8A4110','#78350F','#5C2709','#8A4110','#42190A'])+'</linearGradient>'
+      +'</defs><g transform="translate(100 246) scale('+sc+') translate(-100 -246)">'
+      +'<ellipse cx="100" cy="240" rx="55" ry="6" fill="#000" opacity=".3"/>'
+      +'<path d="M58 230 H142 L138 240 H62 Z" fill="url(#pw'+u+')" stroke="#2A1004" stroke-width="1.1"/>'
+      +'<path d="M64 218 H136 L132 230 H68 Z" fill="url(#pw'+u+')" stroke="#2A1004" stroke-width="1.1"/>'
+      +'<path d="M70 206 H130 L127 218 H73 Z" fill="url(#pw'+u+')" stroke="#2A1004" stroke-width="1.1"/>'
+      +'<rect x="80" y="220" width="40" height="8" rx="1.2" fill="url(#pg'+u+')" stroke="#6B4A10" stroke-width=".7"/>'
+      +'<rect x="86" y="207" width="28" height="6" rx="1" fill="url(#pg'+u+')" stroke="#6B4A10" stroke-width=".6" opacity=".8"/>'
+      +'<path d="M95 206 C96 190 96 178 93 160 H107 C104 178 104 190 105 206 Z" fill="url(#ps'+u+')" stroke="#8A929C" stroke-width="1"/>'
+      +'<ellipse cx="100" cy="159" rx="17" ry="5" fill="url(#ps'+u+')" stroke="#8A929C" stroke-width="1"/>'
+      +'<path d="M56 82 C58 118 74 146 100 152 C126 146 142 118 144 82 Z" fill="url(#ps'+u+')" stroke="#8A929C" stroke-width="1.1"/>'
+      +'<g fill="none" stroke="#9CA3AF" stroke-width="1.2" opacity=".55">'
+      +'<path d="M66 92 C70 118 82 138 100 144"/><path d="M134 92 C130 118 118 138 100 144"/>'
+      +'<path d="M74 104 q26 16 52 0"/><path d="M80 120 q20 12 40 0"/></g>'
+      +'<g fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".5"><path d="M74 88 C78 116 88 136 98 143"/></g>'
+      +'<path d="M62 86 C34 90 26 118 44 136 C52 144 64 144 72 139" fill="none" stroke="url(#ps'+u+')" stroke-width="8" stroke-linecap="round"/>'
+      +'<path d="M138 86 C166 90 174 118 156 136 C148 144 136 144 128 139" fill="none" stroke="url(#ps'+u+')" stroke-width="8" stroke-linecap="round"/>'
+      +'<path d="M44 136 q-7 10 2 18" fill="none" stroke="url(#ps'+u+')" stroke-width="5" stroke-linecap="round"/>'
+      +'<path d="M156 136 q7 10 -2 18" fill="none" stroke="url(#ps'+u+')" stroke-width="5" stroke-linecap="round"/>'
+      +'<ellipse cx="100" cy="82" rx="44" ry="10" fill="url(#ps'+u+')" stroke="#8A929C" stroke-width="1.1"/>'
+      +'<ellipse cx="100" cy="83" rx="37" ry="7" fill="url(#pg'+u+')"/>'
+      +'<ellipse cx="100" cy="84" rx="32" ry="5" fill="#8A6310" opacity=".35"/>'
+      +'<path d="M100 129 h0" />'
+      +'<g transform="translate(100 146)">'
+      +'<path d="M-8 -10 h16 v7 c0 7 -4 11 -8 13 -4 -2 -8 -6 -8 -13 z" fill="#C8102E" stroke="#5C0A14" stroke-width="1"/>'
+      +'<path d="M-8 -10 h16 v3 h-16 z" fill="#046A38"/>'
+      +'<circle cx="0" cy="-2.2" r="2.6" fill="#F8FAFC"/><path d="M0 -4.8 v-1 M2.6 -2.2 h1 M-2.6 -2.2 h-1 M1.5 0.2 l.8 1 M-1.5 0.2 l-.8 1" stroke="#046A38" stroke-width=".7"/>'
+      +'<text x="0" y="6.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="4" font-weight="700" fill="#FFFFFF">FPF</text></g>'
+      +'</g></svg>';
+  }
   /* trofeos RFEF de futsal (Joyería Alegre): columna conica estriada abierta, base negra con aro
      metalico y placa con el escudo de la RFEF. Cambian el metal y el tamaño segun la division. */
   var RFEF_SV=['#6B7280','#D1D5DB','#FFFFFF','#E5E7EB','#F8FAFC','#C4CAD1','#6B7280'],
@@ -7001,6 +7038,8 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
     if(/copa am[eé]rica/i.test(nombre)&&/futsal/i.test(nombre))return troCopaAmerica();
     if(/afc futsal asian cup|copa asi[aá]tica/i.test(nombre))return troAsia();
     if(/copa africana|caf futsal africa/i.test(nombre))return troAfrica();
+    if(/^(2ª|II) Divis[ãa]o( Nacional)?( - S[ée]rie .*)?$/i.test(nombre))return troPTS(0.90);
+    if(/^(3ª|III) Divis[ãa]o( Nacional)?( - S[ée]rie .*)?$/i.test(nombre))return troPTS(0.80);
     if(/^Segunda Divisi[oó]n B( FS)?( - Grupo .*)?$/i.test(nombre))return troRFEF(RFEF_PLATA,RFEF_AGED,0.80);
     if(/^Segunda Divisi[oó]n( FS)?( - Grupo .*)?$/i.test(nombre))return troRFEF(RFEF_SV,RFEF_GOLD,0.90);
     if(/^Tercera Divisi[oó]n( FS)?( - Grupo .*)?$/i.test(nombre))return troRFEF(RFEF_PLATA,RFEF_BRONZE,0.70);
