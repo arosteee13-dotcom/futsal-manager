@@ -19376,7 +19376,7 @@ var GRACIA_BANDS = [
     var a=e.target.closest('[data-sm]'),act=a?a.getAttribute('data-sm'):null,o=S.offs&&S.offs[S.oi];
     if(!a){if(e.target===$('sm')&&!S.after)smHide();return;}
     if(act==='close')smClose();
-    else if(act==='lwp'){var dv=+a.getAttribute('data-v')||0;if(S.cedL){S.cedL.pct=dv;if(S.cedL.x)cesionPedirUI(S.cedL.x);else cesionCondUI(S.cedL.t,S.cedL.p,S.cedL.c,dv);}return;}
+    else if(act==='lwp'){var dv=+a.getAttribute('data-v')||0;if(S.cedL){S.cedL.pct=dv;if(S.cedL.x){var oiL=document.getElementById('lenOpt');cesionPedirUI(S.cedL.x,dv,oiL?Math.max(0,rnd2(kNum(oiL.value)/1000)):null);}else cesionCondUI(S.cedL.t,S.cedL.p,S.cedL.c,dv);}return;}
     else if(act==='loc'){var cn=a.getAttribute('data-c'),L0=S.cedL,tl=L0&&L0.t,pl0=L0&&L0.p,cl0=null;
       if(tl&&pl0){cesionClubes(tl,pl0).forEach(function(c){if(!cl0&&c.name===cn)cl0=c;});if(cl0)cesionCondUI(tl,pl0,cl0,S.cedL.pct);}return;}
     else if(act==='locok'){var L1=S.cedL;if(!L1)return;var oi=document.getElementById('lotOpt'),ov=Math.max(0,rnd2(kNum(oi?oi.value:0)/1000));
@@ -19489,7 +19489,9 @@ var GRACIA_BANDS = [
     if(x.t===own||x.t.name===own.name){toast('Ya es jugador de tu club');return;}
     if(!mercadoAbierto()){toast('Mercado cerrado: abre en las semanas 1-4 y 22-25');return;}
     var kn=busKn(x);
-    S.buy={x:x,lvl:kn.lvl,val:rnd2(valorDe(x.p)),price:rnd2(valorDe(x.p))};
+    /* fuera de la lista piden un 15 % más; transferible, un 10 % menos; cedible, el valor de mercado */
+    var pv=valorDe(x.p),k=x.p.tra?.9:x.p.cbl?1:1.15,ask=rnd2(pv*k);
+    S.buy={x:x,lvl:kn.lvl,val:rnd2(pv),ask:ask,k:k,price:ask};
     $('brModal').className='';
     buyShow();
   }
@@ -19499,7 +19501,7 @@ var GRACIA_BANDS = [
   function buyShow(){
     var b=S.buy,x=b.x,red=b.price>(S.money||0),kn=busKn(x),canNeg=b.lvl<2&&!(kn.a.every(function(v){return v;}));
     smShow('<div class="smc w2 top" style="width:560px"><div class="smx" data-sm="close">'+IC_X.replace('stroke="#fff"','stroke="#2a3a8f"')+'</div><div class="smcr">'+crestOf(x.t,64)+'</div><h2>Envío de oferta por jugador</h2>'
-      +'<div class="smt">¿Quieres enviar una oferta de <b'+(red?' class="rd"':'')+' id="byV">'+numInHTML('byIn',b.price*1000)+'<span class="kU">K€</span></b><br><span id="byFmt" class="dim">'+fmtM(b.price)+'</span><br>a '+esc(x.t.name)+' para comprar a '+esc(x.p.nom)+'?'+(b.lvl>=1?' (o cedido)':'')+'</div>'
+      +'<div class="smt">¿Quieres enviar una oferta de <b'+(red?' class="rd"':'')+' id="byV">'+numInHTML('byIn',b.price*1000)+'<span class="kU">K€</span></b><br><span id="byFmt" class="dim">'+fmtM(b.price)+'</span><br>a '+esc(x.t.name)+' para comprar a '+esc(x.p.nom)+'?'+(b.lvl>=1?' (o cedido)':'')+'<br><span class="dim" style="font-size:15px">'+(b.k<1?'En la lista de traspasos: precio rebajado (-10 %)':b.k>1?'Fuera de la lista de traspasos: piden un +15 %':'En la lista de cedibles: precio de mercado')+'</span></div>'
       +'<div class="smb bqs"><b class="sm" data-sm="byok">'+IC_CHK+'</b>'
       +(canNeg?'<b class="sm" data-sm="byup">'+IC_UP+'<span id="byUp">'+fmtM(pUp(b.price))+'</span></b><b data-sm="bydn">'+IC_DN+'<span id="byDn">'+fmtM(pDn(b.price))+'</span></b>':'')
       +(b.lvl>=1?'<b class="sm" data-sm="byloan">'+IC_CLK+'</b>':'')+'</div></div>');
@@ -19615,33 +19617,34 @@ var GRACIA_BANDS = [
     smShow('<div class="smc w2 top" style="width:470px"><div class="smx" data-sm="close">'+IC_X.replace('stroke="#fff"','stroke="#2a3a8f"')+'</div><div class="smcr">'+crestOf(c,64)+'</div><h2>Ceder a '+esc(c.name)+'</h2>'
       +'<div class="smt" style="margin-bottom:4px">1 temporada completa.<br>% de su sueldo que paga '+esc(c.name)+':</div>'
       +'<div class="smb" style="gap:8px">'+seg(0,'0%')+seg(50,'50%')+seg(100,'100%')+'</div>'
-      +'<div class="smt" style="margin:6px 0 0">Opción de compra (K€, 0 = ninguna)<br><b>'+numInHTML('lotOpt',0)+'</b></div>'
-      +'<div class="smb"><b class="sm" data-sm="locok">'+IC_CHK+'<span>CEDER</span></b><b class="sm" data-sm="close">'+IC_X+'<span>CANCELAR</span></b></div></div>');
+      +'<div class="smb" style="margin-top:26px"><b class="sm" data-sm="locok">'+IC_CHK+'</b><b class="sm" data-sm="close">'+IC_X+'</b></div></div>');
   }
   /* pedir cesión de un jugador de otro club */
-  function cesionPedirUI(x,pct){
-    var p=x.p,t=x.t,opt=rnd2(Math.max(.05,valorDe(p)*1.5));
-    S.cedL={x:x,pct:(pct!=null?pct:50),opt:opt};
+  function cesionPedirUI(x,pct,opt0){
+    var p=x.p,t=x.t,opt=0,lst=!!(enCedibles(t.sq,p)||p.cbl);
+    /* cedible: lo normal es pagar el 50 %; fuera de la lista, el club querrá que pagues todo el sueldo */
+    S.cedL={x:x,pct:(pct!=null?pct:(lst?50:100)),opt:opt};
     var seg=function(v,tx){return '<b class="sm" data-sm="lwp" data-v="'+v+'" style="'+(S.cedL.pct===v?'outline:3px solid #7fd3ff;':'')+'">'+tx+'</b>';};
     smShow('<div class="smc w2 top" style="width:470px"><div class="smx" data-sm="close">'+IC_X.replace('stroke="#fff"','stroke="#2a3a8f"')+'</div><div class="smcr">'+crestOf(t,64)+'</div><h2>Pedir cesión</h2>'
-      +'<div class="smt" style="margin-bottom:4px">'+esc(p.nom)+' ('+p.edad+' años) · '+esc(t.name)+'<br>1 temporada completa. ¿Cuánto de su sueldo pagas?</div>'
+      +'<div class="smt" style="margin-bottom:4px">'+esc(p.nom)+' ('+p.edad+' años) · '+esc(t.name)+'<br>1 temporada completa. ¿Cuánto de su sueldo pagas?<br><span class="dim" style="font-size:15px">'+(lst?'En la lista de cedibles: aceptan pagando ~50 %':'Fuera de la lista: querrán que pagues el 100 %')+'</span></div>'
       +'<div class="smb" style="gap:8px">'+seg(0,'0%')+seg(50,'50%')+seg(100,'100%')+'</div>'
-      +'<div class="smt" style="margin:6px 0 0">Opción de compra (K€, 0 = ninguna)<br><b>'+numInHTML('lenOpt',opt*1000)+'</b></div>'
-      +'<div class="smb"><b class="sm" data-sm="lenok">'+IC_CHK+'<span>PEDIR CESIÓN</span></b><b class="sm" data-sm="close">'+IC_X+'<span>CANCELAR</span></b></div></div>');
+      +'<div class="smb" style="margin-top:26px"><b class="sm" data-sm="lenok">'+IC_CHK+'</b><b class="sm" data-sm="close">'+IC_X+'</b></div></div>');
   }
   function cesionPedir(x,pct,opt){
     var p=x.p,t=x.t,own=S.career||S.team;
     if(!t||t===own||t.name===own.name){toast('Ya es jugador de tu club');return;}
     if(!mercadoAbierto()){toast('Mercado cerrado: abre en las semanas 1-4 y 22-25');return;}
     if((own.sq.pl||[]).length>=18){toast('Plantilla completa (18 jugadores)');return;}
-    var score=30;
+    var score=30,lst=!!(enCedibles(t.sq,p)||p.cbl);
     if(p.edad<=22)score+=28;
-    if(enCedibles(t.sq,p))score+=22;
+    score+=(pct-50)*.3;
+    if(lst)score+=22;else if(p.tra)score+=8;else score-=12;
     var enXI=(t.sq.xi||[]).indexOf(p.n)>=0;
     if(!enXI)score+=12;
     if(divDe(t)<divDe(own))score+=10;
     if(opt>0)score+=8;
     score=Math.min(95,score);
+    if(lst&&pct>=50)score=Math.max(score,90);
     if(Math.random()*100>score){
       smShow('<div class="smc w2 top" style="width:440px"><div class="smcr">'+crestOf(t,64)+'</div><h2>Cesionario</h2><div class="smt">'+esc(t.name)+' no quiere ceder a '+esc(p.nom)+' en estas condiciones.</div><div class="smb"><b data-sm="close">'+IC_CHK+'</b></div></div>');
       return;
@@ -19865,12 +19868,12 @@ var GRACIA_BANDS = [
     else if(act==='byok'){
       if(b.price>(S.money||0)){toast('No tienes presupuesto suficiente');return;}
       var nq=noQuiere(p,b.price,b.val,0,cl);if(nq){buyInfo('Oferta rechazada',nq,cl);return;}
-      var r=buyDecide(b.price,b.val);
+      var r=buyDecide(b.price,b.ask||b.val);
       if(r==='yes'){S.buyStep=1;buyInfo('Oferta de traspaso',esc(cl.name)+' aceptó su oferta por<br>'+esc(p.nom)+'. Ahora negocia su sueldo.',cl,1);}
       else buyInfo('Oferta rechazada',r==='no'?esc(cl.name)+' no está interesado en vender a '+esc(p.nom)+'.':esc(cl.name)+' rechazó su oferta por '+esc(p.nom)+'.',cl);
     }
     else if(act==='byloan'){
-      b.f1=rnd2(b.val*.083);b.f2=rnd2(b.val*.17);
+      var kc=p.cbl?.9:1.15;b.f1=rnd2(b.val*.083*kc);b.f2=rnd2(b.val*.17*kc);
       smShow('<div class="smc w2 top" style="width:433px"><div class="smx" data-sm="close">'+IC_X.replace('stroke="#fff"','stroke="#2a3a8f"')+'</div><div class="smcr">'+crestOf(cl,64)+'</div><h2>Negociación de cesión</h2><div class="smt" style="margin-bottom:16px">Negociando cesión de '+esc(p.nom)+'<br>con '+esc(cl.name)+' (valor de mercado: '+fmtM(b.val)+')</div>'
         +'<div class="lpo" data-sm="byl1"><span>Hasta final de temporada</span><b>'+fmtM(b.f1)+'</b></div><div class="lpo" data-sm="byl2"><span>Hasta final de próxima temporada</span><b>'+fmtM(b.f2)+'</b></div></div>');
     }
