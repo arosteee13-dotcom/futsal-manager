@@ -1350,7 +1350,7 @@ input,select,textarea,button{font-family:inherit}
 .lpo span{flex:1;font-size:21px}.lpo b{width:112px;font-size:25px;border-left:1px solid rgba(255,255,255,.6);line-height:38px}
 .lpo:active{transform:scale(.98)}
 .smt b.rd{color:#f00}
-.numIn{width:96px;border:0;border-bottom:2px solid currentColor;background:transparent;font:inherit;font-weight:800;text-align:center;color:inherit;outline:none;padding:0 2px}
+.numIn{width:4.6em;border:0;border-bottom:2px solid currentColor;background:transparent;font:inherit;font-weight:800;text-align:center;color:inherit;outline:none;padding:0 2px}
 .numIn::-webkit-outer-spin-button,.numIn::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .kU{font-size:.8em;font-weight:700;opacity:.75;margin-left:2px}
 .smfrog{position:absolute;left:50%;top:-40px;margin-left:-40px;width:80px;height:80px}
@@ -1918,6 +1918,10 @@ input,select,textarea,button{font-family:inherit}
 .smb b:not(.sm),.smb.bqs b:not(.sm){flex:0 0 46px!important;width:46px!important;min-width:46px!important;max-width:46px!important;height:46px!important;border-radius:6px!important;background:linear-gradient(#2a3fb8,#1a2a90)!important}
 .smb b:not(.sm) svg,.smb.bqs b:not(.sm) svg{width:28px!important;height:28px!important}
 .smb:not(.bqs){gap:20px}
+/* subir/bajar a juego con aceptar/cerrar: mismo alto, color y esquinas */
+.smb b.sm,.smb.bqs b.sm{flex:0 0 72px!important;width:72px!important;min-width:72px!important;max-width:72px!important;height:46px!important;gap:3px;border-radius:6px!important;background:linear-gradient(#2a3fb8,#1a2a90)!important}
+.smb b.sm svg,.smb.bqs b.sm svg{width:22px!important;height:18px!important}
+.smbx div b{font-size:28px}
 #dnModal{display:flex;position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:30;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s ease,visibility 0s linear .16s}
 #dnModal.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .16s ease}
 #dnModal .dbx{transform:translateY(10px) scale(.96);transition:transform .22s cubic-bezier(.2,1.1,.3,1)}
@@ -2137,7 +2141,6 @@ input,select,textarea,button{font-family:inherit}
   <div class="hb" id="hbSmall" data-nav="back" style="right:267px;width:43px;display:none"><svg viewBox="0 0 12 14"><polygon points="12,0 12,14 0,7" fill="#fff"/></svg></div>
   <div class="hb" id="hbSkip" data-nav="skip" style="right:219px;width:148px;display:none">SIMULAR <svg viewBox="0 0 12 14"><polygon points="0,0 0,14 12,7" fill="#fff"/></svg></div>
   <div class="hb" id="hbSim" data-nav="sim" style="right:267px;width:150px;display:none">SIMULAR <svg viewBox="0 0 20 14"><polygon points="0,0 0,14 9,7" fill="#fff"/><polygon points="9,0 9,14 18,7" fill="#fff"/></svg></div>
-  <div class="hb" id="hbBid" data-nav="bids" style="right:427px;width:150px;display:none">OFERTAS <svg viewBox="0 0 12 14"><polygon points="0,0 0,14 12,7" fill="#fff"/></svg></div>
   <div class="hb" id="hbCont" data-nav="cont" style="right:70px;width:185px;display:none"><span id="hbContT">CONTINUAR</span> <svg viewBox="0 0 12 14"><polygon points="0,0 0,14 12,7" fill="#fff"/></svg></div>
 </div>
 <div id="tabTrof">TROFEOS</div><div id="tabEst">ESTADÍSTICAS</div><div id="tabCan">CANTERA</div>
@@ -7222,9 +7225,6 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     $('hbCont').style.width=c.skip?'135px':'185px';
     $('hbCont').style.display=c.cont?'flex':'none';
     $('hbSim').style.display=(id==='hub'&&S.career&&S.career.sq)?'flex':'none';
-    var _svB=S.slot>=0?saves[S.slot]:null,_nb=_svB&&!_svB.natTeam&&((_svB.bids||[]).length)?(_svB.bids||[]).length:0;
-    $('hbBid').style.display=(id==='hub'&&_nb)?'flex':'none';
-    $('hbBid').innerHTML='OFERTAS'+(_nb>1?' ('+_nb+')':'')+' <svg viewBox="0 0 12 14"><polygon points="0,0 0,14 12,7" fill="#fff"/></svg>';
     xiFade(id);
     if(id==='play')renderList();
     if(id==='ajus'){ajRender();ajMsg('');}
@@ -9177,6 +9177,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   /* ===== Cantera de cualquier club: pestaña de la ficha ===== */
   var CANT_LBL=['RIT','TIR','PAS','REG','DEF','FÍS'],CANT_LBLP=['REF','COL','MAN','SAL','SAQ','PIE'];
   function acadOwn(t){return !!(S.career&&t&&t.sq===S.career.sq);}
+  function acadSeed(){var sv=S.slot>=0?saves[S.slot]:null;if(!sv)return '';if(!sv.acSeed)sv.acSeed=canSeed();return sv.acSeed;}
   function acadTag(){var sv=S.slot>=0?saves[S.slot]:null;return (sv&&sv.season)||'';}
   /* canteranos que llegan de la base de datos y aun no han subido al primer equipo */
   function acadReal(t){
@@ -9197,20 +9198,19 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   /* hornada propia del club (misma fórmula que la cantera del usuario), estable durante la temporada */
   function acadGen(t,n){
     var cy=CTRY[t.ci!=null?t.ci:S.country]||{},code=t.flag||cy.f||'ES',nm=canNames(code),l=canLvl(t),
-        sd0=t.name+'|ac'+acadTag(),used={},out=[],i;
+        sd0=t.name+'|ac'+acadTag()+'|'+acadSeed(),used={},out=[],i;
     ((t.sq&&t.sq.pl)||[]).forEach(function(p){used[p.nom]=1;});
     ((t.sq&&t.sq.canq)||[]).forEach(function(p){used[p.nom]=1;});
     for(i=0;i<n;i++){
       var sd=sd0+'|'+i,nom,k=0;
-      do{nom=nm.f[hash(sd+'f'+k)%nm.f.length]+' '+nm.l[hash(sd+'l'+k)%nm.l.length];k++;}while(used[nom]&&k<40);
+      do{nom=nm.f[canMix(sd+'f'+k)%nm.f.length]+' '+nm.l[canMix(sd+'l'+k)%nm.l.length];k++;}while(used[nom]&&k<40);
       used[nom]=1;
-      var r=(hash(sd+'o')%1000)/1000,age=15+hash(sd+'a')%4,
-          pos=(hash(sd+'u')%100<3?'UNI':CAN_POS[hash(sd+'p')%CAN_POS.length]),
-          ovr=clamp(Math.round(37+l*1.4+r*r*13-2),28,84),
-          plo=Math.min(ovr+hash(sd+'q')%6,96),phi=Math.min(99,plo+9+hash(sd+'h')%9+Math.floor(l/7));
-      plo=Math.min(plo,phi-4);
-      var nac=hash(sd+'n')%100<88?code:(function(){var o=['BR','AR','FR','PT','ES','IT'].filter(function(c){return c!==code;});return o[hash(sd+'m')%o.length];})();
-      var q={nom:nom,pos:pos,nac:nac,edad:age,ovr:ovr,plo:plo,phi:phi,pie:(hash(sd+'pi')%100<12?'I':(hash(sd+'pa')%100<6?'A':'D'))};
+      var r=(canMix(sd+'o')%1000)/1000,age=15+canMix(sd+'a')%4,
+          pos=(canMix(sd+'u')%100<3?'UNI':CAN_POS[canMix(sd+'p')%CAN_POS.length]),
+          ovr=canOvr(t,l,r),
+          phi=canPot(ovr,l,canMix(sd+'h')),plo=Math.max(ovr+4,phi-8-canMix(sd+'q')%5);
+      var nac=canMix(sd+'n')%100<88?code:(function(){var o=['BR','AR','FR','PT','ES','IT'].filter(function(c){return c!==code;});return o[canMix(sd+'m')%o.length];})();
+      var q={nom:nom,pos:pos,nac:nac,edad:age,ovr:ovr,plo:plo,phi:phi,pie:(canMix(sd+'pi')%100<12?'I':(canMix(sd+'pa')%100<6?'A':'D'))};
       q.at=atributosCore({nom:nom,nac:nac,n:0,pos:pos,ovr:ovr},[]);
       out.push(q);
     }
@@ -11513,8 +11513,8 @@ var GRACIA_BANDS = [
           var sd=t.name+'|ai'+yr+'|'+j,nom,z=0;
           do{nom=nm.f[hash(sd+'f'+z)%nm.f.length]+' '+nm.l[hash(sd+'l'+z)%nm.l.length];z++;}while(used[nom]&&z<30);
           if(used[nom])continue;used[nom]=1;
-          var r=(hash(sd+'o')%1000)/1000,ovr=clamp(Math.round(38+l*1.45+r*r*14-2),30,85),
-              pot=Math.min(99,ovr+8+hash(sd+'q')%10+Math.floor(l/6)),pos=(hash(sd+'u')%100<2?'UNI':CAN_POS[hash(sd+'p')%CAN_POS.length]);
+          var r=(hash(sd+'o')%1000)/1000,ovr=canOvr(t,l,r)+4,
+              pot=canPot(ovr,l,canMix(sd+'q')),pos=(hash(sd+'u')%100<2?'UNI':CAN_POS[hash(sd+'p')%CAN_POS.length]);
           var p={canq:1,sy:yr,agN:sv.edadN||0,n:freeNum(t.sq),nom:nom,pos:pos,nac:code,edad:18+hash(sd+'a')%2,ovr:ovr,pot:pot,pie:(hash(sd+'pi')%100<12?'I':(hash(sd+'pa')%100<6?'A':'D'))};
           pl.push(p);t.sq._rows=null;
           (A[t.name]=A[t.name]||{ci:ci,list:[]}).list.push(JSON.parse(JSON.stringify(p)));tot++;
@@ -11763,7 +11763,7 @@ var GRACIA_BANDS = [
       var pb=t.sq.pl.filter(function(z){return z.nom===bd.p;})[0],cb=null;
       try{cb=findClubByName(bd.club);}catch(e){}
       if(!pb||!cb)return;
-      if(out.some(function(o){return o.p.nom===pb.nom;}))return;
+      out=out.filter(function(o){return o.bid||o.p.nom!==pb.nom;});
       out.unshift({p:pb,club:cb,val:bd.val,off:bd.off,rol:bd.rol||'Rotación',bid:1});
     });
     S.offFor=t.name;S.offs=out;return out;
@@ -11813,9 +11813,7 @@ var GRACIA_BANDS = [
     if(add){sv.bidsW=w;sv.bidsNew=1;S.offFor=null;persist();}
   }
   /* ofertas por tus jugadores: un aviso con avatar, nombre, posicion y la oferta */
-  var BID_IK='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 7"/></svg>',
-      BID_IX='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>';
-  /* aviso: han llegado ofertas (el listado se abre solo si lo pides) */
+  /* aviso: han llegado ofertas; Ver ofertas lleva a Transferencias Salientes */
   function bidNotice(){
     var sv=S.slot>=0?saves[S.slot]:null;if(!sv)return;
     var n=(sv.bids||[]).length;if(!n)return;
@@ -11826,66 +11824,6 @@ var GRACIA_BANDS = [
       +'<div class="smt" style="font-size:19px">'+(n===1?'Ha llegado una oferta por uno de tus jugadores.':'Han llegado ofertas por <b>'+n+'</b> de tus jugadores.')+'</div>'
       +'<div class="smb"><div data-sm="bidview" style="display:flex;align-items:center;justify-content:center;padding:0 20px;height:46px;border-radius:7px;background:linear-gradient(135deg,#1a3a8f,#4a2f8a);color:#fff;font-weight:700;font-size:15px;letter-spacing:.02em;cursor:pointer">VER OFERTAS</div></div></div>');
   }
-  function bidOpen(){
-    var sv=S.slot>=0?saves[S.slot]:null;if(!sv)return;
-    var L=bidsPending(sv);
-    if(!L.length){toast('No hay ofertas pendientes');return;}
-    S.job=null;S.offV=null;
-    var sq=(S.career&&S.career.sq)||null;
-    var rows=L.map(function(b,i){
-      var p=null;if(sq&&sq.pl)sq.pl.forEach(function(z){if(z.nom===b.p&&!p&&!z.ced)p=z;});
-      var cl=null;try{cl=findClubByName(b.club);}catch(e){}
-      var lg=p?lineaDe(p.pos):LINEAS[0];
-      return '<div style="display:flex;align-items:center;gap:10px;margin:8px 0;padding:8px 10px;background:#e9e9f0;border-radius:9px;text-align:left">'
-        +'<div style="width:50px;height:50px;flex:none;border-radius:50%;overflow:hidden;background:#d5d5e2;display:flex;align-items:center;justify-content:center;line-height:0">'+(p?faceOf(p,48,sq):'')+'</div>'
-        +'<div style="flex:1;min-width:0">'
-        +'<div style="display:flex;align-items:center;gap:7px;min-width:0">'
-        +'<span style="font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(p?p.nom:b.p)+'</span>'
-        +(p?'<span style="flex:none;font-size:12px;font-weight:800;color:#fff;background:'+lg.col+';border-radius:3px;padding:1px 5px">'+posTx(p.pos)+'</span>':'')
-        +'</div>'
-        +'<div style="display:flex;align-items:center;gap:6px;margin-top:4px;font-size:14px;color:#333;min-width:0">'
-        +(cl?'<span style="width:18px;height:18px;flex:none;display:inline-flex">'+crestOf(cl,18)+'</span>':'')
-        +'<span style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(b.club)+'</span></div>'
-        +'</div>'
-        +'<div style="flex:none;text-align:right">'
-        +'<div style="font-size:16px;font-weight:800;color:#0a7a32;white-space:nowrap">'+fmtM(b.off)+'</div>'
-        +'<div style="display:flex;gap:6px;margin-top:5px;justify-content:flex-end">'
-        +'<b data-sm="bidok:'+i+'" title="Aceptar la oferta" style="width:40px;height:32px;border-radius:6px;background:linear-gradient(135deg,#1f7a3f,#0e4a24);display:flex;align-items:center;justify-content:center;cursor:pointer">'+BID_IK+'</b>'
-        +'<b data-sm="bidno:'+i+'" title="Rechazar la oferta" style="width:40px;height:32px;border-radius:6px;background:linear-gradient(135deg,#a83434,#6b1a1a);display:flex;align-items:center;justify-content:center;cursor:pointer">'+BID_IX+'</b>'
-        +'</div></div></div>';
-    }).join('');
-    smShow('<div class="smc w2 top" style="width:660px"><div class="smq" style="background:#fff"><svg width="38" height="38"><use href="#i-coin"/></svg></div>'
-      +'<h2 style="font-size:23px">OFERTAS POR TUS JUGADORES</h2>'
-      +'<div class="smt" style="font-size:16px">'+rows
-      +'<div style="margin-top:6px;font-size:13px;color:#555">'+(mercadoAbierto()?'El mercado está abierto: puedes cerrar el traspaso ahora.':'El mercado está cerrado: la oferta se podrá cerrar en las semanas 1-4 y 22-25.')+'</div></div>'
-      +'<div style="display:flex;justify-content:center;margin-top:10px"><b data-sm="bidclear" style="width:220px;height:44px;border-radius:7px;background:linear-gradient(135deg,#1a3a8f,#4a2f8a);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:14px;font-weight:700;letter-spacing:.02em">NADA, GRACIAS</b></div></div>');
-  }
-  function bidClear(){
-    var sv=S.slot>=0?saves[S.slot]:null;if(!sv)return;
-    sv.bids=[];sv.bidsNew=0;persist();smClose();reset('hub');
-    toast('Has rechazado todas las ofertas');
-  }
-  $('sm').addEventListener('click',function(e){
-    var b=e.target.closest('[data-sm]');if(!b)return;
-    var act=b.getAttribute('data-sm')||'';
-    if(act==='bidclear'){bidClear();return;}
-    var m=/^bid(ok|no):(\d+)$/.exec(act);if(!m)return;
-    var sv=S.slot>=0?saves[S.slot]:null,L=sv&&bidsPending(sv),i=+m[2],B=L&&L[i];
-    if(!B){smClose();return;}
-    var cl=null;try{cl=findClubByName(B.club);}catch(e){}
-    if(m[1]==='no'){
-      sv.bids.splice(i,1);sv.bidsNew=0;persist();
-      if((sv.bids||[]).length)bidOpen();else{smHide();reset('hub');}
-      return;
-    }
-    if(!mercadoAbierto()){toast('Mercado cerrado: abre en las semanas 1-4 y 22-25');return;}
-    var p=((S.career&&S.career.sq&&S.career.sq.pl)||[]).filter(function(q){return q.nom===B.p;})[0];
-    if(!cl||!p){toast('Esa oferta ya no está disponible');smClose();bidOpen();return;}
-    sv.bids.splice(i,1);sv.bidsNew=0;persist();smHide();
-    S.bidAfter=1;
-    try{sellCore(p,cl,B.off);}catch(e){console.error(e);S.bidAfter=0;}
-  });
-
   /* ===== Mercado de la IA: los clubes rivales fichan entre ellos en cada ventana ===== */
   function aiDrop(sv,nom){
     if(!sv||!sv.aip)return;
@@ -12223,7 +12161,7 @@ var GRACIA_BANDS = [
     /* una ronda elimina hasta llegar a `target`; los mejores (por division) se llevan los exentos */
     function play(nom,w,target,neu){
       var k=Math.max(0,alive.length-target);if(!k)return;
-      var pool=alive.slice().sort(function(a,b){return tierOf(a)-tierOf(b)||hash(a.name+'|'+nom+'|'+se)-hash(b.name+'|'+nom+'|'+se);}),
+      var pool=alive.slice().sort(function(a,b){return tierOf(a)-tierOf(b)||catOrd(a.name,nom,se)-catOrd(b.name,nom,se);}),
           nb=Math.max(0,pool.length-2*k),by=pool.slice(0,nb),rest=pool.slice(nb),ms=[],nx=[],q;
       for(q=0;q+1<rest.length;q+=2){
         var h=rest[q],a=rest[q+1];if(!neu&&tierOf(a)>tierOf(h)){var tt=h;h=a;a=tt;}
@@ -14838,7 +14776,7 @@ var GRACIA_BANDS = [
     if(t.sq&&t.sq.pr>0)return Math.round(t.sq.pr*250*k)/1000;
     return Math.max(.005,Math.round(.008*t.avg*t.avg*fd*fc*fj*ESC_SALA*1000)/1000);
   }
-  function upDlg(tit,what,c,l,ok){var m=$('upModal'),w=1+Math.floor(l/5);if(!m._b){m._b=1;m.addEventListener('click',function(e){var b=e.target.closest('[data-up]');if(!b&&e.target!==m)return;var f=b&&b.getAttribute('data-up')==='ok'?m._ok:null;m.classList.remove('on');m.innerHTML='';m._ok=null;if(f)f();});}m.innerHTML='<div class="dbx"><h2>'+tit+'</h2><p>¿Quieres invertir '+fmtM(c)+' para mejorar '+what+' al nivel '+(l+1)+'? La obra tardará '+w+(w>1?' semanas':' semana')+'.</p><div class="cpk"><button data-up="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button><button data-up="no"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div></div>';m.classList.add('on');m._ok=ok;}
+  function upDlg(tit,what,c,l,ok){var m=$('upModal');if(!m._b){m._b=1;m.addEventListener('click',function(e){var b=e.target.closest('[data-up]');if(!b&&e.target!==m)return;var f=b&&b.getAttribute('data-up')==='ok'?m._ok:null;m.classList.remove('on');m.innerHTML='';m._ok=null;if(f)f();});}m.innerHTML='<div class="dbx"><h2>'+tit+'</h2><p>¿Quieres invertir '+fmtM(c)+' para mejorar '+what+' al nivel '+(l+1)+'?</p><div class="cpk"><button data-up="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button><button data-up="no"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div></div>';m.classList.add('on');m._ok=ok;}
   /* mejora terminada: modal con la barra de nivel llenandose */
   function upDone(kind,lvl,prev){
     var trn=kind==='trn',col=trn?'#1f4a9e':'#0f7a4a',col2=trn?'#4c7bd9':'#2fae74',
@@ -14930,6 +14868,16 @@ var GRACIA_BANDS = [
   }
   var CAN_POS=['POR','DFC','DFC','MC','MC','DFC','MC','MC','MC','MC','MC','MC','MC','DC','DC'];
   var CAN_MAX=Infinity; /* la cantera no tiene tope */
+  /* un canterano sale bastante por debajo del primer equipo; lo que promete está en el potencial */
+  function canOvr(t,l,r){return clamp(Math.min(Math.round(33+l+r*r*r*14),Math.round(t.avg||60)-10),30,70);}
+  /* el potencial alto es la excepción: una buena cantera solo lo hace algo más frecuente */
+  function canPot(ovr,l,h){
+    var x=h%100,top=3+Math.floor(l/4),bueno=15+Math.floor(l/2);
+    return Math.min(96,ovr+Math.floor(l/10)+(x<top?27:x<top+bueno?17:7)+(h>>>8)%9);
+  }
+  /* hash bien mezclado: textos casi iguales dan valores sin relación */
+  function canMix(s){var x=hash(s);x=Math.imul(x^(x>>>16),0x85EBCA6B);x=Math.imul(x^(x>>>13),0xC2B2AE35);return (x^(x>>>16))>>>0;}
+  function canSeed(){return Math.random().toString(36).slice(2,8);}
   /* genera n canteranos nuevos (hornada): edad 15-17, potencial como rango */
   function canNew(t,n){
     var C=t.sq.can,l=canLvl(t),cy=CTRY[S.country],code=(cy&&cy.f)||'ES',nm=canNames(code),used={},out=[],i;
@@ -14939,14 +14887,14 @@ var GRACIA_BANDS = [
       C.seq=(C.seq||0)+1;
       var cq=t.sq.canq&&t.sq.canq[C.seq-1];
       if(cq&&!used[cq.nom]){var q0=JSON.parse(JSON.stringify(cq));used[q0.nom]=1;if(!q0.at)q0.at=atributosCore({nom:q0.nom,nac:q0.nac,n:0,pos:q0.pos,ovr:q0.ovr},[]);q0.sec=(q0.sec&&q0.sec.length)?q0.sec:(posSec({nom:q0.nom,nac:q0.nac,n:0,pos:q0.pos,ovr:q0.ovr,edad:q0.edad,at:q0.at})[0]||null);out.push(q0);continue;}
-      var sd=t.name+'|c'+C.seq,nom,k=0;
-      do{nom=nm.f[hash(sd+'f'+k)%nm.f.length]+' '+nm.l[hash(sd+'l'+k)%nm.l.length];k++;}while(used[nom]&&k<30);
+      if(!C.seed)C.seed=canSeed();
+      var sd=t.name+'|'+C.seed+'|c'+C.seq,nom,k=0;
+      do{nom=nm.f[canMix(sd+'f'+k)%nm.f.length]+' '+nm.l[canMix(sd+'l'+k)%nm.l.length];k++;}while(used[nom]&&k<30);
       used[nom]=1;
-      var r=(hash(sd+'o')%1000)/1000,age=15+hash(sd+'a')%3,pos=(hash(sd+'u')%100<2?'UNI':CAN_POS[hash(sd+'p')%CAN_POS.length]),
-          ovr=clamp(Math.round(38+l*1.45+r*r*14-2),30,85),plo=ovr+hash(sd+'q')%5,phi=Math.min(99,plo+10+hash(sd+'h')%8+Math.floor(l/6));
-      plo=Math.min(plo,phi-4);
-      var nac=hash(sd+'n')%100<85?code:(function(){var o=['BR','AR','FR','PT','ENG','ES'].filter(function(c){return c!==code;});return o[hash(sd+'m')%o.length];})();
-      var q={nom:nom,pos:pos,nac:nac,edad:age,ovr:ovr,plo:plo,phi:phi,pie:(hash(sd+'pi')%100<12?'I':(hash(sd+'pa')%100<6?'A':'D'))};
+      var r=(canMix(sd+'o')%1000)/1000,age=15+canMix(sd+'a')%3,pos=(canMix(sd+'u')%100<2?'UNI':CAN_POS[canMix(sd+'p')%CAN_POS.length]),
+          ovr=canOvr(t,l,r),phi=canPot(ovr,l,canMix(sd+'h')),plo=Math.max(ovr+4,phi-8-canMix(sd+'q')%5);
+      var nac=canMix(sd+'n')%100<85?code:(function(){var o=['BR','AR','FR','PT','ENG','ES'].filter(function(c){return c!==code;});return o[canMix(sd+'m')%o.length];})();
+      var q={nom:nom,pos:pos,nac:nac,edad:age,ovr:ovr,plo:plo,phi:phi,pie:(canMix(sd+'pi')%100<12?'I':(canMix(sd+'pa')%100<6?'A':'D'))};
       q.at=atributosCore({nom:nom,nac:nac,n:0,pos:pos,ovr:ovr},[]);
       q.sec=posSec({nom:nom,nac:nac,n:0,pos:pos,ovr:ovr,edad:age,at:q.at})[0]||null;
       out.push(q);
@@ -15020,7 +14968,7 @@ var GRACIA_BANDS = [
     return n;
   }
   function canInit(t){
-    var C={promo:2,list:[],nuevos:[],lastH:S.week||1,seasonMark:0,seasonTag:(S.slot>=0&&saves[S.slot]&&saves[S.slot].season)||'',seq:0,y:1};
+    var C={promo:2,list:[],nuevos:[],seasonMark:0,seasonTag:(S.slot>=0&&saves[S.slot]&&saves[S.slot].season)||'',seq:0,y:1};
     t.sq.can=C;
     C.list=canNew(t,Math.max(6+Math.floor(canLvl(t)/7),(t.sq.canq||[]).length));
     /* los canteranos que vienen de la base no pueden desaparecer aunque el generador se los salte */
@@ -15039,7 +14987,7 @@ var GRACIA_BANDS = [
     canSort(C);
     canSave();
   }
-  /* se llama al avanzar cada semana: hornadas nuevas cada 8 semanas y paso de temporada */
+  /* se llama al avanzar cada semana: una hornada por temporada y paso de temporada */
   function canTick(){
     var t=S.career;if(!t||!t.sq)return;
     if(!t.sq.can)canInit(t);
@@ -15048,6 +14996,7 @@ var GRACIA_BANDS = [
     var C=t.sq.can,L=seasonLen(),l=canLvl(t),msg=[];
     var _svC=(S.slot>=0?saves[S.slot]:null),_tag=(_svC&&_svC.season)||'';
     if(C.seasonTag===undefined)C.seasonTag=_tag;
+    if(C.hornTag===undefined)C.hornTag=C.seasonTag;
     var _newSeason=!!(_tag&&C.seasonTag!==_tag);
     if(_newSeason||(S.week>1&&(S.week-1)%L===0&&C.seasonMark!==S.week)){
       C.seasonTag=_tag;C.seasonMark=S.week;C.promo=2;C.evT=0;
@@ -15073,9 +15022,13 @@ var GRACIA_BANDS = [
       });
       C.evT=et+1;canSort(C);
     }
-    if(S.week-C.lastH>=8){
-      C.nuevos=canNew(t,2+Math.floor(l/8));
-      C.lastH=S.week;
+    /* una sola hornada al año, al empezar la temporada */
+    if(C.hornTag!==_tag){
+      var nu=canNew(t,4+Math.floor(l/5));
+      /* simulando, las hornadas se acumulan para decidir sobre todas al terminar */
+      C.nuevos=S.simAcum?S.simAcum.concat(nu):nu;
+      if(S.simAcum)S.simAcum=C.nuevos.slice();
+      C.hornTag=_tag;
       S.hubHorn={n:C.nuevos.length,list:C.nuevos.map(function(q){return {nom:q.nom,pos:q.pos,edad:q.edad,ovr:q.ovr};})};
     }
     if(msg.length)S.hubMsgs=(S.hubMsgs||[]).concat(msg);
@@ -15116,7 +15069,7 @@ var GRACIA_BANDS = [
     h+='<div style="display:flex;justify-content:space-between;align-items:baseline;margin:6px 4px 8px;font-size:20px;font-weight:700"><span>CANTERANOS</span><span style="font-size:17px;font-weight:600;opacity:.9">Promociones restantes: '+C.promo+'/2</span></div>';
     h+='<div id="canRows">'+canGroups(C.list,sq,false)+'</div>';
     if(!C.list.length)h+='<div class="pend" style="width:820px">No quedan canteranos.</div>';
-    h+='<div style="display:flex;justify-content:space-between;align-items:baseline;margin:14px 4px 8px;font-size:20px;font-weight:700"><span>NUEVOS</span><span style="font-size:15px;font-weight:600;opacity:.9">'+(C.nuevos.length?'Decide antes de la próxima hornada':'Sin hornada pendiente')+' · Nueva hornada cada 8 semanas · próxima en '+Math.max(0,(C.lastH||0)+8-(S.week||1))+' semana'+(Math.max(0,(C.lastH||0)+8-(S.week||1))===1?'':'s')+' · '+C.list.length+'/'+CAN_MAX+' en cantera</span></div>';
+    h+='<div style="display:flex;justify-content:space-between;align-items:baseline;margin:14px 4px 8px;font-size:20px;font-weight:700"><span>NUEVOS</span><span style="font-size:15px;font-weight:600;opacity:.9">'+(C.nuevos.length?'Decide antes de la próxima hornada':'Sin hornada pendiente')+' · Una hornada al empezar cada temporada · '+C.list.length+'/'+CAN_MAX+' en cantera</span></div>';
     if(C.nuevos.length)h+='<div>'+canGroups(C.nuevos,sq,true)+'</div>';
     $('canBody').innerHTML=h+'</div>';
   }
@@ -16016,6 +15969,8 @@ var GRACIA_BANDS = [
   });
 
   /* ===== Simulacion y partido ===== */
+  /* sorteo de Copa Catalunya: hash(nombre+temporada) casi no cambiaba de un año a otro; aquí se mezclan los bits (2026/27 conserva su sorteo) */
+  function catOrd(n,nom,se){if(se==='2026/27')return hash(n+'|'+nom+'|'+se);var x=hash(n)^Math.imul(hash(se+'|'+nom),0x9E3779B1);x=Math.imul(x^(x>>>16),0x85EBCA6B);x=Math.imul(x^(x>>>13),0xC2B2AE35);return (x^(x>>>16))>>>0;}
   function rngOf(seed){var x=(seed|0)||1;return function(){x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296;};}
   /* l llega en escala de fútbol 11; GOL_SALA la sube a marcadores de sala */
   var GOL_SALA=2.2;
@@ -17618,6 +17573,8 @@ var GRACIA_BANDS = [
   function resIco(nm,sz,ci){
     var u=null,im=null;
     try{u=compLogoFor(ci!=null?ci:S.country,nm);}catch(e){}
+    /* tu liga y sus playoffs: el logo de tu división aunque el nombre no case */
+    if(!u&&S.career&&(nm===S.career.div||/playoff|ascenso/i.test(nm)))try{u=compLogo(S.career);}catch(e){}
     if(!u){try{im=compImg(nm);}catch(e){}}
     else im='<img src="'+esc(u)+'" referrerpolicy="no-referrer" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:2px;box-sizing:border-box">';
     var tro=resTro(nm,sz,ci);/* debajo: si el logo no carga, se queda el trofeo */
@@ -18969,7 +18926,7 @@ var GRACIA_BANDS = [
       saveLoans();
       sellInfo('Jugador cedido',esc(p2.nom)+' fue cedido a '+esc(cl2.name)+' durante '+durTxt(d)+'.',cl2);S.after=1;
     }
-    else if(act==='ok'){S.after=0;smHide();if(S.bidAfter){S.bidAfter=0;var svB2=S.slot>=0?saves[S.slot]:null;reset('hub');if(svB2&&(svB2.bids||[]).length)setTimeout(bidNotice,280);}else renderSal(S.career||S.team,true);}
+    else if(act==='ok'){S.after=0;smHide();renderSal(S.career||S.team,true);}
   });
   $('sm').addEventListener('input',function(e){
     var t=e.target||{},id=t.id||'';
@@ -19324,7 +19281,7 @@ var GRACIA_BANDS = [
     else if(act==='canok'){smHide();if(S.hubCan&&S.hubCan.length)setTimeout(showCan,250);}
     else if(act==='upok'){smHide();}
     else if(act==='hornok'||act==='hornx'){smHide();}
-    else if(act==='bidview'){smHide();bidOpen();}
+    else if(act==='bidview'){smHide();S.fromSal=1;go('sal');}
     else if(act==='bidx')smHide();
     else if(act==='horngo'){smHide();go('can');}
     else if(act==='rpx'){smHide();if(S.oj&&S.oj.pend&&S.oj.pend.length)setTimeout(showReport,250);}
@@ -19489,7 +19446,6 @@ var GRACIA_BANDS = [
       if(cur==='ccv'){if(nv==='back')back();else ccClick({target:{closest:function(){return {getAttribute:function(a){return a==='data-ccn'?'1':null;}};}}});return;}
       if(cur==='tac'&&S.lv&&S.lv.paused){lvResume();return;}
       if(nv==='sim'){if(cur==='hub')simPickShow();return;}
-      if(nv==='bids'){if(cur==='hub')bidOpen();return;}
       if(nv==='back'){if(cur==='oj'&&S.ojHire){S.ojHire=0;renderOj();return;}back();return;}
       if(cur==='nbien'){go('nsel');if(hist[hist.length-1]==='nbien')hist[hist.length-1]=(S.career&&S.career.nat)?'hub':'nat';return;}
       if(cur==='bus'){if(S.asgMode){assignSearch();return;}S.busPage=0;S.repMode=0;go('busRes');return;}
@@ -19605,9 +19561,9 @@ var GRACIA_BANDS = [
   }
   function dirTipo(t){var o=objOf(t);return /Ganar la liga/.test(o)?'liga':/europeas|ascenso/.test(o)?'alto':/mitad alta/.test(o)?'medio':'bajo';}
   /* paciencia durante la temporada según el tamaño del objetivo */
-  function dirExig(t){var k=dirTipo(t);return k==='liga'||k==='alto'?{av:45,ul:30,pts:7}:k==='medio'?{av:35,ul:20,pts:5}:{av:30,ul:15,pts:4};}
+  function dirExig(t){var k=dirTipo(t);return k==='liga'||k==='alto'?{av:40,ul:20,pts:5}:k==='medio'?{av:30,ul:15,pts:4}:{av:25,ul:12,pts:3};}
   function dirPts(d,u){var R=d.R.slice(u.n0),p=0;R.slice(0,4).forEach(function(q){var x=difRes(q)*(q.h===d.t.name?1:-1);p+=x>0?3:x<0?0:1;});return {p:p,j:Math.min(4,R.length)};}
-  function dirUlt(d,fila){var sv=S.slot>=0&&saves[S.slot],D=sv&&sv.dir||{},u=D.ult,h=D.strikes?fila('Oportunidades gastadas',D.strikes):'';if(!u||u.se!==d.se)return h;var x=dirPts(d,u);return h+fila('<span style="color:#ff8a70">Ultimátum: '+(u.need||5)+' puntos en 4 partidos</span>',x.p+' pts · '+x.j+'/4');}
+  function dirUlt(d,fila){var sv=S.slot>=0&&saves[S.slot],D=sv&&sv.dir||{},u=D.ult,h=(D.cred?fila('Crédito por buenas temporadas',D.cred):'')+(D.strikes?fila('Oportunidades gastadas',D.strikes):'');if(!u||u.se!==d.se)return h;var x=dirPts(d,u);return h+fila('<span style="color:#ff8a70">Ultimátum: '+(u.need||5)+' puntos en 4 partidos</span>',x.p+' pts · '+x.j+'/4');}
   /* avisos, ultimátum, despido y ofertas: se revisa al volver a la pantalla principal */
   /* recordatorio de la ventana FIFA con selección a cargo; devuelve true si ha mostrado el aviso */
   function natFifaMsg(sv){
@@ -19641,7 +19597,7 @@ var GRACIA_BANDS = [
     if(D.ult){
       var x=dirPts(d,D.ult),need=D.ult.need||5;
       if(x.p>=need){D.ult=null;D.bonus=(D.bonus||0)+25;D.warn=0;persist();hubLayout();dirMsg('Ultimátum superado','Has cumplido. La directiva vuelve a darte margen.','#2fc46a');}
-      else if(x.p+(4-x.j)*3<need){D.ult=null;D.fired=1;persist();dirFired();}
+      else if(x.p+(4-x.j)*3<need){D.ult=null;if(D.cred){D.cred--;D.bonus=(D.bonus||0)+20;D.warn=0;persist();hubLayout();dirMsg('Voto de confianza','No has cumplido el ultimátum, pero tu trabajo anterior te avala. La directiva te mantiene en el cargo.','#1f1060');}else{D.fired=1;persist();dirFired();}}
       return;
     }
     if(d.R.length<4)return;
@@ -19662,16 +19618,19 @@ var GRACIA_BANDS = [
   function dirFin(A){
     var sv=S.slot>=0&&saves[S.slot];if(!A||!sv||!S.career)return;
     var D=sv.dir=sv.dir||{};if(D.fired)return;
-    var baja=S.career.d>A.d,sube=S.career.d<A.d,ok=!baja&&(sube||A.pos<=A.meta),dif=A.pos-A.meta,max=1,ya=false;
+    var baja=S.career.d>A.d,sube=S.career.d<A.d,ok=!baja&&(sube||A.pos<=A.meta),dif=A.pos-A.meta;
     D.ult=null;D.warn=0;
-    if(ok){D.strikes=0;D.fin={t:'Objetivo cumplido',x:'Has terminado '+A.pos+'º. La directiva te renueva la confianza.',c:'#2fc46a',of:A.v>=70?1:0};return;}
-    if(A.tipo==='liga')ya=A.pos>3;
-    else if(A.tipo==='alto')ya=dif>4;
-    else if(A.tipo==='medio')max=dif<=5?2:1;
-    else max=baja?1:2;
+    /* cada temporada cumplida da crédito (máximo 2) que cubre un año malo */
+    if(ok){D.strikes=0;D.cred=Math.min(2,(D.cred||0)+1);D.fin={t:'Objetivo cumplido',x:'Has terminado '+A.pos+'º. La directiva te renueva la confianza.',c:'#2fc46a',of:A.v>=70?1:0};return;}
+    /* quedarse cerca (podio si pedían el título, o a 2 puestos del objetivo) no gasta oportunidades */
+    if(!baja&&(A.tipo==='liga'?A.pos<=3:dif<=2)){D.fin={t:'Cerca del objetivo',x:'Has terminado '+A.pos+'º. No era lo que se pedía, pero la directiva valora la temporada y sigue contando contigo.',c:'#1f1060'};return;}
+    var x=baja?'El equipo ha descendido':'Has terminado '+A.pos+'º y no has cumplido el objetivo';
+    if(D.cred){D.cred--;D.fin={t:'Voto de confianza',x:x+', pero tu trabajo anterior te avala. La directiva sigue contigo.',c:'#1f1060'};return;}
+    /* sin crédito se despide al segundo fracaso (al tercero con objetivos modestos y sin descender) */
+    var max=!baja&&(A.tipo==='bajo'||(A.tipo==='medio'&&dif<=5))?2:1;
     D.strikes=(D.strikes||0)+1;
-    if(ya||D.strikes>max){D.fired=1;D.strikes=0;return;}
-    D.fin={t:'Otra oportunidad',x:(baja?'El equipo ha descendido, pero la directiva confía en que lo devuelvas arriba.':'Has terminado '+A.pos+'º y no has cumplido el objetivo. La directiva te da otra oportunidad.')+(D.strikes>=max?' Es la última.':''),c:'#1f1060'};
+    if(D.strikes>max){D.fired=1;D.strikes=0;return;}
+    D.fin={t:'Otra oportunidad',x:x+'. La directiva te da otra oportunidad.'+(D.strikes>=max?' Es la última.':''),c:'#1f1060'};
   }
   function dirClubes(fuera){
     var t=S.career,ci0=t.ci!=null?t.ci:S.country,L=[];
@@ -20652,6 +20611,7 @@ var GRACIA_BANDS = [
   function simRun(target){
     var t=S.career;if(!t||!t.sq)return;
     var sv=S.slot>=0?saves[S.slot]:null,se0=sv&&sv.season,rows=[],n=0,stop=0,st='run';
+    S.simAcum=[];S.hubHorn=null;
     var o=document.createElement('div');o.id='simOv';
     o.style.cssText='position:absolute;left:0;top:0;width:1266px;height:585px;z-index:73;overflow:hidden;color:#fff';
     var sel=null;
@@ -20659,7 +20619,7 @@ var GRACIA_BANDS = [
     var fin=function(){
       o.remove();
       S.m=null;S.mode='final';
-      S.hubInj=[];S.hubSan=[];S.hubCan=[];S.hubUp=[];S.hubMsgs=[];S.hubHorn=null;S.hubPot=0;
+      S.hubInj=[];S.hubSan=[];S.hubCan=[];S.hubUp=[];S.hubMsgs=[];S.hubPot=0;S.simAcum=null;
       S.evq=[];S.evt=null;S.natBreak=null;
       S.hubAnim=1;reset('hub');
     };
