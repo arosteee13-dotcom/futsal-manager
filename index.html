@@ -2159,7 +2159,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-14u</div>
+  <div id="verTag">versión 2026-12-14v</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -6812,6 +6812,36 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
    +'<ellipse cx="100" cy="49" rx="35.5" ry="5.8" fill="none" stroke="#FFF0B8" stroke-width=".9" opacity=".65"/>'
    +'<path d="M66 52.5 q34 8 68 0" stroke="#FFF6D0" stroke-width="1.4" fill="none" opacity=".7"/>'
    +'</svg>';
+  /* trofeo de la SuperSport HMNL (Croacia): copa escultorica de plata pulida con dos aletas
+     superiores curvas, franja central azul y pedestal negro con placa dorada */
+  var TRO_HMNL='<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg"><defs>'
+   +'<linearGradient id="hmnlsv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A929C"/><stop offset=".12" stop-color="#D1D5DB"/><stop offset=".30" stop-color="#FFFFFF"/><stop offset=".46" stop-color="#E5E7EB"/><stop offset=".62" stop-color="#FFFFFF"/><stop offset=".80" stop-color="#C3C9D0"/><stop offset="1" stop-color="#8A929C"/></linearGradient>'
+   +'<linearGradient id="hmnlbl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1E3A8A"/><stop offset=".22" stop-color="#1D4ED8"/><stop offset=".50" stop-color="#3B82F6"/><stop offset=".78" stop-color="#1D4ED8"/><stop offset="1" stop-color="#1E3A8A"/></linearGradient>'
+   +'<linearGradient id="hmnldk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B1220"/><stop offset=".35" stop-color="#1F2937"/><stop offset=".70" stop-color="#111827"/><stop offset="1" stop-color="#050810"/></linearGradient>'
+   +'<linearGradient id="hmnlgg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A6E1E"/><stop offset=".25" stop-color="#F0D67A"/><stop offset=".55" stop-color="#D4AF37"/><stop offset=".80" stop-color="#F5DE94"/><stop offset="1" stop-color="#8A6E1E"/></linearGradient>'
+   +'<clipPath id="hmnlcp"><path d="M48 66 H152 C150 114 130 150 100 160 C70 150 50 114 48 66 Z"/></clipPath></defs>'
+   +'<ellipse cx="100" cy="243" rx="56" ry="6" fill="#000" opacity=".32"/>'
+   +'<path d="M58 206 H142 L134 234 H66 Z" fill="url(#hmnldk)" stroke="#050810" stroke-width="1.2"/>'
+   +'<rect x="52" y="198" width="96" height="10" rx="2.5" fill="#1F2937" stroke="#050810" stroke-width="1"/>'
+   +'<rect x="76" y="212" width="48" height="13" rx="2" fill="url(#hmnlgg)" stroke="#8A6E1E" stroke-width=".8"/>'
+   +'<text x="100" y="221" text-anchor="middle" font-family="Arial,sans-serif" font-size="6" font-weight="700" fill="#4A3A08">HMNL</text>'
+   +'<path d="M92 198 C95 182 95 172 90 156 H110 C105 172 105 182 108 198 Z" fill="url(#hmnlsv)" stroke="#8A929C" stroke-width="1"/>'
+   +'<rect x="86" y="194" width="28" height="9" rx="3" fill="url(#hmnlsv)" stroke="#8A929C" stroke-width="1"/>'
+   +'<path d="M52 94 C36 86 26 56 31 16 C44 34 54 52 62 66 C67 76 63 88 52 94 Z" fill="url(#hmnlsv)" stroke="#8A929C" stroke-width="1.1"/>'
+   +'<path d="M148 94 C164 86 174 56 169 16 C156 34 146 52 138 66 C133 76 137 88 148 94 Z" fill="url(#hmnlsv)" stroke="#8A929C" stroke-width="1.1"/>'
+   +'<path d="M37 28 C40 48 46 64 55 76" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity=".55"/>'
+   +'<path d="M163 28 C160 48 154 64 145 76" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity=".55"/>'
+   +'<path d="M48 66 H152 C150 114 130 150 100 160 C70 150 50 114 48 66 Z" fill="url(#hmnlsv)" stroke="#8A929C" stroke-width="1.2"/>'
+   +'<g clip-path="url(#hmnlcp)"><rect x="40" y="103" width="120" height="21" fill="url(#hmnlbl)"/>'
+   +'<rect x="40" y="103" width="120" height="2" fill="#BFDBFE" opacity=".55"/>'
+   +'<rect x="40" y="122" width="120" height="2" fill="#0B1220" opacity=".28"/>'
+   +'<text x="100" y="117.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.6" font-weight="700" fill="#DBEAFE" letter-spacing=".5">SUPERSPORT</text></g>'
+   +'<path d="M60 84 C72 124 86 146 98 156" fill="none" stroke="#FFFFFF" stroke-width="3.4" opacity=".6"/>'
+   +'<path d="M140 86 C130 122 118 144 106 155" fill="none" stroke="#9CA3AF" stroke-width="2" opacity=".4"/>'
+   +'<ellipse cx="100" cy="66" rx="52" ry="11" fill="url(#hmnlsv)" stroke="#8A929C" stroke-width="1.1"/>'
+   +'<ellipse cx="100" cy="66" rx="44" ry="7" fill="#0B1220" opacity=".55"/>'
+   +'<ellipse cx="100" cy="65" rx="44" ry="6" fill="none" stroke="#FFFFFF" stroke-width="1" opacity=".7"/>'
+   +'</svg>';
   var TRO_LNFS='<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg"><defs>'
    +'<linearGradient id="svs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5f666e"/><stop offset=".18" stop-color="#dfe6ec"/><stop offset=".38" stop-color="#ffffff"/><stop offset=".6" stop-color="#aab3bd"/><stop offset=".82" stop-color="#eef3f7"/><stop offset="1" stop-color="#5d646c"/></linearGradient>'
    +'<linearGradient id="svg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6310"/><stop offset=".2" stop-color="#f7d96b"/><stop offset=".4" stop-color="#fff4bd"/><stop offset=".6" stop-color="#c9981f"/><stop offset=".82" stop-color="#f0cd55"/><stop offset="1" stop-color="#7a560c"/></linearGradient>'
@@ -7047,6 +7077,7 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
     if(/^Supercoppa Sammarinese/i.test(nombre))return troUnico(TRO_SUPSM);
     if(/^Titano Futsal Cup/i.test(nombre))return troUnico(TRO_TITANO);
     if(/^Campionato Sammarinese/i.test(nombre))return troUnico(TRO_SMF);
+    if(/^SuperSport HMNL/i.test(nombre))return troUnico(TRO_HMNL);
     if(/^LNF Silver/i.test(nombre))return troUnico(TRO_LNFS);
     if(/^(LFN|LNF)\b/i.test(nombre))return troUnico(TRO_LFN);
     if(/^Copa do Brasil/i.test(nombre))return troUnico(TRO_COPABR);
@@ -8861,6 +8892,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     {p:'ES',pn:'España',co:'Europa',l:['Liga Prime Futsal','Torneo Apertura','Torneo Clausura','Segunda División','Segunda División B','Tercera División','División de Honor Catalana','Preferente Catalana','Primera Catalana','Segunda Catalana','Copa de España','Copa Catalunya','Supercopa de España']},
     {p:'BR',pn:'Brasil',co:'Sudamérica',l:['LFN — Liga Nacional de Futsal','LNF Silver','Copa do Brasil de Futsal','Supercopa do Brasil de Futsal']},
     {p:'SM',pn:'San Marino',co:'Europa',l:['Campionato Sammarinese di Futsal','Titano Futsal Cup','Supercoppa Sammarinese di Futsal']},
+    {p:'HR',pn:'Croacia',co:'Europa',l:['SuperSport HMNL','Hrvatski Futsal Kup','Supercopa de Croacia']},
     {p:'PT',pn:'Portugal',co:'Europa',l:['Liga Placard','2ª Divisão','3ª Divisão','Taça de Portugal de Futsal','Taça da Liga de Futsal','Supertaça de Futsal']},
     {p:'IT',pn:'Italia',co:'Europa',l:['Serie A Futsal','Serie A2 Élite','Serie A2','Serie B','Coppa Italia Futsal','Coppa Italia Serie A2 Élite','Coppa Italia Serie A2','Supercoppa Italiana']},
     {p:'KZ',pn:'Kazajistán',co:'Europa',l:['Kazakhstan Futsal Championship','Kazakhstan Futsal Cup','Kazakhstan Futsal Super Cup']},
@@ -14579,6 +14611,7 @@ var GRACIA_BANDS = [
     frClubes().forEach(function(t){t.flag='FR';UCL_EQ[t.name]=t;});
     CTRY.forEach(function(c,ci){if(c.f==='KZ')(clubsOf(ci)[0]||[]).forEach(function(t){if(t.name==='Kairat Almaty'||t.name==='FC Semey'){t.flag='KZ';UCL_EQ[t.name]=t;}});});
     CTRY.forEach(function(c,ci){if(c.f==='SM')(clubsOf(ci)[0]||[]).forEach(function(t){t.flag='SM';UCL_EQ[t.name]=t;});});
+    CTRY.forEach(function(c,ci){if(c.f==='HR')(clubsOf(ci)[0]||[]).forEach(function(t){t.flag='HR';UCL_EQ[t.name]=t;});});
     UCL_CLUBES.concat(UCL_PRE.filter(function(c){return !UCL_CLUBES.some(function(x){return x[0]===c[0];});})).concat(IC_CLUBES).forEach(function(c){
       if(UCL_EQ[c[0]])return;
       var rg=rngOf(hash('ucl|'+c[0])+7),nm=UCL_NOM[c[2]][0].split(' '),ap=UCL_NOM[c[2]][1].split(' '),usados={};
@@ -14662,7 +14695,7 @@ var GRACIA_BANDS = [
     return UCL_EQ;
   }
   /* la Champions real de 32 se mantiene mientras solo haya España y Portugal */
-  function uclOn(){var u=[];CTRY.forEach(function(c,i){if(esUefa(i))u.push(c);});return u.length<2||u.every(function(c){return c.f==='ES'||c.f==='PT'||c.f==='KZ'||c.f==='LV'||c.f==='DE'||c.f==='IT'||c.f==='FR'||c.f==='SM';});}
+  function uclOn(){var u=[];CTRY.forEach(function(c,i){if(esUefa(i))u.push(c);});return u.length<2||u.every(function(c){return c.f==='ES'||c.f==='PT'||c.f==='KZ'||c.f==='LV'||c.f==='DE'||c.f==='IT'||c.f==='FR'||c.f==='SM'||c.f==='HR';});}
   function ptClubes(){var out=[];CTRY.forEach(function(c,ci){if(c.f==='PT')out=clubsOf(ci)[0]||[];});return out;}
   function itClubes(){var out=[];CTRY.forEach(function(c){if(c.f==='IT'&&c.comps)out=clubsOf(CTRY.indexOf(c))[0]||[];});return out;}
   function frClubes(){var out=[];CTRY.forEach(function(c,ci){if(c.f==='FR'&&c.comps)out=clubsOf(ci)[0]||[];});return out;}
@@ -14707,6 +14740,14 @@ var GRACIA_BANDS = [
         var frq=[];[sv&&sv.champ&&sv.champ[fi2]&&sv.champ[fi2].liga].concat((sv&&sv.euPos&&sv.euPos[fi2])||[],frc.slice().sort(function(a,b){return b.avg-a.avg;}).map(function(c){return c.name;}))
           .forEach(function(n){if(frq.length<1&&n&&X[n]&&X[n].flag==='FR'&&frq.indexOf(n)<0)frq.push(n);});
         principal=frq.concat(principal.filter(function(n){return X[n].flag!=='FR';}));
+      }
+      /* Croacia: el campeon de la SuperSport HMNL y el subcampeon (dos plazas en el ranking UEFA) */
+      var hi=-1;CTRY.forEach(function(c,ci){if(c.f==='HR')hi=ci;});
+      if(hi>=0){
+        var hrc0=(clubsOf(hi)||[])[0]||[],hq=[];
+        [sv&&sv.champ&&sv.champ[hi]&&sv.champ[hi].liga].concat((sv&&sv.euPos&&sv.euPos[hi])||[],hrc0.slice().sort(function(a,b){return b.avg-a.avg;}).map(function(c){return c.name;}))
+          .forEach(function(n){if(hq.length<2&&n&&X[n]&&X[n].flag==='HR'&&hq.indexOf(n)<0)hq.push(n);});
+        if(hq.length)principal=hq.concat(principal.filter(function(n){return !X[n]||X[n].flag!=='HR';}));
       }
       if(vig&&X[vig]){dir.push(vig);uso[X[vig].flag]=1;}
       /* cada liga mete solo las plazas que le toca; las ligas fuera del ranking (o sin plaza) van a la preliminar */
@@ -16804,7 +16845,7 @@ var GRACIA_BANDS = [
     IT:['L84 Torino','Meta Catania','Napoli Futsal','Feldi Eboli'], ENG:['Arsenal','Manchester City'], DE:['Borussia Dortmund','Bayern München'],
     KZ:['Kairat Almaty','FC Semey'], PT:['SL Benfica','Sporting CP'], NL:['PSV Eindhoven','Ajax'], BE:['Club Brugge','Union Saint-Gilloise'],
     BG:['Levski Sofia','CSKA Sofia'], RU:['Zenit','Spartak Moskva'], RO:['Universitatea Cluj','Universitatea Craiova'],
-    GR:['AEK Athens','OFI'], SM:['SS Murata','AC Virtus'], BR:['Corinthians','CR Flamengo'],
+    GR:['AEK Athens','OFI'], SM:['SS Murata','AC Virtus'], HR:['Futsal Dinamo','Olmissum'], BR:['Corinthians','CR Flamengo'],
     JP:['Sanfrecce Hiroshima','Vissel Kobe'], AD:["Inter Club d'Escaldes",'FC Santa Coloma'],
     FO:['HB Tórshavn','KÍ Klaksvík'], FJ:['Labasa','Rewa'], NZ:['Wellington Olympic','Christchurch United']
   };
