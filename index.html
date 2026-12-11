@@ -1899,7 +1899,8 @@ input,select,textarea,button{font-family:inherit}
 .plc.info .fs{display:none}
 .plc.info .bs{display:flex;animation:plFlip .3s cubic-bezier(.2,.9,.3,1) both}
 @keyframes plFlip{from{transform:perspective(700px) rotateY(-88deg);opacity:.2}to{transform:none;opacity:1}}
-.plc .pib{position:absolute;right:6px;top:5px;width:22px;height:22px;border-radius:50%;border:0;background:#1b2a63;color:#fff;font:800 13px/1 Arial;cursor:pointer;z-index:4;padding:0}
+.plc .pib{position:absolute;right:6px;top:5px;width:22px;height:22px;border-radius:50%;border:0;background:#1b2a63;color:#fff;font:800 13px/1 Arial;cursor:pointer;z-index:4;padding:0;display:flex;align-items:center;justify-content:center}
+.plc .pib svg{width:14px;height:14px;display:block;pointer-events:none}
 .plc .pib:hover{background:#2a3a8f}
 .plc.info .pib{background:#7b8094}
 .plc .bs{padding:5px 9px;overflow:hidden;flex-direction:column;justify-content:center}
@@ -2158,7 +2159,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-14j</div>
+  <div id="verTag">versión 2026-12-14k</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -15415,20 +15416,20 @@ var GRACIA_BANDS = [
     var oldS={},newS={},kept=0,ch=0,rows='';
     o.xi.forEach(function(x){oldS[x]=1;});n.xi.forEach(function(x){newS[x]=1;});
     var pc=function(p,cls,lab){return '<span class="sgp '+cls+'"><i>'+posTx(lab)+'</i><b>'+esc(shortNm(p.nom))+'</b><u>'+p.ovr+'</u></span>';};
-    var tx=function(a,b,l){return '<div class="sgr"><span class="sgp"><i>'+l+'</i><b>'+a+'</b></span><em>&#10140;</em><span class="sgp in"><i>'+l+'</i><b>'+b+'</b></span></div>';};
+    var tx=function(a,b,l){return '<div class="sgr"><span class="sgp"><i>'+l+'</i><b>'+a+'</b></span><em>'+ARW('r')+'</em><span class="sgp in"><i>'+l+'</i><b>'+b+'</b></span></div>';};
     if(n.f!==o.f){ch++;rows+=tx(o.f,n.f,'FORM');}
     if(n.p!==o.p){ch++;rows+=tx(PRES[o.p],PRES[n.p],'PRES');}
     if(n.f===o.f){
       FORMS[n.f].forEach(function(sl,k){
         var a=mp[o.xi[k]],b=mp[n.xi[k]];if(!a||!b)return;
         if(a.n===b.n){kept++;return;}
-        ch++;rows+='<div class="sgr">'+pc(a,newS[a.n]?'':'out',sl[0])+'<em>&#10140;</em>'+pc(b,oldS[b.n]?'':'in',sl[0])+'</div>';
+        ch++;rows+='<div class="sgr">'+pc(a,newS[a.n]?'':'out',sl[0])+'<em>'+ARW('r')+'</em>'+pc(b,oldS[b.n]?'':'in',sl[0])+'</div>';
       });
     }else{
       var outs=o.xi.filter(function(x){return !newS[x];}),ins=[];
       n.xi.forEach(function(x,k){if(!oldS[x])ins.push({p:mp[x],l:FORMS[n.f][k][0]});});
       kept=o.xi.length-outs.length;
-      ins.forEach(function(it,k){var a=mp[outs[k]];if(!a||!it.p)return;ch++;rows+='<div class="sgr">'+pc(a,'out',a.pos)+'<em>&#10140;</em>'+pc(it.p,'in',it.l)+'</div>';});
+      ins.forEach(function(it,k){var a=mp[outs[k]];if(!a||!it.p)return;ch++;rows+='<div class="sgr">'+pc(a,'out',a.pos)+'<em>'+ARW('r')+'</em>'+pc(it.p,'in',it.l)+'</div>';});
     }
     S.sugg=n;
     var body=ch?rows+'<div class="sgk">'+kept+' jugadores se mantienen. Los que salen pasan al banquillo o a reservas.</div>':'<div class="sgk" style="font-size:20px;margin:20px 0">Tu cinco ya es el mejor posible.</div>';
@@ -17126,7 +17127,7 @@ var GRACIA_BANDS = [
     c.forEach(function(x){if(pick.length>=3||uk[x.k]||uj[x.j])return;uk[x.k]=1;uj[x.j]=1;pick.push(x);});
     if(!pick.length){smShow('<div class="smc w2 top" style="width:435px"><div class="smcr">'+crestOf(t,64)+'</div><h2>Segundo entrenador</h2><div class="smt">No veo cambios necesarios.</div><div class="smb"><b data-sm="sugx">'+IC_CHK+'</b></div></div>');return;}
     S.lvSug=pick;
-    var rows=pick.map(function(x){return '<div class="sgr"><span class="sgp out"><i>'+posTx(x.sl)+'</i><b>'+esc(shortNm(x.p.nom))+'</b><u>'+x.p.ovr+'</u></span><em>&#10140;</em><span class="sgp in"><i>'+posTx(x.sl)+'</i><b>'+esc(shortNm(x.b.nom))+'</b><u>'+x.b.ovr+'</u></span></div><div style="font-size:14px;color:#555;text-align:left;margin:-2px 0 8px 4px">'+x.why+'</div>';}).join('');
+    var rows=pick.map(function(x){return '<div class="sgr"><span class="sgp out"><i>'+posTx(x.sl)+'</i><b>'+esc(shortNm(x.p.nom))+'</b><u>'+x.p.ovr+'</u></span><em>'+ARW('r')+'</em><span class="sgp in"><i>'+posTx(x.sl)+'</i><b>'+esc(shortNm(x.b.nom))+'</b><u>'+x.b.ovr+'</u></span></div><div style="font-size:14px;color:#555;text-align:left;margin:-2px 0 8px 4px">'+x.why+'</div>';}).join('');
     smShow('<div class="smc w2 top" style="width:540px"><div class="smx" data-sm="sugx">'+IC_X.replace('stroke="#fff"','stroke="#2a3a8f"')+'</div><h2>Cambios sugeridos</h2><div class="sgl">'+rows+'<div class="sgk">Minuto '+m+'\u2019 \u00b7 Cambios '+(L.nsub+lvNewIns(T).length)+'. Puedes deshacerlos antes de continuar.</div></div><div class="smb"><b data-sm="lvsugok">'+IC_CHK+'</b></div></div>');
   }
   function lvResume(){
@@ -19549,6 +19550,7 @@ var GRACIA_BANDS = [
   function posShort(p){return posTx(p.pos);}
   var IC_CHK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>';
   var IC_X='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+  var IC_BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5 4.5 10 9 14.5"/><path d="M4.5 10h8.5a5.5 5.5 0 0 1 0 11H8"/></svg>';
   var IC_DOOR='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 21V3.6h8.2V21"/><path d="M3.4 21h16.2"/><circle cx="11.9" cy="12.6" r="1.15"/><path d="M17.4 9.5L20 12l-2.6 2.5M19.6 12h-4.4"/></svg>';
   var IC_USD='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><text x="12" y="17.5" font-size="16" font-weight="800" fill="#2a3a8f" text-anchor="middle" font-family="Arial">$</text></svg>';
   var IC_UP='<svg viewBox="0 0 24 20" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l9-9 9 9"/></svg>';
@@ -20851,7 +20853,7 @@ var GRACIA_BANDS = [
     e.stopPropagation();e.preventDefault();
     card.classList.toggle('info');
     var on=card.classList.contains('info');
-    b.textContent=on?'\u21a9':'i';
+    b.innerHTML=on?IC_BACK:'i';
     b.title=on?'Volver a la tarjeta':'Más información';
   },true);
   document.addEventListener('click',function(e){
