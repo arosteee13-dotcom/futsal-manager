@@ -2159,7 +2159,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-14z</div>
+  <div id="verTag">versión 2026-12-15a</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -16359,7 +16359,7 @@ var GRACIA_BANDS = [
       var q=g.mp[g.T.rol[k]],card='';
       if(q){
         var at=atributosDe({n:q.n,nom:q.nom,pos:q.pos,nac:q.nac,edad:q.edad,ovr:q.ovr},true),secs=posSec(q),cc=function(x){return x==='FB'?LINEAS[1].col:lineaDe(x).col;};
-        card='<div class="pc"><div class="n">'+esc(q.nom)+'</div><div class="h">'+faceOf(q,34,sq)+'<span>'+numOf(sq,q)+'</span><span class="pt"><i style="background:'+cc(q.pos)+'">'+posTx(q.pos)+'</i>'+secs.slice(0,2).map(function(x){return '<i class="s" style="background:'+cc(x)+'">'+posTx(x)+'</i>';}).join('')+'</span><span class="nf2">'+flagSVG(q.nac,24)+'</span>'+nodisp(sq,q)
+        card='<div class="pc"><div class="n">'+bdgDisp(sq,q)+esc(q.nom)+'</div><div class="h">'+faceOf(q,34,sq)+'<span>'+numOf(sq,q)+'</span><span class="pt"><i style="background:'+cc(q.pos)+'">'+posTx(q.pos)+'</i>'+secs.slice(0,2).map(function(x){return '<i class="s" style="background:'+cc(x)+'">'+posTx(x)+'</i>';}).join('')+'</span><span class="nf2">'+flagSVG(q.nac,24)+'</span>'
           +'<span class="st2" style="margin-left:auto"><small>GRL</small><b style="color:'+atC(q.ovr)+'">'+q.ovr+'</b></span><span class="st2"><small>POT</small><b style="color:'+atC(potOf(q))+'">'+potOf(q)+'</b></span></div>'
           +'<div class="g"><div class="ed info"><span class="cel"><i>EDAD</i><b>'+q.edad+'</b></span><span class="cel"><i>VALOR</i><b>'+fmtM(valorDe(q))+'</b></span><span class="cel"><i>SUELDO</i><b>'+sueldoDe(q)+'</b></span><span class="cel"><i>PIE</i><b>'+(q.pie==='I'?'Zurdo':q.pie==='A'?'Ambidiestro':'Derecho')+'</b></span></div>'+at.map(function(x){return '<div class="at"><i>'+x.k+'</i><b style="color:'+atC(x.v)+'">'+x.v+'</b></div>';}).join('')+'</div></div>';
       }
@@ -16666,11 +16666,10 @@ var GRACIA_BANDS = [
       var sp=({x:T.xi,s:T.sub,r:T.res})[sel.k],cp=mp[sp&&sp[sel.i]];
       if(!cp)return '';
       var at=atributosDe({n:cp.n,nom:cp.nom,pos:cp.pos,nac:cp.nac,edad:cp.edad,ovr:cp.ovr,at:cp.at},true),secs=posSec(cp),cc=function(q){return q==='FB'?LINEAS[1].col:lineaDe(q).col;};
-      var sqb=t.sq,wb=sqb.inj&&sqb.inj[cp.n]>0?sqb.inj[cp.n]:0,mb=!wb?suspShow(sqb,cp):0,bdg='';
+      var bdg=bdgDisp(t.sq,cp);
       var vivo=lvOn()&&S.m?mvDe(cp.nom):null;
-      if(wb||mb)bdg='<span title="'+(wb?'Lesionado':'Sancionado')+'" style="float:right;display:inline-flex;align-items:center;gap:2px;background:#fff;color:#222;border-radius:3px;padding:0 3px;height:20px;font-size:12px;font-weight:800;margin-top:2px">'+(wb?'<svg width="16" height="16" viewBox="-12 -10 24 25"><circle cx="0" cy="0" r="10" fill="#e0412a" stroke="#fff" stroke-width="1"/><path d="M0 -4.5v9M-4.5 0h9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>':'<svg width="11" height="15" viewBox="0 0 34 40"><rect x="8" y="2" width="18" height="26" rx="2" fill="#e0412a" transform="rotate(8 17 15)"/></svg>')+(wb||mb)+(wb?'S':'P')+'</span>';
       if(vivo&&vivo.r)bdg+='<span style="float:right;background:#ffd400;color:#101040;border-radius:3px;padding:0 5px;height:20px;line-height:20px;font-size:12px;font-weight:800;margin:2px 3px 0 0">NOTA '+vivo.r.toFixed(1)+'</span>';
-      return '<div class="pc" style="left:'+left+'px"><div class="n">'+bdg+indivMini(cp)+esc(cp.nom)+'</div><div class="h">'+faceOf(cp,34,{id:t.sq.id,c1:t.sq.c1,c2:t.sq.c2})+'<span>'+numOf(t.sq,cp)+'</span><span class="pt"><i style="background:'+cc(cp.pos)+'">'+posTx(cp.pos)+'</i>'+secs.slice(0,2).map(function(q){return '<i class="s" style="background:'+cc(q)+'">'+posTx(q)+'</i>';}).join('')+'</span><span class="nf2">'+flagSVG(cp.nac,24)+'</span>'+nodisp(t.sq,cp)
+      return '<div class="pc" style="left:'+left+'px"><div class="n">'+bdg+indivMini(cp)+esc(cp.nom)+'</div><div class="h">'+faceOf(cp,34,{id:t.sq.id,c1:t.sq.c1,c2:t.sq.c2})+'<span>'+numOf(t.sq,cp)+'</span><span class="pt"><i style="background:'+cc(cp.pos)+'">'+posTx(cp.pos)+'</i>'+secs.slice(0,2).map(function(q){return '<i class="s" style="background:'+cc(q)+'">'+posTx(q)+'</i>';}).join('')+'</span><span class="nf2">'+flagSVG(cp.nac,24)+'</span>'
         +'<span class="st2" style="margin-left:auto"><small>GRL</small><b style="color:'+atC(ovrReal(cp))+'">'+dltW(ovrReal(cp),dOvr(cp))+'</b></span><span class="st2"><small>POT</small><b style="color:'+atC(potOf(cp))+'">'+dltW(potOf(cp),dPot(cp))+'</b></span></div>'
         +'<div class="g"><div class="ed info"><span class="cel"><i>EDAD</i><b>'+cp.edad+'</b></span><span class="cel"><i>VALOR</i><b>'+fmtM(valorDe(cp))+'</b></span><span class="cel"><i>SUELDO</i><b>'+sueldoDe(cp)+'</b></span><span class="cel"><i>PIE</i><b>'+(cp.pie==='I'?'Zurdo':cp.pie==='A'?'Ambidiestro':'Derecho')+'</b></span></div>'+at.map(function(x,i){return '<div class="at"><i>'+x.k+'</i><b style="color:'+atC(x.v)+'">'+dltW(x.v,(cp.at&&cp.atAnt&&typeof cp.at[i]==='number')?cp.at[i]-cp.atAnt[i]:0)+'</b></div>';}).join('')+'</div></div>';
     }
@@ -17716,6 +17715,11 @@ var GRACIA_BANDS = [
   function xiIcon(){var t=S.career,mp={};t.sq.pl.forEach(function(p){mp[p.n]=p;});var inj=0,sus=0;tacOf(t).xi.forEach(function(n){var q=mp[n];if(!q)return;if(!healthy(t.sq,q))inj=1;else if(suspended(t.sq,q))sus=1;});
     var ic=inj?'<svg width="26" height="26" viewBox="-12 -10 24 25"><circle cx="0" cy="0" r="10" fill="#e0412a" stroke="#fff" stroke-width="1"/><path d="M0 -4.5v9M-4.5 0h9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>':'<svg width="20" height="26" viewBox="0 0 34 40"><rect x="8" y="2" width="18" height="26" rx="2" fill="#e0412a" transform="rotate(8 17 15)"/></svg>';
     return '<div title="'+(inj?'Lesionado en el once':'Sancionado en el once')+'" style="position:absolute;right:8px;top:6px;width:34px;height:34px;display:flex;align-items:center;justify-content:center'+'">'+ic+'</div>';}
+  /* aviso de lesion o sancion que va en la esquina de la tarjeta, junto al nombre */
+  function bdgDisp(sq,p){
+    var w=sq.inj&&sq.inj[p.n]>0?sq.inj[p.n]:0,m=!w?suspShow(sq,p):0;if(!w&&!m)return '';
+    return '<span title="'+(w?'Lesionado':'Sancionado')+'" style="float:right;display:inline-flex;align-items:center;gap:2px;background:#fff;color:#222;border-radius:3px;padding:0 3px;height:20px;font-size:12px;font-weight:800;margin-top:2px">'+(w?'<svg width="16" height="16" viewBox="-12 -10 24 25"><circle cx="0" cy="0" r="10" fill="#e0412a" stroke="#fff" stroke-width="1"/><path d="M0 -4.5v9M-4.5 0h9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>':'<svg width="11" height="15" viewBox="0 0 34 40"><rect x="8" y="2" width="18" height="26" rx="2" fill="#e0412a" transform="rotate(8 17 15)"/></svg>')+(w||m)+(w?'S':'P')+'</span>';
+  }
   function nodisp(sq,p){var w=sq.inj&&sq.inj[p.n]>0?sq.inj[p.n]:0,m=!w?suspShow(sq,p):0;if(!w&&!m)return '';
     var ic=w?'<svg width="16" height="16" viewBox="-12 -10 24 25"><circle cx="0" cy="0" r="10" fill="#e0412a" stroke="#fff" stroke-width="1"/><path d="M0 -4.5v9M-4.5 0h9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>':'<svg width="11" height="15" viewBox="0 0 34 40"><rect x="8" y="2" width="18" height="26" rx="2" fill="#e0412a" transform="rotate(8 17 15)"/></svg>';
     return '<span title="'+(w?'Lesionado':'Sancionado')+'" style="display:inline-flex;align-items:center;gap:2px;margin-left:2px;background:#fff;color:#222;border-radius:3px;padding:0 3px;height:20px;font-size:12px;font-weight:800">'+ic+(w||m)+(w?'S':'P')+'</span>';}
