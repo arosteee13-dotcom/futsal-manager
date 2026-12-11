@@ -9241,7 +9241,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(sq._rows)return sq._rows;
     var ps=sq.pl.map(function(p){var q=Object.assign({},p);q.atRaw=p.at;q.at=atributosDe(q,true);return q;});
     var ord=function(a,b){return POSORD.indexOf(a.pos)-POSORD.indexOf(b.pos)||b.ovr-a.ovr;};
-    var G={POR:'POR',DEF:'DFC',MED:'MC',DEL:'DC'},r={}; /* manda la posición principal */
+    var G={POR:'POR',DEF:'DFC',MED:'MC',DEL:'DC',UNI:'UNI'},r={}; /* manda la posición principal */
     Object.keys(G).forEach(function(k){r[k]=ps.filter(function(p){return canonPos(p.pos)===G[k];}).sort(ord);});
     return sq._rows=r;
   }
@@ -9289,7 +9289,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       var AK=ATR.map(function(a){return a[0];});
       h+=thead('PORTEROS',ATR_POR.map(function(a){return a[0];}));
       r.POR.forEach(function(p,i){h+=prow(p,sq,i);});
-      [['DEF','CIERRES'],['MED','ALAS'],['DEL','PÍVOTS']].forEach(function(g){
+      [['DEF','CIERRES'],['MED','ALAS'],['DEL','PÍVOTS'],['UNI','UNIVERSALES']].forEach(function(g){
         if(!r[g[0]].length)return;
         h+=thead(g[1],AK);
         r[g[0]].forEach(function(p,i){h+=prow(p,sq,i);});
@@ -10908,7 +10908,7 @@ var GRACIA_BANDS = [
     var h='<div style="height:6px"></div>'
       +fr('Nombre','<input id="busNom" placeholder="Toca aquí para escribir" value="'+esc(f.nom)+'">')
       +'<div id="busMeta" class="meta" style="position:static;margin:-6px 0 14px 200px;width:660px;text-align:right"></div>'
-      +fr('Posición','<div class="fv" data-bus="posopen" style="cursor:pointer"><button style="pointer-events:none">&#9660;</button><span>'+(f.pos?BUS_POS[f.pos]:'Cualquiera')+'</span><button style="pointer-events:none;visibility:hidden">&#9654;</button></div>')
+      +fr('Posición',cyc('pos',f.pos?BUS_POS[f.pos]:'Cualquiera'))
       +fr('Valoración',cyc('val',BUS_VAL[f.val][0]))
       +fr('Edad',cyc('age',BUS_AGE[f.age][0]))
       +fr('Nacionalidad','<div class="fv" data-bus="nacopen" style="cursor:pointer"><button style="pointer-events:none">&#9660;</button><span>'+(f.nac?nacName(S.busNacs[f.nac]):'Cualquiera')+'</span><button style="pointer-events:none;visibility:hidden">&#9654;</button></div>')
@@ -11760,7 +11760,7 @@ var GRACIA_BANDS = [
   $('busBody').addEventListener('input',function(e){
     if(e.target.id==='busNom'){S.bus.nom=e.target.value;busList();}
   });
-  var BP_XY={PIV:[50,18],ALA:[50,42.7],CIE:[50,67.3],POR:[50,92]};
+  var BP_XY={PIV:[50,18],ALA:[50,42.7],UNI:[82,55],CIE:[50,67.3],POR:[50,92]};
   function renderBusPos(){
     var cur0=S.bus?BUS_POS[S.bus.pos]:'Cualquiera',i,h='';
     h+='<svg class="fld" width="1266" height="585" viewBox="0 0 1266 585"><polygon points="113,508 711,508 711,520 113,520" fill="#123a66"/>'
@@ -11909,7 +11909,7 @@ var GRACIA_BANDS = [
     if(pv!=null&&+pv!==v&&w){w.classList.remove('up','dn');void w.offsetWidth;w.classList.add(v>+pv?'up':'dn');clearTimeout(w._ft);w._ft=setTimeout(function(){w.classList.remove('up','dn');},900);}
     el.setAttribute('data-v',v);el.textContent=t;el.style.fontSize=t.length>10?'13px':'';}
   /* ofertas con sentido (como en Míster): solo llama un club de nivel parecido al jugador y con hueco en su puesto */
-  function grupoDe(sq,p){var g=sqRows(sq),k;for(k in g)if(g[k].some(function(q){return q.nom===p.nom;}))return k;return null;}
+  function grupoDe(sq,p){var g=sqRows(sq),k;for(k in g)if(g[k].some(function(q){return q.nom===p.nom;}))return k==='UNI'?'MED':k;return null;}
   function interesado(t,p,usados){
     var k=grupoDe(t.sq,p);if(!k)return null;
     var N={POR:1,DEF:4,MED:3,DEL:3},cis=[S.country],cand=[];
@@ -15175,7 +15175,7 @@ var GRACIA_BANDS = [
   function renderDors(){
     var t=S.career;if(!t||!t.sq){$('dorsBody').innerHTML='';return;}
     var sq=t.sq,g=sqRows(sq),h='<div class="dh"><span style="left:160px;text-align:left">JUGADOR</span><span style="left:520px;width:46px">GRL</span><span style="left:690px;width:50px">#</span></div>',i=0;
-    ['POR','DEF','MED','DEL'].forEach(function(k){
+    ['POR','DEF','MED','DEL','UNI'].forEach(function(k){
       g[k].forEach(function(p){
         var bg=i%2?'#c9c9cd':'#b3b3b8',pn=dnOf(sq,p),kn=know(p,t);
         h+='<div class="dr" data-dn="'+esc(p.nom)+'" style="background:'+bg+'"><div class="ps" style="background:'+lineaDe(p.pos).col+'">'+posTx(p.pos)+'</div><div class="fc">'+faceOf(p,31,sq)+'</div><div class="fg">'+flagSVG(p.nac,24)+'</div><div class="na">'+esc(p.nom)+cedTag(p)+'</div><div class="gb" style="background:'+grlC(p.ovr)+';color:'+grlTxt(p.ovr)+'">'+p.ovr+'</div><div class="nu">'+pn+'</div></div>';
@@ -15263,7 +15263,7 @@ var GRACIA_BANDS = [
       +'<div class="enB'+(can?'':' off')+'" data-trn="up">MEJORAR</div></div>';
     h+='<div class="dh"><span style="left:160px;text-align:left">JUGADOR</span><span style="left:500px;width:46px">GRL</span><span style="left:580px;width:46px">EDAD</span><span style="left:650px;width:46px">PROG.</span><span style="left:710px;width:100px">POT</span></div><div id="entRows">';
     var g=sqRows(sq),i=0,all=[];
-    ['POR','DEF','MED','DEL'].forEach(function(k){g[k].forEach(function(p){all.push(p);});});
+    ['POR','DEF','MED','DEL','UNI'].forEach(function(k){g[k].forEach(function(p){all.push(p);});});
     var gbn=growBonus(t),tierOf=function(p){if(p.edad>=32&&p.ovr>40)return -1;var q=growPr(p,gbn);return q>=.9?5:q>=.75?4:q>=.6?3:q>=.45?2:q>0?1:0;};
     all.sort(function(a,b){return (tierOf(b)-tierOf(a))||(growPr(b,gbn)-growPr(a,gbn))||(a.edad-b.edad);});
     all.forEach(function(p){
@@ -19227,7 +19227,7 @@ var GRACIA_BANDS = [
   function pctCol(v){return v>=70?'#2e7d1e':v>=35?'#c77a00':'#c0392b';}
   function accCard(p,sq,q,at){
     var cc=function(x){return x==='FB'?LINEAS[1].col:lineaDe(x).col;},secs=posSec(p),pn=potOf(p);
-    return '<div class="pc"><div class="n">'+esc(p.nom)+'</div><div class="h">'+faceOf(p,34,sq)+'<span>'+p.edad+'</span><span class="pt"><i style="background:'+cc(p.pos)+'">'+posTx(p.pos)+'</i>'+secs.slice(0,2).map(function(z){return '<i class="s" style="background:'+cc(z)+'">'+posTx(z)+'</i>';}).join('')+'</span><span class="nf2">'+flagSVG(p.nac,24)+'</span>'
+    return '<div class="pc"><div class="n">'+esc(p.nom)+'</div><div class="h">'+faceOf(p,34,sq)+'<span>'+numOf(sq,p)+'</span><span class="pt"><i style="background:'+cc(p.pos)+'">'+posTx(p.pos)+'</i>'+secs.slice(0,2).map(function(z){return '<i class="s" style="background:'+cc(z)+'">'+posTx(z)+'</i>';}).join('')+'</span><span class="nf2">'+flagSVG(p.nac,24)+'</span>'
       +'<span class="st2" style="margin-left:auto"><small>GRL</small><b style="color:'+atC(p.ovr)+'">'+p.ovr+'</b></span><span class="st2"><small>POT</small><b style="color:'+atC(pn)+'">'+pn+'</b></span></div>'
       +'<div class="g"><div class="ed info"><span class="cel"><i>EDAD</i><b>'+p.edad+'</b></span><span class="cel"><i>VALOR</i><b>'+fmtM(valorDe(p))+'</b></span><span class="cel"><i>SUELDO</i><b>'+sueldoDe(p)+'</b></span><span class="cel"><i>PIE</i><b>'+(p.pie==='I'?'Zurdo':p.pie==='A'?'Ambidiestro':'Derecho')+'</b></span></div>'+at.map(function(x){return '<div class="at"><i>'+x.k+'</i><b style="color:'+atC(x.v)+'">'+x.v+'</b></div>';}).join('')+'</div></div>';
   }
@@ -19878,7 +19878,7 @@ var GRACIA_BANDS = [
       h+=srow(o.p,sq,i,'<div class="vl" style="left:290px;width:110px">'+fmtM(o.val)+'</div><div class="of" style="left:395px;width:90px">'+fmtM(o.off)+'</div><div class="cb">'+crestOf(o.club,24)+'</div>',i);
     });
     h+='</div><h3 style="margin-top:34px">Venta R\u00e1pida</h3><div class="sb">Los jugadores se vender\u00e1n a la mejor oferta disponible.</div><div class="stb"><div class="th" style="width:596px"><span style="left:140px;width:230px">JUGADOR</span><span style="left:362px;width:44px;font-size:15px">EDAD</span><span style="left:414px;width:50px;font-size:15px">GRL</span><span style="left:470px;width:50px;font-size:15px">POT</span><span style="left:518px;width:78px">VALOR</span></div>';
-    var rows=sqRows(sq),all=[].concat(rows.POR,rows.DEF,rows.MED,rows.DEL).filter(function(p){return !p.ced;}),k=0;
+    var rows=sqRows(sq),all=[].concat(rows.POR,rows.DEF,rows.MED,rows.DEL,rows.UNI).filter(function(p){return !p.ced;}),k=0;
     all.forEach(function(p){
       h+=srow(p,sq,k++,'<div style="left:362px;width:44px;display:flex;align-items:center;justify-content:center;font-weight:700">'+p.edad+'</div><div class="ov" style="left:418px;width:46px;font-weight:400;display:flex;align-items:center;justify-content:center"><span style="background:'+grlC(p.ovr)+';color:'+grlTxt(p.ovr)+';padding:0 8px;border-radius:4px;font-weight:800">'+p.ovr+'</span></div><div class="ov" style="left:470px;width:46px;display:flex;align-items:center;justify-content:center"><span style="background:'+grlC(potOf(p))+';color:'+grlTxt(potOf(p))+';padding:0 8px;border-radius:4px;font-weight:800">'+potOf(p)+'</span></div><div class="of" style="left:510px;width:78px">'+fmtM(valorDe(p))+'</div>',null,1);
     });
