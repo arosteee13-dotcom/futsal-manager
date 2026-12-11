@@ -2158,7 +2158,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-14i</div>
+  <div id="verTag">versión 2026-12-14j</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -11859,7 +11859,7 @@ var GRACIA_BANDS = [
   /* canteranos ascendidos al primer equipo: se guardan en la partida (antes solo vivian en memoria) */
   /* un canterano que sube al primer equipo firma 3 temporadas: nunca se va libre en la misma temporada */
   function subeCanterano(t,p){
-    var q={canq:1,n:freeNum(t.sq),nom:p.nom,pos:p.pos,nac:p.nac,edad:p.edad,ovr:p.ovr,pot:Math.max(p.ovr,Math.round(p.plo+Math.random()*(p.phi-p.plo)))};
+    var q={canq:1,n:freeNum(t.sq),nom:p.nom,pos:p.pos,nac:p.nac,edad:p.edad,ovr:p.ovr,pot:Math.min(99,Math.max(p.ovr,Math.round(p.phi!=null?p.phi:p.ovr)))};
     if(p.pie)q.pie=p.pie;if(p.sec)q.sec=p.sec.slice?p.sec.slice():p.sec;
     if(p.av)q.av=JSON.parse(JSON.stringify(p.av));
     t.sq.pl.push(q);t.sq._rows=null;S.busAll=null;
@@ -12290,7 +12290,7 @@ var GRACIA_BANDS = [
     var r=(sq.canq||[]).filter(function(q){return q.pos&&mktG(q)===g&&!usado[q.nom]&&!V[q.nom];})
       .sort(function(a,b){return b.ovr-a.ovr;})[0],q;
     if(r){
-      q={nom:r.nom,pos:r.pos,nac:r.nac,edad:Math.max(16,r.edad||18),ovr:r.ovr,pot:Math.max(r.ovr,Math.round(((r.plo||r.ovr)+(r.phi||r.ovr))/2)),n:freeNum(sq)};
+      q={nom:r.nom,pos:r.pos,nac:r.nac,edad:Math.max(16,r.edad||18),ovr:r.ovr,pot:Math.min(99,Math.max(r.ovr,Math.round(r.phi!=null?r.phi:((r.plo||r.ovr)+(r.phi||r.ovr))/2))),n:freeNum(sq)};
       if(r.pie)q.pie=r.pie;if(r.sec)q.sec=r.sec;if(r.av)q.av=JSON.parse(JSON.stringify(r.av));
     }else q=juvenilPara(t,g==='POR'?1:0,MKT_P[g].pos);
     q.canq=1;
