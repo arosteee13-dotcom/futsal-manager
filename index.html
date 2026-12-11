@@ -5974,7 +5974,7 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
     if(s==='serie a futsal')return 'itliga';
     if(/^coppa italia (futsal|serie a2( [eé]lite)?)$/.test(s))return 'itcup';
     if(s==='supercoppa italiana')return 'itsup';
-    if(/^serie a2( elite|$| - girone)/.test(s))return 'ita2';
+    if(/^serie a2( elite|$| - girone)/.test(s)||/^serie b( - girone|$)/.test(s))return 'ita2';
     if(s==='supertaca de futsal')return 'ptsup';
     if(/torneo apertura|torneo clausura/.test(s))return 'ptapert';
     if(/liga prime|^primera division|^liga$|^playoffs?/.test(s))return 'liga';
@@ -8594,7 +8594,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     {p:'ES',pn:'España',co:'Europa',l:['Liga Prime Futsal','Torneo Apertura','Torneo Clausura','Segunda División','Segunda División B','Tercera División','División de Honor Catalana','Preferente Catalana','Primera Catalana','Segunda Catalana','Copa de España','Copa Catalunya','Supercopa de España']},
     {p:'BR',pn:'Brasil',co:'Sudamérica',l:['LFN — Liga Nacional de Futsal','LNF Silver','Copa do Brasil de Futsal','Supercopa do Brasil de Futsal']},
     {p:'PT',pn:'Portugal',co:'Europa',l:['Liga Placard','2ª Divisão','3ª Divisão','Taça de Portugal de Futsal','Taça da Liga de Futsal','Supertaça de Futsal']},
-    {p:'IT',pn:'Italia',co:'Europa',l:['Serie A Futsal','Serie A2 Élite','Serie A2','Coppa Italia Futsal','Coppa Italia Serie A2 Élite','Coppa Italia Serie A2','Supercoppa Italiana']},
+    {p:'IT',pn:'Italia',co:'Europa',l:['Serie A Futsal','Serie A2 Élite','Serie A2','Serie B','Coppa Italia Futsal','Coppa Italia Serie A2 Élite','Coppa Italia Serie A2','Supercoppa Italiana']},
     {p:'KZ',pn:'Kazajistán',co:'Europa',l:['Kazakhstan Futsal Championship','Kazakhstan Futsal Cup','Kazakhstan Futsal Super Cup']},
     {p:'LV',pn:'Letonia',co:'Europa',l:['Optibet Virslīga','Latvijas Kauss','Telpu futbola Superkauss']},
     {p:'DE',pn:'Alemania',co:'Europa',l:['Futsal-Bundesliga','DFB-Futsal-Pokal']}];
@@ -8620,7 +8620,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     MUS.forEach(function(g){g.l.forEach(function(n){mnames[n]=1;});});
     saves.forEach(function(sv){((sv&&sv.carTit)||[]).forEach(function(t){
       if(MUS_NAC.indexOf(t.c)>=0){won[t.c]=(won[t.c]||0)+1;return;}
-      var tc={'1.ª Divisão de Futsal':'Liga Placard','Taça de Portugal':'Taça de Portugal de Futsal','Taça da Liga':'Taça da Liga de Futsal','Supertaça Cândido de Oliveira':'Supertaça de Futsal'}[t.c]||String(t.c).replace(/^3ª Divisão - .*/,'3ª Divisão').replace(/^II Divisão/,'2ª Divisão').replace(/ - Final$/,'').replace(/ - Girone [A-D]$/,'').replace(/^(Primera|Segunda) Catalana - Grupo \d+$/,'$1 Catalana'),k=mnames[tc]?tc:/^(UEFA Futsal Champions League|Copa Intercontinental Futsal|Liga Placard|3ª Divisão|2ª Divisão( - .*)?|Taça de Portugal de Futsal|Taça da Liga de Futsal|Supertaça de Futsal|Kazakhstan Futsal Championship|Kazakhstan Futsal Cup|Kazakhstan Futsal Super Cup)$/.test(tc)?tc:/catalunya/i.test(t.c)?t.c:/supercopa/i.test(t.c)?'Supercopa de España':/^Torneo (Apertura|Clausura)$/.test(t.c)||/^Copa de España$/.test(t.c)||/^(Divisi[oó]n de Honor Catalana|Preferente Catalana)$/.test(t.c)?t.c:/^Segunda División( española)?$/.test(t.c)?'Segunda División':/^Segunda División B/.test(t.c)?'Segunda División B':/^Tercera División/.test(t.c)?'Tercera División':'Liga Prime Futsal';
+      var tc={'1.ª Divisão de Futsal':'Liga Placard','Taça de Portugal':'Taça de Portugal de Futsal','Taça da Liga':'Taça da Liga de Futsal','Supertaça Cândido de Oliveira':'Supertaça de Futsal'}[t.c]||String(t.c).replace(/^3ª Divisão - .*/,'3ª Divisão').replace(/^II Divisão/,'2ª Divisão').replace(/ - Final$/,'').replace(/ - Girone [A-H]$/,'').replace(/^(Primera|Segunda) Catalana - Grupo \d+$/,'$1 Catalana'),k=mnames[tc]?tc:/^(UEFA Futsal Champions League|Copa Intercontinental Futsal|Liga Placard|3ª Divisão|2ª Divisão( - .*)?|Taça de Portugal de Futsal|Taça da Liga de Futsal|Supertaça de Futsal|Kazakhstan Futsal Championship|Kazakhstan Futsal Cup|Kazakhstan Futsal Super Cup)$/.test(tc)?tc:/catalunya/i.test(t.c)?t.c:/supercopa/i.test(t.c)?'Supercopa de España':/^Torneo (Apertura|Clausura)$/.test(t.c)||/^Copa de España$/.test(t.c)||/^(Divisi[oó]n de Honor Catalana|Preferente Catalana)$/.test(t.c)?t.c:/^Segunda División( española)?$/.test(t.c)?'Segunda División':/^Segunda División B/.test(t.c)?'Segunda División B':/^Tercera División/.test(t.c)?'Tercera División':'Liga Prime Futsal';
       won[k]=(won[k]||0)+1;});});
     return won;
   }
@@ -9173,7 +9173,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var C=CTRY[ci];if(C._lv)return C._lv;
     var lv=[],map={},dn=C.dn||[],i;
     for(i=0;i<C.d;i++){
-      var nm=String(dn[i]||''),m=/^(.*?)\s+-\s+(?:Grupo|Girone|S[ée]rie)\s+(\d+|[ABCD]|Açores)$/i.exec(nm),n=m?m[1]:nm,g=m?(+m[2]||m[2]):1;
+      var nm=String(dn[i]||''),m=/^(.*?)\s+-\s+(?:Grupo|Girone|S[ée]rie)\s+(\d+|[A-H]|Açores)$/i.exec(nm),n=m?m[1]:nm,g=m?(+m[2]||m[2]):1;
       var de=/^Futsal-Regionalliga\s+(.+)$/i.exec(nm);if(de){n='Futsal-Regionalliga';g=deGrpLb(de[1]);}
       var k=n.toLowerCase(),e=map[k];if(!e){e={n:n,ix:[]};map[k]=e;lv.push(e);}
       e.ix.push(i);
@@ -11067,6 +11067,31 @@ var GRACIA_BANDS = [
     if(/(^|\s)U-?23$/i.test(n))return true;
     return false;
   }
+  /* Regla de filiales (FILDEP: filial -> primer equipo).
+     Categorías nacionales (Liga Prime, Segunda, Segunda B y Tercera): un filial nunca comparte categoría con su primer
+     equipo, ni siquiera en otro grupo, ni juega por encima de él.
+     Categorías catalanas (y el resto de países): puede coincidir en la misma categoría si es en otro grupo. */
+  function filBase(s){s=String(s||'');var m=/^(.*?)\s+-\s+(?:Grupo|S[ée]rie|Girone)\s+.+$/i.exec(s);return m?m[1]:s;}
+  function filNacional(s){return /^(Liga Prime Futsal|Segunda Divisi[oó]n( B)?|Tercera Divisi[oó]n)$/.test(filBase(s));}
+  function filTiers(dn){var seen={},k=0;return (dn||[]).map(function(n){var b=filBase(n);if(seen[b]==null)seen[b]=k++;return seen[b];});}
+  /* ¿es ilegal que el filial esté en la división dc teniendo a su primer equipo en dp? */
+  function filMal(dn,ti,dc,dp){
+    if(dc==null||dp==null||ti[dc]==null||ti[dp]==null)return false;
+    if(ti[dc]<ti[dp])return true;
+    return ti[dc]===ti[dp]&&(dc===dp||filNacional(dn[dc]));
+  }
+  /* división (índice) de cada club de la liga ci, por nombre */
+  function filDivMap(ci){var o={},dvs=clubsOf(ci);(dvs||[]).forEach(function(dv,d){(dv||[]).forEach(function(c){if(c&&c.name)o[c.name]=d;});});return o;}
+  /* ¿puede el club n subir a la división dt? Un filial pierde la plaza si su primer equipo ya está en esa categoría
+     (o por debajo); entonces sube el siguiente clasificado. Un filial sin primer equipo conocido no sube. */
+  function filSube(ci,n,dt,dm){
+    if(!esFilial(n))return true;
+    var pa=FILDEP[n];if(!pa)return false;
+    dm=dm||filDivMap(ci);
+    if(dm[pa]==null)return true;
+    var dn=(CTRY[ci]&&CTRY[ci].dn)||[];
+    return !filMal(dn,filTiers(dn),dt,dm[pa]);
+  }
   /* 65 equipos para la eliminatoria previa: 36 de Segunda B (6 por grupo) y 29 de Tercera (campeones + 6 mejores segundos) */
   function cupSalaClas(ci){
     var sv=S.slot>=0&&saves[S.slot],se=(sv&&sv.season)||'',g=sv&&sv.copaQ;
@@ -11142,7 +11167,7 @@ var GRACIA_BANDS = [
      Serie A2 (4 grupos, divisiones 3-6): suben a la Élite los 4 campeones y 2 del playoff 2º-5º (cuadros A+B y C+D, ida y vuelta);
      de la Élite bajan el 13º, el 14º y el perdedor del playout 11º-12º de cada grupo. */
   var IT_NPO='Playoff de ascenso a Serie A',IT_NPL='Playout Serie A';
-  function esIT2(ci){return !!(CTRY[ci]&&CTRY[ci].f==='IT'&&(CTRY[ci].d===3||CTRY[ci].d===7));}
+  function esIT2(ci){return !!(CTRY[ci]&&CTRY[ci].f==='IT'&&(CTRY[ci].d===3||CTRY[ci].d===7||CTRY[ci].d===15));}
   function itPO(ci,T){
     var sv=(S.slot>=0&&saves[S.slot])||{},res=curRes(),cn=(S.career&&S.career.ci===ci)?S.career.name:'';
     T=T||[0,1,2].map(function(d){return lgTable(ci,d);});
@@ -11181,7 +11206,7 @@ var GRACIA_BANDS = [
     var up=[{n:T[1][0],g:1},{n:T[2][0],g:2},{n:P.win,g:T[1].indexOf(P.win)>=0?1:2}],down=T[0].slice(-2).concat([P.plLose]),huecos=up.map(function(u){return u.g;}).sort();
     down.forEach(function(n,i){M.push([n,0,huecos[i]]);});
     up.forEach(function(u){M.push([u.n,u.g,0]);});
-    if(CTRY[ci].d===7){
+    if(CTRY[ci].d===7||CTRY[ci].d===15){
       var A2=salaPO(ci,'it2',true),PL=salaPO(ci,'itpl',true),baja=[],sube=[],g;
       [1,2].forEach(function(e,i){
         var s=PL.rondas[0].series[i];
@@ -11194,6 +11219,21 @@ var GRACIA_BANDS = [
       baja.forEach(function(x,i){M.push([x.n,x.g,hA[i]]);});
       sube.forEach(function(x,i){M.push([x.n,x.g,hE[i]]);});
     }
+    /* Serie B <-> Serie A2: 12 suben (8 campeones de grupo + 4 del playoff 2º-5º) y 12 bajan (2 directos por grupo + 4 perdedores de playout) */
+    if(CTRY[ci].d===15){
+      var PB=salaPO(ci,'ita2',true),B8=salaPO(ci,'itb',true),bajaB=[],subeB=[],g2,nf=function(n){return !esFilial(n);};
+      [3,4,5,6].forEach(function(e,i){
+        var s=PB.rondas[0].series[i];
+        T[e].filter(nf).slice(-2).forEach(function(n){bajaB.push({n:n,g:e});});
+        bajaB.push({n:s.win===s.a?s.b:s.a,g:e});
+      });
+      B8.q.map(function(l){return l[0];}).concat(B8.asc).forEach(function(n){
+        for(g2=7;g2<15;g2++)if(T[g2].indexOf(n)>=0){subeB.push({n:n,g:g2});break;}
+      });
+      var num=function(a,b){return a-b;},hE2=bajaB.map(function(x){return x.g;}),hB2=subeB.map(function(x){return x.g;}).sort(num);
+      bajaB.forEach(function(x,i){M.push([x.n,x.g,hB2[i]]);});
+      subeB.forEach(function(x,i){M.push([x.n,x.g,hE2[i]]);});
+    }
     return M;
   }
   function zonaTercera(t,i,col){
@@ -11202,8 +11242,15 @@ var GRACIA_BANDS = [
   }
   /* ===== Playoffs de ascenso jugables (ida y vuelta) en Segunda ('seg') y Segunda B ('sb') ===== */
   var ASCN={seg:{n:'Ascenso a Primera',r:['Semifinales','Final']},sb:{n:'Ascenso a Segunda',r:['Primera ronda','Segunda ronda','Ronda final']},
-    it2:{n:'Ascenso a Serie A2 Élite',r:['Cuartos de final','Semifinales','Final']},itpl:{n:'Playout Serie A2 Élite',r:['Playout'],t:'PLAYOUT DE PERMANENCIA'}};
+    it2:{n:'Ascenso a Serie A2 Élite',r:['Cuartos de final','Semifinales','Final']},itpl:{n:'Playout Serie A2 Élite',r:['Playout'],t:'PLAYOUT DE PERMANENCIA'},
+    itb:{n:'Ascenso a Serie A2',r:['Cuartos de final','Semifinales','Final']},ita2:{n:'Playout Serie A2',r:['Playout'],t:'PLAYOUT DE PERMANENCIA'}};
+  /* Italia con Serie B: cada división puede tener un playoff de ascenso y/o un playout de permanencia */
+  function salaKinds(ci,d){
+    if(esIT2(ci)&&CTRY[ci].d===15)return d>=7?['itb']:d>=3?['it2','ita2']:d>=1?['itpl']:[];
+    var k=salaKind(ci,d);return k?[k]:[];
+  }
   function salaKind(ci,d){
+    if(esIT2(ci)&&CTRY[ci].d===15)return salaKinds(ci,d)[0]||null;
     if(esIT2(ci)&&CTRY[ci].d===7)return d>=3?'it2':d>=1?'itpl':null;
     return !copaSala(ci)?null:d===1?'seg':d>=2&&d<=7?'sb':null;
   }
@@ -11214,14 +11261,14 @@ var GRACIA_BANDS = [
     if(!sv.ascPO||sv.ascPO.se!==se||sv.ascPO.ci!==ci)sv.ascPO={se:se,ci:ci,q:{},g:{}};
     var D=sv.ascPO;
     if(!D.q[kind]){
-      var gs={seg:[1],sb:[2,3,4,5,6,7],it2:[3,4,5,6],itpl:[1,2]}[kind],w0=S.week;S.week=999;
-      try{D.q[kind]=gs.map(function(g){var l=lgTable(ci,g).filter(function(n){return !esFilial(n);});return kind==='itpl'?l.slice(10,12):l.slice(0,kind==='sb'?3:5);});}
+      var gs={seg:[1],sb:[2,3,4,5,6,7],it2:[3,4,5,6],itpl:[1,2],itb:[7,8,9,10,11,12,13,14],ita2:[3,4,5,6]}[kind],w0=S.week;S.week=999;
+      try{var _dm=(kind==='seg'||kind==='sb')?filDivMap(ci):null;D.q[kind]=gs.map(function(g){var l=lgTable(ci,g).filter(function(n){return _dm?filSube(ci,n,kind==='seg'?0:1,_dm):!esFilial(n);});return kind==='itpl'?l.slice(10,12):kind==='ita2'?l.slice(-4,-2):l.slice(0,kind==='sb'?3:5);});}
       finally{S.week=w0;S._tbK=null;}
     }
     return D;
   }
   /* el campeón de grupo sube directo: no juega el playoff */
-  function salaEsCampeon(D,kind,nm){return kind!=='itpl'&&D.q[kind].some(function(l){return l[0]===nm;});}
+  function salaEsCampeon(D,kind,nm){return kind!=='itpl'&&kind!=='ita2'&&D.q[kind].some(function(l){return l[0]===nm;});}
   /* fin=true (cierre de temporada): lo que quede sin jugar se simula */
   function resDeCasa(res,n,casa,fuera){
     var q=res.filter(function(r){return r.n===n&&((r.h===casa&&r.a===fuera)||(r.h===fuera&&r.a===casa));})[0];
@@ -11234,8 +11281,8 @@ var GRACIA_BANDS = [
     if(yo&&salaEsCampeon(D,kind,yo))yo=null;
     Q.forEach(function(l,g){l.forEach(function(n,i){seed[n]=i*10+g;});});
     if(kind==='seg')cur=[[Q[0][1],Q[0][4]],[Q[0][2],Q[0][3]]];
-    else if(kind==='it2'){cur=[];[[0,1],[2,3]].forEach(function(p){var A=Q[p[0]],B=Q[p[1]];cur.push([A[1],B[4]],[B[2],A[3]],[B[1],A[4]],[A[2],B[3]]);});}
-    else if(kind==='itpl')cur=Q.map(function(l){return [l[0],l[1]];});
+    else if(kind==='it2'||kind==='itb'){cur=[];(kind==='itb'?[[0,1],[2,3],[4,5],[6,7]]:[[0,1],[2,3]]).forEach(function(p){var A=Q[p[0]],B=Q[p[1]];cur.push([A[1],B[4]],[B[2],A[3]],[B[1],A[4]],[A[2],B[3]]);});}
+    else if(kind==='itpl'||kind==='ita2')cur=Q.map(function(l){return [l[0],l[1]];});
     else{cur=Q.map(function(l){return [l[1],l[2]];});champs=Q.map(function(l){return l[0];});}
     info.r.forEach(function(rn,k){
       if(!cur)return;
@@ -11271,7 +11318,10 @@ var GRACIA_BANDS = [
   }
   /* partidos de tu equipo en el calendario (rondas futuras sin rival hasta que se sepa) */
   function salaFilas(t){
-    var kind=salaKind(t.ci,t.d);if(!kind||!ligaHecha(t))return [];
+    var ks=salaKinds(t.ci,t.d),r=[];ks.forEach(function(k){r=r.concat(salaFilas1(t,k));});return r;
+  }
+  function salaFilas1(t,kind){
+    if(!kind||!ligaHecha(t))return [];
     var D=salaDatos(t.ci,kind),yo=t.name,out=[];
     if(salaEsCampeon(D,kind,yo)||!D.q[kind].some(function(l){return l.indexOf(yo)>=0;}))return out;
     var P=salaPO(t.ci,kind),info=ASCN[kind],w=salaIni(kind),k,i;
@@ -11296,7 +11346,10 @@ var GRACIA_BANDS = [
   /* cuadro bajo la clasificación: solo enseña lo ya disputado */
   function salaPOHTML(t){
     var c=S.career;if(!c||c.nat||!t||t.ci!==c.ci)return '';
-    var kind=salaKind(t.ci,t.d);if(!kind||!ligaHecha(c))return '';
+    return salaKinds(t.ci,t.d).map(function(k){return salaPOHTML1(t,c,k);}).join('');
+  }
+  function salaPOHTML1(t,c,kind){
+    if(!kind||!ligaHecha(c))return '';
     var D=salaDatos(t.ci,kind),me=c.name,wk=S.week||1,h='<div style="color:#fff;font-weight:700;padding:12px 4px 4px">'+(ASCN[kind].t||'PLAYOFF DE '+ASCN[kind].n.toUpperCase())+'</div>';
     if(salaEsCampeon(D,kind,me))return h+'<div style="color:#fff;padding:4px">Como campeón de grupo ya tienes el ascenso directo.</div>';
     salaPO(t.ci,kind).rondas.forEach(function(rd,k){
@@ -11340,7 +11393,7 @@ var GRACIA_BANDS = [
     for(d=8;d<tEnd;d++)tIdx.push(d);
     var se=(S.slot>=0&&saves[S.slot]&&saves[S.slot].season)||'';
     tIdx.sort(function(a,b){return hash('salaT|'+se+'|'+a)-hash('salaT|'+se+'|'+b);});
-    var upT=tIdx.slice(0,18).map(function(g){var ind=T[g].filter(function(n){return !esFilial(n);});return {n:ind[0],g:g};}).filter(function(x){return !!x.n;});
+    var _dmS=filDivMap(ci);var upT=tIdx.slice(0,18).map(function(g){var ind=T[g].filter(function(n){return filSube(ci,n,2,_dmS);});return {n:ind[0],g:g};}).filter(function(x){return !!x.n;});
     if(yo&&yoD!=null&&tIdx.indexOf(yoD)>=0&&T[yoD]&&T[yoD][0]===yo&&!upT.some(function(x){return x.n===yo;}))upT[upT.length-1]={n:yo,g:yoD};
     var zona=function(n){return FZONA[n]||0;},gZone={},need={};
     gs.forEach(function(g){gZone[g]=zona(T[g][0]);});
@@ -11381,7 +11434,7 @@ var GRACIA_BANDS = [
     /* Divisi\u00f3n de Honor Catalana: bajan los 2 \u00faltimos de cada grupo catal\u00e1n de Tercera (4) y suben 4: el 1\u00ba de cada grupo y el ganador del playoff de los 2\u00ba. Sin descensos en la Divisi\u00f3n de Honor */
     if(dh.length===3&&catT.length===2){
       var dUp=[],seg=[],needT={},vac={};
-      dh.forEach(function(g){var ind=T[g].filter(function(n){return !esFilial(n);});if(ind[0])dUp.push({n:ind[0],g:g});if(ind[1])seg.push({n:ind[1],g:g});vac[g]=0;});
+      dh.forEach(function(g){var ind=T[g].filter(function(n){return filSube(ci,n,catT[0],_dmS);});if(ind[0])dUp.push({n:ind[0],g:g});if(ind[1])seg.push({n:ind[1],g:g});vac[g]=0;});
       /* si jugo (y gano) el playoff generico de ascenso, tambien sube: el objetivo era ascender */
       try{
         var yoP=S.career&&S.career.ci===ci?S.career:null;
@@ -11483,8 +11536,10 @@ var GRACIA_BANDS = [
           if(!M.some(function(m){return m[0]===n0;}))add(n0,dst);}
       });
     }
-    /* cascada: un filial nunca puede estar en la misma división que su primer equipo ni por encima */
-    var fin={},orig={};
+    /* cascada de filiales (ver filMal): si el primer equipo baja o sube hasta la categoría de su filial, el filial pierde la
+       plaza y desciende a la categoría inferior. Para no descuadrar los grupos se salva al mejor descendido hacia esa
+       categoría; si no hay ninguno, el último del grupo de destino ocupa la plaza que deja el filial. */
+    var fin={},orig={},dnS=(CTRY[ci]&&CTRY[ci].dn)||[],tiS=filTiers(dnS);
     for(d=0;d<T.length;d++)T[d].forEach(function(n){fin[n]=d;orig[n]=d;});
     M.forEach(function(m){fin[m[0]]=m[2];});
     for(var pas=0;pas<10;pas++){
@@ -11492,19 +11547,50 @@ var GRACIA_BANDS = [
       for(var ch in FILDEP){
         var pa=FILDEP[ch];
         if(fin[ch]==null||fin[pa]==null)continue;
-        if(fin[ch]<=fin[pa]){
-          var dest=Math.min(T.length-1,fin[pa]+1);
-          if(dest>fin[ch]){
-            M=M.filter(function(m){return m[0]!==ch;});
-            M.push([ch,orig[ch],dest]);
-            /* intercambio: el último del grupo de destino baja a la plaza que deja el filial,
-               así ningún grupo cambia de tamaño */
-            var Td=T[dest]||[],drop=null,q;
-            for(q=Td.length-1;q>=0;q--){var cand=Td[q];if(cand===ch)continue;if(fin[cand]!==dest)continue;if(M.some(function(m){return m[0]===cand;}))continue;drop=cand;break;}
-            if(drop){M.push([drop,dest,orig[ch]]);fin[drop]=orig[ch];}
-            fin[ch]=dest;cambios++;
+        if(!filMal(dnS,tiS,fin[ch],fin[pa]))continue;
+        /* destino: otro grupo de la misma categoría si es catalana; si no, la categoría inmediatamente inferior (solo grupos de su zona si es catalana) */
+        var tp=tiS[fin[pa]],cds=[],g3;
+        for(g3=0;g3<T.length;g3++){
+          var tg=tiS[g3],okT=(tg===tp+1)||(tg===tp&&!filNacional(dnS[g3])&&g3!==fin[pa]);
+          if(!okT)continue;
+          /* de una categoría nacional solo se baja a las catalanas desde los grupos catalanes de Tercera */
+          if(tg>tp&&!filNacional(dnS[g3])&&filNacional(dnS[orig[ch]])&&catT.indexOf(orig[ch])<0)continue;
+          cds.push(g3);
+        }
+        /* preferimos quedarnos en la categoría actual si ya es válida; si no, la más cercana a su grupo de origen */
+        cds.sort(function(x,y){return (tiS[x]-tiS[y])||Math.abs(x-orig[ch])-Math.abs(y-orig[ch])||x-y;});
+        var dest=cds[0];
+        if(dest==null){
+          /* no hay categoría inferior (Tercera fuera de Cataluña): el primer equipo se salva del descenso y baja el siguiente peor de su grupo */
+          var pm=null,pj;
+          for(pj=0;pj<M.length;pj++)if(M[pj][0]===pa&&M[pj][2]===fin[pa]&&tiS[M[pj][1]]<tiS[M[pj][2]])pm=M[pj];
+          if(pm){
+            M=M.filter(function(m){return m!==pm;});fin[pa]=orig[pa];
+            var Tg=T[pm[1]]||[],rp=null,q4;
+            for(q4=Tg.length-1;q4>=0;q4--){var cn=Tg[q4];if(cn===pa||mvHas(M,cn)||fin[cn]!==pm[1])continue;rp=cn;break;}
+            if(rp){M.push([rp,pm[1],pm[2]]);fin[rp]=pm[2];}
+            cambios++;
+          }
+          continue;
+        }
+        M=M.filter(function(m){return m[0]!==ch;});
+        if(dest!==orig[ch])M.push([ch,orig[ch],dest]);
+        fin[ch]=dest;cambios++;
+        if(dest===orig[ch])continue;
+        /* mejor descendido hacia esa categoría: se queda donde estaba */
+        var saved=null,mi;
+        for(mi=0;mi<M.length;mi++){
+          var mm=M[mi];
+          if(mm[0]===ch||mm[2]==null||mm[1]==null||mm[2]<0)continue;
+          if(tiS[mm[2]]===tiS[dest]&&tiS[mm[1]]<tiS[dest]&&mm[2]===fin[mm[0]]&&!FILDEP[mm[0]]){
+            var rk=(T[mm[1]]||[]).indexOf(mm[0])/Math.max(1,(T[mm[1]]||[]).length);
+            if(!saved||rk<saved.rk){saved=mm;saved.rk=rk;}
           }
         }
+        if(saved){M=M.filter(function(m){return m!==saved;});fin[saved[0]]=orig[saved[0]];continue;}
+        var Td=T[dest]||[],drop=null,q;
+        for(q=Td.length-1;q>=0;q--){var cand=Td[q];if(cand===ch)continue;if(fin[cand]!==dest)continue;if(M.some(function(m){return m[0]===cand;}))continue;drop=cand;break;}
+        if(drop){M.push([drop,dest,orig[ch]]);fin[drop]=orig[ch];}
       }
       if(!cambios)break;
     }
@@ -13485,7 +13571,7 @@ var GRACIA_BANDS = [
   }
   function compClaveOf(nm,ci){
     var a=compsOf(ci),i;
-    nm=String(nm||'').replace(/ - Girone [A-D]$/,'');
+    nm=String(nm||'').replace(/ - Girone [A-H]$/,'');
     for(i=0;i<a.length;i++)if(a[i].nombre===nm)return a[i].clave;
     var E=euroNames();
     if(nm===E.cl)return 'ucl';if(nm===E.cc)return 'uel';if(nm===E.ec)return 'uecl';if(nm===E.sc)return 'sce';
@@ -13596,7 +13682,7 @@ var GRACIA_BANDS = [
     if(S.wl&&wcup())B=B.filter(function(x){return x[0]!=='cla';});
     var top0=B.length>=4?202:239;
     B.forEach(function(b,i){h+='<div class="cpb'+(b[2]?' off':'')+'" data-cp="'+b[0]+'" style="top:'+(top0+i*74)+'px"><div class="ci">'+ic[b[0]]+'</div><span>'+b[1]+'</span>'+(b[2]?LOCK_IC:'')+'</div>';});
-    var tnm=String(wcup()||(t.nat?(t.conf||'Torneo'):(t.div||LGN[t.flag]||'Liga'))).replace(/\s+-\s+(?:Grupo|Girone|S[ée]rie)\s+(?:\d+|[IVX]+|[ABCD]|Açores)$/i,'');
+    var tnm=String(wcup()||(t.nat?(t.conf||'Torneo'):(t.div||LGN[t.flag]||'Liga'))).replace(/\s+-\s+(?:Grupo|Girone|S[ée]rie)\s+(?:\d+|[IVX]+|[A-H]|Açores)$/i,'');
     h+=trofeo(tnm).replace('<svg ','<svg class="tro" style="pointer-events:none" ');
     $('comp').innerHTML=h;
   }
@@ -13624,7 +13710,7 @@ var GRACIA_BANDS = [
   function deGrpLb(n){var s=String(n||'');if(/^west$/i.test(s))return 'W';if(/^nordost/i.test(s))return 'ND';if(/^nord$/i.test(s))return 'N';if(/^bayern/i.test(s))return 'B';return s;}
   /* las divisiones de una misma competición se agrupan por nombre, aunque en la base no estén seguidas:
      así "Preferente Catalana - Grupo 6" cuenta como grupo 6 de Preferente y no como otra división */
-  function wtiers(ci){var out=[],map={};clubsOf(ci).forEach(function(dv,d){var nm=String(dv[0].div),m=nm.match(/^(.*?)\s+-\s+(?:Grupo|Girone|S[ée]rie)\s+(\d+|[ABCD]|Açores)$/i),n=m?m[1]:nm,g=m?(+m[2]||m[2]):1;var de=/^Futsal-Regionalliga\s+(.+)$/i.exec(nm);if(de){n='Futsal-Regionalliga';g=deGrpLb(de[1]);}var k=n.toLowerCase(),l=map[k];if(!l){l={n:n,ds:[],gr:[]};map[k]=l;out.push(l);}l.ds.push(d);l.gr.push(g);});return out;}
+  function wtiers(ci){var out=[],map={};clubsOf(ci).forEach(function(dv,d){var nm=String(dv[0].div),m=nm.match(/^(.*?)\s+-\s+(?:Grupo|Girone|S[ée]rie)\s+(\d+|[A-H]|Açores)$/i),n=m?m[1]:nm,g=m?(+m[2]||m[2]):1;var de=/^Futsal-Regionalliga\s+(.+)$/i.exec(nm);if(de){n='Futsal-Regionalliga';g=deGrpLb(de[1]);}var k=n.toLowerCase(),l=map[k];if(!l){l={n:n,ds:[],gr:[]};map[k]=l;out.push(l);}l.ds.push(d);l.gr.push(g);});return out;}
   function wtierOf(T,d){for(var i=0;i<T.length;i++)if(T[i].ds.indexOf(d)>=0)return i;return 0;}
   function stepCd(k){
     if(S.wl){var T=wtiers(S.wl.ci),i0=wtierOf(T,S.wl.d),i1=Math.max(0,Math.min(T.length-1,i0+k));if(i1===i0)return;var c0=S.career,mio=c0&&!c0.nat&&c0.ci===S.wl.ci&&T[i1].ds.indexOf(c0.d)>=0;S.wl.d=mio?c0.d:T[i1].ds[0];S.wl.tab='liga';$('clasBody').scrollTop=0;renderWorld();return;}
@@ -17592,11 +17678,12 @@ var GRACIA_BANDS = [
   /* Un filial nunca puede jugar en la misma competición que su primer equipo ni en una categoría superior.
      Sí puede estar en el mismo nivel si es otro grupo (como en la vida real). Si el reparto de ascensos y
      descensos lo deja mal, se intercambia con un equipo de otro grupo: ningún grupo cambia de tamaño. */
-  function filRepair(mem,dn){
+  function filRepair(mem,dn,mv){
     try{
       dn=dn||[];
       var pos={},d,i,pass,t;
-      function base(dd){var s=String(dn[dd]||''),m=/^(.*?)\s+-\s+(?:Grupo|S[ée]rie)\s+.+$/i.exec(s);return m?m[1]:s;}
+      var ti=filTiers(dn);
+      function base(dd){return filBase(dn[dd]);}
       function setPos(){pos={};for(d=0;d<mem.length;d++)mem[d].forEach(function(n){pos[n]=d;});}
       var tier={},tiers=[],gs=[];
       for(d=0;d<mem.length;d++){var b=base(d);if(tier[b]==null){tier[b]=tiers.length;tiers.push(b);gs.push([]);}gs[tier[b]].push(d);}
@@ -17608,7 +17695,7 @@ var GRACIA_BANDS = [
         for(var k in FILDEP){
           var c1=k,p1=FILDEP[k];
           if(c1===p1||pos[c1]==null||pos[p1]==null)continue;
-          if(tOf(c1)<tOf(p1)||(tOf(c1)===tOf(p1)&&pos[c1]===pos[p1])){ch=c1;pa=p1;break;}
+          if(filMal(dn,ti,pos[c1],pos[p1])){ch=c1;pa=p1;break;}
         }
         if(!ch)break;
         var cur=pos[ch],tp=tOf(pa),tch=tOf(ch),cands=[],g;
@@ -17616,15 +17703,23 @@ var GRACIA_BANDS = [
         (gs[tp]||[]).forEach(function(x){if(x!==pos[pa]&&cands.indexOf(x)<0)cands.push(x);});
         if(tp+1<tiers.length)(gs[tp+1]||[]).forEach(function(x){if(cands.indexOf(x)<0)cands.push(x);});
         if(tch+1<tiers.length)(gs[tch+1]||[]).forEach(function(x){if(cands.indexOf(x)<0)cands.push(x);});
-        cands.sort(function(a,b){return Math.abs(a-cur)-Math.abs(b-cur)||a-b;});
+        /* solo destinos legales (nacionales: nunca la categoría del primer equipo) y, en las catalanas, de su zona */
+        cands=cands.filter(function(x){
+          if(filMal(dn,ti,x,pos[pa]))return false;
+          if(ti[x]>ti[pos[pa]]&&!filNacional(dn[x])&&filNacional(dn[cur])&&!/^Tercera Divisi[oó]n - Grupo [12]$/.test(String(dn[cur]||'')))return false;
+          return true;
+        });
+        cands.sort(function(a,b){return (ti[a]-ti[b])||Math.abs(a-cur)-Math.abs(b-cur)||a-b;});
         var hecho=false;
         for(g=0;g<cands.length&&!hecho;g++){
-          var dest=cands[g],grupo=mem[dest]||[],pick=null,q,cand2;
+          var dest=cands[g],grupo=(mem[dest]||[]).slice(),pick=null,q,cand2;
+          /* se salva antes al mejor descendido hacia ese grupo que a un equipo cualquiera */
+          if(mv){var rel=grupo.filter(function(n){return mv.some(function(m){return m[0]===n&&m[2]===dest&&ti[m[1]]<ti[dest];});});grupo=rel.concat(grupo.filter(function(n){return rel.indexOf(n)<0;}));}
           for(q=0;q<grupo.length;q++){
             cand2=grupo[q];
             if(cand2===ch||FILDEP[cand2])continue;                   /* no subimos a otro filial */
             var ks=kids[cand2]||[],bad=false;
-            for(i=0;i<ks.length;i++){var qq=pos[ks[i]];if(qq!=null&&(qq===dest||tier[base(qq)]<=tier[base(dest)])){bad=true;break;}}
+            for(i=0;i<ks.length;i++){var qq=pos[ks[i]];if(qq!=null&&filMal(dn,ti,qq,cur)){bad=true;break;}}
             if(bad)continue;                                          /* ni a un primer equipo con filial ahí */
             pick=cand2;break;
           }
@@ -17632,6 +17727,29 @@ var GRACIA_BANDS = [
           mem[dest]=mem[dest].filter(function(n){return n!==pick;});mem[dest].push(ch);
           mem[cur]=mem[cur].filter(function(n){return n!==ch;});mem[cur].push(pick);
           setPos();hecho=true;
+        }
+        /* sin destino legal para el filial (p. ej. Tercera fuera de Cataluña): se salva al primer equipo, que sube un nivel
+           intercambiando su plaza con un equipo de la categoría superior (sin filiales ni choques) */
+        if(!hecho&&!FILDEP[pa]&&tOf(pa)>0){
+          var tU=tOf(pa)-1,gpa=pos[pa],gU=(gs[tU]||[]).slice(),swp=null,swd=null;
+          gU.sort(function(x,y){return Math.abs(x-gpa)-Math.abs(y-gpa)||x-y;});
+          gU.forEach(function(dx){
+            if(swp)return;
+            var lst=(mem[dx]||[]).slice().reverse();
+            lst.forEach(function(xn){
+              if(swp||FILDEP[xn]||xn===pa)return;
+              if(filMal(dn,ti,pos[ch],dx))return;                      /* el filial seguiría mal colocado */
+              var ks2=kids[xn]||[],ok2=true;
+              ks2.forEach(function(kk){if(pos[kk]!=null&&filMal(dn,ti,pos[kk],gpa))ok2=false;});
+              if(!ok2)return;
+              swp=xn;swd=dx;
+            });
+          });
+          if(swp){
+            mem[gpa]=mem[gpa].filter(function(n){return n!==pa;});mem[gpa].push(swp);
+            mem[swd]=mem[swd].filter(function(n){return n!==swp;});mem[swd].push(pa);
+            setPos();hecho=true;
+          }
         }
         if(!hecho)break;
       }
@@ -17721,6 +17839,12 @@ var GRACIA_BANDS = [
           for(var up=pos-1;up>=0;up--){
             var cand=tab[up];
             if(!cand||mv.some(function(x){return x[0]===cand;}))continue;
+            /* el sustituto no puede chocar con su filial o su primer equipo en la categoría de destino */
+            var _dnC=c.dn||[],_tiC=filTiers(_dnC),_dvC={},_chq=false;
+            T.forEach(function(tb,di){tb.forEach(function(nn){_dvC[nn]=di;});});
+            if(FILDEP[cand]&&_dvC[FILDEP[cand]]!=null&&filMal(_dnC,_tiC,m[2],_dvC[FILDEP[cand]]))_chq=true;
+            for(var _kk in FILDEP)if(FILDEP[_kk]===cand&&_dvC[_kk]!=null&&filMal(_dnC,_tiC,_dvC[_kk],m[2])){_chq=true;break;}
+            if(_chq)continue;
             m[0]=cand;break;
           }
         });
@@ -17731,7 +17855,7 @@ var GRACIA_BANDS = [
         if(S.career&&S.career.ci===ci)mv.forEach(function(m){if(m[0]===S.career.name)um=m;});
         if(!downNow)downNow=[];mv.forEach(function(m){if(m[2]===m[1]+1)downNow.push(m[0]);});
       }
-      filRepair(mem,c.dn);
+      filRepair(mem,c.dn,mv);
       if(S.career&&S.career.ci===ci){
         var yoN=S.career.name,yoD=-1;T.forEach(function(a,i){if(a.indexOf(yoN)>=0)yoD=i;});
         if(yoD>=0){
@@ -17935,7 +18059,7 @@ var GRACIA_BANDS = [
     M.comps=K.map(function(k){
       var q=ult[k],liga=q.r!=null,gan=(S.carTit||[]).some(function(x){return x.c===k&&x.a===se&&x.d===c.name;})||(!liga&&resGanaTu(k,se)===c.name),ro=(String(q.n).split(' - ')[1]||'').replace(/ \(partido \d\)$/,'');
       if(k==='Playoff por el título'){var pc=playoffRun(c).champ;gan=!!pc&&pc.name===c.name;}
-      var ak=k===ASCN.seg.n?'seg':k===ASCN.sb.n?'sb':k===ASCN.it2.n?'it2':null;
+      var ak=k===ASCN.seg.n?'seg':k===ASCN.sb.n?'sb':k===ASCN.it2.n?'it2':k===ASCN.itb.n?'itb':null;
       if(ak){var sube=salaPO(c.ci,ak,true).asc.indexOf(c.name)>=0;return [k,sube?'Ascenso':'Caíste en '+ro.toLowerCase(),sube?1:0];}
       var x=gan?'Campeón':liga?M.pos+'º de '+M.n:/grupos/i.test(ro)?'Fase de grupos':(!ro||ro==='Final')?'Subcampeón':'Caíste en '+ro.toLowerCase();
       return [k,x,gan?1:0];
@@ -19376,7 +19500,7 @@ var GRACIA_BANDS = [
     var a=e.target.closest('[data-sm]'),act=a?a.getAttribute('data-sm'):null,o=S.offs&&S.offs[S.oi];
     if(!a){if(e.target===$('sm')&&!S.after)smHide();return;}
     if(act==='close')smClose();
-    else if(act==='lwp'){var dv=+a.getAttribute('data-v')||0;if(S.cedL){S.cedL.pct=dv;if(S.cedL.x)cesionPedirUI(S.cedL.x);else cesionCondUI(S.cedL.t,S.cedL.p,S.cedL.c,dv);}return;}
+    else if(act==='lwp'){var dv=+a.getAttribute('data-v')||0;if(S.cedL){S.cedL.pct=dv;if(S.cedL.x){var oiL=document.getElementById('lenOpt');cesionPedirUI(S.cedL.x,dv,oiL?Math.max(0,rnd2(kNum(oiL.value)/1000)):null);}else cesionCondUI(S.cedL.t,S.cedL.p,S.cedL.c,dv);}return;}
     else if(act==='loc'){var cn=a.getAttribute('data-c'),L0=S.cedL,tl=L0&&L0.t,pl0=L0&&L0.p,cl0=null;
       if(tl&&pl0){cesionClubes(tl,pl0).forEach(function(c){if(!cl0&&c.name===cn)cl0=c;});if(cl0)cesionCondUI(tl,pl0,cl0,S.cedL.pct);}return;}
     else if(act==='locok'){var L1=S.cedL;if(!L1)return;var oi=document.getElementById('lotOpt'),ov=Math.max(0,rnd2(kNum(oi?oi.value:0)/1000));
@@ -19489,7 +19613,9 @@ var GRACIA_BANDS = [
     if(x.t===own||x.t.name===own.name){toast('Ya es jugador de tu club');return;}
     if(!mercadoAbierto()){toast('Mercado cerrado: abre en las semanas 1-4 y 22-25');return;}
     var kn=busKn(x);
-    S.buy={x:x,lvl:kn.lvl,val:rnd2(valorDe(x.p)),price:rnd2(valorDe(x.p))};
+    /* fuera de la lista piden un 15 % más; transferible, un 10 % menos; cedible, el valor de mercado */
+    var pv=valorDe(x.p),k=x.p.tra?.9:x.p.cbl?1:1.15,ask=rnd2(pv*k);
+    S.buy={x:x,lvl:kn.lvl,val:rnd2(pv),ask:ask,k:k,price:ask};
     $('brModal').className='';
     buyShow();
   }
@@ -19499,7 +19625,7 @@ var GRACIA_BANDS = [
   function buyShow(){
     var b=S.buy,x=b.x,red=b.price>(S.money||0),kn=busKn(x),canNeg=b.lvl<2&&!(kn.a.every(function(v){return v;}));
     smShow('<div class="smc w2 top" style="width:560px"><div class="smx" data-sm="close">'+IC_X.replace('stroke="#fff"','stroke="#2a3a8f"')+'</div><div class="smcr">'+crestOf(x.t,64)+'</div><h2>Envío de oferta por jugador</h2>'
-      +'<div class="smt">¿Quieres enviar una oferta de <b'+(red?' class="rd"':'')+' id="byV">'+numInHTML('byIn',b.price*1000)+'<span class="kU">K€</span></b><br><span id="byFmt" class="dim">'+fmtM(b.price)+'</span><br>a '+esc(x.t.name)+' para comprar a '+esc(x.p.nom)+'?'+(b.lvl>=1?' (o cedido)':'')+'</div>'
+      +'<div class="smt">¿Quieres enviar una oferta de <b'+(red?' class="rd"':'')+' id="byV">'+numInHTML('byIn',b.price*1000)+'<span class="kU">K€</span></b><br><span id="byFmt" class="dim">'+fmtM(b.price)+'</span><br>a '+esc(x.t.name)+' para comprar a '+esc(x.p.nom)+'?'+(b.lvl>=1?' (o cedido)':'')+'<br><span class="dim" style="font-size:15px">'+(b.k<1?'En la lista de traspasos: precio rebajado (-10 %)':b.k>1?'Fuera de la lista de traspasos: piden un +15 %':'En la lista de cedibles: precio de mercado')+'</span></div>'
       +'<div class="smb bqs"><b class="sm" data-sm="byok">'+IC_CHK+'</b>'
       +(canNeg?'<b class="sm" data-sm="byup">'+IC_UP+'<span id="byUp">'+fmtM(pUp(b.price))+'</span></b><b data-sm="bydn">'+IC_DN+'<span id="byDn">'+fmtM(pDn(b.price))+'</span></b>':'')
       +(b.lvl>=1?'<b class="sm" data-sm="byloan">'+IC_CLK+'</b>':'')+'</div></div>');
@@ -19615,33 +19741,34 @@ var GRACIA_BANDS = [
     smShow('<div class="smc w2 top" style="width:470px"><div class="smx" data-sm="close">'+IC_X.replace('stroke="#fff"','stroke="#2a3a8f"')+'</div><div class="smcr">'+crestOf(c,64)+'</div><h2>Ceder a '+esc(c.name)+'</h2>'
       +'<div class="smt" style="margin-bottom:4px">1 temporada completa.<br>% de su sueldo que paga '+esc(c.name)+':</div>'
       +'<div class="smb" style="gap:8px">'+seg(0,'0%')+seg(50,'50%')+seg(100,'100%')+'</div>'
-      +'<div class="smt" style="margin:6px 0 0">Opción de compra (K€, 0 = ninguna)<br><b>'+numInHTML('lotOpt',0)+'</b></div>'
-      +'<div class="smb"><b class="sm" data-sm="locok">'+IC_CHK+'<span>CEDER</span></b><b class="sm" data-sm="close">'+IC_X+'<span>CANCELAR</span></b></div></div>');
+      +'<div class="smb" style="margin-top:26px"><b class="sm" data-sm="locok">'+IC_CHK+'</b><b class="sm" data-sm="close">'+IC_X+'</b></div></div>');
   }
   /* pedir cesión de un jugador de otro club */
-  function cesionPedirUI(x,pct){
-    var p=x.p,t=x.t,opt=rnd2(Math.max(.05,valorDe(p)*1.5));
-    S.cedL={x:x,pct:(pct!=null?pct:50),opt:opt};
+  function cesionPedirUI(x,pct,opt0){
+    var p=x.p,t=x.t,opt=0,lst=!!(enCedibles(t.sq,p)||p.cbl);
+    /* cedible: lo normal es pagar el 50 %; fuera de la lista, el club querrá que pagues todo el sueldo */
+    S.cedL={x:x,pct:(pct!=null?pct:(lst?50:100)),opt:opt};
     var seg=function(v,tx){return '<b class="sm" data-sm="lwp" data-v="'+v+'" style="'+(S.cedL.pct===v?'outline:3px solid #7fd3ff;':'')+'">'+tx+'</b>';};
     smShow('<div class="smc w2 top" style="width:470px"><div class="smx" data-sm="close">'+IC_X.replace('stroke="#fff"','stroke="#2a3a8f"')+'</div><div class="smcr">'+crestOf(t,64)+'</div><h2>Pedir cesión</h2>'
-      +'<div class="smt" style="margin-bottom:4px">'+esc(p.nom)+' ('+p.edad+' años) · '+esc(t.name)+'<br>1 temporada completa. ¿Cuánto de su sueldo pagas?</div>'
+      +'<div class="smt" style="margin-bottom:4px">'+esc(p.nom)+' ('+p.edad+' años) · '+esc(t.name)+'<br>1 temporada completa. ¿Cuánto de su sueldo pagas?<br><span class="dim" style="font-size:15px">'+(lst?'En la lista de cedibles: aceptan pagando ~50 %':'Fuera de la lista: querrán que pagues el 100 %')+'</span></div>'
       +'<div class="smb" style="gap:8px">'+seg(0,'0%')+seg(50,'50%')+seg(100,'100%')+'</div>'
-      +'<div class="smt" style="margin:6px 0 0">Opción de compra (K€, 0 = ninguna)<br><b>'+numInHTML('lenOpt',opt*1000)+'</b></div>'
-      +'<div class="smb"><b class="sm" data-sm="lenok">'+IC_CHK+'<span>PEDIR CESIÓN</span></b><b class="sm" data-sm="close">'+IC_X+'<span>CANCELAR</span></b></div></div>');
+      +'<div class="smb" style="margin-top:26px"><b class="sm" data-sm="lenok">'+IC_CHK+'</b><b class="sm" data-sm="close">'+IC_X+'</b></div></div>');
   }
   function cesionPedir(x,pct,opt){
     var p=x.p,t=x.t,own=S.career||S.team;
     if(!t||t===own||t.name===own.name){toast('Ya es jugador de tu club');return;}
     if(!mercadoAbierto()){toast('Mercado cerrado: abre en las semanas 1-4 y 22-25');return;}
     if((own.sq.pl||[]).length>=18){toast('Plantilla completa (18 jugadores)');return;}
-    var score=30;
+    var score=30,lst=!!(enCedibles(t.sq,p)||p.cbl);
     if(p.edad<=22)score+=28;
-    if(enCedibles(t.sq,p))score+=22;
+    score+=(pct-50)*.3;
+    if(lst)score+=22;else if(p.tra)score+=8;else score-=12;
     var enXI=(t.sq.xi||[]).indexOf(p.n)>=0;
     if(!enXI)score+=12;
     if(divDe(t)<divDe(own))score+=10;
     if(opt>0)score+=8;
     score=Math.min(95,score);
+    if(lst&&pct>=50)score=Math.max(score,90);
     if(Math.random()*100>score){
       smShow('<div class="smc w2 top" style="width:440px"><div class="smcr">'+crestOf(t,64)+'</div><h2>Cesionario</h2><div class="smt">'+esc(t.name)+' no quiere ceder a '+esc(p.nom)+' en estas condiciones.</div><div class="smb"><b data-sm="close">'+IC_CHK+'</b></div></div>');
       return;
@@ -19865,12 +19992,12 @@ var GRACIA_BANDS = [
     else if(act==='byok'){
       if(b.price>(S.money||0)){toast('No tienes presupuesto suficiente');return;}
       var nq=noQuiere(p,b.price,b.val,0,cl);if(nq){buyInfo('Oferta rechazada',nq,cl);return;}
-      var r=buyDecide(b.price,b.val);
+      var r=buyDecide(b.price,b.ask||b.val);
       if(r==='yes'){S.buyStep=1;buyInfo('Oferta de traspaso',esc(cl.name)+' aceptó su oferta por<br>'+esc(p.nom)+'. Ahora negocia su sueldo.',cl,1);}
       else buyInfo('Oferta rechazada',r==='no'?esc(cl.name)+' no está interesado en vender a '+esc(p.nom)+'.':esc(cl.name)+' rechazó su oferta por '+esc(p.nom)+'.',cl);
     }
     else if(act==='byloan'){
-      b.f1=rnd2(b.val*.083);b.f2=rnd2(b.val*.17);
+      var kc=p.cbl?.9:1.15;b.f1=rnd2(b.val*.083*kc);b.f2=rnd2(b.val*.17*kc);
       smShow('<div class="smc w2 top" style="width:433px"><div class="smx" data-sm="close">'+IC_X.replace('stroke="#fff"','stroke="#2a3a8f"')+'</div><div class="smcr">'+crestOf(cl,64)+'</div><h2>Negociación de cesión</h2><div class="smt" style="margin-bottom:16px">Negociando cesión de '+esc(p.nom)+'<br>con '+esc(cl.name)+' (valor de mercado: '+fmtM(b.val)+')</div>'
         +'<div class="lpo" data-sm="byl1"><span>Hasta final de temporada</span><b>'+fmtM(b.f1)+'</b></div><div class="lpo" data-sm="byl2"><span>Hasta final de próxima temporada</span><b>'+fmtM(b.f2)+'</b></div></div>');
     }
