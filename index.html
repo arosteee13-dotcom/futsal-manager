@@ -2154,7 +2154,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-14e</div>
+  <div id="verTag">versión 2026-12-14f</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -9046,12 +9046,12 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   /* niveles y grupos: divisiones con el mismo nombre base ("X - Grupo N", "Regionalliga ...") forman un nivel con grupos */
   function dvLevels(ci){
     var C=CTRY[ci];if(C._lv)return C._lv;
-    var lv=[],dn=C.dn||[],i,prev=null;
+    var lv=[],map={},dn=C.dn||[],i;
     for(i=0;i<C.d;i++){
-      var nm=dn[i]||'',m=/^(.*?) - (?:Grupo|S[ée]rie) .+$/.exec(nm),base=m?m[1]:/^Regionalliga /.test(nm)?'Regionalliga':null;
-      if(/^Futsal-Regionalliga\s+/i.test(nm))base='Futsal-Regionalliga';
-      if(base&&prev===base)lv[lv.length-1].ix.push(i);else lv.push({ix:[i]});
-      prev=base;
+      var nm=String(dn[i]||''),m=/^(.*?)\s+-\s+(?:Grupo|S[ée]rie)\s+(\d+|[ABC]|Açores)$/i.exec(nm),n=m?m[1]:nm,g=m?(+m[2]||m[2]):1;
+      var de=/^Futsal-Regionalliga\s+(.+)$/i.exec(nm);if(de){n='Futsal-Regionalliga';g=deGrpLb(de[1]);}
+      var k=n.toLowerCase(),e=map[k];if(!e){e={n:n,ix:[]};map[k]=e;lv.push(e);}
+      e.ix.push(i);
     }
     return C._lv=lv;
   }
@@ -12334,6 +12334,8 @@ var GRACIA_BANDS = [
     }else{
       (cp.grupos||[]).forEach(function(g){g.forEach(add);});
     }
+    /* sin historial ni grupos fijos: los 6 mejores de la LFN */
+    if(out.length<6)d0.slice().sort(function(a,b){return (b.avg||0)-(a.avg||0);}).forEach(function(c){add(c.name);});
     return out.slice(0,6);
   }
   function cupSuperBR(ci){
@@ -16935,7 +16937,7 @@ var GRACIA_BANDS = [
   var LGMIGRA=0;/* 1 mientras se abre una partida antigua: mandan los nombres antiguos */
   function lgApply(lg,lgn){
     CTRY.forEach(function(c,ci){
-      c.raw=LG0[ci];c.divs=null;
+      c.raw=LG0[ci];c.divs=null;c._lv=null;c._wt=null;
       var G=lg&&lg[ci];if(!G)return;
       var dn=c.dn||[],old=lgn&&lgn[ci],used={},out=LG0[ci].map(function(){return null;});
       G.forEach(function(a,i){
