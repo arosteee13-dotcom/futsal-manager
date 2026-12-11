@@ -2159,7 +2159,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-15c</div>
+  <div id="verTag">versión 2026-12-15d</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -14215,8 +14215,8 @@ var GRACIA_BANDS = [
     if(IMPON){
       var clave=compClaveOf(nm,ci);
       if(clave)rk=palmDbRows(clave,/^(ucl|uel|sce)$/.test(clave)?null:ci);
-      if(rk&&rk.length)return palRows(rk.slice(0,24),t)+palHistRows(clave,ci);
-      return palHistRows(clave,ci)||'<div class="pend">Sin datos de la competición.</div>';
+      if(rk&&rk.length)return palRows(rk.slice(0,24),t);
+      return '<div class="pend">Sin datos de la competición.</div>';
     }
     var cnt={},fp=null;
     Object.keys(PAL).forEach(function(n){(PAL[n].t||[]).forEach(function(e){if(e.c===nm){cnt[n]=(cnt[n]||0)+1;if(!fp||e.a<fp)fp=e.a;}});});
@@ -15690,7 +15690,7 @@ var GRACIA_BANDS = [
     leagueHead(t,'Palmarés');
     if(wcup()){
       var cp0=wcup(),W0=S.wl,cy0=CTRY[W0.ci],cm0=((cy0&&cy0.comps)||[]).filter(function(c){return c.nombre===cp0;})[0],cnt={};
-      if(IMPON&&cm0){var rkdb=palmDbRows(cm0.clave,/^(ucl|uel|sce)$/.test(cm0.clave)?null:W0.ci);$('palmBody').innerHTML=rkdb.length?palRows(rkdb.slice(0,24),t)+palHistRows(cm0.clave,W0.ci):(palHistRows(cm0.clave,W0.ci)||'<div class="pend">Sin datos de la competición.</div>');return;}
+      if(IMPON&&cm0){var rkdb=palmDbRows(cm0.clave,/^(ucl|uel|sce)$/.test(cm0.clave)?null:W0.ci);$('palmBody').innerHTML=rkdb.length?palRows(rkdb.slice(0,24),t):'<div class="pend">Sin datos de la competición.</div>';return;}
       Object.keys(PAL).forEach(function(n){(PAL[n].t||[]).forEach(function(e){if(e.c===cp0)cnt[n]=(cnt[n]||0)+1;});});
       var fp=null;Object.keys(PAL).forEach(function(n){(PAL[n].t||[]).forEach(function(e){if(e.c===cp0&&(!fp||e.a<fp))fp=e.a;});});
       var cpool=(clubsOf(W0.ci)[0]||[]).slice(0,16),gc=histWinners('copa:'+cp0,cpool,fp);Object.keys(gc).forEach(function(n){cnt[n]=(cnt[n]||0)+gc[n];});
@@ -15709,7 +15709,7 @@ var GRACIA_BANDS = [
     var lk=/^1\.?\s*HMNL/i.test(t.div||'')?'d2':(t.div==='Segunda División'?'seg':'league');
     if(IMPON){pr=((lk==='seg'||lk==='d2')?palmDbRows(lk,S.wl?S.wl.ci:S.country):listOf(t).map(function(c){var k=(c.sq&&c.sq.pal&&c.sq.pal[lk])||0;return {t:c,k:k};}).filter(function(r){return r.k>0;}).concat(palHist(lk,t.ci!=null?t.ci:S.country))).sort(function(a,b){return b.k-a.k;}).slice(0,lk==='seg'?20:24);if(!pr.length)pr=[{t:t,k:0}];}
     pr.sort(function(a,b){return b.k-a.k;});
-    var h=palRows(pr,t)+palHistRows(lk,S.wl?S.wl.ci:t.ci!=null?t.ci:S.country);
+    var h=palRows(pr,t);
     $('palmBody').innerHTML=h;
   }
 
