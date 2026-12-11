@@ -2159,7 +2159,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-14w</div>
+  <div id="verTag">versión 2026-12-14x</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -10111,10 +10111,9 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     Object.keys(q).forEach(function(k){if(q[k]>0)ks.push(k);});
     ks.sort(function(a,b){var ia=-1,ib=-1;tt.forEach(function(c,i){if(c.clave===a)ia=i;if(c.clave===b)ib=i;});return (ia<0?99:ia)-(ib<0?99:ib);});
     ks.forEach(function(k,i){
-      var c=cm[k],g=cl[k],nm=(c&&c.nombre)||(g&&g.nombre)||({dhcat:'Divisi\u00f3n de Honor Catalana',precat:'Preferente Catalana',pricat:'Primera Catalana',segcat:'Segunda Catalana',de_reg:'Futsal-Regionalliga',lfnb:'LNF Silver',catcup:'Copa Catalunya',kingcup:'Copa del Rey'})[k]||k,
-        lg=tfsKind(nm)?null:(c&&c.logo)||(g&&/^(ucl|uel|sce|wc|ifc|ic|cf|cofed|ecl|cwc)$/.test(k)&&g.logo)||null;
+      var c=cm[k],g=cl[k],nm=(c&&c.nombre)||(g&&g.nombre)||({dhcat:'Divisi\u00f3n de Honor Catalana',precat:'Preferente Catalana',pricat:'Primera Catalana',segcat:'Segunda Catalana',de_reg:'Futsal-Regionalliga',lfnb:'LNF Silver',catcup:'Copa Catalunya',kingcup:'Copa del Rey'})[k]||k;
       troG.push({c:nm,n:q[k],imp:1,anios:(t.sq.anios&&t.sq.anios[k])||null});
-      h+='<div class="tc" data-k="'+i+'"><div class="ic">'+trofeo(nm)+(lg?'<img src="'+lg+'" referrerpolicy="no-referrer" onload="this.parentNode.firstChild.style.visibility=\'hidden\'" onerror="this.remove()" style="position:absolute;left:50%;bottom:0;height:170px;max-width:170px;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))">':'')+'<div class="ct">'+q[k]+'</div></div><div class="nm">'+esc(nm)+'</div></div>';
+      h+='<div class="tc" data-k="'+i+'"><div class="ic">'+trofeo(nm)+'<div class="ct">'+q[k]+'</div></div><div class="nm">'+esc(nm)+'</div></div>';
     });
     if(!ks.length){$('troBody').innerHTML=troEmpty(t);$('troBody').scrollTop=0;return;}
     $('troBody').innerHTML=h+'</div>';$('troBody').scrollTop=0;
