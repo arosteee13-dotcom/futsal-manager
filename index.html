@@ -5970,7 +5970,7 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
     if(s==='serie a futsal')return 'itliga';
     if(/^coppa italia (futsal|serie a2( [eé]lite)?)$/.test(s))return 'itcup';
     if(s==='supercoppa italiana')return 'itsup';
-    if(/^serie a2 elite/.test(s))return 'ita2';
+    if(/^serie a2( elite|$| - girone)/.test(s))return 'ita2';
     if(s==='supertaca de futsal')return 'ptsup';
     if(/torneo apertura|torneo clausura/.test(s))return 'ptapert';
     if(/liga prime|^primera division|^liga$|^playoffs?/.test(s))return 'liga';
@@ -8586,7 +8586,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     {p:'ES',pn:'España',co:'Europa',l:['Liga Prime Futsal','Torneo Apertura','Torneo Clausura','Segunda División','Segunda División B','Tercera División','División de Honor Catalana','Preferente Catalana','Primera Catalana','Segunda Catalana','Copa de España','Copa Catalunya','Supercopa de España']},
     {p:'BR',pn:'Brasil',co:'Sudamérica',l:['LFN — Liga Nacional de Futsal','LNF Silver','Copa do Brasil de Futsal','Supercopa do Brasil de Futsal']},
     {p:'PT',pn:'Portugal',co:'Europa',l:['Liga Placard','2ª Divisão','3ª Divisão','Taça de Portugal de Futsal','Taça da Liga de Futsal','Supertaça de Futsal']},
-    {p:'IT',pn:'Italia',co:'Europa',l:['Serie A Futsal','Coppa Italia Futsal','Supercoppa Italiana','Serie A2 Élite']},
+    {p:'IT',pn:'Italia',co:'Europa',l:['Serie A Futsal','Serie A2 Élite','Serie A2','Coppa Italia Futsal','Coppa Italia Serie A2 Élite','Coppa Italia Serie A2','Supercoppa Italiana']},
     {p:'KZ',pn:'Kazajistán',co:'Europa',l:['Kazakhstan Futsal Championship','Kazakhstan Futsal Cup','Kazakhstan Futsal Super Cup']},
     {p:'LV',pn:'Letonia',co:'Europa',l:['Optibet Virslīga','Latvijas Kauss','Telpu futbola Superkauss']},
     {p:'DE',pn:'Alemania',co:'Europa',l:['Futsal-Bundesliga','DFB-Futsal-Pokal']}];
@@ -8612,7 +8612,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     MUS.forEach(function(g){g.l.forEach(function(n){mnames[n]=1;});});
     saves.forEach(function(sv){((sv&&sv.carTit)||[]).forEach(function(t){
       if(MUS_NAC.indexOf(t.c)>=0){won[t.c]=(won[t.c]||0)+1;return;}
-      var tc={'1.ª Divisão de Futsal':'Liga Placard','Taça de Portugal':'Taça de Portugal de Futsal','Taça da Liga':'Taça da Liga de Futsal','Supertaça Cândido de Oliveira':'Supertaça de Futsal'}[t.c]||String(t.c).replace(/^3ª Divisão - .*/,'3ª Divisão').replace(/^II Divisão/,'2ª Divisão').replace(/ - Final$/,'').replace(/^(Primera|Segunda) Catalana - Grupo \d+$/,'$1 Catalana'),k=mnames[tc]?tc:/^(UEFA Futsal Champions League|Copa Intercontinental Futsal|Liga Placard|3ª Divisão|2ª Divisão( - .*)?|Taça de Portugal de Futsal|Taça da Liga de Futsal|Supertaça de Futsal|Kazakhstan Futsal Championship|Kazakhstan Futsal Cup|Kazakhstan Futsal Super Cup)$/.test(tc)?tc:/catalunya/i.test(t.c)?t.c:/supercopa/i.test(t.c)?'Supercopa de España':/^Torneo (Apertura|Clausura)$/.test(t.c)||/^Copa de España$/.test(t.c)||/^(Divisi[oó]n de Honor Catalana|Preferente Catalana)$/.test(t.c)?t.c:/^Segunda División( española)?$/.test(t.c)?'Segunda División':/^Segunda División B/.test(t.c)?'Segunda División B':/^Tercera División/.test(t.c)?'Tercera División':'Liga Prime Futsal';
+      var tc={'1.ª Divisão de Futsal':'Liga Placard','Taça de Portugal':'Taça de Portugal de Futsal','Taça da Liga':'Taça da Liga de Futsal','Supertaça Cândido de Oliveira':'Supertaça de Futsal'}[t.c]||String(t.c).replace(/^3ª Divisão - .*/,'3ª Divisão').replace(/^II Divisão/,'2ª Divisão').replace(/ - Final$/,'').replace(/ - Girone [A-D]$/,'').replace(/^(Primera|Segunda) Catalana - Grupo \d+$/,'$1 Catalana'),k=mnames[tc]?tc:/^(UEFA Futsal Champions League|Copa Intercontinental Futsal|Liga Placard|3ª Divisão|2ª Divisão( - .*)?|Taça de Portugal de Futsal|Taça da Liga de Futsal|Supertaça de Futsal|Kazakhstan Futsal Championship|Kazakhstan Futsal Cup|Kazakhstan Futsal Super Cup)$/.test(tc)?tc:/catalunya/i.test(t.c)?t.c:/supercopa/i.test(t.c)?'Supercopa de España':/^Torneo (Apertura|Clausura)$/.test(t.c)||/^Copa de España$/.test(t.c)||/^(Divisi[oó]n de Honor Catalana|Preferente Catalana)$/.test(t.c)?t.c:/^Segunda División( española)?$/.test(t.c)?'Segunda División':/^Segunda División B/.test(t.c)?'Segunda División B':/^Tercera División/.test(t.c)?'Tercera División':'Liga Prime Futsal';
       won[k]=(won[k]||0)+1;});});
     return won;
   }
