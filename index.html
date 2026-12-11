@@ -2159,7 +2159,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-15a</div>
+  <div id="verTag">versión 2026-12-15b</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -6897,6 +6897,33 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
    +'<ellipse cx="100" cy="54" rx="30" ry="5.6" fill="#0B1220" opacity=".5"/>'
    +'<ellipse cx="100" cy="53.4" rx="30" ry="5" fill="none" stroke="url(#hscgg)" stroke-width="1.6"/>'
    +'</svg>';
+  /* trofeo de la 1. HMNL (segunda division de Croacia): copa clasica de plata pulida con dos
+     asas curvas y el escudo de la HNS en el centro sobre peana negra */
+  var TRO_HR2='<svg viewBox="0 0 200 245" xmlns="http://www.w3.org/2000/svg"><defs>'
+   +'<linearGradient id="hr2sv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A929C"/><stop offset=".12" stop-color="#DCE1E6"/><stop offset=".28" stop-color="#FFFFFF"/><stop offset=".46" stop-color="#E5E7EB"/><stop offset=".62" stop-color="#FDFDFE"/><stop offset=".80" stop-color="#C3C9D0"/><stop offset="1" stop-color="#8A929C"/></linearGradient>'
+   +'<linearGradient id="hr2dk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B1220"/><stop offset=".40" stop-color="#1F2937"/><stop offset="1" stop-color="#050810"/></linearGradient>'
+   +'<pattern id="hr2ch" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#FFFFFF"/><rect width="3.5" height="3.5" fill="#DC2626"/><rect x="3.5" y="3.5" width="3.5" height="3.5" fill="#DC2626"/></pattern>'
+   +'<clipPath id="hr2sh"><path d="M84 82 H116 V102 C116 113 107 119 100 122 C93 119 84 113 84 102 Z"/></clipPath></defs>'
+   +'<ellipse cx="100" cy="239" rx="54" ry="5.6" fill="#000" opacity=".3"/>'
+   +'<path d="M62 208 H138 L130 232 H70 Z" fill="url(#hr2dk)" stroke="#050810" stroke-width="1.2"/>'
+   +'<rect x="56" y="200" width="88" height="10" rx="2.5" fill="#1F2937" stroke="#050810" stroke-width="1"/>'
+   +'<rect x="78" y="212" width="44" height="12" rx="2" fill="url(#hr2sv)" stroke="#8A929C" stroke-width=".8"/>'
+   +'<text x="100" y="221" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.6" font-weight="700" fill="#1F2937">1. HMNL</text>'
+   +'<path d="M95 200 C98 186 98 174 93 160 H107 C102 174 102 186 105 200 Z" fill="url(#hr2sv)" stroke="#8A929C" stroke-width="1"/>'
+   +'<rect x="90" y="150" width="20" height="9" rx="3" fill="url(#hr2sv)" stroke="#8A929C" stroke-width=".8"/>'
+   +'<path d="M66 56 C66 100 76 130 90 140 H110 C124 130 134 100 134 56 Z" fill="url(#hr2sv)" stroke="#8A929C" stroke-width="1.2"/>'
+   +'<path d="M67 62 C42 66 40 106 70 114" fill="none" stroke="url(#hr2sv)" stroke-width="7" stroke-linecap="round"/>'
+   +'<path d="M133 62 C158 66 160 106 130 114" fill="none" stroke="url(#hr2sv)" stroke-width="7" stroke-linecap="round"/>'
+   +'<path d="M58 72 C56 96 64 114 78 126" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity=".5"/>'
+   +'<path d="M142 72 C144 96 136 114 122 126" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity=".5"/>'
+   +'<path d="M72 92 C80 114 90 128 99 136" fill="none" stroke="#FFFFFF" stroke-width="3" opacity=".55"/>'
+   +'<g clip-path="url(#hr2sh)"><rect x="84" y="82" width="32" height="40" fill="url(#hr2ch)"/><rect x="95" y="82" width="10" height="40" fill="#1D4ED8"/></g>'
+   +'<path d="M84 82 H116 V102 C116 113 107 119 100 122 C93 119 84 113 84 102 Z" fill="none" stroke="#D4AF37" stroke-width="1.4"/>'
+   +'<text x="100" y="103" text-anchor="middle" font-family="Arial,sans-serif" font-size="4.8" font-weight="700" fill="#FFFFFF">HNS</text>'
+   +'<ellipse cx="100" cy="56" rx="34" ry="8.5" fill="url(#hr2sv)" stroke="#8A929C" stroke-width="1.1"/>'
+   +'<ellipse cx="100" cy="56" rx="27.5" ry="5.2" fill="#0B1220" opacity=".5"/>'
+   +'<ellipse cx="100" cy="55.4" rx="27.5" ry="4.7" fill="none" stroke="#FFFFFF" stroke-width="1.1" opacity=".75"/>'
+   +'</svg>';
   var TRO_LNFS='<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg"><defs>'
    +'<linearGradient id="svs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5f666e"/><stop offset=".18" stop-color="#dfe6ec"/><stop offset=".38" stop-color="#ffffff"/><stop offset=".6" stop-color="#aab3bd"/><stop offset=".82" stop-color="#eef3f7"/><stop offset="1" stop-color="#5d646c"/></linearGradient>'
    +'<linearGradient id="svg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6310"/><stop offset=".2" stop-color="#f7d96b"/><stop offset=".4" stop-color="#fff4bd"/><stop offset=".6" stop-color="#c9981f"/><stop offset=".82" stop-color="#f0cd55"/><stop offset="1" stop-color="#7a560c"/></linearGradient>'
@@ -7135,6 +7162,7 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
     if(/^SuperSport HMNL/i.test(nombre))return troUnico(TRO_HMNL);
     if(/Hrvatski (malonogometni )?kup|Hrvatski Futsal Kup/i.test(nombre))return troUnico(TRO_HRCUP);
     if(/Supercopa de Croacia|malonogometni superkup/i.test(nombre))return troUnico(TRO_HRSC);
+    if(/^1\.?\s*HMNL/i.test(nombre))return troUnico(TRO_HR2);
     if(/^LNF Silver/i.test(nombre))return troUnico(TRO_LNFS);
     if(/^(LFN|LNF)\b/i.test(nombre))return troUnico(TRO_LFN);
     if(/^Copa do Brasil/i.test(nombre))return troUnico(TRO_COPABR);
@@ -8949,7 +8977,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     {p:'ES',pn:'España',co:'Europa',l:['Liga Prime Futsal','Torneo Apertura','Torneo Clausura','Segunda División','Segunda División B','Tercera División','División de Honor Catalana','Preferente Catalana','Primera Catalana','Segunda Catalana','Copa de España','Copa Catalunya','Supercopa de España']},
     {p:'BR',pn:'Brasil',co:'Sudamérica',l:['LFN — Liga Nacional de Futsal','LNF Silver','Copa do Brasil de Futsal','Supercopa do Brasil de Futsal']},
     {p:'SM',pn:'San Marino',co:'Europa',l:['Campionato Sammarinese di Futsal','Titano Futsal Cup','Supercoppa Sammarinese di Futsal']},
-    {p:'HR',pn:'Croacia',co:'Europa',l:['SuperSport HMNL','Hrvatski Futsal Kup','Supercopa de Croacia']},
+    {p:'HR',pn:'Croacia',co:'Europa',l:['SuperSport HMNL','1. HMNL','Hrvatski Futsal Kup','Supercopa de Croacia']},
     {p:'PT',pn:'Portugal',co:'Europa',l:['Liga Placard','2ª Divisão','3ª Divisão','Taça de Portugal de Futsal','Taça da Liga de Futsal','Supertaça de Futsal']},
     {p:'IT',pn:'Italia',co:'Europa',l:['Serie A Futsal','Serie A2 Élite','Serie A2','Serie B','Coppa Italia Futsal','Coppa Italia Serie A2 Élite','Coppa Italia Serie A2','Supercoppa Italiana']},
     {p:'KZ',pn:'Kazajistán',co:'Europa',l:['Kazakhstan Futsal Championship','Kazakhstan Futsal Cup','Kazakhstan Futsal Super Cup']},
@@ -11551,6 +11579,34 @@ var GRACIA_BANDS = [
      (si es un filial cuyo primer equipo está en D1, sube el 2.º). Los campeones de grupo juegan una final a partido único por el título de D2.
      Los puestos 8.º-10.º de cada grupo bajan al nivel regional, que no existe en el juego: la zona de descenso es solo informativa. */
   var FR_D2_W=null;
+  /* ===== Croacia: SuperSport HMNL <-> 1. HMNL =====
+     Sube directo el campeon de la 1. HMNL y baja el 10. de Primera. Por la otra plaza juegan
+     el 9. de Primera y el 2., 3. y 4. de la 1. HMNL: semifinales y final al mejor de 3. */
+  function hrPO(ci,se,A,B){
+    var s=[A[A.length-2],B[1],B[2],B[3]];
+    if(s.some(function(n){return !n;}))return null;
+    function serie(a,b,tag){
+      var x=0,y=0,i;
+      for(i=0;i<3;i++){
+        var rg=rngOf(hash('hrpo|'+se+'|'+tag+'|'+i+'|'+a+'|'+b)),g=miniSim(findClubByName(a),findClubByName(b),rg);
+        if(g[0]>g[1])x++;else y++;
+        if(x===2||y===2)break;
+      }
+      return x===2?a:b;
+    }
+    var w1=serie(s[0],s[3],'sf1'),w2=serie(s[1],s[2],'sf2');
+    return serie(w1,w2,'fin');
+  }
+  function hrMoves(T,ci){
+    var M=[];if(!T[0]||!T[1]||T[0].length<10||T[1].length<4)return M;
+    var A=T[0],B=T[1],se=(S.slot>=0&&saves[S.slot]&&saves[S.slot].season)||'',
+        cam=B[0],down=A[A.length-1],ninth=A[A.length-2];
+    if(!cam||!down||!ninth)return M;
+    var w=hrPO(ci,se,A,B);
+    M.push([down,0,1],[cam,1,0]);
+    if(w&&w!==ninth){M.push([w,1,0],[ninth,0,1]);}
+    return M;
+  }
   function frMoves(T,ci){
     var M=[],up=[],g,k;
     if(!T[0]||T.length<3)return M;
@@ -15650,8 +15706,8 @@ var GRACIA_BANDS = [
       $('palmBody').innerHTML=hh;return;
     }
     var L=listOf(t).slice().sort(function(a,b){return b.avg-a.avg;}).slice(0,9),HC=histWinners('liga',L,null),pr=L.map(function(c){return {t:c,k:HC[c.name]||0};}).filter(function(r){return r.k>0;});
-    var lk=t.div==='Segunda División'?'seg':'league';
-    if(IMPON){pr=(lk==='seg'?palmDbRows(lk,S.wl?S.wl.ci:S.country):listOf(t).map(function(c){var k=(c.sq&&c.sq.pal&&c.sq.pal[lk])||0;return {t:c,k:k};}).filter(function(r){return r.k>0;}).concat(palHist(lk,t.ci!=null?t.ci:S.country))).sort(function(a,b){return b.k-a.k;}).slice(0,lk==='seg'?20:24);if(!pr.length)pr=[{t:t,k:0}];}
+    var lk=/^1\.?\s*HMNL/i.test(t.div||'')?'d2':(t.div==='Segunda División'?'seg':'league');
+    if(IMPON){pr=((lk==='seg'||lk==='d2')?palmDbRows(lk,S.wl?S.wl.ci:S.country):listOf(t).map(function(c){var k=(c.sq&&c.sq.pal&&c.sq.pal[lk])||0;return {t:c,k:k};}).filter(function(r){return r.k>0;}).concat(palHist(lk,t.ci!=null?t.ci:S.country))).sort(function(a,b){return b.k-a.k;}).slice(0,lk==='seg'?20:24);if(!pr.length)pr=[{t:t,k:0}];}
     pr.sort(function(a,b){return b.k-a.k;});
     var h=palRows(pr,t)+palHistRows(lk,S.wl?S.wl.ci:t.ci!=null?t.ci:S.country);
     $('palmBody').innerHTML=h;
@@ -18381,6 +18437,7 @@ var GRACIA_BANDS = [
       if(c.f==='DE'&&nd===5)mv=deMoves(T,ci);
       if(c.f==='BR'&&nd>1)mv=brMoves(T,ci);
       if(c.f==='FR'&&nd===3)mv=frMoves(T,ci);
+      if(c.f==='HR'&&nd>1)mv=hrMoves(T,ci);
       if(esIT2(ci))mv=itMoves(T,ci);
       /* sin movimientos especiales (Portugal/Cataluña), se mueven todas las parejas de divisiones */
       if(!mv.length)for(d=0;d<nd-1;d++){
@@ -19315,7 +19372,7 @@ var GRACIA_BANDS = [
         var nm=x[0],w=x[1];if(!w)return;
         var di=divs.indexOf(nm);
         if(di===0)push('league',w);
-        else if(di>0)return;
+        else if(di>0){if((CTRY[ci]||{}).f==='HR'&&di===1)push('d2',w);return;}
         else push(palKeyName(nm,ci),w);
       });
     });
