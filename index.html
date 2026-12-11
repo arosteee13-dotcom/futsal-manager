@@ -5160,7 +5160,6 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
     'Segunda División portuguesa':{t:'copa', c:'#b8dcc0', d:'#1f4a2a'},
     'Segunda División neerlandesa':{t:'campana', c:'#f3c08a', d:'#8a4a0e'},
     'Segunda División belga':{t:'columna', c:'#f0d79a', d:'#6b4a12'},
-    'Supercopa de Francia':{t:'florlis', c:'#c9d8f0', d:'#1f3550'},
     'Supercopa de los Países Bajos':{t:'brujula', c:'#f3c08a', d:'#8a4a0e'},
     'Primera División checa':{t:'laurel', c:'#d8c6e8', d:'#4a2a6b'},
     'Copa de Chequia':{t:'piramide', c:'#d8c6e8', d:'#4a2a6b'},
@@ -5978,6 +5977,7 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
     if(s==='serie a futsal')return 'itliga';
     if(s==='d1 futsal')return 'fr1';
     if(/^coupe nationale/.test(s))return 'fr2';
+    if(/^d2 futsal/.test(s))return 'fr3';
     if(/^coppa italia (futsal|serie a2( [eé]lite)?)$/.test(s))return 'itcup';
     if(s==='supercoppa italiana')return 'itsup';
     if(/^serie a2( elite|$| - girone)/.test(s)||/^serie b( - girone|$)/.test(s))return 'ita2';
@@ -6308,6 +6308,25 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
       c3+=R(52,178,96,9,'#1f2937',2)+R(52,178,96,2,'#ffffff22')+R(58,187,84,40,NG,3)+R(58,187,84,3,'#ffffff1a')
         +R(80,200,40,14,AG,2)+R(83,203,34,8,'none',1).replace('fill="none"','fill="none" stroke="'+AS+'" stroke-width=".9"')+R(86,206,28,1.6,AS)+R(90,209,20,1.4,AS)
         +R(50,227,100,9,'#0b1220',2);
+      h+=c3;
+    }else if(k==='fr3'){
+      /* D2 Futsal de Francia: cáliz cónico estilizado de plata pulida con cenefa dorada en el borde, dos asas finas plateadas y pedestal cúbico negro con placa */
+      var AG='#E5E7EB',AS='#9CA3AF',OR='#D4AF37',OD='#8a6310',NG='#111827',cc=p+'h',c3='';
+      c3+=L('M52 66 C20 66 20 112 82 130',AS,5)+L('M52 66 C20 66 20 112 82 130','#f4f6fa',2,.7)
+        +L('M148 66 C180 66 180 112 118 130',AS,5)+L('M148 66 C180 66 180 112 118 130','#f4f6fa',2,.7);
+      c3+=P('M50 52 C54 98 84 124 100 134 C116 124 146 98 150 52Z',AG);
+      c3+='<clipPath id="'+cc+'"><path d="M50 52 C54 98 84 124 100 134 C116 124 146 98 150 52Z"/></clipPath><g clip-path="url(#'+cc+')">'
+        +P('M50 60 C58 104 84 126 100 136 C92 112 78 92 70 60Z',AS,' opacity=".55"')
+        +P('M118 60 C126 90 126 112 112 128 C128 116 148 96 150 60Z',AS,' opacity=".4"')
+        +L('M66 62 C70 92 84 114 94 126','#fff',3,.75)+'</g>';
+      c3+=P('M44 44 H156 V58 Q100 70 44 58Z',OR)+E(100,44,56,9,OR)+E(100,45,50,6,'#8fa0b4')+E(100,44,56,9,'none').replace('fill="none"','fill="none" stroke="#f3dc83" stroke-width="1.6"')
+        +L('M44 58 Q100 70 156 58',OD,1.4)+L('M45 51 Q100 63 155 51',OD,.8,.8);
+      for(var i2=0;i2<9;i2++){var t0=(i2+.5)/9,yy=51+2*t0*(1-t0)*12;c3+=P('M'+(44+t0*112).toFixed(1)+' '+(yy-3.5).toFixed(1)+' l3.5 3.5 l-3.5 3.5 l-3.5 -3.5Z',OD,' opacity=".85"');}
+      c3+=P('M93 132 H107 L105 158 H95Z',AG)+R(93,132,4,26,'#fff',1).replace('fill="#fff"','fill="#fff" opacity=".55"')+R(104,134,3,24,AS,1)
+        +E(100,146,11,4,OR)+P('M76 172 Q100 156 124 172Z',AG)+E(100,172,26,5,AS)+E(100,170.5,26,5,AG);
+      c3+=R(54,172,92,8,'#1f2937',2)+R(54,172,92,2,'#ffffff22')+R(58,180,84,48,NG,3)+R(58,180,84,3,'#ffffff1a')
+        +R(80,196,40,16,AG,2)+R(83,199,34,10,'none',1).replace('fill="none"','fill="none" stroke="'+AS+'" stroke-width=".9"')+R(87,202,26,1.6,AS)+R(91,206,18,1.4,AS)
+        +R(50,228,100,8,'#0b1220',2);
       h+=c3;
     }else if(k==='itliga'){
       /* Serie A Futsal: copa alta de azul metalizado abierta en hojas, filos dorados, peana de plata y base granate con placa azul */
@@ -8657,7 +8676,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     {p:'IT',pn:'Italia',co:'Europa',l:['Serie A Futsal','Serie A2 Élite','Serie A2','Serie B','Coppa Italia Futsal','Coppa Italia Serie A2 Élite','Coppa Italia Serie A2','Supercoppa Italiana']},
     {p:'KZ',pn:'Kazajistán',co:'Europa',l:['Kazakhstan Futsal Championship','Kazakhstan Futsal Cup','Kazakhstan Futsal Super Cup']},
     {p:'LV',pn:'Letonia',co:'Europa',l:['Optibet Virslīga','Latvijas Kauss','Telpu futbola Superkauss']},
-    {p:'FR',pn:'Francia',co:'Europa',l:['D1 Futsal','Coupe Nationale Futsal']},
+    {p:'FR',pn:'Francia',co:'Europa',l:['D1 Futsal','D2 Futsal','Coupe Nationale Futsal']},
     {p:'DE',pn:'Alemania',co:'Europa',l:['Futsal-Bundesliga','DFB-Futsal-Pokal']}];
   /* países por orden alfabético; las competiciones de Europa van primero */
   MUS.sort(function(a,b){return (b.p==='EU')-(a.p==='EU')||a.pn.localeCompare(b.pn,'es');});
@@ -8681,7 +8700,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     MUS.forEach(function(g){g.l.forEach(function(n){mnames[n]=1;});});
     saves.forEach(function(sv){((sv&&sv.carTit)||[]).forEach(function(t){
       if(MUS_NAC.indexOf(t.c)>=0){won[t.c]=(won[t.c]||0)+1;return;}
-      var tc={'1.ª Divisão de Futsal':'Liga Placard','Taça de Portugal':'Taça de Portugal de Futsal','Taça da Liga':'Taça da Liga de Futsal','Supertaça Cândido de Oliveira':'Supertaça de Futsal'}[t.c]||String(t.c).replace(/^3ª Divisão - .*/,'3ª Divisão').replace(/^II Divisão/,'2ª Divisão').replace(/ - Final$/,'').replace(/ - Girone [A-H]$/,'').replace(/^(Primera|Segunda) Catalana - Grupo \d+$/,'$1 Catalana'),k=mnames[tc]?tc:/^(UEFA Futsal Champions League|Copa Intercontinental Futsal|Liga Placard|3ª Divisão|2ª Divisão( - .*)?|Taça de Portugal de Futsal|Taça da Liga de Futsal|Supertaça de Futsal|Kazakhstan Futsal Championship|Kazakhstan Futsal Cup|Kazakhstan Futsal Super Cup)$/.test(tc)?tc:/catalunya/i.test(t.c)?t.c:/supercopa/i.test(t.c)?'Supercopa de España':/^Torneo (Apertura|Clausura)$/.test(t.c)||/^Copa de España$/.test(t.c)||/^(Divisi[oó]n de Honor Catalana|Preferente Catalana)$/.test(t.c)?t.c:/^Segunda División( española)?$/.test(t.c)?'Segunda División':/^Segunda División B/.test(t.c)?'Segunda División B':/^Tercera División/.test(t.c)?'Tercera División':'Liga Prime Futsal';
+      var tc={'1.ª Divisão de Futsal':'Liga Placard','Taça de Portugal':'Taça de Portugal de Futsal','Taça da Liga':'Taça da Liga de Futsal','Supertaça Cândido de Oliveira':'Supertaça de Futsal'}[t.c]||String(t.c).replace(/^3ª Divisão - .*/,'3ª Divisão').replace(/^II Divisão/,'2ª Divisão').replace(/ - Final$/,'').replace(/ - (?:Girone|Groupe) [A-H]$/,'').replace(/^(Primera|Segunda) Catalana - Grupo \d+$/,'$1 Catalana'),k=mnames[tc]?tc:/^(UEFA Futsal Champions League|Copa Intercontinental Futsal|Liga Placard|3ª Divisão|2ª Divisão( - .*)?|Taça de Portugal de Futsal|Taça da Liga de Futsal|Supertaça de Futsal|Kazakhstan Futsal Championship|Kazakhstan Futsal Cup|Kazakhstan Futsal Super Cup)$/.test(tc)?tc:/catalunya/i.test(t.c)?t.c:/supercopa/i.test(t.c)?'Supercopa de España':/^Torneo (Apertura|Clausura)$/.test(t.c)||/^Copa de España$/.test(t.c)||/^(Divisi[oó]n de Honor Catalana|Preferente Catalana)$/.test(t.c)?t.c:/^Segunda División( española)?$/.test(t.c)?'Segunda División':/^Segunda División B/.test(t.c)?'Segunda División B':/^Tercera División/.test(t.c)?'Tercera División':'Liga Prime Futsal';
       won[k]=(won[k]||0)+1;});});
     return won;
   }
@@ -9234,7 +9253,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var C=CTRY[ci];if(C._lv)return C._lv;
     var lv=[],map={},dn=C.dn||[],i;
     for(i=0;i<C.d;i++){
-      var nm=String(dn[i]||''),m=/^(.*?)\s+-\s+(?:Grupo|Girone|S[ée]rie)\s+(\d+|[A-H]|Açores)$/i.exec(nm),n=m?m[1]:nm,g=m?(+m[2]||m[2]):1;
+      var nm=String(dn[i]||''),m=/^(.*?)\s+-\s+(?:Grupo|Girone|Groupe|S[ée]rie)\s+(\d+|[A-H]|Açores)$/i.exec(nm),n=m?m[1]:nm,g=m?(+m[2]||m[2]):1;
       var de=/^Futsal-Regionalliga\s+(.+)$/i.exec(nm);if(de){n='Futsal-Regionalliga';g=deGrpLb(de[1]);}
       var k=n.toLowerCase(),e=map[k];if(!e){e={n:n,ix:[]};map[k]=e;lv.push(e);}
       e.ix.push(i);
@@ -11132,7 +11151,7 @@ var GRACIA_BANDS = [
      Categorías nacionales (Liga Prime, Segunda, Segunda B y Tercera): un filial nunca comparte categoría con su primer
      equipo, ni siquiera en otro grupo, ni juega por encima de él.
      Categorías catalanas (y el resto de países): puede coincidir en la misma categoría si es en otro grupo. */
-  function filBase(s){s=String(s||'');var m=/^(.*?)\s+-\s+(?:Grupo|S[ée]rie|Girone)\s+.+$/i.exec(s);return m?m[1]:s;}
+  function filBase(s){s=String(s||'');var m=/^(.*?)\s+-\s+(?:Grupo|S[ée]rie|Girone|Groupe)\s+.+$/i.exec(s);return m?m[1]:s;}
   function filNacional(s){return /^(Liga Prime Futsal|Segunda Divisi[oó]n( B)?|Tercera Divisi[oó]n)$/.test(filBase(s));}
   function filTiers(dn){var seen={},k=0;return (dn||[]).map(function(n){var b=filBase(n);if(seen[b]==null)seen[b]=k++;return seen[b];});}
   /* ¿es ilegal que el filial esté en la división dc teniendo a su primer equipo en dp? */
@@ -11221,6 +11240,35 @@ var GRACIA_BANDS = [
     down.forEach(function(n,i){M.push([n,0,up[i].g]);});
     up.forEach(function(u){if(FI[u.n]!=null)M.push([u.n,u.g,0]);});
     return M;
+  }
+  /* Francia: D1 Futsal (12) + D2 Futsal (Groupe A y B, 10 cada uno). Bajan el 11.º y el 12.º de la D1 y suben los dos campeones de grupo
+     (si es un filial cuyo primer equipo está en D1, sube el 2.º). Los campeones de grupo juegan una final a partido único por el título de D2.
+     Los puestos 8.º-10.º de cada grupo bajan al nivel regional, que no existe en el juego: la zona de descenso es solo informativa. */
+  var FR_D2_W=null;
+  function frMoves(T,ci){
+    var M=[],up=[],g,k;
+    if(!T[0]||T.length<3)return M;
+    for(g=1;g<=2;g++){
+      var ok=T[g].filter(function(n){return !(FILDEP[n]&&T[0].indexOf(FILDEP[n])>=0);});
+      if(ok[0])up.push({n:ok[0],g:g,c:T[g][0]});
+    }
+    if(up.length<2)return M;
+    FR_D2_W=lgWin(up[0].c,up[1].c,'frD2F');
+    var down=T[0].slice(-2);
+    down.forEach(function(n,i){M.push([n,0,up[i].g]);});
+    up.forEach(function(u){M.push([u.n,u.g,0]);});
+    return M;
+  }
+  function frD2Titulo(sv,n){
+    var season=sv.season||'2026/27';
+    if((sv.palHist||[]).some(function(h){return h.a===season&&h.k==='d2'&&h.n===n;}))return;
+    sv.pals=sv.pals||{};var P=sv.pals[n]||(sv.pals[n]={});P.d2=(P.d2||0)+1;
+    (sv.palHist=sv.palHist||[]).push({a:season,k:'d2',n:n});
+    if(S.career&&S.career.name===n&&S.career.ci===S.country){
+      S.carTit=(S.carTit||[]).concat([{c:'D2 Futsal',a:season,n:'Campeón',d:n}]);sv.carTit=S.carTit;
+      S.trofeoWin={n:'D2 Futsal'};
+      try{setTimeout(function(){try{trofeoCel();}catch(e){}},1200);}catch(e){}
+    }
   }
   /* ===== Italia: Serie A <-> Serie A2 Élite (Girone A y B) =====
      Suben los 2 campeones de grupo y el ganador del playoff entre los 2º-5º (8 equipos, partido único).
@@ -11760,7 +11808,7 @@ var GRACIA_BANDS = [
   $('cdUp').onclick=function(){stepCd(-1);};
   $('cdDn').onclick=function(){stepCd(1);};
   /* liga de otro país (tarjeta Ligas del mundo): clasificación, divisiones y Liga de Campeones */
-  var CUPS={"ES":["Copa de España","Supercopa de España"],"ENG":["Copa de Inglaterra","Copa de la Liga Inglesa","Supercopa de Inglaterra"],"IT":["Copa de Italia","Supercopa de Italia"],"DE":["Copa de Alemania"],"FR":["Copa de Francia","Supercopa de Francia"],"PT":["Copa de Portugal","Supercopa de Portugal"],"NL":["Copa de los Países Bajos","Supercopa de los Países Bajos"],"BE":["Copa de Bélgica","Supercopa de Bélgica"],"TR":["Copa de Turquía","Supercopa de Turquía"],"SCO":["Copa de Escocia","Supercopa de Escocia"],"AT":["Copa de Austria","Supercopa de Austria"],"GR":["Copa de Grecia","Supercopa de Grecia"],"CH":["Copa de Suiza","Supercopa de Suiza"],"DK":["Copa de Dinamarca","Supercopa de Dinamarca"],"CZ":["Copa de Chequia","Supercopa de Chequia"],"NO":["Copa de Noruega","Supercopa de Noruega"],"PL":["Copa de Polonia","Supercopa de Polonia"],"UA":["Copa de Ucrania","Supercopa de Ucrania"],"HR":["Copa de Croacia","Supercopa de Croacia"],"RS":["Copa de Serbia","Supercopa de Serbia"],"CY":["Copa de Chipre","Supercopa de Chipre"],"IL":["Copa de Israel","Supercopa de Israel"],"SE":["Copa de Suecia","Supercopa de Suecia"],"HU":["Copa de Hungría","Supercopa de Hungría"],"RO":["Copa de Rumanía","Supercopa de Rumanía"],"BG":["Copa de Bulgaria","Supercopa de Bulgaria"],"SK":["Copa de Eslovaquia","Supercopa de Eslovaquia"],"AZ":["Copa de Azerbaiyán","Supercopa de Azerbaiyán"],"IE":["Copa de Irlanda","Supercopa de Irlanda"],"RU":["Copa de Rusia","Supercopa de Rusia"]};
+  var CUPS={"ES":["Copa de España","Supercopa de España"],"ENG":["Copa de Inglaterra","Copa de la Liga Inglesa","Supercopa de Inglaterra"],"IT":["Copa de Italia","Supercopa de Italia"],"DE":["Copa de Alemania"],"FR":["Copa de Francia"],"PT":["Copa de Portugal","Supercopa de Portugal"],"NL":["Copa de los Países Bajos","Supercopa de los Países Bajos"],"BE":["Copa de Bélgica","Supercopa de Bélgica"],"TR":["Copa de Turquía","Supercopa de Turquía"],"SCO":["Copa de Escocia","Supercopa de Escocia"],"AT":["Copa de Austria","Supercopa de Austria"],"GR":["Copa de Grecia","Supercopa de Grecia"],"CH":["Copa de Suiza","Supercopa de Suiza"],"DK":["Copa de Dinamarca","Supercopa de Dinamarca"],"CZ":["Copa de Chequia","Supercopa de Chequia"],"NO":["Copa de Noruega","Supercopa de Noruega"],"PL":["Copa de Polonia","Supercopa de Polonia"],"UA":["Copa de Ucrania","Supercopa de Ucrania"],"HR":["Copa de Croacia","Supercopa de Croacia"],"RS":["Copa de Serbia","Supercopa de Serbia"],"CY":["Copa de Chipre","Supercopa de Chipre"],"IL":["Copa de Israel","Supercopa de Israel"],"SE":["Copa de Suecia","Supercopa de Suecia"],"HU":["Copa de Hungría","Supercopa de Hungría"],"RO":["Copa de Rumanía","Supercopa de Rumanía"],"BG":["Copa de Bulgaria","Supercopa de Bulgaria"],"SK":["Copa de Eslovaquia","Supercopa de Eslovaquia"],"AZ":["Copa de Azerbaiyán","Supercopa de Azerbaiyán"],"IE":["Copa de Irlanda","Supercopa de Irlanda"],"RU":["Copa de Rusia","Supercopa de Rusia"]};
   var CL_ESC=3;
   var COEF_REAL={ENG:119.519,IT:99.946,ES:97.046,DE:92.902,FR:83.498,PT:73.166,NL:67.929,BE:62.25,TR:51.875,CZ:48.525,GR:48.412,PL:46.75,DK:42.106,NO:41.237,CY:35.693,CH:34.7,AT:33.85,SCO:32.05,SE:29.625,HR:28.156,IL:27.5,HU:27.187,UA:25.912,RS:25.75,RO:25.25,RU:23.599,AZ:22.937,SK:22.375,BG:21.062,IE:17.343};
   /* Al acabar la temporada europea: puntos de cada club (2 victoria, 1 empate, 2 por ronda de KO, +2 campeón, +1 por jugar la Copa Continental) y media por país como nueva temporada del coeficiente (5 temporadas) */
@@ -13072,7 +13120,7 @@ var GRACIA_BANDS = [
       rows.push({w:2,c:'ami',n:'Amistoso',o:ams[1],h:1});
     }
     var cn=t.nat?(t.conf||'Torneo'):(t.div||LGN[t.flag]||'Liga');
-    var _pp=pospuestos(),_liga=String(cn).replace(/\s*-\s*(?:Grupo|Girone)\s+\S+$/i,'');
+    var _pp=pospuestos(),_liga=String(cn).replace(/\s*-\s*(?:Grupo|Girone|Groupe)\s+\S+$/i,'');
     sc.forEach(function(rd,r){
       rd.forEach(function(pr){
         var w=semLiga(r,sc.length),pa=_pp[pr[0].name],pb=_pp[pr[1].name];
@@ -13321,6 +13369,23 @@ var GRACIA_BANDS = [
     });
     Object.keys(T).forEach(function(k){rows.push(T[k]);});
     rows.sort(function(a,b){return b.pts-a.pts||(b.gf-b.gc)-(a.gf-a.gc)||b.gf-a.gf||(a.t.name<b.t.name?-1:1);});
+    /* D2 Futsal de Francia: a igualdad de puntos mandan los enfrentamientos directos (puntos, diferencia y goles entre los empatados) */
+    if(t.d>0&&CTRY[t.ci!=null?t.ci:S.country]&&CTRY[t.ci!=null?t.ci:S.country].f==='FR'){
+      var _i=0,_o=[];
+      while(_i<rows.length){
+        var _j=_i+1;while(_j<rows.length&&rows[_j].pts===rows[_i].pts)_j++;
+        var _g=rows.slice(_i,_j);
+        if(_g.length>1){
+          var _H={};_g.forEach(function(x){_H[x.t.name]={p:0,d:0,f:0};});
+          MR.forEach(function(m){var A=_H[m.h.name],B=_H[m.a.name];if(!A||!B)return;
+            A.f+=m.gh;B.f+=m.ga;A.d+=m.gh-m.ga;B.d+=m.ga-m.gh;
+            if(m.gh>m.ga)A.p+=3;else if(m.gh<m.ga)B.p+=3;else{A.p++;B.p++;}});
+          _g.sort(function(a,b){var u=_H[a.t.name],v=_H[b.t.name];return v.p-u.p||v.d-u.d||v.f-u.f||(b.gf-b.gc)-(a.gf-a.gc)||b.gf-a.gf||(a.t.name<b.t.name?-1:1);});
+        }
+        _g.forEach(function(x){_o.push(x);});_i=_j;
+      }
+      rows=_o;
+    }
     S._tbK=key;S._tb=rows;S._tbM=MR;S._mres=MR;return rows;
   }
   function compLogo(t){
@@ -13633,7 +13698,7 @@ var GRACIA_BANDS = [
   }
   function compClaveOf(nm,ci){
     var a=compsOf(ci),i;
-    nm=String(nm||'').replace(/ - Girone [A-H]$/,'');
+    nm=String(nm||'').replace(/ - (?:Girone|Groupe) [A-H]$/,'');
     for(i=0;i<a.length;i++)if(a[i].nombre===nm)return a[i].clave;
     var E=euroNames();
     if(nm===E.cl)return 'ucl';if(nm===E.cc)return 'uel';if(nm===E.ec)return 'uecl';if(nm===E.sc)return 'sce';
@@ -13744,7 +13809,7 @@ var GRACIA_BANDS = [
     if(S.wl&&wcup())B=B.filter(function(x){return x[0]!=='cla';});
     var top0=B.length>=4?202:239;
     B.forEach(function(b,i){h+='<div class="cpb'+(b[2]?' off':'')+'" data-cp="'+b[0]+'" style="top:'+(top0+i*74)+'px"><div class="ci">'+ic[b[0]]+'</div><span>'+b[1]+'</span>'+(b[2]?LOCK_IC:'')+'</div>';});
-    var tnm=String(wcup()||(t.nat?(t.conf||'Torneo'):(t.div||LGN[t.flag]||'Liga'))).replace(/\s+-\s+(?:Grupo|Girone|S[ée]rie)\s+(?:\d+|[IVX]+|[A-H]|Açores)$/i,'');
+    var tnm=String(wcup()||(t.nat?(t.conf||'Torneo'):(t.div||LGN[t.flag]||'Liga'))).replace(/\s+-\s+(?:Grupo|Girone|Groupe|S[ée]rie)\s+(?:\d+|[IVX]+|[A-H]|Açores)$/i,'');
     h+=trofeo(tnm).replace('<svg ','<svg class="tro" style="pointer-events:none" ');
     $('comp').innerHTML=h;
   }
@@ -13772,7 +13837,7 @@ var GRACIA_BANDS = [
   function deGrpLb(n){var s=String(n||'');if(/^west$/i.test(s))return 'W';if(/^nordost/i.test(s))return 'ND';if(/^nord$/i.test(s))return 'N';if(/^bayern/i.test(s))return 'B';return s;}
   /* las divisiones de una misma competición se agrupan por nombre, aunque en la base no estén seguidas:
      así "Preferente Catalana - Grupo 6" cuenta como grupo 6 de Preferente y no como otra división */
-  function wtiers(ci){var out=[],map={};clubsOf(ci).forEach(function(dv,d){var nm=String(dv[0].div),m=nm.match(/^(.*?)\s+-\s+(?:Grupo|Girone|S[ée]rie)\s+(\d+|[A-H]|Açores)$/i),n=m?m[1]:nm,g=m?(+m[2]||m[2]):1;var de=/^Futsal-Regionalliga\s+(.+)$/i.exec(nm);if(de){n='Futsal-Regionalliga';g=deGrpLb(de[1]);}var k=n.toLowerCase(),l=map[k];if(!l){l={n:n,ds:[],gr:[]};map[k]=l;out.push(l);}l.ds.push(d);l.gr.push(g);});return out;}
+  function wtiers(ci){var out=[],map={};clubsOf(ci).forEach(function(dv,d){var nm=String(dv[0].div),m=nm.match(/^(.*?)\s+-\s+(?:Grupo|Girone|Groupe|S[ée]rie)\s+(\d+|[A-H]|Açores)$/i),n=m?m[1]:nm,g=m?(+m[2]||m[2]):1;var de=/^Futsal-Regionalliga\s+(.+)$/i.exec(nm);if(de){n='Futsal-Regionalliga';g=deGrpLb(de[1]);}var k=n.toLowerCase(),l=map[k];if(!l){l={n:n,ds:[],gr:[]};map[k]=l;out.push(l);}l.ds.push(d);l.gr.push(g);});return out;}
   function wtierOf(T,d){for(var i=0;i<T.length;i++)if(T[i].ds.indexOf(d)>=0)return i;return 0;}
   function stepCd(k){
     if(S.wl){var T=wtiers(S.wl.ci),i0=wtierOf(T,S.wl.d),i1=Math.max(0,Math.min(T.length-1,i0+k));if(i1===i0)return;var c0=S.career,mio=c0&&!c0.nat&&c0.ci===S.wl.ci&&T[i1].ds.indexOf(c0.d)>=0;S.wl.d=mio?c0.d:T[i1].ds[0];S.wl.tab='liga';$('clasBody').scrollTop=0;renderWorld();return;}
@@ -13787,7 +13852,7 @@ var GRACIA_BANDS = [
   $('cdUp').onclick=function(){stepCd(-1);};
   $('cdDn').onclick=function(){stepCd(1);};
   /* liga de otro país (tarjeta Ligas del mundo): clasificación, divisiones y Liga de Campeones */
-  var CUPS={"ES":["Copa de España","Supercopa de España"],"ENG":["Copa de Inglaterra","Copa de la Liga Inglesa","Supercopa de Inglaterra"],"IT":["Copa de Italia","Supercopa de Italia"],"DE":["Copa de Alemania"],"FR":["Copa de Francia","Supercopa de Francia"],"PT":["Copa de Portugal","Supercopa de Portugal"],"NL":["Copa de los Países Bajos","Supercopa de los Países Bajos"],"BE":["Copa de Bélgica","Supercopa de Bélgica"],"TR":["Copa de Turquía","Supercopa de Turquía"],"SCO":["Copa de Escocia","Supercopa de Escocia"],"AT":["Copa de Austria","Supercopa de Austria"],"GR":["Copa de Grecia","Supercopa de Grecia"],"CH":["Copa de Suiza","Supercopa de Suiza"],"DK":["Copa de Dinamarca","Supercopa de Dinamarca"],"CZ":["Copa de Chequia","Supercopa de Chequia"],"NO":["Copa de Noruega","Supercopa de Noruega"],"PL":["Copa de Polonia","Supercopa de Polonia"],"UA":["Copa de Ucrania","Supercopa de Ucrania"],"HR":["Copa de Croacia","Supercopa de Croacia"],"RS":["Copa de Serbia","Supercopa de Serbia"],"CY":["Copa de Chipre","Supercopa de Chipre"],"IL":["Copa de Israel","Supercopa de Israel"],"SE":["Copa de Suecia","Supercopa de Suecia"],"HU":["Copa de Hungría","Supercopa de Hungría"],"RO":["Copa de Rumanía","Supercopa de Rumanía"],"BG":["Copa de Bulgaria","Supercopa de Bulgaria"],"SK":["Copa de Eslovaquia","Supercopa de Eslovaquia"],"AZ":["Copa de Azerbaiyán","Supercopa de Azerbaiyán"],"IE":["Copa de Irlanda","Supercopa de Irlanda"],"RU":["Copa de Rusia","Supercopa de Rusia"]};
+  var CUPS={"ES":["Copa de España","Supercopa de España"],"ENG":["Copa de Inglaterra","Copa de la Liga Inglesa","Supercopa de Inglaterra"],"IT":["Copa de Italia","Supercopa de Italia"],"DE":["Copa de Alemania"],"FR":["Copa de Francia"],"PT":["Copa de Portugal","Supercopa de Portugal"],"NL":["Copa de los Países Bajos","Supercopa de los Países Bajos"],"BE":["Copa de Bélgica","Supercopa de Bélgica"],"TR":["Copa de Turquía","Supercopa de Turquía"],"SCO":["Copa de Escocia","Supercopa de Escocia"],"AT":["Copa de Austria","Supercopa de Austria"],"GR":["Copa de Grecia","Supercopa de Grecia"],"CH":["Copa de Suiza","Supercopa de Suiza"],"DK":["Copa de Dinamarca","Supercopa de Dinamarca"],"CZ":["Copa de Chequia","Supercopa de Chequia"],"NO":["Copa de Noruega","Supercopa de Noruega"],"PL":["Copa de Polonia","Supercopa de Polonia"],"UA":["Copa de Ucrania","Supercopa de Ucrania"],"HR":["Copa de Croacia","Supercopa de Croacia"],"RS":["Copa de Serbia","Supercopa de Serbia"],"CY":["Copa de Chipre","Supercopa de Chipre"],"IL":["Copa de Israel","Supercopa de Israel"],"SE":["Copa de Suecia","Supercopa de Suecia"],"HU":["Copa de Hungría","Supercopa de Hungría"],"RO":["Copa de Rumanía","Supercopa de Rumanía"],"BG":["Copa de Bulgaria","Supercopa de Bulgaria"],"SK":["Copa de Eslovaquia","Supercopa de Eslovaquia"],"AZ":["Copa de Azerbaiyán","Supercopa de Azerbaiyán"],"IE":["Copa de Irlanda","Supercopa de Irlanda"],"RU":["Copa de Rusia","Supercopa de Rusia"]};
   function wcups(ci){var cy=CTRY[ci];if(!cy)return [];var out=[],F=CUPS[cy.f]||[],cm={};(cy.comps||[]).forEach(function(c){if(c&&c.clave&&c.nombre)cm[c.clave]=c.nombre;});var cup=cm.cup||F[0],lc=cm.lc||F.filter(function(n){return /copa de la liga|league cup|efl cup/i.test(n);})[0],sc=cm.sc||F.filter(function(n){return isSupName(n);})[0];[cup,(copaSala(ci)?'Copa Catalunya':null),lc,sc].forEach(function(n){if(n&&out.indexOf(n)<0)out.push(n);});if(!out.length)out=F.slice();((cy.rules&&cy.rules[0]&&cy.rules[0].copas2)||[]).forEach(function(c){if(c&&c.nombre&&out.indexOf(c.nombre)<0)out.push(c.nombre);});return out;}
   /* copas de la división que se está viendo: cada liga de Italia tiene la suya (Coppa Italia Futsal / A2 Élite / A2) */
   function wcupsT(ci,d){
@@ -17913,7 +17978,7 @@ var GRACIA_BANDS = [
   }
   function lgSeasonEnd(sv){
     var lg=[],moved=false,um=null,upo=null,w0=S.week,champ={},ep=[],downNow=[];
-    DE_REG_W=null;
+    DE_REG_W=null;FR_D2_W=null;
     CTRY.forEach(function(c,ci){
       var nd=c.d,T=[],d;
       for(d=0;d<nd;d++)T.push(lgTable(ci,d));
@@ -17922,6 +17987,7 @@ var GRACIA_BANDS = [
       if(esPT2(ci)){var S0=S.week;S.week=999;try{mv=pt2Moves(ci,T).concat(pt3Moves(ci,T));}finally{S.week=S0;}}
       if(c.f==='DE'&&nd===5)mv=deMoves(T,ci);
       if(c.f==='BR'&&nd>1)mv=brMoves(T,ci);
+      if(c.f==='FR'&&nd===3)mv=frMoves(T,ci);
       if(esIT2(ci))mv=itMoves(T,ci);
       /* sin movimientos especiales (Portugal/Cataluña), se mueven todas las parejas de divisiones */
       if(!mv.length)for(d=0;d<nd-1;d++){
@@ -17977,6 +18043,7 @@ var GRACIA_BANDS = [
       if(copaSala(ci)){var dnL=c.dn||[],dhG=0;T.forEach(function(tb,di){var dnx=String(dnL[di]||'');if(/^Divisi[o\u00f3]n de Honor Catalana/.test(dnx)&&tb&&tb[0]){dhTitulo(sv,tb[0]);dhG++;}else if(/^Preferente Catalana/.test(dnx)&&tb&&tb[0]){dhTitulo(sv,tb[0],'precat');dhG++;}else if(/^Primera Catalana/.test(dnx)&&tb&&tb[0]){dhTitulo(sv,tb[0],'pricat');dhG++;}else if(/^Segunda Catalana/.test(dnx)&&tb&&tb[0]){dhTitulo(sv,tb[0],'segcat');dhG++;}});if(dhG)applySavePals(sv);}
       /* el campeón de la final de la Regionalliga suma el título a su palmarés */
       if(c.f==='DE'&&DE_REG_W){deTitulo(sv,DE_REG_W);applySavePals(sv);DE_REG_W=null;}
+      if(c.f==='FR'&&FR_D2_W){frD2Titulo(sv,FR_D2_W);applySavePals(sv);FR_D2_W=null;}
       lg[ci]=mem;if(T[0]&&T[0].length)ep[ci]=T[0].slice();
       /* ligas con playoff: el campeon es el ganador del playoff (tambien para los paises que no juegas) */
       if(c.rules&&c.rules[0]&&c.rules[0].playoffs&&!(champ[ci]&&champ[ci].liga)){
