@@ -2158,7 +2158,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-14g</div>
+  <div id="verTag">versión 2026-12-14h</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -15309,7 +15309,7 @@ var GRACIA_BANDS = [
     pr.sort(function(a,b){return b.v-a.v;});
     /* manda la posición: principal > secundaria > fuera de sitio; dentro de cada nivel, la media */
     var C=FORMS[T.f].map(function(sl,i){return pr.filter(function(x){return x.i===i;}).map(function(x){
-      var sc=posScore(sl[0],x.p),tier=x.p.pos===sl[0]?10:sc===0?6:0;
+      var sc=posScore(sl[0],x.p),tier=x.p.pos===sl[0]?10:sc===0?(x.p.pos==='UNI'?10:6):0;
       return {p:x.p,s:tier+x.v};
     }).sort(function(a,b){return b.s-a.s;}).slice(0,8);});
     var best=-1e9,bx=null,cur=[];
@@ -16779,7 +16779,7 @@ var GRACIA_BANDS = [
     campo.slice(0,8).forEach(function(p){main[p.nom]=1;});
     all.forEach(function(p){E[p.nom]=fitIni(t.sq,p);mins[p.nom]=0;half[p.nom]=0;});
     var enPista=function(p){return on.some(function(q){return q.nom===p.nom;});};
-    var vale=function(q,o){var a=canonPos(o.pos),b=canonPos(q.pos);if(b==='UNI')return a==='POR'?0:1;return a===b?2:posSec(q).indexOf(a)>=0?1:0;};
+    var vale=function(q,o){var a=canonPos(o.pos),b=canonPos(q.pos);if(b==='UNI')return a==='POR'?0:2;return a===b?2:posSec(q).indexOf(a)>=0?1:0;};
     var entra=function(i,q,min){on[i]=q;if(inn[q.nom]==null&&!l.some(function(z){return z.nom===q.nom;}))inn[q.nom]=min;};
     var mejor=function(o,fil){
       return campo.filter(function(q){return !enPista(q)&&vale(q,o)&&fil(q);}).sort(function(a,b){
@@ -16877,7 +16877,7 @@ var GRACIA_BANDS = [
     var rate=function(p,n,sub,fat){
       var k=lineaDe(p.pos).k,v=6.1+(p.ovr-66)/25+(gf-ga)*0.25+n*1.0+(r()-.5)*1.0;
       if(fat!=null)v-=(1-fat)*0.5;
-      if(ga===0){v+=k==='POR'?0.7:k==='DEF'?0.4:0.1;}else if(k==='POR'||k==='DEF'){v-=Math.min(1,ga*0.2);}
+      if(ga===0){v+=k==='POR'?0.7:k==='DEF'?0.4:k==='UNI'?0.3:0.1;}else if(k==='POR'||k==='DEF'){v-=Math.min(1,ga*0.2);}else if(k==='UNI'){v-=Math.min(1,ga*0.2)*.6;}
       if(cards.indexOf(p)>=0)v-=0.3;
       if(sub)v=6.2+(v-6.2)*0.6;
       return Math.round(clamp(v,4.5,9.8)*10)/10;
@@ -19774,6 +19774,9 @@ var GRACIA_BANDS = [
   $('fich').addEventListener('click',hideFich);
   function potOf(p){
     if(p.pot!=null)return Math.min(99,Math.max(p.ovr,p.pot));
+    /* un canterano guarda su techo en phi (lo que se ve en la ficha): se respeta, antes se quedaba
+       clavado en ovr+12 y parecia que no llegaba nunca a su potencial */
+    if(p.phi!=null&&p.phi>0)return Math.min(99,Math.max(p.ovr,Math.round(p.phi)));
     var a=p.edad||25,ext=a<=19?12:a<=22?9:a<=25?7:a<=28?4:a<=31?2:1;
     return Math.min(99,p.ovr+ext);
   }
