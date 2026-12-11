@@ -5971,6 +5971,10 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
     if(s==='futsal-bundesliga')return 'deuliga';
     if(/^dfb-futsal-(cup|pokal)/.test(s))return 'decup';
     if(s==='liga placard')return 'ptliga';
+    if(/^division de honor catalana/.test(s))return 'fcf0';
+    if(/^preferente catalana/.test(s))return 'fcf1';
+    if(/^primera catalana/.test(s))return 'fcf2';
+    if(/^segunda catalana/.test(s))return 'fcf3';
     if(s==='serie a futsal')return 'itliga';
     if(/^coppa italia (futsal|serie a2( [eé]lite)?)$/.test(s))return 'itcup';
     if(s==='supercoppa italiana')return 'itsup';
@@ -6450,6 +6454,28 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
         +P('M128 52 C122 90 84 120 92 194 L97 194 C94 132 130 100 128 52Z',G,' opacity=".9"')
         +E(100,52,28,5,G)+ball(100,31,21,G)+L('M80 60 L93 176','#fff',3,.7)
         +R(84,192,32,7,G,3)+P('M68 199 H132 L140 226 H60Z',B)+R(69,200,62,2,'#ffffff44')+R(84,208,32,10,G);
+    }else if(/^fcf[0-3]$/.test(k)){
+      /* Liga catalana (FCF): cáliz de aletas de plata con núcleo de senyera sobre peana circular de madera con escudo; 100/90/80/70 % por categoría */
+      var sc=[1,.9,.8,.7][+k.charAt(3)],AG='#E5E7EB',AS='#9CA3AF',OR='#D4AF37',RJ='#DC2626',AM='#FACC15',MA='#3F2312',cc=p+'c',c2='',o,i2;
+      c2+='<clipPath id="'+cc+'"><path d="M62 62 C64 108 82 140 100 152 C118 140 136 108 138 62Z"/></clipPath><g clip-path="url(#'+cc+')">';
+      for(i2=0;i2<9;i2++)c2+='<rect x="'+(60+i2*9)+'" y="56" width="9" height="100" fill="'+(i2%2?AM:RJ)+'"/>';
+      c2+='</g>';
+      for(o=-48;o<=48;o+=19.2){
+        var dd='M100 152 C'+(100+o*1.5)+' 140 '+(100+o*1.95)+' 100 '+(100+o)+' 62';
+        c2+=L(dd,AS,11)+L(dd,AG,8)+L(dd,'#fff',2.5,.7).replace('d="','transform="translate(-2 0)" d="');
+      }
+      c2+=E(100,62,54,10,'none').replace('fill="none"','fill="none" stroke="'+OR+'" stroke-width="3.5"')+E(100,62,54,10,'none').replace('fill="none"','fill="none" stroke="'+AS+'" stroke-width=".8"');
+      c2+=E(100,156,12,6,OR)+R(94,158,12,24,AG,2)+R(94,158,4,24,'#fff',1).replace('fill="#fff"','fill="#fff" opacity=".6"')+R(96,158,3,24,AS,1).replace('x="96"','x="104"')
+        +E(100,176,10,10,OR)+E(97,173,3,2.5,'#fff',.6)+P('M80 196 Q100 182 120 196Z',OR);
+      /* peana circular de madera */
+      c2+=P('M54 196 V222 Q100 240 146 222 V196Z',MA)+E(100,196,46,9,'#5a3320')+E(100,196,40,6.5,MA)
+        +L('M60 210 Q100 224 140 210','#7a4322',1.4,.7)
+        +P('M91 198 H109 V210 Q109 216 100 219 Q91 216 91 210Z',OR,' stroke="#8a6310" stroke-width=".8"')
+        +'<clipPath id="'+cc+'s"><path d="M92 199 H108 V210 Q108 215 100 217.5 Q92 215 92 210Z"/></clipPath><g clip-path="url(#'+cc+'s)"><rect x="92" y="199" width="16" height="9" fill="'+AM+'"/>';
+      for(i2=0;i2<5;i2++)c2+='<rect x="'+(92+i2*3.2+(i2%2?0:0))+'" y="199" width="1.6" height="9" fill="'+RJ+'"/>';
+      c2+='<rect x="92" y="208" width="16" height="10" fill="#fff"/><rect x="92" y="208" width="16" height="3" fill="'+RJ+'"/></g>'
+        +R(78,222,44,7,OR,2)+R(82,224,36,1.6,'#8a6310');
+      h+='<g transform="translate('+(100*(1-sc)).toFixed(1)+' '+(231*(1-sc)).toFixed(1)+') scale('+sc+')">'+c2+'</g>';
     }else if(k==='copacat'){
       return troCatSVG(0,0);
     }else{
