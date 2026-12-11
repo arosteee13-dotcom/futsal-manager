@@ -20,10 +20,11 @@ input,select,textarea,button{font-family:inherit}
 #stage{position:absolute;left:0;top:0;width:1266px;height:585px;transform-origin:0 0;overflow:hidden;background:#030a3a}
 #bg{position:absolute;inset:0;width:100%;height:100%}
 .screen{position:absolute;inset:0;display:none;z-index:1}
-.screen.on{display:block;animation:scrIn .12s ease-out backwards}
+.screen.on{display:block;animation:scrIn .22s ease-out backwards}
 :where(#stage,#stage *){touch-action:manipulation}
-@keyframes scrIn{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.screen.on{animation:none}}
+@keyframes scrIn{from{opacity:.15;transform:translateY(6px)}to{opacity:1;transform:none}}
+#simOv,#simPick,#paronOv,#despOv,#trofeoOv{animation:fdIn .22s ease both}
+@media (prefers-reduced-motion:reduce){.screen.on,#simOv,#simPick,#paronOv,#despOv,#trofeoOv{animation:none}}
 .screen.sub{background:linear-gradient(#0a0a3c 0%,#0c0c52 70%,#16167a 100%)}
 
 /* Cabecera global */
@@ -8656,7 +8657,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       +'<div style="position:absolute;left:40px;right:40px;bottom:18px;font-size:10px;line-height:1.3;color:#2a2a2a;text-align:justify;columns:2;column-gap:20px;border-top:1px solid #cfcabc;padding-top:6px;opacity:.85">El Acció Sant Martí sigue trabajando en la búsqueda de un portero que cubra las bajas del primer equipo. La directiva estudia tres opciones y podría cerrar la incorporación en las próximas semanas. Mientras tanto, el cartel continúa en la puerta del vestuario.</div>'
       +'</div>';
     o.addEventListener('click',function(){
-      o.remove();S.sucOpen=0;if(S.sucQ)S.sucQ.shift();setTimeout(sucesoShow,300);
+      adios(o);S.sucOpen=0;if(S.sucQ)S.sucQ.shift();setTimeout(sucesoShow,300);
     });
     $('upModal').parentNode.appendChild(o);
   }
@@ -8756,6 +8757,14 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   function go(id){if(cur==='hub'&&id!=='hub'){try{S.hubSL=$('hubBody').scrollLeft;S.hubKeep=1;}catch(e){}}if(cur!==id)hist.push(cur);cur=id;apply(id);if(id==='mtch')sucesoTrig('pre');else if(id==='rs')sucesoTrig('post');else if(id==='hub')sucesoTrig('any');}
   function back(){if(S.tempRet){resVolver();return;}if(S.ofm&&S.ofm.direct&&cur==='team'){ofeSalir();return;}if(S.offV&&cur==='team'){var ov=S.offV;S.offV=null;S.team=ov.team;S.viewClub=ov.view;cur=hist.length?hist.pop():'offers';apply(cur);return;}if(cur==='ccv'&&CC&&CC.step>1){CC.step-=CC.step===3?2:1;ccRender();return;}if(cur==='dbed'&&ED.ccm){ccEdClose();return;}if(S.ofm&&cur==='country'){ofeSalir();return;}if(cur==='team'&&FICHA_RET&&hist[hist.length-1]===FICHA_RET.from){var fr=FICHA_RET;FICHA_RET=null;cur=hist.pop();S.team=fr.team;S.rival=fr.rival;S.viewClub=fr.view;apply(cur);fichaBack(fr);return;}if(cur==='clas'&&S.wl&&S.wl.view&&S.wl.view!=='paises'&&S.wl.view!=='clubes'&&!S.wl.hub&&hist[hist.length-1]!=='comp'){S.wl.view='paises';S.wl.tab='liga';$('clasBody').scrollTop=0;renderWorld();return;}if(cur==='comp'&&S.wl&&!S.wl.hub&&(S.wl.view==='ucl'||S.wl.view==='tabla')&&hist[hist.length-1]==='clas'){cur=hist.pop();S.wl.view='paises';S.wl.tab='liga';S.wl.sub=null;$('clasBody').scrollTop=0;apply(cur);return;}var pv=cur;cur=hist.length?hist.pop():'menu';while(cur===pv&&hist.length)cur=hist.pop();if(cur==='hub')S.wl=null;if(S.rival&&cur==='hub'){S.rival=0;if(S.career)S.team=S.career;}apply(cur);}
   function reset(id){S.offV=null;if(S.ofm&&(id==='menu'||id==='hub')){var om=ofeRestaura();if(om)om.o.remove();}hist=[];cur=id;if(id==='hub'){S.evt=null;S.evq=[];S.cmpB=null;}if(S.rival){S.rival=0;if(S.career)S.team=S.career;}apply(id);}
+  /* las pantallas superpuestas se desvanecen en vez de desaparecer de golpe */
+  function adios(o){
+    if(!o||!o.parentNode||o._bye)return;o._bye=1;
+    if(o.id==='simOv'||o.id==='paronOv'||o.id==='tempOv')o.removeAttribute('id');
+    o.style.pointerEvents='none';o.style.transition='opacity .22s ease';o.style.animation='none';
+    void o.offsetWidth;o.style.opacity='0';
+    setTimeout(function(){if(o.parentNode)o.parentNode.removeChild(o);},240);
+  }
   function placeholder(title,text){$('phT').textContent=title;$('phP').textContent=text||'Pantalla pendiente de construir.';go('ph');}
 
   /* ===== Lista de partidas ===== */
@@ -11389,14 +11398,14 @@ var GRACIA_BANDS = [
     function pick(a,lo,hi){
       if(!a.length)return null;
       var f=a.filter(function(c){var v=c.avg||0;return v<=my-lo&&v>=my-hi;});
-      if(!f.length)f=a.filter(function(c){return (c.avg||0)<my-2;});
-      if(!f.length)f=a;
+      /* club muy modesto o sin rivales en el margen: los más parecidos por debajo, nunca un grande */
+      if(!f.length){var m=my-lo;f=a.slice().sort(function(x,y){return Math.abs((x.avg||0)-m)-Math.abs((y.avg||0)-m);}).slice(0,6);}
       var j=Math.floor(rng()*f.length);if(j>=f.length)j=f.length-1;
       return f[j]||null;
     }
-    var away=pick(gather(function(ci){return ci!==ci0;},0),8,20)||pick(gather(function(ci){return ci!==ci0;},null),6,30);
+    var away=pick(gather(function(ci){return ci!==ci0;},null),6,18);
     if(away)used[away.name]=1;
-    var homeC=pick(gather(function(ci){return ci===ci0;},null),6,18)||pick(gather(function(ci){return ci!==ci0;},0),6,26);
+    var homeC=pick(gather(function(ci){return ci===ci0;},null),6,18)||pick(gather(function(ci){return ci!==ci0;},null),6,18);
     if(!homeC)homeC=away||oth[0];
     if(!away||away.name===homeC.name){var rest=oth.filter(function(c){return c.name!==homeC.name;});away=rest[Math.floor(rng()*rest.length)]||homeC;}
     var mas=oth.slice().sort(function(a,b){return hash(a.name+'|am34')-hash(b.name+'|am34');});
@@ -16242,7 +16251,7 @@ var GRACIA_BANDS = [
     o.id='trofeoOv';o.style.cssText='position:absolute;left:0;top:0;width:1266px;height:585px;z-index:80;overflow:hidden;text-align:center;color:#fff;cursor:pointer;background:#05051f';
     try{o.innerHTML=celHTML(t,{se:(sv&&sv.season)||'',res:{mio:{comps:[[w.n,'Campeón',1]]}},pos:0,mov:0,nivel:1},'tit');}catch(e){console.error(e);return;}
     w.cel=1;
-    o.addEventListener('click',function(e){e.stopPropagation();if(Date.now()-t0<1500)return;o.remove();});
+    o.addEventListener('click',function(e){e.stopPropagation();if(Date.now()-t0<1500)return;adios(o);});
     $('upModal').parentNode.appendChild(o);
   }
   function acabarPartido(){S.mode='final';lvEnd();saveRes();try{trofeoCel();}catch(e){console.error(e);}renderMv();}
@@ -18047,7 +18056,7 @@ var GRACIA_BANDS = [
     var BIL='<svg width="62" height="34" viewBox="0 0 62 34" style="vertical-align:middle"><rect x="1" y="1" width="60" height="32" fill="#8bc00f" stroke="#3d7d0a" stroke-width="3"/><circle cx="31" cy="17" r="11" fill="#3d7d0a"/><circle cx="11" cy="17" r="4" fill="#3d7d0a"/><circle cx="51" cy="17" r="4" fill="#3d7d0a"/><text x="31" y="23" text-anchor="middle" font-size="17" font-weight="700" fill="#e4f5b0">$</text></svg>';
     var BTN='<button style="border:0;border-radius:6px;background:linear-gradient(135deg,#1f4a9e,#3a2a70);color:#fff;font-weight:700;cursor:pointer;';
     o.id='tempOv';o.style.cssText='position:absolute;left:0;top:0;width:1266px;height:585px;z-index:70;overflow:hidden;text-align:center;color:#fff';
-    function fin(){delete sv.finT;persist();S.tempRet=0;o.remove();S.hubAnim=1;reset('hub');}
+    function fin(){delete sv.finT;persist();S.tempRet=0;adios(o);S.hubAnim=1;reset('hub');}
     /* cambio de apartado con un desvanecido suave */
     var fadeT=null;
     function pintaFade(){
@@ -18479,7 +18488,7 @@ var GRACIA_BANDS = [
           +'<div style="font-size:23px;font-weight:700;color:#14145a;text-transform:uppercase">'+esc(w.n)+'</div>'
           +'<div style="font-size:19px;line-height:26px;margin:18px 0">Tu club ha recibido '+fmtM(prem)+' en premios. La directiva ha aumentado tu presupuesto con esta cantidad.</div>'
           +'<button data-trok style="width:48px;height:48px;border:0;border-radius:6px;background:#1a3a90;color:#fff;font-size:28px;cursor:pointer">✓</button></div>';
-      }else if(e.target.closest('[data-trok]')){o.remove();S.hubAnim=1;reset('hub');}
+      }else if(e.target.closest('[data-trok]')){adios(o);S.hubAnim=1;reset('hub');}
     });
     if(w.cel){t0=0;o.click();}
   }
@@ -20346,8 +20355,8 @@ var GRACIA_BANDS = [
     o.style.cssText='position:absolute;left:0;top:0;width:1266px;height:585px;z-index:69;overflow:hidden;color:#fff;cursor:pointer';
     o.innerHTML=paronHTML(t,B);
     var fin=function(){
-      if(!o.parentNode)return;
-      o.remove();
+      if(!o.parentNode||o._bye)return;
+      adios(o);
       try{var sq=t.sq;B.players.forEach(function(x){var p=sq.pl.filter(function(q){return q.nom===x.nom;})[0];if(p)delete sq.fit[p.n];});}catch(e){console.error(e);}
       S.natBreak=null;S.hubAnim=1;apply('hub');
     };
@@ -20391,7 +20400,7 @@ var GRACIA_BANDS = [
     o.innerHTML=simPickHTML(t,L);
     o.addEventListener('click',function(e){
       e.stopPropagation();
-      if(e.target.closest('[data-rc]')||e.target.closest('[data-simclose]')){o.remove();return;}
+      if(e.target.closest('[data-rc]')||e.target.closest('[data-simclose]')){adios(o);return;}
       var b=e.target.closest('[data-simpick]');if(!b)return;
       var i=+b.getAttribute('data-simpick');
       var tg=i<0?null:L[i];
@@ -20617,7 +20626,7 @@ var GRACIA_BANDS = [
     var sel=null;
     var paint=function(){o.innerHTML=simRunHTML(t,rows,target,n,st,se0,sel);};
     var fin=function(){
-      o.remove();
+      adios(o);
       S.m=null;S.mode='final';
       S.hubInj=[];S.hubSan=[];S.hubCan=[];S.hubUp=[];S.hubMsgs=[];S.hubPot=0;S.simAcum=null;
       S.evq=[];S.evt=null;S.natBreak=null;
