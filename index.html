@@ -2159,7 +2159,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-15h</div>
+  <div id="verTag">versión 2026-12-15j</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -6842,6 +6842,36 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
    +'<ellipse cx="100" cy="66" rx="44" ry="7" fill="#0B1220" opacity=".55"/>'
    +'<ellipse cx="100" cy="65" rx="44" ry="6" fill="none" stroke="#FFFFFF" stroke-width="1" opacity=".7"/>'
    +'</svg>';
+  /* trofeo de la Supercopa de Belgica de futsal: copa estilizada de plata con aletas superiores,
+     franja central de oro y peana negra con placa dorada */
+  var TRO_BESC='<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg"><defs>'
+   +'<linearGradient id="bscsv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A929C"/><stop offset=".12" stop-color="#D1D5DB"/><stop offset=".30" stop-color="#FFFFFF"/><stop offset=".46" stop-color="#E5E7EB"/><stop offset=".62" stop-color="#FFFFFF"/><stop offset=".80" stop-color="#C3C9D0"/><stop offset="1" stop-color="#8A929C"/></linearGradient>'
+   +'<linearGradient id="bscbl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A6E1E"/><stop offset=".25" stop-color="#F0D67A"/><stop offset=".55" stop-color="#D4AF37"/><stop offset=".80" stop-color="#F5DE94"/><stop offset="1" stop-color="#8A6E1E"/></linearGradient>'
+   +'<linearGradient id="bscdk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B1220"/><stop offset=".35" stop-color="#1F2937"/><stop offset=".70" stop-color="#111827"/><stop offset="1" stop-color="#050810"/></linearGradient>'
+   +'<linearGradient id="bscgg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A6E1E"/><stop offset=".25" stop-color="#F0D67A"/><stop offset=".55" stop-color="#D4AF37"/><stop offset=".80" stop-color="#F5DE94"/><stop offset="1" stop-color="#8A6E1E"/></linearGradient>'
+   +'<clipPath id="bsccp"><path d="M48 66 H152 C150 114 130 150 100 160 C70 150 50 114 48 66 Z"/></clipPath></defs>'
+   +'<ellipse cx="100" cy="243" rx="56" ry="6" fill="#000" opacity=".32"/>'
+   +'<path d="M58 206 H142 L134 234 H66 Z" fill="url(#bscdk)" stroke="#050810" stroke-width="1.2"/>'
+   +'<rect x="52" y="198" width="96" height="10" rx="2.5" fill="#1F2937" stroke="#050810" stroke-width="1"/>'
+   +'<rect x="76" y="212" width="48" height="13" rx="2" fill="url(#bscgg)" stroke="#8A6E1E" stroke-width=".8"/>'
+   +'<text x="100" y="221" text-anchor="middle" font-family="Arial,sans-serif" font-size="6" font-weight="700" fill="#4A3A08">RBFA</text>'
+   +'<path d="M92 198 C95 182 95 172 90 156 H110 C105 172 105 182 108 198 Z" fill="url(#bscsv)" stroke="#8A929C" stroke-width="1"/>'
+   +'<rect x="86" y="194" width="28" height="9" rx="3" fill="url(#bscsv)" stroke="#8A929C" stroke-width="1"/>'
+   +'<path d="M52 94 C36 86 26 56 31 16 C44 34 54 52 62 66 C67 76 63 88 52 94 Z" fill="url(#bscsv)" stroke="#8A929C" stroke-width="1.1"/>'
+   +'<path d="M148 94 C164 86 174 56 169 16 C156 34 146 52 138 66 C133 76 137 88 148 94 Z" fill="url(#bscsv)" stroke="#8A929C" stroke-width="1.1"/>'
+   +'<path d="M37 28 C40 48 46 64 55 76" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity=".55"/>'
+   +'<path d="M163 28 C160 48 154 64 145 76" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity=".55"/>'
+   +'<path d="M48 66 H152 C150 114 130 150 100 160 C70 150 50 114 48 66 Z" fill="url(#bscsv)" stroke="#8A929C" stroke-width="1.2"/>'
+   +'<g clip-path="url(#bsccp)"><rect x="40" y="103" width="120" height="21" fill="url(#bscbl)"/>'
+   +'<rect x="40" y="103" width="120" height="2" fill="#FFF3C4" opacity=".6"/>'
+   +'<rect x="40" y="122" width="120" height="2" fill="#0B1220" opacity=".28"/>'
+   +'<text x="100" y="117.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.6" font-weight="700" fill="#3A2C06" letter-spacing=".5">SUPERCUP</text></g>'
+   +'<path d="M60 84 C72 124 86 146 98 156" fill="none" stroke="#FFFFFF" stroke-width="3.4" opacity=".6"/>'
+   +'<path d="M140 86 C130 122 118 144 106 155" fill="none" stroke="#9CA3AF" stroke-width="2" opacity=".4"/>'
+   +'<ellipse cx="100" cy="66" rx="52" ry="11" fill="url(#bscsv)" stroke="#8A929C" stroke-width="1.1"/>'
+   +'<ellipse cx="100" cy="66" rx="44" ry="7" fill="#0B1220" opacity=".55"/>'
+   +'<ellipse cx="100" cy="65" rx="44" ry="6" fill="none" stroke="#FFFFFF" stroke-width="1" opacity=".7"/>'
+   +'</svg>';
   /* trofeo de la Copa de Croacia (SuperSport Hrvatski malonogometni kup): copa conica moderna
      de plata pulida con dos aletas laterales, detalles azul rey y el escudo de la HNS */
   var TRO_HRCUP='<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg"><defs>'
@@ -6919,6 +6949,33 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
    +'<ellipse cx="100" cy="54" rx="37" ry="9" fill="url(#hscsv)" stroke="#8A929C" stroke-width="1.1"/>'
    +'<ellipse cx="100" cy="54" rx="30" ry="5.6" fill="#0B1220" opacity=".5"/>'
    +'<ellipse cx="100" cy="53.4" rx="30" ry="5" fill="none" stroke="url(#hscgg)" stroke-width="1.6"/>'
+   +'</svg>';
+  /* trofeo de la Copa de Belgica de futsal (Beker van Belgie): copa clasica de plata pulida con dos asas
+     laterales curvas y cintas negra, amarilla y roja sobre peana negra */
+  var TRO_BECUP='<svg viewBox="0 0 200 245" xmlns="http://www.w3.org/2000/svg"><defs>'
+   +'<linearGradient id="bcpsv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A929C"/><stop offset=".12" stop-color="#DCE1E6"/><stop offset=".28" stop-color="#FFFFFF"/><stop offset=".46" stop-color="#E5E7EB"/><stop offset=".62" stop-color="#FDFDFE"/><stop offset=".80" stop-color="#C3C9D0"/><stop offset="1" stop-color="#8A929C"/></linearGradient>'
+   +'<linearGradient id="bcpgg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7C8591"/><stop offset=".25" stop-color="#E5E7EB"/><stop offset=".55" stop-color="#FFFFFF"/><stop offset=".80" stop-color="#D6DAE0"/><stop offset="1" stop-color="#7C8591"/></linearGradient>'
+   +'<linearGradient id="bcpdk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B1220"/><stop offset=".40" stop-color="#1F2937"/><stop offset="1" stop-color="#050810"/></linearGradient></defs>'
+   +'<ellipse cx="100" cy="239" rx="54" ry="6" fill="#000" opacity=".3"/>'
+   +'<path d="M62 208 H138 L130 232 H70 Z" fill="url(#bcpdk)" stroke="#050810" stroke-width="1.2"/>'
+   +'<rect x="56" y="200" width="88" height="10" rx="2.5" fill="#1F2937" stroke="#050810" stroke-width="1"/>'
+   +'<path d="M95 200 C98 186 98 174 93 160 H107 C102 174 102 186 105 200 Z" fill="url(#bcpsv)" stroke="#8A929C" stroke-width="1"/>'
+   +'<rect x="90" y="150" width="20" height="9" rx="3" fill="url(#bcpgg)" stroke="#8A929C" stroke-width=".8"/>'
+   +'<path d="M63 54 C63 100 74 132 88 142 H112 C126 132 137 100 137 54 Z" fill="url(#bcpsv)" stroke="#8A929C" stroke-width="1.2"/>'
+   +'<path d="M64 62 C38 66 36 108 68 116" fill="none" stroke="url(#bcpsv)" stroke-width="7" stroke-linecap="round"/>'
+   +'<path d="M136 62 C162 66 164 108 132 116" fill="none" stroke="url(#bcpsv)" stroke-width="7" stroke-linecap="round"/>'
+   +'<circle cx="66" cy="116" r="4" fill="url(#bcpgg)" stroke="#8A929C" stroke-width=".7"/>'
+   +'<circle cx="134" cy="116" r="4" fill="url(#bcpgg)" stroke="#8A929C" stroke-width=".7"/>'
+   +'<path d="M52 64 C50 96 58 122 74 136" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity=".55"/>'
+   +'<path d="M148 64 C150 96 142 122 126 136" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity=".55"/>'
+   +'<path d="M64 79 q36 12 72 0" fill="none" stroke="#111827" stroke-width="6"/>'
+   +'<path d="M64 85 q36 12 72 0" fill="none" stroke="#FACC15" stroke-width="6"/>'
+   +'<path d="M64 91 q36 12 72 0" fill="none" stroke="#DC2626" stroke-width="6"/>'
+   +'<path d="M72 96 C78 116 88 130 98 138" fill="none" stroke="#FFFFFF" stroke-width="3" opacity=".6"/>'
+   +'<path d="M130 98 C124 118 114 130 104 138" fill="none" stroke="#9CA3AF" stroke-width="1.8" opacity=".4"/>'
+   +'<ellipse cx="100" cy="54" rx="37" ry="9" fill="url(#bcpsv)" stroke="#8A929C" stroke-width="1.1"/>'
+   +'<ellipse cx="100" cy="54" rx="30" ry="5.6" fill="#0B1220" opacity=".5"/>'
+   +'<ellipse cx="100" cy="53.4" rx="30" ry="5" fill="none" stroke="url(#bcpgg)" stroke-width="1.6"/>'
    +'</svg>';
   /* trofeo de la 1. HMNL (segunda division de Croacia): copa clasica de plata pulida con dos
      asas curvas y el escudo de la HNS en el centro sobre peana negra */
@@ -7212,6 +7269,8 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
     if(/^Titano Futsal Cup/i.test(nombre))return troUnico(TRO_TITANO);
     if(/^Campionato Sammarinese/i.test(nombre))return troUnico(TRO_SMF);
     if(/^Betcenter Futsal League/i.test(nombre))return troUnico(TRO_BE);
+    if(/Belgische Supercup|Supercoupe de Belgique/i.test(nombre))return troUnico(TRO_BESC);
+    if(/Beker van Belgi[eë]|Coupe de Belgique/i.test(nombre))return troUnico(TRO_BECUP);
     if(/^SuperSport HMNL/i.test(nombre))return troUnico(TRO_HMNL);
     if(/Hrvatski (malonogometni )?kup|Hrvatski Futsal Kup/i.test(nombre))return troUnico(TRO_HRCUP);
     if(/Supercopa de Croacia|malonogometni superkup/i.test(nombre))return troUnico(TRO_HRSC);
@@ -9038,7 +9097,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     {p:'KZ',pn:'Kazajistán',co:'Europa',l:['Kazakhstan Futsal Championship','Kazakhstan Futsal Cup','Kazakhstan Futsal Super Cup']},
     {p:'LV',pn:'Letonia',co:'Europa',l:['Optibet Virslīga','Latvijas Kauss','Telpu futbola Superkauss']},
     {p:'FR',pn:'Francia',co:'Europa',l:['D1 Futsal','D2 Futsal','Coupe Nationale Futsal']},
-    {p:'BE',pn:'Bélgica',co:'Europa',l:['Betcenter Futsal League']},
+    {p:'BE',pn:'Bélgica',co:'Europa',l:['Betcenter Futsal League','Beker van België','Belgische Supercup']},
     {p:'DE',pn:'Alemania',co:'Europa',l:['Futsal-Bundesliga','DFB-Futsal-Pokal']}];
   /* países por orden alfabético; las competiciones de Europa van primero */
   MUS.sort(function(a,b){return (b.p==='EU')-(a.p==='EU')||a.pn.localeCompare(b.pn,'es');});
@@ -17043,7 +17102,7 @@ var GRACIA_BANDS = [
     TR:['Galatasaray SK','Fenerbahçe','Trabzonspor','Samsunspor'],
     SA:['Al-Nassr','Al-Qadsiah FC','Al-Ittihad','Al-Ahli SFC'],
     IT:['L84 Torino','Meta Catania','Napoli Futsal','Feldi Eboli'], ENG:['Arsenal','Manchester City'], DE:['Borussia Dortmund','Bayern München'],
-    KZ:['Kairat Almaty','FC Semey'], PT:['SL Benfica','Sporting CP'], NL:['PSV Eindhoven','Ajax'], BE:['Club Brugge','Union Saint-Gilloise'],
+    KZ:['Kairat Almaty','FC Semey'], PT:['SL Benfica','Sporting CP'], NL:['PSV Eindhoven','Ajax'], BE:['Anderlecht','Charleroi'],
     BG:['Levski Sofia','CSKA Sofia'], RU:['Zenit','Spartak Moskva'], RO:['Universitatea Cluj','Universitatea Craiova'],
     GR:['AEK Athens','OFI'], SM:['SS Murata','AC Virtus'], HR:['Olmissum','HMNK Rijeka'], BR:['Corinthians','CR Flamengo'],
     JP:['Sanfrecce Hiroshima','Vissel Kobe'], AD:["Inter Club d'Escaldes",'FC Santa Coloma'],
