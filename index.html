@@ -2159,7 +2159,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-14o</div>
+  <div id="verTag">versión 2026-12-14q</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -6651,6 +6651,26 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
    +'<path d="M64 207 H136 L130 222 H70 Z" fill="url(#sbg)" stroke="#7a560c" stroke-width="1"/>'
    +'<ellipse cx="100" cy="222" rx="30" ry="7" fill="url(#sbg)" stroke="#7a560c" stroke-width="1"/></svg>';
   /* trofeo de la LNF Silver: hojas de plata con balón cromado sobre peana de madera */
+  /* trofeo de la Supercoppa Sammarinese: copa alta de plata con dos asas grandes y peana granate */
+  var TRO_SUPSM='<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg"><defs>'
+   +'<linearGradient id="spsv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6B7280"/><stop offset=".10" stop-color="#D6DAE0"/><stop offset=".26" stop-color="#FFFFFF"/><stop offset=".42" stop-color="#E5E7EB"/><stop offset=".56" stop-color="#FDFDFE"/><stop offset=".72" stop-color="#C4CAD1"/><stop offset=".88" stop-color="#EDEFF2"/><stop offset="1" stop-color="#6B7280"/></linearGradient>'
+   +'<linearGradient id="spdk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A1010"/><stop offset=".28" stop-color="#9B2226"/><stop offset=".6" stop-color="#7A1A1D"/><stop offset="1" stop-color="#3B0C0C"/></linearGradient>'
+   +'<linearGradient id="spgg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A6E1E"/><stop offset=".3" stop-color="#F0D67A"/><stop offset=".6" stop-color="#D4AF37"/><stop offset="1" stop-color="#8A6E1E"/></linearGradient></defs>'
+   +'<ellipse cx="100" cy="233" rx="52" ry="6" fill="#000" opacity=".3"/>'
+   +'<path d="M58 204 H142 L133 228 H67 Z" fill="url(#spdk)" stroke="#2A0808" stroke-width="1.2"/>'
+   +'<rect x="72" y="212" width="56" height="11" rx="2" fill="url(#spgg)" stroke="#8A6E1E" stroke-width=".8"/>'
+   +'<rect x="88" y="192" width="24" height="14" rx="3" fill="url(#spsv)" stroke="#8A929C" stroke-width="1"/>'
+   +'<path d="M94 194 C97 176 97 158 92 134 H108 C103 158 103 176 106 194 Z" fill="url(#spsv)" stroke="#8A929C" stroke-width="1"/>'
+   +'<path d="M60 40 C64 82 76 114 92 130 H108 C124 114 136 82 140 40 Z" fill="url(#spsv)" stroke="#8A929C" stroke-width="1.1"/>'
+   +'<path d="M70 50 C74 88 82 112 96 126" fill="none" stroke="#FFFFFF" stroke-width="3.4" opacity=".65"/>'
+   +'<path d="M132 54 C128 90 120 112 106 126" fill="none" stroke="#9CA3AF" stroke-width="1.8" opacity=".45"/>'
+   +'<path d="M64 46 C26 52 20 94 44 114 C52 121 66 120 76 114" fill="none" stroke="url(#spsv)" stroke-width="7" stroke-linecap="round"/>'
+   +'<path d="M136 46 C174 52 180 94 156 114 C148 121 134 120 124 114" fill="none" stroke="url(#spsv)" stroke-width="7" stroke-linecap="round"/>'
+   +'<ellipse cx="100" cy="40" rx="40" ry="9" fill="url(#spsv)" stroke="#8A929C" stroke-width="1.1"/>'
+   +'<ellipse cx="100" cy="40" rx="33" ry="5.6" fill="#12161C" opacity=".6"/>'
+   +'<ellipse cx="100" cy="39" rx="33" ry="4.8" fill="none" stroke="#FFFFFF" stroke-width=".9" opacity=".65"/>'
+   +'<path d="M74 86 q26 10 52 0" stroke="#9CA3AF" stroke-width="1.6" fill="none" opacity=".5"/>'
+   +'</svg>';
   /* trofeo de la Titano Futsal Cup: copa clasica de plata con dos asas curvas y cintas celestes y blancas */
   var TRO_TITANO='<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg"><defs>'
    +'<linearGradient id="titsv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7C8591"/><stop offset=".12" stop-color="#D6DAE0"/><stop offset=".3" stop-color="#FFFFFF"/><stop offset=".48" stop-color="#E5E7EB"/><stop offset=".66" stop-color="#FBFCFD"/><stop offset=".84" stop-color="#BFC5CC"/><stop offset="1" stop-color="#7C8591"/></linearGradient>'
@@ -6918,6 +6938,7 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
     if(/copa am[eé]rica/i.test(nombre)&&/futsal/i.test(nombre))return troCopaAmerica();
     if(/afc futsal asian cup|copa asi[aá]tica/i.test(nombre))return troAsia();
     if(/copa africana|caf futsal africa/i.test(nombre))return troAfrica();
+    if(/^Supercoppa Sammarinese/i.test(nombre))return troUnico(TRO_SUPSM);
     if(/^Titano Futsal Cup/i.test(nombre))return troUnico(TRO_TITANO);
     if(/^Campionato Sammarinese/i.test(nombre))return troUnico(TRO_SMF);
     if(/^LNF Silver/i.test(nombre))return troUnico(TRO_LNFS);
@@ -16670,13 +16691,13 @@ var GRACIA_BANDS = [
      Orden para las de 4 equipos: A, C, B, D -> semis A-B y C-D con el cuadro de Golazo. */
   var SC_S1={
     ES:['ElPozo Murcia','Barça','Palma Futsal','Jaén FS'],
-    LV:['Beitar','Nikers'], SM:['SS Murata','SP La Fiorita'],
+    LV:['Beitar','Nikers'],
     TR:['Galatasaray SK','Fenerbahçe','Trabzonspor','Samsunspor'],
     SA:['Al-Nassr','Al-Qadsiah FC','Al-Ittihad','Al-Ahli SFC'],
     IT:['L84 Torino','Meta Catania','Napoli Futsal','Feldi Eboli'], ENG:['Arsenal','Manchester City'], DE:['Borussia Dortmund','Bayern München'],
     KZ:['Kairat Almaty','FC Semey'], PT:['SL Benfica','Sporting CP'], NL:['PSV Eindhoven','Ajax'], BE:['Club Brugge','Union Saint-Gilloise'],
     BG:['Levski Sofia','CSKA Sofia'], RU:['Zenit','Spartak Moskva'], RO:['Universitatea Cluj','Universitatea Craiova'],
-    GR:['AEK Athens','OFI'], SM:['Tre Fiori','La Fiorita'], BR:['Corinthians','CR Flamengo'],
+    GR:['AEK Athens','OFI'], SM:['SS Murata','AC Virtus'], BR:['Corinthians','CR Flamengo'],
     JP:['Sanfrecce Hiroshima','Vissel Kobe'], AD:["Inter Club d'Escaldes",'FC Santa Coloma'],
     FO:['HB Tórshavn','KÍ Klaksvík'], FJ:['Labasa','Rewa'], NZ:['Wellington Olympic','Christchurch United']
   };
