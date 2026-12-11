@@ -2159,7 +2159,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-15g</div>
+  <div id="verTag">versión 2026-12-15h</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -6870,6 +6870,29 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
    +'<ellipse cx="100" cy="74" rx="43.5" ry="6.2" fill="#0B1220" opacity=".5"/>'
    +'<ellipse cx="100" cy="73.4" rx="43.5" ry="5.6" fill="none" stroke="url(#hrcbl)" stroke-width="1.6"/>'
    +'</svg>';
+  /* trofeo de la Betcenter Futsal League (Belgica): copa conica moderna de plata pulida con dos aletas
+     laterales curvas y rebordes en oro sobre peana negra */
+  var TRO_BE='<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg"><defs>'
+   +'<linearGradient id="belsv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8F98A5"/><stop offset=".13" stop-color="#D6DAE0"/><stop offset=".30" stop-color="#FFFFFF"/><stop offset=".46" stop-color="#E5E7EB"/><stop offset=".62" stop-color="#FFFFFF"/><stop offset=".80" stop-color="#C3C9D0"/><stop offset="1" stop-color="#7C8591"/></linearGradient>'
+   +'<linearGradient id="belbl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A6D1F"/><stop offset=".35" stop-color="#D4AF37"/><stop offset=".70" stop-color="#F3DB86"/><stop offset="1" stop-color="#8A6D1F"/></linearGradient>'
+   +'<linearGradient id="beldk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B1220"/><stop offset=".40" stop-color="#1F2937"/><stop offset="1" stop-color="#050810"/></linearGradient>'
+   +'<clipPath id="belcone"><path d="M50 74 H150 L104 162 H96 Z"/></clipPath></defs>'
+   +'<ellipse cx="100" cy="241" rx="52" ry="6" fill="#000" opacity=".32"/>'
+   +'<path d="M60 204 H140 L132 232 H68 Z" fill="url(#beldk)" stroke="#050810" stroke-width="1.2"/>'
+   +'<rect x="54" y="196" width="92" height="10" rx="2.5" fill="#1F2937" stroke="#050810" stroke-width="1"/>'
+   +'<path d="M95 196 C98 182 98 172 94 160 H106 C102 172 102 182 105 196 Z" fill="url(#belsv)" stroke="#8A929C" stroke-width="1"/>'
+   +'<path d="M56 110 C40 96 35 68 44 46 C54 66 62 84 72 92 Z" fill="url(#belsv)" stroke="#8A929C" stroke-width="1.1"/>'
+   +'<path d="M144 110 C160 96 165 68 156 46 C146 66 138 84 128 92 Z" fill="url(#belsv)" stroke="#8A929C" stroke-width="1.1"/>'
+   +'<path d="M49 58 C53 76 60 91 68 98" fill="none" stroke="url(#belbl)" stroke-width="1.8" opacity=".85"/>'
+   +'<path d="M151 58 C147 76 140 91 132 98" fill="none" stroke="url(#belbl)" stroke-width="1.8" opacity=".85"/>'
+   +'<path d="M50 74 H150 L104 162 H96 Z" fill="url(#belsv)" stroke="#8A929C" stroke-width="1.2"/>'
+   +'<g clip-path="url(#belcone)"><rect x="42" y="74" width="116" height="6" fill="url(#belbl)"/><rect x="42" y="80" width="116" height="1.6" fill="#0B1220" opacity=".25"/></g>'
+   +'<path d="M62 88 C68 120 82 148 94 158" fill="none" stroke="#FFFFFF" stroke-width="2.6" opacity=".55"/>'
+   +'<path d="M138 90 C132 120 118 146 106 157" fill="none" stroke="#9CA3AF" stroke-width="1.8" opacity=".4"/>'
+   +'<ellipse cx="100" cy="74" rx="50" ry="9.5" fill="url(#belsv)" stroke="#8A929C" stroke-width="1.1"/>'
+   +'<ellipse cx="100" cy="74" rx="43.5" ry="6.2" fill="#0B1220" opacity=".5"/>'
+   +'<ellipse cx="100" cy="73.4" rx="43.5" ry="5.6" fill="none" stroke="url(#belbl)" stroke-width="1.6"/>'
+   +'</svg>';
   /* trofeo de la Supercopa de Croacia (Hrvatski malonogometni superkup): copa clasica alta
      de plata brillante con dos asas curvas, detalles en oro y pedestal negro */
   var TRO_HRSC='<svg viewBox="0 0 200 245" xmlns="http://www.w3.org/2000/svg"><defs>'
@@ -7188,6 +7211,7 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
     if(/^Supercoppa Sammarinese/i.test(nombre))return troUnico(TRO_SUPSM);
     if(/^Titano Futsal Cup/i.test(nombre))return troUnico(TRO_TITANO);
     if(/^Campionato Sammarinese/i.test(nombre))return troUnico(TRO_SMF);
+    if(/^Betcenter Futsal League/i.test(nombre))return troUnico(TRO_BE);
     if(/^SuperSport HMNL/i.test(nombre))return troUnico(TRO_HMNL);
     if(/Hrvatski (malonogometni )?kup|Hrvatski Futsal Kup/i.test(nombre))return troUnico(TRO_HRCUP);
     if(/Supercopa de Croacia|malonogometni superkup/i.test(nombre))return troUnico(TRO_HRSC);
@@ -9014,6 +9038,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     {p:'KZ',pn:'Kazajistán',co:'Europa',l:['Kazakhstan Futsal Championship','Kazakhstan Futsal Cup','Kazakhstan Futsal Super Cup']},
     {p:'LV',pn:'Letonia',co:'Europa',l:['Optibet Virslīga','Latvijas Kauss','Telpu futbola Superkauss']},
     {p:'FR',pn:'Francia',co:'Europa',l:['D1 Futsal','D2 Futsal','Coupe Nationale Futsal']},
+    {p:'BE',pn:'Bélgica',co:'Europa',l:['Betcenter Futsal League']},
     {p:'DE',pn:'Alemania',co:'Europa',l:['Futsal-Bundesliga','DFB-Futsal-Pokal']}];
   /* países por orden alfabético; las competiciones de Europa van primero */
   MUS.sort(function(a,b){return (b.p==='EU')-(a.p==='EU')||a.pn.localeCompare(b.pn,'es');});
@@ -14779,6 +14804,7 @@ var GRACIA_BANDS = [
     frClubes().forEach(function(t){t.flag='FR';UCL_EQ[t.name]=t;});
     CTRY.forEach(function(c,ci){if(c.f==='KZ')(clubsOf(ci)[0]||[]).forEach(function(t){if(t.name==='Kairat Almaty'||t.name==='FC Semey'){t.flag='KZ';UCL_EQ[t.name]=t;}});});
     CTRY.forEach(function(c,ci){if(c.f==='SM')(clubsOf(ci)[0]||[]).forEach(function(t){t.flag='SM';UCL_EQ[t.name]=t;});});
+    CTRY.forEach(function(c,ci){if(c.f==='BE')(clubsOf(ci)[0]||[]).forEach(function(t){t.flag='BE';UCL_EQ[t.name]=t;});});
     CTRY.forEach(function(c,ci){if(c.f==='HR')(clubsOf(ci)[0]||[]).forEach(function(t){t.flag='HR';UCL_EQ[t.name]=t;});});
     UCL_CLUBES.concat(UCL_PRE.filter(function(c){return !UCL_CLUBES.some(function(x){return x[0]===c[0];});})).concat(IC_CLUBES).forEach(function(c){
       if(UCL_EQ[c[0]])return;
@@ -14863,7 +14889,7 @@ var GRACIA_BANDS = [
     return UCL_EQ;
   }
   /* la Champions real de 32 se mantiene mientras solo haya España y Portugal */
-  function uclOn(){var u=[];CTRY.forEach(function(c,i){if(esUefa(i))u.push(c);});return u.length<2||u.every(function(c){return c.f==='ES'||c.f==='PT'||c.f==='KZ'||c.f==='LV'||c.f==='DE'||c.f==='IT'||c.f==='FR'||c.f==='SM'||c.f==='HR';});}
+  function uclOn(){var u=[];CTRY.forEach(function(c,i){if(esUefa(i))u.push(c);});return u.length<2||u.every(function(c){return c.f==='ES'||c.f==='PT'||c.f==='KZ'||c.f==='LV'||c.f==='DE'||c.f==='IT'||c.f==='FR'||c.f==='SM'||c.f==='HR'||c.f==='BE';});}
   function ptClubes(){var out=[];CTRY.forEach(function(c,ci){if(c.f==='PT')out=clubsOf(ci)[0]||[];});return out;}
   function itClubes(){var out=[];CTRY.forEach(function(c){if(c.f==='IT'&&c.comps)out=clubsOf(CTRY.indexOf(c))[0]||[];});return out;}
   function frClubes(){var out=[];CTRY.forEach(function(c,ci){if(c.f==='FR'&&c.comps)out=clubsOf(ci)[0]||[];});return out;}
@@ -14908,6 +14934,13 @@ var GRACIA_BANDS = [
         var frq=[];[sv&&sv.champ&&sv.champ[fi2]&&sv.champ[fi2].liga].concat((sv&&sv.euPos&&sv.euPos[fi2])||[],frc.slice().sort(function(a,b){return b.avg-a.avg;}).map(function(c){return c.name;}))
           .forEach(function(n){if(frq.length<1&&n&&X[n]&&X[n].flag==='FR'&&frq.indexOf(n)<0)frq.push(n);});
         principal=frq.concat(principal.filter(function(n){return X[n].flag!=='FR';}));
+      }
+      /* Belgica: el campeon de la Betcenter Futsal League (o el lider si no hay playoffs) */
+      var bei=-1;CTRY.forEach(function(c,ci){if(c.f==='BE')bei=ci;});
+      if(bei>=0){
+        var bq=[];[sv&&sv.champ&&sv.champ[bei]&&sv.champ[bei].liga].concat((sv&&sv.euPos&&sv.euPos[bei])||[],((clubsOf(bei)||[])[0]||[]).slice().sort(function(a,b){return b.avg-a.avg;}).map(function(c){return c.name;}))
+          .forEach(function(n){if(bq.length<1&&n&&X[n]&&X[n].flag==='BE'&&bq.indexOf(n)<0)bq.push(n);});
+        if(bq.length)principal=bq.concat(principal.filter(function(n){return !X[n]||X[n].flag!=='BE';}));
       }
       /* Croacia: el campeon de la SuperSport HMNL y el subcampeon (dos plazas en el ranking UEFA) */
       var hi=-1;CTRY.forEach(function(c,ci){if(c.f==='HR')hi=ci;});
