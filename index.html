@@ -2159,7 +2159,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-15l</div>
+  <div id="verTag">versión 2026-12-15n</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -9409,11 +9409,14 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   }
   function findClub(sv){
     /* partida de solo seleccion: el "club" es la seleccion que dirige */
-    if(sv&&sv.natOnly&&sv.natTeam){try{var nt=natTeam(sv.natTeam);if(nt&&nt.sq){return {t:nt,ci:(nt.ci!=null?nt.ci:0)};}}catch(e){}}
+    if(sv&&sv.natOnly&&sv.natTeam){try{var nt=natTeam(sv.natTeam);if(nt&&nt.sq){return {t:nt,ci:(nt.ci!=null?nt.ci:0)};}}catch(e){console.error('findClub nat',e);}}
     var c,d,k,n=CTRY.length,ord=[];
     if(sv.ci!=null&&CTRY[sv.ci])ord.push(sv.ci);
     for(c=0;c<n;c++)if(c!==sv.ci)ord.push(c);
     for(c=0;c<ord.length;c++){var dv=clubsOf(ord[c]);for(d=0;d<dv.length;d++)for(k=0;k<dv[d].length;k++)if(dv[d][k].name===sv.club)return {t:dv[d][k],ci:ord[c]};}
+    /* respaldo: partida de selección sin marca natOnly o con el código perdido */
+    try{var nc=sv.natTeam,nb=null;if(!nc){for(var q=0;q<NATS.length;q++)if(NATS[q].n===sv.club){nc=NATS[q].c;break;}}
+      if(nc){var nt2=natTeam(nc);if(nt2&&nt2.sq){sv.natTeam=nc;sv.natOnly=1;return {t:nt2,ci:(nt2.ci!=null?nt2.ci:0)};}}}catch(e){console.error('findClub nat2',e);}
     return null;
   }
   function openSave(i){
@@ -22451,11 +22454,15 @@ var GRACIA_BANDS = [
     if(sv&&sv.natPal&&sv.natTeam){var n=0;Object.keys(sv.natPal).forEach(function(k){(sv.natPal[k]||[]).forEach(function(x){if(x&&!x.h&&x.c===sv.natTeam)n++;});});r+=Math.min(.6,n*0.12);}
     return clamp(Math.round(r*10)/10,1,5);
   }
+  /* solo se ofrecen selecciones con jugadores reales suficientes para una convocatoria de 14 */
+  function natConvocable(c){try{return natPoolAll(c).length>=14;}catch(e){return true;}}
   function natTier(){
     var m=mgrPrestige();
-    if(m>=4)return ['ES','BR','PT','AR','IR','KZ','FR'];
-    if(m>=3)return ['IT','UA','HR','RS','PY','JP','MA'];
-    return ['FI','BE','SI','NL','PL','VE','CO','TH','UZ'];
+    var L=m>=4?['ES','BR','PT','AR','IR','KZ','FR']:m>=3?['IT','UA','HR','RS','PY','JP','MA']:['FI','BE','SI','NL','PL','VE','CO','TH','UZ'];
+    var ok=L.filter(natConvocable);
+    if(ok.length>=2)return ok;
+    var all=NATS.map(function(x){return x.c;}).filter(natConvocable);
+    return all.length?all.slice(0,9):L;
   }
   function natNeed(code){var x=natBy(code);return x?clamp(1+ (24-x.rk)*0.16,1,5):5;}
   function natOffersGen(sv){
@@ -22799,6 +22806,7 @@ var GRACIA_BANDS = [
     for(var k=0;k<CTRY.length;k++)if(CTRY[k].f===code){ci=k;break;}
     /* palmarés de la selección: títulos de los torneos de selecciones en los que fue campeona */
     var sv=(S.slot>=0)?saves[S.slot]:null,pal=(sv&&sv.natPal)||{},nac=[];
+    if(!sv||!sv.natPal){try{var _t={natPal:{}};natPalSeed(_t);pal=_t.natPal;}catch(e){}}
     NAT_COMP.forEach(function(c){
       var n=(pal[c[0]]||[]).filter(function(x){return x&&x.c===code;}).length;
       if(n)nac.push([natTrophy(c[0]),n]);
