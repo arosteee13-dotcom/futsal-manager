@@ -740,7 +740,7 @@ input,select,textarea,button{font-family:inherit}
 .cd .nm2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cd .ln{display:flex;align-items:center;gap:10px;height:29px;white-space:nowrap;overflow:hidden}
 .cd .ln[data-wl]:hover{filter:brightness(1.18)}
-.cd .ln .fl2{width:22px;height:16px;flex:none;border-radius:2px;overflow:hidden}
+.cd .ln .fl2{width:22px;height:16px;flex:none;border-radius:2px;overflow:hidden}.cd .ln .fl2.rd{width:20px;height:20px;border-radius:50%}
 .cwb{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;background:#fff;overflow:hidden}
 .cwc{display:inline-flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
 #clasBody .trh,#natBody .trh{position:relative;height:33px;background:#3c3c3c;color:#fff;font-size:17px;font-weight:700;line-height:33px;clip-path:polygon(0 0,100% 0,100% 100%,24px 100%)}
@@ -4434,7 +4434,7 @@ function valorDe(p){ if(p.val!=null&&p.val>0)return Math.max(.00002,Math.round(M
       try{ s = retratoSVG(Object.assign({}, p, {av:null}), size, club); }catch(e){}
     }
     /* vector: recorte cuadrado a la cabeza/hombros, sin fondo */
-    if(s.indexOf('viewBox="0 0 100 100"') >= 0) return s.replace('viewBox="0 0 100 100"','viewBox="12 0 76 76"');
+    if(s.indexOf('viewBox="0 0 100 100"') >= 0) return s.replace('viewBox="0 0 100 100"','viewBox="8 0 84 96"');
     /* cuerpo tecnico (pixel): recorte de siempre */
     return s.replace(/<rect width="(48|32)" height="(48|32)"[^>]*\/>/,'').replace('viewBox="0 0 48 48"','viewBox="9 5 30 30"').replace('viewBox="0 0 32 32"','viewBox="3 0 26 26"');
   }
@@ -7961,7 +7961,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     xiFade(id);
     if(id==='play')renderList();
     if(id==='ajus'){ajRender();ajMsg('');}
-    if(id==='trm')$('trm').innerHTML='<div class="cpb" data-tm2="car" style="top:250px"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 2h8l-1.5 7h-5z"/><circle cx="12" cy="16" r="5"/></svg></div><span>CARRERA</span></div><div class="cpb" data-tm2="club" style="top:324px"><div class="ci">'+(function(){var tt=S.team||S.career,ic='<svg><use href="#i-trophy"/></svg>';try{if(tt&&tt.nat)return '<span style="width:34px;height:34px;border-radius:50%;overflow:hidden;display:block">'+flag(tt.flag,tt.name,true)+'</span>';if(tt&&tt.sq)return crestOf(tt,34);}catch(e){}return ic;})()+'</div><span>'+((S.team||S.career||{}).nat?'SELECCIÓN':'CLUB')+'</span></div>';
+    if(id==='trm')$('trm').innerHTML='<div class="cpb" data-tm2="car" style="top:250px"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 2h8l-1.5 7h-5z"/><circle cx="12" cy="16" r="5"/></svg></div><span>CARRERA</span></div><div class="cpb" data-tm2="club" style="top:324px"><div class="ci">'+(function(){var tt=S.team||S.career,ic='<svg><use href="#i-trophy"/></svg>';try{if(tt&&tt.nat)return '<span style="width:34px;height:34px;border-radius:50%;overflow:hidden;display:block">'+flag(tt.flag,tt.name,true)+'</span>';}catch(e){}return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/></svg>';})()+'</div><span>'+((S.team||S.career||{}).nat?'SELECCIÓN':'CLUB')+'</span></div>';
     if(id==='est')renderEst(S.estT||S.team);
     if(id==='cant')renderCantTeam(S.cantT||S.viewTeam||S.estT||S.team);
     if(id==='coef')renderCoef();
@@ -21329,8 +21329,8 @@ var GRACIA_BANDS = [
     [['Próximo partido',1,1],['Calendario',1,2],['Gestión del equipo',3,1],['Estad. jugadores',3,2]],
     [['Entrenamiento','1 / span 2',1],['Cuerpo técnico','3 / span 2',1],['Cantera','1 / span 2',2],['Dorsales','3 / span 2',2]],
     [['Fichajes',1,1],['sal',2,1],['Noticias & Fichajes','3 / span 2',1],['Contratos','1 / span 2',2]],
-    [['Estad. entrenador','3 / span 2',1],['Pista',1,2],['Leyendas','3 / span 2',2]],
-    [['Liga','1 / span 2',1],['Sala de trofeos','3 / span 2',1],['Ligas del mundo',1,2],['Clubes del mundo',2,2],['Selecciones del mundo',3,2],['Coeficientes',4,2]]
+    [['Estad. entrenador',3,1],['Sala de trofeos',4,1],['Pista',1,2],['Leyendas','3 / span 2',2]],
+    [['Ligas del mundo','1 / span 2',1],['Clubes del mundo','3 / span 2',1],['Selecciones del mundo','1 / span 2',2],['Coeficientes','3 / span 2',2]]
   ];
   /* selección: otras tarjetas en cada pestaña (sin cantera, contratos ni fichajes) */
   var HUB_LAYOUT_NAT=[
@@ -23371,9 +23371,9 @@ var GRACIA_BANDS = [
     var sv=(S.slot>=0)?saves[S.slot]:null,me=sv&&sv.natTeam;
     var s2='<div data-natopen2="1" class="tight" style="margin-top:0;cursor:pointer">';
     NATS.slice(0,5).forEach(function(x){
-      s2+='<div class="ln"><i>'+x.rk+'</i><span class="fl2">'+flag(x.c,x.n,true)+'</span><span class="nm2">'+esc(x.n)+'</span></div>';
+      s2+='<div class="ln"><i>'+x.rk+'</i><span class="fl2 rd">'+flag(x.c,x.n,true)+'</span><span class="nm2">'+esc(x.n)+'</span></div>';
     });
-    s2+='<div class="dim" style="margin-top:6px">'+(me?('Diriges a '+esc(natName(me))):('Prestigio '+mgrPrestige().toFixed(1)+'★'))+'</div></div>';
+    if(me)s2+='<div class="dim" style="margin-top:6px">Diriges a '+esc(natName(me))+'</div>';s2+='</div>';
     return s2;
   }
   /* colores de equipación de cada selección: de momento, los de su bandera */
@@ -23513,7 +23513,7 @@ var GRACIA_BANDS = [
     h+='<div>'+list.map(function(x,k){
       var l=natLines(x.c),st=clamp(Math.round((natStr(x.c)-40)/9),1,5),mine=me===x.c;
       return '<div class="tr" data-natsel="'+x.c+'" style="--c:'+(k%2?'#c9c9cd':'#b1b1b5')+'">'
-        +'<div class="tb" style="left:45px;top:0"><div class="ring" style="width:38px;height:38px"><div class="cb" style="width:34px;height:34px">'+flag(x.c,x.n,true)+'</div></div></div>'
+        +'<div class="tb" style="left:45px;top:0"><div class="ring" style="width:32px;height:32px"><div class="cb" style="width:28px;height:28px">'+flag(x.c,x.n,true)+'</div></div></div>'
         +'<div class="tn" style="max-width:190px;overflow:hidden;text-overflow:ellipsis">'+esc(x.n)+(mine?' ★':'')+'</div>'
         +'<div class="dv" style="left:300px;width:90px;font-size:15px">'+x.conf+'</div>'
         +'<div class="n3" style="left:397px">'+l[0]+'</div>'
