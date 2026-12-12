@@ -8331,6 +8331,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     return CAT_CITIES;
   }
   function impConvertDB(db){
+    var SN={};
     var LC=impLoans(db),NM={},BUILT=[];
     /* id -> nombre de club, para resolver "esFilialDe" aunque el primer equipo se lea después */
     (db.paises||[]).forEach(function(c){(c.divisiones||[]).forEach(function(dv){(dv.clubes||[]).forEach(function(cl){
@@ -8343,7 +8344,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       c.divisiones.forEach(function(dv,dvi){
         rules.push(dv.reglas||null);dl.push(/^(Divisi[o\u00f3]n de Honor|Preferente|Primera|Segunda) Catalana/.test(dv.nombre||'')?'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjcwNSAyODUgNTA4IDUwOCI+PGRlZnM+PHN0eWxlPi5jbHMtMXtmaWxsOiNmMzAwMDA7fTwvc3R5bGU+PC9kZWZzPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTExNzMuMTcsNTQwLjE3YzAsMTE3LjU0LTk1LjYzLDIxMy4xNy0yMTMuMTcsMjEzLjE3Uzc0Ni44Myw2NTcuNzEsNzQ2LjgzLDU0MC4xN2gtMzNhMjQ2LjE3LDI0Ni4xNywwLDEsMCw0OTIuMzQsMFoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik05MjAuNTUsMzg5LjUzYzM3LjUtMTcuMSw4MC41OC0xNi42MSwxMTUuNjEtNS45MmExNzMuNTYsMTczLjU2LDAsMCwwLTc1LjQ4LTE3LjI3Yy05Ni4yLDAtMTc0LjEsNzguMTItMTc0LjE1LDE3NC42NSwwLDY0LjEzLDMzLjcxLDExOC40LDg0Ljg1LDE0OC40OUEyOC40LDI4LjQsMCwwLDAsODg3LDY5NC40MWMxMy44MSwwLDIzLjg0LTEwLjE5LDIzLjg0LTI0LDAtOC44OC00LTE1LjYzLTExLjE4LTIxLjM4LTUwLjE2LTM4LjMyLTc3LjEzLTEwMS42My02My0xNjIuMTVDODQ3LjIxLDQ0MS42Niw4NzkuNDQsNDA2LjgsOTIwLjU1LDM4OS41M1oiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMTI1LjQ1LDUxMy42OWMtMjMuMTgtNTIuMy04MC40MS03Ni44LTEyNy43Ny01NC45My0yOC4yOSwxMy4xNi00OS41LDQ0LjU3LTUyLjEzLDcwLjcxLS44Miw1LjQzLjMzLDEwLjY5LDMuMTIsMTYsNi43NSwxMi4zMywyMS4wNSwxNS43OCwzMi44OSw4LjU1LDYuNTgtNC4xMSw5LjA1LTEwLjM2LDEyLjUtMTguOTEsOC43Mi0yMiwzMS41Ny00OC42OCw2OC45LTQyLjkyYTY2LjM4LDY2LjM4LDAsMCwxLDM2LDE3LjkybC44Mi44MmE3Ni40OCw3Ni40OCwwLDAsMSwxMC4zNiwxMi4zNGMuMTYuMTYuMTYuMzMuMzMuNDlhLjg2Ljg2LDAsMCwxLC4zMy42NmMxMy44MSwyMC43MiwxOS4yNCw0NS43MSwxMyw3NS42NEMxMTMzLjM1LDU3My4yMiwxMTM4Ljk0LDU0NC4xMSwxMTI1LjQ1LDUxMy42OVoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik05NDIuOTIsNTk2LjI0YzAtOC4yMi02LjA5LTE2Ljk0LTYuMDktMTYuOTQtMTkuNTctMzEuMDgtMjQuMzMtNzQuMzMtMy43OC0xMDkuODUsMjEuNzEtMzcuMzMsNjMtNTQuOTIsMTA0LjU5LTQ4LjY4LDMyLjIzLDMuNzksNjUsMjUsODUuMzUsNTguNTVhMTI2Ljg5LDEyNi44OSwwLDAsMC0xNC4xNS0yNS44MmMtNDMuMjUtNTkuMzctMTI3LjYxLTc0LjE3LTE4Ni4zMS0zMC4yNkM4NjQsNDY3LjE1LDg1MS4xNiw1NDYuMDgsODk0LjA4LDYwNS40NWExOS41NiwxOS41NiwwLDAsMCwyLjE0LDIuNjNjNC40NCw2LjI1LDEzLjgxLDEyLDIyLDEyQzkzMi4wNiw2MjAuMjUsOTQyLjc1LDYwOS44OSw5NDIuOTIsNTk2LjI0WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTEwODguNDUsNjUwLjUxYzI4LTM4LjgxLDI0LTkxLjkzLTMuMTItMTExLTIxLjM4LTE1LjEyLTQ2Ljg3LTEzLjgxLTYyLTEuMTUtOS43LDcuNzMtMTQuMTQsMjAuODktOC4wNiwzMi4wNyw5LjM4LDE3Ljc2LDI3LDguMzksNDEuNDQsMTUuMjksMjkuMjgsMTMuODItMTMuODEsMTI1LjQ4LTEyNywxMjZDOTI5Ljc2LDcxMS44NCwxMDMwLjksNzMwLjQzLDEwODguNDUsNjUwLjUxWiIvPjwvc3ZnPgo=':(dv.logo||null));dnm.push(dv.nombre||'');
         divs.push(dv.clubes.map(function(cl){
-          var nm=cl.nombre_corto||cl.nombre;if(names[nm])nm=nm+' ('+code+')';names[nm]=1;if(cl.nombre_corto)SHORTNAME_OK[nm]=1;
+          var nm=cl.nombre_corto||cl.nombre;if(names[nm])nm=nm+' ('+code+')';names[nm]=1;if(cl.nombre_corto){SHORTNAME_OK[nm]=1;SN[nm]=1;}
           if(cl.esFilialDe){FILDEP[nm]=NM[cl.esFilialDe]||cl.esFilialDe;if(cl.nombre)FILDEP[cl.nombre]=NM[cl.esFilialDe]||cl.esFilialDe;}
           if(cl.zona)FZONA[nm]=cl.zona;
           var id='i_'+code+'_'+cl.id,h=Math.abs(hash(id)),rg=rngOf(h),rows=cl.jugadores,pl,sq,cr={rating:cl.valoracion||55};
@@ -8414,7 +8415,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     BUILT.forEach(function(b){b.sq.cedIn.forEach(function(c){b.sq.pl.forEach(function(p){if(p.nom===c.nom)p.ced=c.de;});});});
     try{aplicaEdad((typeof saves!=='undefined'&&saves&&S.slot>=0)?saves[S.slot]:null);}catch(e){console.error(e);}
     try{catchUpDB((typeof saves!=='undefined'&&saves&&S.slot>=0)?saves[S.slot]:null);}catch(e){console.error(e);}
-    return {ces:1,avsv:db.avsv,DATA:D,SQ:SQn,EXT:EXT,PAL:{},fildep:FILDEP,zonas:FZONA,libres:db.agentesLibres||[],hist:(db.paises||[]).reduce(function(a,c){var p_=c.codigo||'';return a.concat((c.historicos||[]).map(function(h){if(!h.pais)h.pais=p_;return h;}));},[]),trofeos:db.trofeos,formulas:db.formulas,meta:{paises:D.length,clubes:nC,reales:nP,generados:nG,at:Date.now()}};
+    return {ces:1,sn:SN,avsv:db.avsv,DATA:D,SQ:SQn,EXT:EXT,PAL:{},fildep:FILDEP,zonas:FZONA,libres:db.agentesLibres||[],hist:(db.paises||[]).reduce(function(a,c){var p_=c.codigo||'';return a.concat((c.historicos||[]).map(function(h){if(!h.pais)h.pais=p_;return h;}));},[]),trofeos:db.trofeos,formulas:db.formulas,meta:{paises:D.length,clubes:nC,reales:nP,generados:nG,at:Date.now()}};
   }
   function ajRender(){
     var m=window.__IMP&&window.__IMP.meta,l=bkList();
@@ -8427,7 +8428,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   }
   /* Varias bases: la activa vive en las claves db/imp; las demás, aparcadas en db:ID / imp:ID. */
   var BK={tgt:null};
-  if(IMPON&&window.__IMP&&(!window.__IMP.ces||(window.__AVS&&window.__IMP.avsv!==window.__AVS.v)))setTimeout(function(){window.__idb('get','db',null,function(t){if(!t)return;try{var db=JSON.parse(t),go=function(){var o=impConvertDB(db);window.__idb('put','imp',o,function(ok){if(ok)location.reload();});};if(window.__AVS&&db.avsv!==window.__AVS.v){window.__avApply(db);window.__idb('put','db',JSON.stringify(db),function(ok){if(ok)go();});}else go();}catch(e){console.error(e);}});},0);
+  if(IMPON&&window.__IMP&&(!window.__IMP.ces||!window.__IMP.sn||(window.__AVS&&window.__IMP.avsv!==window.__AVS.v)))setTimeout(function(){window.__idb('get','db',null,function(t){if(!t)return;try{var db=JSON.parse(t),go=function(){var o=impConvertDB(db);window.__idb('put','imp',o,function(ok){if(ok)location.reload();});};if(window.__AVS&&db.avsv!==window.__AVS.v){window.__avApply(db);window.__idb('put','db',JSON.stringify(db),function(ok){if(ok)go();});}else go();}catch(e){console.error(e);}});},0);
   /* Base publicada en GitHub: se carga sola cuando tiene una versión más nueva; los avatares locales se conservan */
   var GH_DB='https://raw.githubusercontent.com/arosteee13-dotcom/futsal-manager/main/datos/futsal.json';
   function ghAvatares(vieja,nueva){
@@ -9755,7 +9756,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     renderTeams(fresh);go('teams');
   }
   /* nombres cortos escritos en el editor (Nombre corto): se muestran tal cual */
-  var SHORTNAME_OK={};
+  var SHORTNAME_OK=(window.__IMP&&window.__IMP.sn)||{};
   function abr(n){
     if(SHORTNAME_OK[n])return n;
     var R=[['Real Club Deportivo ','RCD '],['Real Club ','RC '],['Unión Deportiva ','UD '],['Club Atlético ','CA '],['Club Deportivo ','CD '],['Sociedad Deportiva ','SD '],['Agrupación Deportiva ','AD '],['Club de Fútbol ','CF '],['Atlético Club ','AC ']];
