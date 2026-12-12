@@ -610,6 +610,7 @@ input,select,textarea,button{font-family:inherit}
 #tmHead .cr>*{width:76%!important;height:76%!important;max-width:76%;max-height:76%;display:block}
 /* selecciones: bandera redonda a sangre en la cabecera */
 #tmHead .cr.natf{background:#fff;box-shadow:0 0 0 1px #e2e2e2}
+#hdr.blue #tmHead .cr.natf{box-shadow:0 0 0 4px #fff}
 #tmHead .cr.natf>*{width:100%!important;height:100%!important;max-width:100%;max-height:100%;border-radius:50%}
 #hdr.blue #tmHead .nm small{display:block;font-size:17px;font-weight:700;line-height:1;margin-top:4px}
 #hdr.blue #burger i{background:#fff}
@@ -2159,7 +2160,7 @@ input,select,textarea,button{font-family:inherit}
   <div class="mb" style="left:763px;top:313px;animation-delay:.24s" data-go="Museo"><div class="ic"><svg><use href="#i-trophy"/></svg></div><span>MUSEO</span></div>
   <div class="mb" style="left:278px;top:387px;animation-delay:.30s" data-go="Tienda"><div class="ic"><svg><use href="#i-cart"/></svg></div><span>TIENDA</span></div>
   <div class="mb" style="left:521px;top:387px;animation-delay:.36s" data-go="Ajustes"><div class="ic"><svg><use href="#i-gear"/></svg></div><span>AJUSTES</span></div>
-  <div id="verTag">versión 2026-12-15n</div>
+  <div id="verTag">versión 2026-12-15q</div>
   <div class="mb" style="left:763px;top:387px;animation-delay:.42s" data-go="Eventos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.2-4 2.2.9-4.5L5.5 7.9l4.6-.5z"/><path d="M19.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><span>EVENTOS</span></div>
 </section>
 
@@ -10252,7 +10253,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
   function stdLvl(c){var sv=S.slot>=0&&saves[S.slot];if(!sv||!c||!c.sq)return 1;
     var k=pavKey(c),P=sv.pav&&sv.pav[k];
     if(P&&P.L){sv.stdL=P.L;if(P.L0)sv.stdL0=P.L0;if(P.af0)sv.af0=P.af0;return P.L;}
-    if(!sv.stdL){var a0=sv.af0||c.sq.af||5000;sv.af0=a0;sv.stdL0=clamp(Math.round(a0/4500),1,12);sv.stdL=sv.stdL0;}
+    if(!sv.stdL){var a0=sv.af0||c.sq.af||5000;sv.af0=a0;sv.stdL0=clamp(1+Math.round(2*Math.log(Math.max(a0,200)/200)/Math.LN2),1,12);sv.stdL=sv.stdL0;}
     return sv.stdL;}
   function stdCap(c,L){var sv=saves[S.slot];return Math.round((sv.af0*(1+0.1*(L-sv.stdL0)))/100)*100;}
   function stdSVG(L,c1,c2){
@@ -12594,12 +12595,14 @@ var GRACIA_BANDS = [
     var cw5=wlClubes().slice(0,5).map(function(x){var nm=esc(x.cl.name||x.cl.nombre||'');return '<div class="ln"><span class="cwc" style="width:22px;height:22px">'+clubCrest(x.cl.sq.id,22)+'</span><span class="nm2">'+nm+'</span></div>';}).join('');
     h+=hcard('Clubes del mundo','<div class="tight" style="margin-top:0">'+cw5+'</div>',{st:'grid-column:9;grid-row:2',sm:1});
     var cf=lw.map(function(c,i){return '<div class="ln" style="'+(c.f===code?'color:#6fb0ff':'')+'"><i>'+(i+1)+'</i><span class="fl2">'+flag(c.f,c.n,true)+'</span><span class="nm2">'+esc(c.n)+'</span></div>';}).join('');
+    if(t.nat)h+=hcard('Convocatoria','<div style="margin-top:10px"><span class="nm2">Elige a tus 14 convocados</span><br><span class="dim">2 porteros · 3 cierres · 6 alas · 3 pívots</span></div>',{});
     h+=hcard('Selecciones del mundo',natHubBody(t),{sm:1});
     h+=hcard('Coeficientes','<div style="margin-top:2px">'+cf+'</div>',{st:'grid-column:9;grid-row:2'});
     $('hg').innerHTML=h;hubLayout();
     }
   $('hubBody').addEventListener('click',function(e){
     var c=e.target.closest('[data-hub]');if(!c)return;
+    if(c.getAttribute('data-hub')==='Convocatoria'){var svC=(S.slot>=0)?saves[S.slot]:null;if(svC&&svC.natTeam){natSelEnsure(svC);S.nselI=null;S.nselSwap=0;S.nselQ='';S.nselPool=null;go('nsel');}return;}
     if(c.getAttribute('data-hub')==='Ligas del mundo'){S.wl={ci:null,d:0,tab:'liga',view:'paises'};go('clas');return;}
     if(c.getAttribute('data-hub')==='Clubes del mundo'){e.stopImmediatePropagation();S.wl={ci:null,d:0,tab:'liga',view:'clubes'};go('clas');return;}
     if(c.getAttribute('data-hub')==='Selecciones del mundo'){e.stopImmediatePropagation();natOpen();return;}
@@ -20944,6 +20947,13 @@ var GRACIA_BANDS = [
     [['Fichajes',1,1],['sal',2,1],['Noticias & Fichajes','3 / span 2',1],['Pista','1 / span 2',2],['Leyendas',3,2],['Estad. entrenador',4,2]],
     [['Liga','1 / span 2',1],['Sala de trofeos','3 / span 2',1],['Ligas del mundo',1,2],['Clubes del mundo',2,2],['Selecciones del mundo',3,2],['Coeficientes',4,2]]
   ];
+  /* selección: otras tarjetas en cada pestaña (sin cantera, contratos ni fichajes) */
+  var HUB_LAYOUT_NAT=[
+    HUB_LAYOUT[0],
+    [['Convocatoria','1 / span 2',1],['Cuerpo técnico','3 / span 2',1],['Dorsales','1 / span 2',2],['Entrenamiento','3 / span 2',2]],
+    [['Noticias & Fichajes','1 / span 2',1],['Estad. entrenador','3 / span 2',1],['Pista','1 / span 2',2],['Leyendas','3 / span 2',2]],
+    [['Selecciones del mundo','1 / span 2',1],['Sala de trofeos','3 / span 2',1],['Ligas del mundo',1,2],['Clubes del mundo',2,2],['Coeficientes','3 / span 2',2]]
+  ];
   /* ===== Directiva (fase 1): objetivo y confianza, calculados con los resultados oficiales de la temporada ===== */
   function dirInfo(){
     var t=S.career||S.team,sv=(S.slot>=0&&saves[S.slot])||{},se=sv.season||'2026/27',
@@ -21280,7 +21290,7 @@ var GRACIA_BANDS = [
       c.style.display='none';c.style.gridColumn='';c.style.gridRow='';
     });
     hg.querySelectorAll('.hw,.hc').forEach(function(w){w.style.display='none';});
-    HUB_LAYOUT[tab].forEach(function(x){
+    ((S.career&&S.career.nat)?HUB_LAYOUT_NAT:HUB_LAYOUT)[tab].forEach(function(x){
       var c=pool[x[0]];if(!c)return;
       c.style.display='';c.style.gridColumn=x[1];c.style.gridRow=x[2];
       hg.appendChild(c);
