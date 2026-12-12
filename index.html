@@ -13035,6 +13035,61 @@ var GRACIA_BANDS = [
       });
       Object.keys(M.free).sort(function(a,b){return M.free[b].ovr-M.free[a].ovr;}).slice(0,tope).forEach(function(n){coloca(M.free[n],null,'libre');});
     }
+    /* 3) refuerzo de verano de los rivales de tu división: hasta 3 fichajes que mejoren de verdad su plantilla,
+       pagando con su caja (60 % del presupuesto) y sin pasar de su techo de sueldos */
+    if(win==='ini'&&sv.refz!==(sv.season||'')){
+      sv.refz=sv.season||'';
+      var miDiv=yo.d||0;
+      var rivales=orden.filter(function(t){return (t.d||0)===miDiv;});
+      /* el que sale para hacer sitio: el peor de ese puesto que mejore el nuevo */
+      var peorDe=function(t,g){return t.sq.pl.filter(function(p){return !p.ced&&mktG(p)===g;}).sort(function(x,y){return x.ovr-y.ovr;})[0];};
+      var mejora=function(a){
+        var mejor=null,caja=eco(a).c,h=hueco(a),tengo={};
+        a.sq.pl.forEach(function(p){tengo[p.nom]=1;});
+        Object.keys(MKT_P).forEach(function(g){
+          var sale=peorDe(a,g);if(!sale)return;
+          /* se compara con el último titular posible del puesto: el segundo mejor */
+          var top=a.sq.pl.filter(function(p){return mktG(p)===g;}).sort(function(x,y){return y.ovr-x.ovr;});
+          var ref=top[Math.min(1,top.length-1)].ovr,libera=ctrBase(sale);
+          function mira(p,b){
+            if(p.ced||tengo[p.nom]||mktG(p)!==g||p.ovr<ref+1)return;
+            if(ctrBase(p)>h+libera||(b&&valorDe(p)*1.2>caja))return;
+            var gana=p.ovr-ref;
+            if(!mejor||gana>mejor.gana||(gana===mejor.gana&&p.ovr>mejor.p.ovr))mejor={p:p,b:b,g:g,sale:sale,gana:gana};
+          }
+          Object.keys(M.free).forEach(function(n){mira(M.free[n],null);});
+          R.forEach(function(b){
+            if(b===a||mktCuenta(b)[g]<=MKT_P[g].min)return;
+            var d=b.d||0,xi=b.sq.xi||[];
+            /* los de categorías inferiores venden a cualquiera; los demás, solo suplentes o transferibles */
+            b.sq.pl.forEach(function(p){if(d>miDiv||p.tra||xi.indexOf(p.n)<0)mira(p,b);});
+          });
+        });
+        return mejor;
+      };
+      /* primero sueltan a los suplentes que sobran (deja 15): así liberan sueldo para fichar */
+      rivales.forEach(function(a){
+        a.sq.pl.filter(function(p){return !p.ced;}).sort(function(x,y){return x.ovr-y.ovr;}).forEach(function(p){
+          var g=mktG(p);
+          if(a.sq.pl.length>15&&mktCuenta(a)[g]>MKT_P[g].min&&(a.sq.xi||[]).indexOf(p.n)<0&&(p.edad||25)>21)suelta(a,p);
+        });
+        eco(a).c=Math.max(eco(a).c,budgetOf(a)*.6);
+      });
+      /* por rondas, para que los mejores no se los lleve todos el primer club */
+      for(var ronda=0;ronda<3;ronda++){
+        rivales.forEach(function(a){
+          var x=mejora(a);if(!x)return;
+          var antes=clubNivel(a),f=x.b?valorDe(x.p)*1.2:0;
+          if(x.b){
+            eco(a).c-=f;eco(x.b).c+=f;
+            var nom=x.p.nom;mktSaca(sv,x.b,x.p);mktPone(sv,a,x.p);apunta(x.p,x.b.name,a.name,fmtM(f));
+            delete M.free[nom];
+          }else{if(!ficha(a,x.p,null,'libre'))return;}
+          if(a.sq.pl.length>15||mktCuenta(a)[x.g]>MKT_P[x.g].max)suelta(a,x.sale);
+          if(a.pre!=null)a.pre+=clubNivel(a)-antes;
+        });
+      }
+    }
     /* los clubes de otros países (Europa) también cubren todos los puestos */
     clubsMundo().forEach(function(t){if(t!==yo)mktCubre(t,sv);});
     var fk=Object.keys(M.free);if(fk.length>150)fk.slice(0,fk.length-150).forEach(function(n){delete M.free[n];});
@@ -16759,14 +16814,25 @@ var GRACIA_BANDS = [
     }
     el.innerHTML=h;el.scrollTop=keep?sc:0;
   }
+  var CTRX=function(attr){return '<div class="smx" '+attr+'>'+IC_X.replace('stroke="#fff"','stroke="#2a3a8f"')+'</div>';};
+  function ctrPaso(v){return v<1000?50:v<5000?100:v<20000?500:1000;}
+  function ctrSync(){
+    var N=S.ren,f=$('renFmt');if(!N||!f)return;
+    var e=Math.round(N.sal*1000),d=ctrPaso(e);
+    f.textContent=salTx(N.sal)+' al año';
+    $('renUp').textContent='+'+d+' €';$('renDn').textContent='-'+d+' €';
+  }
   function ctrModal(msg){
     var N=S.ren;if(!N)return;
-    var btn=function(k,t){var pm=/^[+−-]$/.test(t);return '<b data-rn="'+k+'" style="display:inline-block;vertical-align:middle;box-sizing:border-box;width:'+(pm?'56px':'200px')+';height:'+(pm?'56px':'56px')+';line-height:'+(pm?'56px':'56px')+';margin:0 8px;text-align:center;font-weight:700;font-size:'+(pm?'26px':'22px')+';border-radius:10px;letter-spacing:1.5px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);background:linear-gradient(90deg,#1a3a8f,#08134e);cursor:pointer">'+t+'</b>';};
     var yaAbierto=$('sm').className==='on'&&!!$('sm').querySelector('[data-rn]');
-    smShow('<div class="smc w2 top" style="width:700px"><h2 style="font-size:30px">Renovar contrato</h2><div class="smt" style="font-size:24px;line-height:1.4">'+esc(N.p.nom)+'<br>'+msg+'</div>'
-      +(N.fin?'<div style="margin:14px 0;text-align:center">'+btn('x','Cerrar')+'</div>'
-      :'<div style="margin:12px 0;text-align:center;font-size:23px">Sueldo '+btn('s-','−')+'<strong>'+salTx(N.sal)+'</strong>'+btn('s+','+')+'</div><div style="margin:12px 0;text-align:center;font-size:23px">Años más '+btn('a-','−')+'<strong>'+N.anos+'</strong>'+btn('a+','+')+'</div><div style="margin:14px 0;text-align:center">'+btn('ok','Ofrecer')+btn('x','Cancelar')+'</div>')+'</div>');
-    if(yaAbierto)$('sm').querySelector('.smc').style.animation='none'; /* al subir o bajar solo cambia el número */
+    var an=function(k,t){return '<i data-rn="'+k+'" style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:40px;margin:0 10px;border-radius:7px;background:linear-gradient(135deg,#1a3a8f,#4a2f8a);color:#fff;font-style:normal;font-weight:800;font-size:24px;vertical-align:middle;cursor:pointer">'+t+'</i>';};
+    var h='<div class="smc w2 top" style="width:560px">'+CTRX('data-rn="x"')+'<div class="smcr">'+crestOf(S.career,64)+'</div><h2>Renovar contrato</h2>';
+    if(N.fin)h+='<div class="smt">'+esc(N.p.nom)+'<br>'+msg+'</div><div class="smb"><b data-rn="x">'+IC_CHK+'</b></div>';
+    else h+='<div class="smt" style="margin-bottom:12px">'+esc(N.p.nom)+'<br>'+msg+'<br><b>'+'<input class="numIn" id="renIn" type="text" inputmode="numeric" autocomplete="off" value="'+Math.round(N.sal*1000)+'"><span class="kU">€</span></b><br><span id="renFmt" class="dim"></span>'
+      +'<div style="margin-top:10px">Años más '+an('a-','−')+'<b>'+N.anos+'</b>'+an('a+','+')+'</div></div>'
+      +'<div class="smb bqs"><b class="sm" data-rn="ok">'+IC_CHK+'</b><b class="sm" data-rn="s+">'+IC_UP+'<span id="renUp"></span></b><b class="sm" data-rn="s-">'+IC_DN+'<span id="renDn"></span></b></div>';
+    smShow(h+'</div>');ctrSync();
+    if(yaAbierto)$('sm').querySelector('.smc').style.animation='none';
   }
   function ctrAbrir(nom){
     var sv=ctrSv();if(!sv)return;
@@ -16778,7 +16844,7 @@ var GRACIA_BANDS = [
   /* fin de temporada: antes de que se vayan los que acaban contrato, al volver al hub sale la tarjeta para renovarlos */
   function ctrLibres(sv){
     try{ctrFin(sv);}catch(e){console.error(e);}
-    delete sv.ctrPend;delete sv.ctrCard;persist();
+    delete sv.ctrPend;delete sv.ctrCard;delete sv.ctrVisto;persist();
   }
   function ctrCierreFin(){
     var sv=ctrSv();if(!sv)return;
@@ -16789,26 +16855,39 @@ var GRACIA_BANDS = [
     var sv=ctrSv();if(!sv||!sv.ctrPend)return;
     var y=ctrAno(sv),L=ctrMios().map(function(p){return {p:p,c:contratoDe(p)};}).filter(function(x){return x.c&&x.c[0]<=y;}).sort(function(a,b){return b.p.ovr-a.p.ovr;});
     if(!L.length){ctrLibres(sv);smHide();setTimeout(dirCheck,200);return;}
-    var bt='display:inline-block;box-sizing:border-box;height:36px;line-height:36px;padding:0 16px;text-align:center;font-weight:700;font-size:17px;border-radius:8px;color:#fff;cursor:pointer;background:linear-gradient(90deg,#1a3a8f,#08134e)';
-    var h='<div class="smc w2 top" style="width:700px"><h2 style="font-size:30px">Fin de contrato</h2><div class="smt" style="font-size:21px;line-height:1.35">Estos jugadores acaban contrato esta temporada. Puedes renovarlos aquí o después en Equipo &gt; Contratos, antes del primer partido de la próxima temporada. Quien no renueves se irá libre. Los mayores de 33 pueden retirarse aunque renueven.</div><div class="sgl" style="max-height:330px">';
+    var crest='<div class="smcr">'+crestOf(S.career,64)+'</div>';
+    if(sv.ctrVisto!==y){
+      smShow('<div class="smc w2 top" style="width:560px">'+crest+'<h2>Contratos por renovar</h2><div class="smt">Tienes <b>'+L.length+'</b> '+(L.length===1?'jugador que acaba':'jugadores que acaban')+' contrato esta temporada.<br>¿Quieres renovar ahora?</div><div class="smb"><b data-cc="\u0001ver">'+IC_CHK+'</b><b data-cc="\u0001fin">'+IC_X+'</b></div></div>');
+      return;
+    }
+    var bt='display:inline-block;height:36px;line-height:36px;padding:0 16px;font-weight:700;font-size:16px;border-radius:7px;color:#fff;cursor:pointer;background:linear-gradient(135deg,#1a3a8f,#4a2f8a)';
+    var h='<div class="smc w2 top" style="width:640px">'+CTRX('data-cc="\u0001fin"')+crest+'<h2>Fin de contrato</h2><div class="smt" style="font-size:17px;margin-bottom:6px">Quien no renueves se irá libre. También puedes hacerlo en Equipo &gt; Contratos antes del primer partido de la próxima temporada. Los mayores de 33 pueden retirarse aunque renueven.</div><div class="sgl" style="max-height:250px">';
     L.forEach(function(x){
-      h+='<div class="sgr"><span class="sgp"><i>'+posTx(x.p.pos)+'</i><span style="flex:1">'+esc(x.p.nom)+'</span><span>GRL '+x.p.ovr+'</span><span style="min-width:90px;text-align:right">'+salTx(x.c[1])+'</span></span><b data-cc="'+esc(x.p.nom)+'" style="'+bt+'">Renovar</b></div>';
+      h+='<div class="sgr"><span class="sgp"><i>'+posTx(x.p.pos)+'</i><b>'+esc(x.p.nom)+'</b><span>GRL '+x.p.ovr+'</span><span style="min-width:90px;text-align:right">'+salTx(x.c[1])+'</span></span><b data-cc="'+esc(x.p.nom)+'" style="'+bt+'">Renovar</b></div>';
     });
-    h+='</div><div style="margin:14px 0 0;text-align:center"><b data-cc="\u0001fin" style="'+bt+';height:48px;line-height:48px;font-size:21px;padding:0 34px">Continuar</b></div></div>';
-    smShow(h);
+    smShow(h+'</div><div class="smb"><b data-cc="\u0001fin">'+IC_CHK+'</b></div></div>');
   }
-  $('sm').addEventListener('click',function(e){var b=e.target.closest('[data-cc]');if(!b)return;e.stopPropagation();var v=b.getAttribute('data-cc');if(v==='\u0001fin')ctrCierreFin();else ctrAbrir(v);});
+  $('sm').addEventListener('click',function(e){var b=e.target.closest('[data-cc]');if(!b)return;e.stopPropagation();var v=b.getAttribute('data-cc');
+    if(v==='\u0001fin')ctrCierreFin();
+    else if(v==='\u0001ver'){var sv=ctrSv();if(sv){sv.ctrVisto=ctrAno(sv);persist();ctrCierre();}}
+    else ctrAbrir(v);});
+  $('sm').addEventListener('input',function(e){
+    var t=e.target;if(!t||t.id!=='renIn'||!S.ren)return;
+    var v=t.value.replace(/\D/g,'').slice(0,7);if(v!==t.value)t.value=v;
+    S.ren.sal=(+v||0)/1000;ctrSync();
+  });
   function ctrClick(k){
     var N=S.ren,sv=ctrSv();if(!N||!sv)return;
     if(k==='x'){S.ren=null;smHide();renderCtr(true);if(sv.ctrPend&&!sv.ctrCard)ctrCierre();return;}
     if(N.fin)return;
-    var paso=N.sal<1||(N.sal===1&&k==='s-')?.1:Math.max(1,Math.round(ctrBase(N.p)*.05));
-    if(k==='s+')N.sal=Math.round((N.sal+paso)*10)/10;if(k==='s-')N.sal=Math.max(.1,Math.round((N.sal-paso)*10)/10);
+    var eur=Math.round(N.sal*1000),paso=ctrPaso(eur);
+    if(k==='s+')N.sal=(eur+paso)/1000;if(k==='s-')N.sal=Math.max(100,eur-paso)/1000;
     if(k==='a+')N.anos=Math.min(5,N.anos+1);if(k==='a-')N.anos=Math.max(1,N.anos-1);
     if(k!=='ok'){ctrModal('Haz tu oferta.');return;}
+    if(N.sal<.1){toast('El sueldo mínimo es 100 €');return;}
     var P=ctrPide(N.p),r=N.sal/P.sal-.04*Math.abs(N.anos-P.anos),c=contratoDe(N.p);
     if(r>=1){sv.ctr[N.p.nom]=[Math.max(c[0],ctrAno(sv)+N.anos),N.sal];sv.ren=sv.ren||{};sv.ren[N.p.nom]=sv.season;N.fin=1;persist();ctrModal('¡Acepta! Firma hasta '+(sv.ctr[N.p.nom][0]+1)+'.');return;}
-    ctrModal('Pide más: '+salTx(P.sal)+' y '+P.anos+(P.anos===1?' año.':' años.')+'. Sube tu oferta.');
+    ctrModal('Pide más: '+salTx(P.sal)+' y '+P.anos+(P.anos===1?' año.':' años.')+' Sube tu oferta.');
   }
   function ctrMsg(sv,t,x){sv.euMsg=sv.euMsg?{t:sv.euMsg.t,x:sv.euMsg.x+' '+x}:{t:t,x:x};}
   function ctrAviso(){
@@ -20424,7 +20503,7 @@ var GRACIA_BANDS = [
     S.offs.splice(S.oi,1);smHide();renderSal(S.career||S.team,true);}
   $('sm').addEventListener('click',function(e){
     var a=e.target.closest('[data-sm]'),act=a?a.getAttribute('data-sm'):null,o=S.offs&&S.offs[S.oi];
-    if(!a){if(e.target===$('sm')&&!S.after)smHide();return;}
+    if(!a){if(e.target===$('sm')&&!S.after&&!$('sm').querySelector('[data-rn],[data-cc]'))smHide();return;}
     if(act==='close')smClose();
     else if(act==='lwp'){var dv=+a.getAttribute('data-v')||0;if(S.cedL){S.cedL.pct=dv;if(S.cedL.x){var oiL=document.getElementById('lenOpt');cesionPedirUI(S.cedL.x,dv,oiL?Math.max(0,rnd2(kNum(oiL.value)/1000)):null);}else cesionCondUI(S.cedL.t,S.cedL.p,S.cedL.c,dv);}return;}
     else if(act==='loc'){var cn=a.getAttribute('data-c'),L0=S.cedL,tl=L0&&L0.t,pl0=L0&&L0.p,cl0=null;
