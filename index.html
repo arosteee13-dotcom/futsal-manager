@@ -653,9 +653,9 @@ input,select,textarea,button{font-family:inherit}
 #objBody .o1{position:absolute;left:0;width:100%;top:168px;font-size:27px;line-height:1.2}
 #objBody .o2{position:absolute;left:0;width:100%;top:276px;font-size:20px}
 #objBody .o3{position:absolute;left:0;width:100%;top:314px;font-size:25px;font-weight:700}
-#hubBody{position:absolute;left:0;top:138px;width:100%;height:386px;overflow:hidden}
-.hg{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:185px 185px;gap:16px;padding:0 70px;color:#fff}
-#hubTabs{position:absolute;left:0;top:527px;width:100%;height:58px;display:flex;background:linear-gradient(#1d1d4c,#0a0a22);border-top:1px solid rgba(150,150,220,.3);z-index:6}
+#hubBody{position:absolute;left:0;top:176px;width:100%;height:386px;overflow:hidden}
+.hg{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:185px 185px;gap:8px;padding:0 70px;color:#fff}
+#hubTabs{position:absolute;left:0;top:130px;width:100%;height:40px;display:flex;background:transparent;z-index:6}
 .htab{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;color:rgba(255,255,255,.62);font-size:16px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;border-right:1px solid rgba(180,180,230,.12);transition:background .12s,color .12s}
 .htab:last-child{border-right:0}
 .htab svg{width:24px;height:24px;flex:none;opacity:.62}
@@ -665,6 +665,13 @@ input,select,textarea,button{font-family:inherit}
 .htab:active{transform:scale(.96)}
 .htab>*{position:relative;z-index:1}
 .htab.on.mov{background:#42427a;box-shadow:none}
+#hubTabs .htab{flex:none;background:transparent!important;border-radius:0;border-right:0;padding:0 20px;height:100%;font-size:15px;color:rgba(255,255,255,.62);box-shadow:none!important;gap:0}
+#hubTabs .htab:first-child{padding-left:0}
+#hubTabs .htab:hover{color:#fff;background:transparent!important}
+#hubTabs .htab.on{color:#fff;box-shadow:inset 0 -3px 0 #ffd400!important}
+#hubTabs .htab:first-child.on{box-shadow:none!important;border-bottom:3px solid #ffd400}
+#hubTabs .htab svg{display:none}
+#hubTabs .hind{display:none}
 .hind{position:absolute;background:#6a6aa8;box-shadow:inset 0 4px 0 #ffd400;border-radius:3px;pointer-events:none}
 .htab.on svg{color:#ffd400;opacity:1}
 :has(>.htab){box-sizing:border-box;padding:0 70px 6px;gap:6px;background:transparent!important;border:0!important;box-shadow:none!important}
@@ -1352,6 +1359,51 @@ input,select,textarea,button{font-family:inherit}
 #sm{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(0,0,12,.72);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s ease,visibility 0s linear .16s}
 #sm.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .16s ease}
 .smc{position:relative;background:linear-gradient(135deg,#f4f4f4,#c2c2c2);border-radius:14px;padding:22px 20px 24px;text-align:center;color:#111;box-shadow:0 10px 40px rgba(0,0,0,.6);animation:smIn .18s ease-out}
+/* ===== ventana de oferta recibida / negociación (de Golazo) ===== */
+#stage #sm .smc.ofm{width:1160px;height:545px;margin:0;padding:0 30px;box-sizing:border-box;text-align:left;font-size:14px;display:flex;flex-direction:column;animation:smIn .18s ease-out}
+#stage .ofm header{height:78px;flex:none;display:flex;align-items:center;gap:14px;border-bottom:1px solid #111}
+#stage #sm .ofm h2{margin:0;font-size:26px}
+#stage .ofm small{display:block;font-size:12px;color:#555;font-weight:400}
+#stage .ofm .ofk small,#stage .ofm .ofk b small{display:inline}
+#stage .ofg{flex:1;min-height:0;display:grid;grid-template-columns:330px minmax(0,1fr) 320px;grid-template-rows:minmax(0,1fr)}
+#stage .ofg section{padding:14px 24px 0;border-right:1px solid rgba(0,0,0,.2);overflow:auto}#stage .ofg section:first-child{padding-left:0}#stage .ofg section:last-child{border:0;padding-right:0}
+#stage .ofm h3{font-size:17px;margin:0 0 4px;padding-bottom:6px;border-bottom:1px solid #111}#stage .ofm h3.sig{margin-top:16px}
+#stage .ofk{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(0,0,0,.2)}#stage .ofk>span{white-space:nowrap}
+#stage .ofp{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.2)}
+#stage .ofp i{width:72px;height:72px;flex:none;border-radius:50%;overflow:hidden;background:#d8d8de}
+#stage .ofp>div{flex:1;font-size:18px}#stage .ofp>span{text-align:center}#stage .ofp>span>b{font-size:28px}
+#stage .ofm em{display:inline-block;font-style:normal;font-size:10px;font-weight:700;color:#fff;min-width:30px;text-align:center;border-radius:2px;margin-right:6px;padding:0 3px}
+#stage .ofa{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.2)}#stage .ofa b{font-size:17px}
+#stage .ofbig{font-size:40px;margin:6px 0 0}
+#stage .ofm footer{height:73px;flex:none;display:flex;align-items:center;justify-content:flex-end;gap:12px;border-top:1px solid #111}
+#stage #sm .ofm footer b{border:1px solid #2a3a8f;border-radius:2px;color:#2a3a8f;padding:11px 30px;font-weight:600;cursor:pointer}
+#stage #sm .ofm footer b.si{background:#2a3a8f;color:#fff}
+#stage #sm .smc.ofm.ngm{width:780px;height:440px}
+#stage .ngg{flex:1;min-height:0;display:grid;grid-template-columns:330px minmax(0,1fr)}
+#stage .ngg section{padding:14px 0 0}#stage .ngg section:first-child{padding-right:24px;border-right:1px solid rgba(0,0,0,.2)}#stage .ngg section:last-child{padding-left:24px}
+#stage .ngr{display:flex;align-items:center;gap:12px;margin:18px 0 22px}
+#stage #ngV{flex:1;text-align:center;font-size:44px}
+#stage #sm .ngr b{width:70px;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #2a3a8f;color:#2a3a8f;border-radius:2px;font-size:22px;line-height:1.1;cursor:pointer}
+#stage #sm .ngr b small{color:#555;font-size:11px}
+#stage .ngbar{height:6px;background:rgba(0,0,0,.2);margin:10px 0 12px}#stage .ngbar i{display:block;height:6px}
+#stage #sm .smc.ofm.ngm{width:1160px;height:545px}
+#stage .ngm .ngg{grid-template-columns:420px minmax(0,1fr)}
+#stage .ofm .ofg{grid-template-columns:290px minmax(0,1fr) 290px 250px}
+#stage .ofm .ofg section.ofc{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#stage .ofc>*{flex:none}#stage .ofc>.ofsc{flex:1;min-height:0;overflow-y:auto;padding-bottom:8px}
+#stage .ofm .ofg section{padding-left:16px;padding-right:16px}#stage .ofm .ofg section:first-child{padding-left:0}#stage .ofm .ofg section:nth-child(3){border-right:1px solid rgba(0,0,0,.2)}#stage .ofm .ofg section:last-child{padding-right:0}
+#stage .ofj{display:flex;align-items:center;gap:8px;height:44px;border-bottom:1px solid rgba(0,0,0,.2)}
+#stage .ofj i{width:30px;height:30px;flex:none;border-radius:50%;overflow:hidden;background:#d8d8de}
+#stage .ofj span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}#stage .ofj>b{font-size:16px}
+#stage .ngr{justify-content:center;margin:20px 0 14px;font-size:40px}
+#stage .ngs{display:flex;gap:8px;margin-bottom:24px}
+#stage #sm .ngs b{flex:1;text-align:center;padding:10px 0;border:1px solid #2a3a8f;color:#2a3a8f;border-radius:2px;cursor:pointer;font-size:14px}
+#stage .ngm .ngr{margin-top:12px}
+#stage .ofm .ofk .ofdv{display:inline-flex;align-items:center;gap:6px;color:#111}#stage .ofdv svg{flex:none}#stage .ofdv i{font-style:normal;min-width:18px;line-height:18px;text-align:center;border:1px solid #111;border-radius:2px;font-size:12px}
+#stage .ofj em{margin-right:5px}
+#stage #ngIn{width:280px;text-align:center;font:inherit;color:#111;background:none;border:0;border-bottom:2px solid #2a3a8f;border-radius:0;outline:0;user-select:text;-webkit-user-select:text}
+#stage #ngSl{width:100%;accent-color:#2a3a8f;margin:0 0 16px}
+#stage #ngEx{min-width:150px;color:#555;font-size:26px}
 @keyframes smIn{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
 .smc.w1{width:385px}
 .smc.out{animation:smOut .25s ease-in forwards;pointer-events:none}
@@ -8258,7 +8310,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       c.divisiones.forEach(function(dv,dvi){
         rules.push(dv.reglas||null);dl.push(/^(Divisi[o\u00f3]n de Honor|Preferente|Primera|Segunda) Catalana/.test(dv.nombre||'')?'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjcwNSAyODUgNTA4IDUwOCI+PGRlZnM+PHN0eWxlPi5jbHMtMXtmaWxsOiNmMzAwMDA7fTwvc3R5bGU+PC9kZWZzPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTExNzMuMTcsNTQwLjE3YzAsMTE3LjU0LTk1LjYzLDIxMy4xNy0yMTMuMTcsMjEzLjE3Uzc0Ni44Myw2NTcuNzEsNzQ2LjgzLDU0MC4xN2gtMzNhMjQ2LjE3LDI0Ni4xNywwLDEsMCw0OTIuMzQsMFoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik05MjAuNTUsMzg5LjUzYzM3LjUtMTcuMSw4MC41OC0xNi42MSwxMTUuNjEtNS45MmExNzMuNTYsMTczLjU2LDAsMCwwLTc1LjQ4LTE3LjI3Yy05Ni4yLDAtMTc0LjEsNzguMTItMTc0LjE1LDE3NC42NSwwLDY0LjEzLDMzLjcxLDExOC40LDg0Ljg1LDE0OC40OUEyOC40LDI4LjQsMCwwLDAsODg3LDY5NC40MWMxMy44MSwwLDIzLjg0LTEwLjE5LDIzLjg0LTI0LDAtOC44OC00LTE1LjYzLTExLjE4LTIxLjM4LTUwLjE2LTM4LjMyLTc3LjEzLTEwMS42My02My0xNjIuMTVDODQ3LjIxLDQ0MS42Niw4NzkuNDQsNDA2LjgsOTIwLjU1LDM4OS41M1oiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMTI1LjQ1LDUxMy42OWMtMjMuMTgtNTIuMy04MC40MS03Ni44LTEyNy43Ny01NC45My0yOC4yOSwxMy4xNi00OS41LDQ0LjU3LTUyLjEzLDcwLjcxLS44Miw1LjQzLjMzLDEwLjY5LDMuMTIsMTYsNi43NSwxMi4zMywyMS4wNSwxNS43OCwzMi44OSw4LjU1LDYuNTgtNC4xMSw5LjA1LTEwLjM2LDEyLjUtMTguOTEsOC43Mi0yMiwzMS41Ny00OC42OCw2OC45LTQyLjkyYTY2LjM4LDY2LjM4LDAsMCwxLDM2LDE3LjkybC44Mi44MmE3Ni40OCw3Ni40OCwwLDAsMSwxMC4zNiwxMi4zNGMuMTYuMTYuMTYuMzMuMzMuNDlhLjg2Ljg2LDAsMCwxLC4zMy42NmMxMy44MSwyMC43MiwxOS4yNCw0NS43MSwxMyw3NS42NEMxMTMzLjM1LDU3My4yMiwxMTM4Ljk0LDU0NC4xMSwxMTI1LjQ1LDUxMy42OVoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik05NDIuOTIsNTk2LjI0YzAtOC4yMi02LjA5LTE2Ljk0LTYuMDktMTYuOTQtMTkuNTctMzEuMDgtMjQuMzMtNzQuMzMtMy43OC0xMDkuODUsMjEuNzEtMzcuMzMsNjMtNTQuOTIsMTA0LjU5LTQ4LjY4LDMyLjIzLDMuNzksNjUsMjUsODUuMzUsNTguNTVhMTI2Ljg5LDEyNi44OSwwLDAsMC0xNC4xNS0yNS44MmMtNDMuMjUtNTkuMzctMTI3LjYxLTc0LjE3LTE4Ni4zMS0zMC4yNkM4NjQsNDY3LjE1LDg1MS4xNiw1NDYuMDgsODk0LjA4LDYwNS40NWExOS41NiwxOS41NiwwLDAsMCwyLjE0LDIuNjNjNC40NCw2LjI1LDEzLjgxLDEyLDIyLDEyQzkzMi4wNiw2MjAuMjUsOTQyLjc1LDYwOS44OSw5NDIuOTIsNTk2LjI0WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTEwODguNDUsNjUwLjUxYzI4LTM4LjgxLDI0LTkxLjkzLTMuMTItMTExLTIxLjM4LTE1LjEyLTQ2Ljg3LTEzLjgxLTYyLTEuMTUtOS43LDcuNzMtMTQuMTQsMjAuODktOC4wNiwzMi4wNyw5LjM4LDE3Ljc2LDI3LDguMzksNDEuNDQsMTUuMjksMjkuMjgsMTMuODItMTMuODEsMTI1LjQ4LTEyNywxMjZDOTI5Ljc2LDcxMS44NCwxMDMwLjksNzMwLjQzLDEwODguNDUsNjUwLjUxWiIvPjwvc3ZnPgo=':(dv.logo||null));dnm.push(dv.nombre||'');
         divs.push(dv.clubes.map(function(cl){
-          var nm=cl.nombre_corto||cl.nombre;if(names[nm])nm=nm+' ('+code+')';names[nm]=1;
+          var nm=cl.nombre_corto||cl.nombre;if(names[nm])nm=nm+' ('+code+')';names[nm]=1;if(cl.nombre_corto)SHORTNAME_OK[nm]=1;
           if(cl.esFilialDe){FILDEP[nm]=NM[cl.esFilialDe]||cl.esFilialDe;if(cl.nombre)FILDEP[cl.nombre]=NM[cl.esFilialDe]||cl.esFilialDe;}
           if(cl.zona)FZONA[nm]=cl.zona;
           var id='i_'+code+'_'+cl.id,h=Math.abs(hash(id)),rg=rngOf(h),rows=cl.jugadores,pl,sq,cr={rating:cl.valoracion||55};
@@ -9665,7 +9717,10 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     if(fresh){S.tctx=ctx;S.div=0;S.tsq='';try{if($('tsq'))$('tsq').value='';}catch(e){}}
     renderTeams(fresh);go('teams');
   }
+  /* nombres cortos escritos en el editor (Nombre corto): se muestran tal cual */
+  var SHORTNAME_OK={};
   function abr(n){
+    if(SHORTNAME_OK[n])return n;
     var R=[['Real Club Deportivo ','RCD '],['Real Club ','RC '],['Unión Deportiva ','UD '],['Club Atlético ','CA '],['Club Deportivo ','CD '],['Sociedad Deportiva ','SD '],['Agrupación Deportiva ','AD '],['Club de Fútbol ','CF '],['Atlético Club ','AC ']];
     for(var i=0;i<R.length;i++)if(n.indexOf(R[i][0])===0){n=R[i][1]+n.slice(R[i][0].length);break;}
     return corto(n);
@@ -9845,7 +9900,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
     var pr0=kn.pot?potView(p,S.team):null,
         pt=!pr0?'<div class="gb" style="left:724px;background:none;color:#6b6b80">?</div>'
           :pr0[0]===pr0[1]?'<div class="gb" style="left:724px;background:none;color:'+atCl(pr0[0])+'">'+dltW(pr0[0],dPot(p))+'</div>'
-          :'<div class="gb" style="left:714px;width:64px;background:none;font-size:15px;color:#1a1a6e">'+pr0[0]+'-'+pr0[1]+'</div>';
+          :'<div class="gb" style="left:714px;width:64px;background:none;font-size:15px"><span style="color:'+atCl(pr0[0])+'">'+pr0[0]+'</span><span style="color:#8d8d98">-</span><span style="color:'+atCl(pr0[1])+'">'+pr0[1]+'</span></div>';
     if(!kn.o)return h+'<div class="gb" style="left:672px;background:none;color:#6b6b80">?</div>'+pt+'</div>';
     return h+'<div class="gb" style="left:672px;background:none;color:'+atCl(p.ovr)+'">'+dltW(p.ovr,dOvr(p))+'</div>'+pt+'</div>';
   }
@@ -10058,6 +10113,7 @@ var PAL={"Ribera FC":{"t":[{"c":"Tercera División","a":"2006/07","n":"Campeón 
       +(own?(p.ced?'':'<button data-can-act="cedible" title="Ofrecer en cesión">'+IC_CLK+'</button>')
         :'<button data-can-act="pedirtr" title="Hacer una oferta de traspaso">'+IC_LOAN+'</button>'
         +'<button data-can-act="pedirced" title="Pedir cesión">'+IC_CLK+'</button>'
+        +'<button data-can-act="pres" title="'+(presEsta(p)?'Quitar de la preselección':'Añadir a la preselección')+'" style="'+(presEsta(p)?'color:#ffd400':'')+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="'+(presEsta(p)?'#ffd400':'none')+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></button>'
         +(kn.pot||!hayOjeador()?'':'<button data-can-act="plscout" title="Ojear jugador">'+IC_LUP+'</button>'))
       +'</div></div>';
     $('canModal').className='on';
@@ -11562,7 +11618,7 @@ var GRACIA_BANDS = [
     var h='<div class="bx"><span class="cl" data-bm="x">&times;</span><h2>¿NEGOCIAR JUGADOR?</h2>'
       +plcHTML(p,t.sq,{labs:at.map(function(x){return x.k;}),vals:at.map(function(x){return x.v;}),vis:kn.a.map(function(x){return x?1:0;}),grl:kn.o?p.ovr:null,pot:kn.pot?(x.can?(pest?[pest.lo,pest.hi]:null):prng):null,num:p.n})
       +indivHTML(p)
-      +'<div class="pbt"><button data-bm="ok" title="Hacer una oferta de traspaso">'+IC_LOAN+'</button><button data-bm="loan" title="Pedir cesión">'+IC_CLK+'</button><button data-bm="scout"'+(kn.pot?' disabled':'')+' title="'+(hayOjeador()?'Ojear jugador':'Necesitas contratar un ojeador')+'">'+IC_LUP+'</button></div></div>';
+      +'<div class="pbt"><button data-bm="ok" title="Hacer una oferta de traspaso">'+IC_LOAN+'</button><button data-bm="loan" title="Pedir cesión">'+IC_CLK+'</button><button data-bm="scout"'+(kn.pot?' disabled':'')+' title="'+(hayOjeador()?'Ojear jugador':'Necesitas contratar un ojeador')+'">'+IC_LUP+'</button>'+'<button data-bm="pres" title="'+(presEsta(p)?'Quitar de la preselección':'Añadir a la preselección')+'" style="'+(presEsta(p)?'color:#ffd400':'')+'"><svg viewBox="0 0 24 24" fill="'+(presEsta(p)?'#ffd400':'none')+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></button>'+'</div></div>';
     $('brModal').innerHTML=h;$('brModal').style.zIndex='';$('brModal').className='on';
   }
   var BP_XY={PIV:[50,18],ALA:[50,42.7],CIE:[50,67.3],POR:[50,92]};
@@ -12507,6 +12563,7 @@ var GRACIA_BANDS = [
     var b=e.target.closest('[data-bm]'),m=b&&b.getAttribute('data-bm');
     if(!b){if(e.target===$('brModal'))brClose();return;}
     if(m==='x'){brClose();return;}
+    if(m==='pres'&&S.brX){presToggle(S.brX.t,S.brX.p);var on=presEsta(S.brX.p);b.title=on?'Quitar de la preselección':'Añadir a la preselección';b.style.color=on?'#ffd400':'';var pth=b.querySelector('path');if(pth)pth.setAttribute('fill',on?'#ffd400':'none');return;}
     if(m==='ok'){openBuy();}
     if(m==='loan'&&S.brX){var bx=S.brX;brClose();setTimeout(function(){cesionPedirUI(bx);},170);}
     if(m==='scout'&&S.brX){scoutPlayer();}
@@ -14165,15 +14222,15 @@ var GRACIA_BANDS = [
     var li=lu?'<img src="'+esc(lu)+'" onerror="this.remove()" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:'+logoFill(lu)+';background:#fff;padding:'+logoPad(lu,'6px')+';box-sizing:border-box">':'';
     $('tmHead').innerHTML='<div class="cr"><div style="position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff">'+flag(t.flag,t.name,true)+li+'</div></div><div class="nm">'+esc(nm)+'</div>';
   }
-  function hubLiga(t){
-    var T=tableOf(t),n=T.length,me=0,i;
+  function hubLiga(t,big){
+    var T=tableOf(t),n=T.length,me=0,i,N=big?n:5;
     for(i=0;i<n;i++)if(T[i].t.name===t.name){me=i;break;}
-    var st=Math.max(0,Math.min(me-2,n-5)),zr=(CTRY[S.country]&&CTRY[S.country].rules)?CTRY[S.country].rules[t.d]:null,h='<div style="margin:-5px -12px 0">';
-    for(i=st;i<Math.min(n,st+5);i++){
+    var st=big?0:Math.max(0,Math.min(me-2,n-N)),zr=(CTRY[S.country]&&CTRY[S.country].rules)?CTRY[S.country].rules[t.d]:null,h='<div'+(big?' data-liga-scroll="1" style="margin:0;height:100%;overflow-y:auto;box-sizing:border-box"':' style="margin:-5px -12px 0"')+'>'+(big?'<div style="display:flex;align-items:center;height:24px;gap:7px;padding:0 12px 0 0;font-size:13px;font-weight:700;color:rgba(255,255,255,.8);border-bottom:1px solid rgba(255,255,255,.2);margin-bottom:2px;position:sticky;top:0;z-index:2;background:#4a4a80;padding-top:8px;height:32px;box-sizing:border-box"><span style="width:5px;flex:none"></span><span style="width:24px;text-align:center;flex:none">#</span><span style="flex:1;padding-left:28px">Equipo</span><span style="width:40px;text-align:center;margin-right:-8px">J</span><span style="width:44px;text-align:center">PTS</span></div>':'');
+    for(i=st;i<Math.min(n,st+N);i++){
       var r=T[i],col=n>=16?(i<4?'#8686d0':i===4?'#a8a860':i===5?'#5f9a6c':i>=n-3?'#c26060':'#8a8a99'):(i===0?'#8686d0':i>=n-2?'#c26060':'#8a8a99');
       if(zr&&zr.zones){col='#8a8a99';zr.zones.forEach(function(z){if(i+1>=z[0]&&i+1<=z[1])col=z[3];});}
       col=zonaTercera(t,i,col);
-      h+='<div style="display:flex;align-items:center;height:25px;gap:7px;padding:0 12px 0 0;font-size:16px;font-weight:'+(r.t.name===t.name?'700':'500')+';background:'+(r.t.name===t.name?'rgba(255,255,255,.18)':'transparent')+'"><i style="width:5px;height:21px;background:'+col+';flex:none"></i><span style="width:24px;text-align:center;flex:none">'+(i+1)+'</span><span style="flex:none;line-height:0">'+crestOf(r.t,21)+'</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(abr(r.t.name))+'</span><b style="flex:none">'+r.pts+'</b></div>';
+      h+='<div style="display:flex;align-items:center;height:25px;gap:7px;padding:0 12px 0 0;font-size:16px;font-weight:'+(r.t.name===t.name?'700':'500')+';background:'+(r.t.name===t.name?'rgba(255,255,255,.18)':'transparent')+'"><i style="width:5px;height:21px;background:'+col+';flex:none"></i><span style="width:24px;text-align:center;flex:none">'+(i+1)+'</span><span style="flex:none;line-height:0">'+crestOf(r.t,21)+'</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(abr(r.t.name))+'</span>'+(big?'<b style="flex:none;width:40px;text-align:center;font-weight:500;margin-right:-8px">'+r.j+'</b>':'')+'<b style="flex:none'+(big?';width:44px;text-align:center':'')+'">'+r.pts+'</b></div>';
     }
     return h+'</div>';
   }
@@ -16644,6 +16701,13 @@ var GRACIA_BANDS = [
       }
       canClose();if(cur==='cant')renderCantTeam(S.cantT);return;
     }
+    if(act==='pres'){
+      var pcP=S.plCard;if(!pcP)return;
+      presToggle(pcP.t,pcP.p);
+      var pb=document.querySelector('#canModal [data-can-act="pres"]');
+      if(pb){var on=presEsta(pcP.p);pb.title=on?'Quitar de la preselección':'Añadir a la preselección';pb.style.color=on?'#ffd400':'';var sv_=pb.querySelector('path');if(sv_)sv_.setAttribute('fill',on?'#ffd400':'none');}
+      return;
+    }
     if(act==='pedirtr'){
       var pcT=S.plCard;if(!pcT)return;
       var tT=pcT.t,pT=pcT.p;canClose();
@@ -16821,28 +16885,50 @@ var GRACIA_BANDS = [
   }
   var CTRX=function(attr){return '<div class="smx" '+attr+'>'+IC_X.replace('stroke="#fff"','stroke="#2a3a8f"')+'</div>';};
   function ctrPaso(v){return v<1000?50:v<5000?100:v<20000?500:1000;}
+  function ctrProb(N){
+    var P=ctrPide(N.p),r=N.sal/P.sal-.04*Math.abs(N.anos-P.anos);
+    return r>=1?100:r<=.7?0:Math.round((r-.7)/.3*100);
+  }
+  function ctrPcCol(v){return v>=70?'#2e7d1e':v>=35?'#c77a00':'#c0392b';}
   function ctrSync(){
-    var N=S.ren,f=$('renFmt');if(!N||!f)return;
-    var e=Math.round(N.sal*1000),d=ctrPaso(e);
-    f.textContent=salTx(N.sal)+' al año';
-    $('renUp').textContent='+'+d+' €';$('renDn').textContent='-'+d+' €';
+    var N=S.ren;if(!N||!$('renFmt'))return;
+    var f=$('renFmt'),i=$('renIn'),pc=ctrProb(N),c=contratoDe(N.p);
+    var eur=Math.round(N.sal*1000),dec=function(n){return (Math.floor(n*100)/100).toLocaleString('de-DE');};
+    f.textContent=(eur>=1e6?dec(eur/1e6)+' M €':eur>=1e3?dec(eur/1e3)+' K €':eur+' €')+' al año';
+    var sl=$('renSl');if(sl){var P0=ctrPide(N.p),mx=Math.max(Math.round(Math.max(P0.sal,c[1])*2200),eur);sl.max=mx;sl.value=eur;}
+    if(i&&document.activeElement!==i)i.value=Math.round(N.sal*1000);
+    var pp=$('renP'),pb=$('renB'),ya=$('renA'),dd=$('renD');
+    if(pp){pp.textContent=pc+'%';pp.style.color=ctrPcCol(pc);}
+    if(pb){pb.style.width=pc+'%';pb.style.background=ctrPcCol(pc);}
+    if(ya)ya.textContent=N.anos+(N.anos===1?' año':' años');
+    if(dd){var df=N.sal-c[1];dd.textContent=Math.abs(df)<.05?'Igual que ahora':(df>0?'+':'−')+salTx(Math.abs(df));}
   }
   function ctrModal(msg){
     var N=S.ren;if(!N)return;
     var yaAbierto=$('sm').className==='on'&&!!$('sm').querySelector('[data-rn]');
-    var an=function(k,t){return '<i data-rn="'+k+'" style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:40px;margin:0 10px;border-radius:7px;background:linear-gradient(135deg,#1a3a8f,#4a2f8a);color:#fff;font-style:normal;font-weight:800;font-size:24px;vertical-align:middle;cursor:pointer">'+t+'</i>';};
-    var h='<div class="smc w2 top" style="width:560px">'+CTRX('data-rn="x"')+'<div class="smcr">'+crestOf(S.career,64)+'</div><h2>Renovar contrato</h2>';
-    if(N.fin)h+='<div class="smt">'+esc(N.p.nom)+'<br>'+msg+'</div><div class="smb"><b data-rn="x">'+IC_CHK+'</b></div>';
-    else h+='<div class="smt" style="margin-bottom:12px">'+esc(N.p.nom)+'<br>'+msg+'<br><b>'+'<input class="numIn" id="renIn" type="text" inputmode="numeric" autocomplete="off" value="'+Math.round(N.sal*1000)+'"><span class="kU">€</span></b><br><span id="renFmt" class="dim"></span>'
-      +'<div style="margin-top:10px">Años más '+an('a-','−')+'<b>'+N.anos+'</b>'+an('a+','+')+'</div></div>'
-      +'<div class="smb bqs"><b class="sm" data-rn="ok">'+IC_CHK+'</b><b class="sm" data-rn="s+">'+IC_UP+'<span id="renUp"></span></b><b class="sm" data-rn="s-">'+IC_DN+'<span id="renDn"></span></b></div>';
-    smShow(h+'</div>');ctrSync();
+    var p=N.p,c=contratoDe(p),sq=S.career.sq,sv=ctrSv();
+    var k=function(a,b,id){return '<div class="ofk"><span>'+a+'</span><b'+(id?' id="'+id+'"':'')+'>'+b+'</b></div>';};
+    var h;
+    if(N.fin){
+      h='<div class="smc w2 top" style="width:560px">'+CTRX('data-rn="x"')+'<div class="smcr">'+crestOf(S.career,64)+'</div><h2>Renovar contrato</h2><div class="smt">'+esc(p.nom)+'<br>'+msg+'</div><div class="smb"><b data-rn="x">'+IC_CHK+'</b></div></div>';
+    }else{
+      h='<div class="smc ofm ngm" style="width:1160px;height:545px"><div class="smx" data-rn="x">'+IC_X.replace('stroke="#fff"','stroke="#2a3a8f"')+'</div><header>'+crestOf(S.career,52)+'<div><h2>Renovar a '+esc(p.nom)+'</h2><small>'+esc([posTx(p.pos)].concat(posSec(p).map(posTx)).join(', '))+' · '+p.edad+' años</small></div></header>'
+        +'<div class="ngg" style="grid-template-columns:330px minmax(0,1fr)"><section><div class="ofp"><i>'+faceOf(p,72,sq)+'</i><div><strong>'+esc(p.nom)+'</strong></div><span><b style="color:'+atC(p.ovr)+'">'+p.ovr+'</b><small>GRL</small></span></div>'
+        +k('Valor de mercado',fmtM(valorDe(p)))+k('Sueldo actual',salTx(c[1]))+k('Contrato actual','Hasta '+(c[0]+1))+k('Tu oferta frente al sueldo actual','—','renD')+'</section>'
+        +'<section><h3>Tu oferta de contrato</h3><div class="ngr"><input id="renIn" type="text" inputmode="numeric" autocomplete="off" style="width:200px;text-align:center;font:inherit;background:none;border:0;border-bottom:2px solid #2a3a8f;outline:0;user-select:text"><div id="renFmt" style="color:#555;font-size:20px"></div></div><input id="renSl" type="range" min="100" max="100000" step="100" style="width:100%;accent-color:#2a3a8f;margin:0 0 16px">'
+        +'<div class="ngs">'+[-10,-5,-1,1,5,10].map(function(d){return '<b data-rn="p'+d+'">'+(d>0?'+':'−')+Math.abs(d)+' %</b>';}).join('')+'</div>'
+        +'<div class="ofk"><span>Duración</span><b><span data-rn="a-" style="cursor:pointer;padding:0 10px;font-size:20px">−</span><span id="renA"></span><span data-rn="a+" style="cursor:pointer;padding:0 10px;font-size:20px">+</span></b></div>'
+        +'<div class="ofk"><span>Posibilidad de que acepte</span><b id="renP"></b></div><div class="ngbar"><i id="renB"></i></div><small>'+msg+'</small></section></div>'
+        +'<footer><b data-rn="x">Cancelar</b><b data-rn="ok" class="si">Enviar oferta</b></footer></div>';
+    }
+    smShow(h);ctrSync();
     if(yaAbierto)$('sm').querySelector('.smc').style.animation='none';
   }
   function ctrAbrir(nom){
     var sv=ctrSv();if(!sv)return;
     var p=ctrMios().filter(function(q){return q.nom===nom;})[0];if(!p)return;
     if(contratoDe(p)[0]-ctrAno(sv)>=4){toast('Ya tiene contrato para muchos años');return;}
+    if((sv.ctrNo||{})[nom]===sv.season){toast('No quiere negociar más esta temporada');return;}
     S.ren={p:p,sal:contratoDe(p)[1],anos:ctrPide(p).anos,int:0};
     ctrModal('Cobra '+salTx(S.ren.sal)+'. Haz tu oferta.');
   }
@@ -16877,22 +16963,26 @@ var GRACIA_BANDS = [
     else if(v==='\u0001ver'){var sv=ctrSv();if(sv){sv.ctrVisto=ctrAno(sv);persist();ctrCierre();}}
     else ctrAbrir(v);});
   $('sm').addEventListener('input',function(e){
-    var t=e.target;if(!t||t.id!=='renIn'||!S.ren)return;
+    var t=e.target;if(t&&t.id==='renSl'&&S.ren){S.ren.sal=Math.max(.1,(+t.value||100)/1000);ctrSync();return;}
+    if(!t||t.id!=='renIn'||!S.ren)return;
     var v=t.value.replace(/\D/g,'').slice(0,7);if(v!==t.value)t.value=v;
     S.ren.sal=(+v||0)/1000;ctrSync();
   });
   function ctrClick(k){
     var N=S.ren,sv=ctrSv();if(!N||!sv)return;
-    if(k==='x'){S.ren=null;smHide();renderCtr(true);if(sv.ctrPend&&!sv.ctrCard)ctrCierre();return;}
+    if(k==='x'){S.ren=null;smHide();renderCtr(true);if(cur==='hub')try{renderHub(S.career||S.team);}catch(e){}if(sv.ctrPend&&!sv.ctrCard)ctrCierre();return;}
     if(N.fin)return;
     var eur=Math.round(N.sal*1000),paso=ctrPaso(eur);
     if(k==='s+')N.sal=(eur+paso)/1000;if(k==='s-')N.sal=Math.max(100,eur-paso)/1000;
     if(k==='a+')N.anos=Math.min(5,N.anos+1);if(k==='a-')N.anos=Math.max(1,N.anos-1);
+    var mp=/^p(-?\d+)$/.exec(k);if(mp){var d0=+mp[1],ns=Math.round(N.sal*(1+d0/100)*10)/10;if(ns===Math.round(N.sal*10)/10)ns=Math.round((N.sal+(d0>0?.1:-.1))*10)/10;N.sal=Math.max(.1,ns);}
     if(k!=='ok'){ctrModal('Haz tu oferta.');return;}
     if(N.sal<.1){toast('El sueldo mínimo es 100 €');return;}
     var P=ctrPide(N.p),r=N.sal/P.sal-.04*Math.abs(N.anos-P.anos),c=contratoDe(N.p);
-    if(r>=1){sv.ctr[N.p.nom]=[Math.max(c[0],ctrAno(sv)+N.anos),N.sal];sv.ren=sv.ren||{};sv.ren[N.p.nom]=sv.season;N.fin=1;persist();ctrModal('¡Acepta! Firma hasta '+(sv.ctr[N.p.nom][0]+1)+'.');return;}
-    ctrModal('Pide más: '+salTx(P.sal)+' y '+P.anos+(P.anos===1?' año.':' años.')+' Sube tu oferta.');
+    if(Math.random()*100<ctrProb(N)){sv.ctr[N.p.nom]=[Math.max(c[0],ctrAno(sv)+N.anos),N.sal];sv.ren=sv.ren||{};sv.ren[N.p.nom]=sv.season;N.fin=1;persist();ctrModal('¡Acepta! Firma hasta '+(sv.ctr[N.p.nom][0]+1)+'.');return;}
+    N.int=(N.int||0)+1;
+    if(N.int>=3){sv.ctrNo=sv.ctrNo||{};sv.ctrNo[N.p.nom]=sv.season;persist();N.fin=1;ctrModal('Rompe la negociación: no quiere hablar más de su contrato esta temporada.');return;}
+    ctrModal('Rechaza tu oferta. Pide más: '+salTx(P.sal)+' y '+P.anos+(P.anos===1?' año.':' años.')+' Te quedan '+(3-N.int)+(3-N.int===1?' intento.':' intentos.'));
   }
   function ctrMsg(sv,t,x){sv.euMsg=sv.euMsg?{t:sv.euMsg.t,x:sv.euMsg.x+' '+x}:{t:t,x:x};}
   function ctrAviso(){
@@ -20390,14 +20480,38 @@ var GRACIA_BANDS = [
       +'<span class="st2" style="margin-left:auto"><small>GRL</small><b style="color:'+atC(p.ovr)+'">'+p.ovr+'</b></span><span class="st2"><small>POT</small><b style="color:'+atC(pn)+'">'+pn+'</b></span></div>'
       +'<div class="g"><div class="ed info"><span class="cel"><i>EDAD</i><b>'+p.edad+'</b></span><span class="cel"><i>VALOR</i><b>'+fmtM(valorDe(p))+'</b></span><span class="cel"><i>SUELDO</i><b>'+sueldoDe(p)+'</b></span><span class="cel"><i>PIE</i><b>'+(p.pie==='I'?'Zurdo':p.pie==='A'?'Ambidiestro':'Derecho')+'</b></span></div>'+at.map(function(x){return '<div class="at"><i>'+x.k+'</i><b style="color:'+atC(x.v)+'">'+x.v+'</b></div>';}).join('')+'</div></div>';
   }
+  function secChips(p){return posSec(p).map(function(q){return '<em class="sx" style="background:'+lineaDe(q).col+'">'+posTx(q)+'</em>';}).join('');}
   function openAccept(i){
     var o=S.offs[i];if(!o)return;S.oi=i;
-    var p=o.p,q={n:p.n,nom:p.nom,pos:p.pos,nac:p.nac,edad:p.edad,ovr:p.ovr,at:p.at},at=atributosDe(q,true),sq=(S.career||S.team).sq,hs=hash(p.nom);
+    var p=o.p,q={n:p.n,nom:p.nom,pos:p.pos,nac:p.nac,edad:p.edad,ovr:p.ovr},at=atributosDe(q,true),sq=(S.career||S.team).sq,hs=hash(p.nom);
     function g(k){return at[k]?at[k].v:60;}
-    var face=faceOf(q,34,sq);
-    smShow('<div class="smc w1" style="width:500px"><div class="smx" data-sm="close">'+IC_X.replace('stroke="#fff"','stroke="#2a3a8f"')+'</div><h2>¿Aceptar oferta?</h2><div class="sms">(o negociar con '+esc(o.club.name)+(o.rol?' · lo quieren como '+o.rol.toLowerCase():'')+')</div>'
-      +'<div class="acc"><div class="of2">'+crestOf(o.club,62)+'<svg width="54" height="40" viewBox="0 0 54 40"><path d="M52 20 34 4v10H20v12h14v10z" fill="#5fb06a"/><path d="M4 12h3v16H4zM10 12h3v16h-3zM16 12h3v16h-3z" fill="#5fb06a"/></svg><span>'+fmtM(o.off)+'</span></div>'+accCard(p,sq,q,at)+'</div>'
-      +'<div class="smb"><b data-sm="acc">'+IC_CHK+'</b><b data-sm="neg">'+IC_USD+'</b><b data-sm="rej">'+IC_X+'</b></div></div>');
+    var face=faceOf(q,34,{id:sq.id,c1:sq.c1,c2:sq.c2});
+    var cl=o.club;try{tsOf(cl);}catch(e){}var t0=S.career||S.team,bsq=SQ[cl.name]||null,linea=lineaDe(p.pos).k,ct=ctrSv()?contratoDe(p):null,
+      sal=ct?ct[1]:Math.round(valorDe(p)*5.4),dinero=S.money==null?budgetOf(t0):S.money,dif=o.off-o.val,
+      /* contrato que ofrece el comprador: solo informativo */
+      sube=({'Titular':1.25,'Rotación':1.1,'Joven promesa':1.05})[o.rol]||1.1,nuevo=Math.max(1,Math.round(sal*sube)),
+      anos=p.edad<=23?5:p.edad<=28?4:p.edad<=31?3:2;
+    function k(a,b){return '<div class="ofk"><span>'+a+'</span><b>'+b+'</b></div>';}
+    function num(v){return '<b style="color:'+atC(v)+'">'+v+'</b>';}
+    var rivales=bsq?bsq.pl.filter(function(x){return lineaDe(x.pos).k===linea;}).sort(function(a,b){return b.ovr-a.ovr;})
+      .map(function(x){return '<div class="ofj"><i>'+faceOf(x,30,{id:bsq.id,c1:bsq.c1,c2:bsq.c2})+'</i><span>'+esc(x.nom)+'<small><em style="background:'+lineaDe(x.pos).col+'">'+posTx(x.pos)+'</em>'+x.edad+' años</small></span>'+num(x.ovr)+'</div>';}).join(''):'';
+    var ci=cl.ci==null?S.country:cl.ci,pais=(DATA[ci]&&DATA[ci].n)||'',nd=0;
+    clubsOf(ci).forEach(function(dv,n){if(!nd&&dv.some(function(c){return c===cl||c.name===cl.name;}))nd=n+1;});
+    var band=CTRY[ci]?flagSVG(CTRY[ci].f,22):'';
+    /* tus jugadores que pueden ocupar su posicion (natural o secundaria) */
+    var fondo=sq.pl.filter(function(x){return x.nom!==p.nom&&(x.pos===p.pos||posSec(x).indexOf(p.pos)>=0);}).sort(function(a,b){return (b.pos===p.pos)-(a.pos===p.pos)||b.ovr-a.ovr;});
+    var fh=fondo.map(function(x){return '<div class="ofj"><i>'+faceOf(x,30,{id:sq.id,c1:sq.c1,c2:sq.c2})+'</i><span>'+esc(x.nom)+'<small><em style="background:'+lineaDe(x.pos).col+'">'+posTx(x.pos)+'</em>'+x.edad+' años</small></span>'+num(x.ovr)+'</div>';}).join('')||'<div class="ofk"><span>No tienes recambio en esta posición</span></div>';
+    smShow('<div class="smc ofm"><div class="smx" data-sm="close">'+IC_X+'</div><header>'+crestOf(cl,52)+'<div><h2>'+esc(cl.name)+' quiere a '+esc(p.nom)+'</h2><small>'+esc([cl.div,pais].filter(Boolean).join(' · '))+'</small></div></header><div class="ofg">'
+      +'<section><h3>El jugador</h3><div class="ofp"><i>'+faceOf(q,72,{id:sq.id,c1:sq.c1,c2:sq.c2})+'</i><div><strong>'+esc(p.nom)+'</strong><small><em style="background:'+lineaDe(p.pos).col+'">'+posTx(p.pos)+'</em>'+secChips(p)+p.edad+' años · '+(p.pie==='I'?'Zurdo':p.pie==='A'?'Ambidiestro':'Diestro')+'</small></div><span>'+num(p.ovr)+'<small>GRL</small></span><span>'+num(potOf(p))+'<small>POT</small></span></div>'
+      +'<div class="ofa">'+at.map(function(x){return '<div><small>'+x.k+'</small>'+num(x.v)+'</div>';}).join('')+'</div>'
+      +k('Valor de mercado',fmtM(o.val))+k('Sueldo actual',sal+' mil €')+(ct?k('Contrato contigo','Hasta '+(ct[0]+1)):'')+'</section>'
+      +'<section><h3>Oferta de traspaso</h3><div class="ofbig">'+fmtM(o.off)+'</div><small>'+(dif>=0?'+':'−')+fmtM(Math.abs(dif))+(dif>=0?' sobre':' bajo')+' su valor ('+(dif>=0?'+':'−')+Math.abs(Math.round(dif/o.val*100))+' %)</small>'
+      +k('Presupuesto actual',fmtM(dinero))+k('Presupuesto si aceptas',fmtM(dinero+o.off))
+      +'<h3 class="sig">Oferta de contrato al jugador</h3>'+k('Papel en el equipo',o.rol||'Rotación')+k('Sueldo ofrecido','<small>+'+Math.round((sube-1)*100)+' %</small> '+nuevo+' mil €')+k('Duración',anos+' años')+'</section>'
+      +'<section class="ofc"><h3>El comprador</h3>'+k('División','<span class="ofdv">'+band+esc(cl.div||'—')+(nd?'<i>'+nd+'</i>':'')+'</span>')+k('Media del equipo',Math.round(cl.avg))
+      +'<div class="ofk ofl">'+[['DEF',cl.def],['MED',cl.med],['ATA',cl.ata]].map(function(z){return '<span>'+z[0]+' <b style="color:'+atC(Math.round(z[1]))+'">'+Math.round(z[1])+'</b></span>';}).join('')+'</div>'
+      +(rivales?'<h3 class="sig">Competencia en su línea</h3><div class="ofsc">'+rivales+'</div>':'')+'</section><section><h3>Tu plantilla de '+posTx(p.pos)+' ('+fondo.length+')</h3>'+fh+'</section></div>'
+      +'<footer><b data-sm="rej">Rechazar</b><b data-sm="neg">Negociar precio</b><b data-sm="acc" class="si">Aceptar oferta</b></footer></div>');
   }
   function pStep(p){return p<.0002?.00001:p<.001?.00005:p<.003?.0001:p<.01?.0005:p<.05?.005:p<.2?.01:p<.5?.025:p<1?.05:p<5?.1:p<10?.5:p<30?1:p<100?5:10;}
   function rnd4(v){return Math.round(v*1e6)/1e6;}
@@ -20406,24 +20520,43 @@ var GRACIA_BANDS = [
   function openNeg(){
     var o=S.offs[S.oi];if(!o)return;
     S.neg={price:rnd4(o.off)};
-    var pc=pctOf(S.neg.price,o.off);
-    smShow('<div class="smc w2 top"><div class="smcr">'+crestOf(o.club,64)+'</div><h2>Negociando jugador</h2><div class="smt">Negociando '+esc(o.p.nom)+' con<br>'+esc(o.club.name)+'</div>'
-      +'<div class="smbx"><div>Valor<b id="ngV">'+numInHTML('ngIn',S.neg.price*1000)+'<span class="kU">K€</span></b></div><div>Posibilidad<b id="ngP" style="color:'+pctCol(pc)+'">'+pc+'%</b></div></div>'
-      +'<div class="smb"><b data-sm="ngok">'+IC_CHK+'</b><b class="sm" data-sm="ngup">'+IC_UP+'<span id="ngUl">'+fmtM(pUp(S.neg.price))+'</span></b><b class="sm" data-sm="ngdn">'+IC_DN+'<span id="ngDl">'+fmtM(pDn(S.neg.price))+'</span></b><b data-sm="ngx">'+IC_X+'</b></div></div>');
+    var cl=o.club,p=o.p,q=(S.career||S.team).sq;
+    function k(a,b,id){return '<div class="ofk"><span>'+a+'</span><b'+(id?' id="'+id+'"':'')+'>'+b+'</b></div>';}
+    smShow('<div class="smc ofm ngm"><div class="smx" data-sm="ngx">'+IC_X+'</div><header>'+crestOf(cl,52)+'<div><h2>Negociando con '+esc(cl.name)+'</h2><small>'+esc(p.nom)+' · '+[posTx(p.pos)].concat(posSec(p).map(posTx)).join(', ')+' · '+p.edad+' años</small></div></header>'
+      +'<div class="ngg"><section><div class="ofp"><i>'+faceOf(p,72,{id:q.id,c1:q.c1,c2:q.c2})+'</i><div><strong>'+esc(p.nom)+'</strong></div><span><b style="color:'+atC(p.ovr)+'">'+p.ovr+'</b><small>GRL</small></span></div>'
+      +k('Valor de mercado',fmtM(o.val))+k('Su oferta',fmtM(o.off))+k('Diferencia con su oferta','—','ngDif')+k('Presupuesto si aceptan','—','ngPre')+'</section>'
+      +'<section><h3>Tu precio</h3><div class="ngr"><input id="ngIn" type="text" inputmode="decimal" autocomplete="off"><div id="ngEx"></div></div>'
+      +'<input id="ngSl" type="range" min="0" max="'+rnd4(Math.max(o.off,o.val)*1.4)+'" step="'+(o.off>=10?0.1:0.005)+'">'
+      +'<div class="ngs">'+[-10,-1,-0.1,0.1,1,10].map(function(d){return '<b data-sm="ngd" data-d="'+d+'">'+(d>0?'+':'−')+String(Math.abs(d)).replace('.',',')+'M</b>';}).join('')+'</div>'
+      +'<div class="ofk"><span>Posibilidad de que acepten</span><b id="ngP"></b></div><div class="ngbar"><i id="ngB"></i></div><small>Escribe la cifra en euros, arrastra la barra o ajusta con los botones. Si rechazan tu precio, retiran la oferta.</small></section></div>'
+      +'<footer><b data-sm="ngx">Volver a la oferta</b><b data-sm="ngok" class="si">Enviar contraoferta</b></footer></div>');
+    ngPinta();
   }
-  function ngSync(){
-    var o=S.offs[S.oi];if(!o||!S.neg)return;
-    var pc=pctOf(S.neg.price,o.off),i=$('ngIn');
-    if(i&&document.activeElement!==i)i.value=Math.round(S.neg.price*1e6)/1000;
-    var u=$('ngUl'),d=$('ngDl'),p=$('ngP');
-    if(u)u.textContent=fmtM(pUp(S.neg.price));if(d)d.textContent=fmtM(pDn(S.neg.price));
-    if(p){p.textContent=pc+'%';p.style.color=pctCol(pc);}
+  function ngPinta(origen){
+    var o=S.offs[S.oi];if(!o||!S.neg||!$('ngIn'))return;
+    var v=S.neg.price,pc=pctOf(v,o.off),dif=v-o.off,din=S.money==null?budgetOf(S.career||S.team):S.money;
+    var eur=Math.round(v*1e6);
+    if(origen!=='in')$('ngIn').value=eur.toLocaleString('de-DE');
+    /* la abreviatura del final cambia sola segun la cifra */
+    var dec=function(n){return (Math.floor(n*100)/100).toLocaleString('de-DE');};
+    $('ngEx').textContent=eur>=1e6?dec(eur/1e6)+' M €':eur>=1e3?dec(eur/1e3)+' K €':'€';
+    if(origen!=='sl')$('ngSl').value=v;
+    $('ngP').textContent=pc+'%';$('ngP').style.color=pctCol(pc);$('ngB').style.width=pc+'%';$('ngB').style.background=pctCol(pc);
+    $('ngDif').textContent=Math.abs(dif)<.0005?'Igual':(dif>0?'+':'−')+fmtM(Math.abs(dif));$('ngPre').textContent=fmtM(din+v);
   }
-  function ngUpd(d){
-    var o=S.offs[S.oi];if(!o||!S.neg)return;
-    S.neg.price=Math.max(.00001,rnd4(S.neg.price+(d>0?pUp(S.neg.price):-pDn(S.neg.price))));
-    ngSync();
-  }
+  function ngPon(v,origen){if(!S.neg||!isFinite(v))return;S.neg.price=Math.max(.000001,Math.round(v*1e6)/1e6);ngPinta(origen);}
+  $('sm').addEventListener('input',function(e){
+    if(e.target.id==='ngIn'){
+      /* solo cifras (euros): los puntos de millar se ponen solos sin mover el cursor */
+      var el=e.target,antes=el.value.slice(0,el.selectionStart).replace(/\D/g,'').length,n=parseInt(el.value.replace(/\D/g,'').slice(0,10),10),i=0,c=0;
+      el.value=isNaN(n)?'':n.toLocaleString('de-DE');
+      while(i<el.value.length&&c<antes){if(/\d/.test(el.value[i]))c++;i++;}
+      el.setSelectionRange(i,i);ngPon(n/1e6,'in');}
+    else if(e.target.id==='ngSl')ngPon(+e.target.value,'sl');
+  });
+  $('sm').addEventListener('keydown',function(e){if(e.target.id==='ngIn')e.stopPropagation();});
+  $('sm').addEventListener('click',function(e){var b=e.target.closest('[data-sm="ngd"]');if(b&&S.neg)ngPon(S.neg.price+(+b.getAttribute('data-d')));
+});
   function sellInfo(title,txt,club){
     smShow('<div class="smc w2 top" style="width:435px"><div class="smcr">'+crestOf(club,64)+'</div><h2>'+title+'</h2><div class="smt">'+txt+'</div><div class="smb"><b data-sm="ok">'+IC_CHK+'</b></div></div>');
   }
@@ -20547,7 +20680,6 @@ var GRACIA_BANDS = [
     var t=e.target||{},id=t.id||'';
     if(id==='byIn'&&S.buy){S.buy.price=Math.max(.00001,rnd2(kNum(t.value)/1000));buySync();}
     else if(id==='salIn'&&S.buy){S.buy.sal=Math.max(.1,kNum(t.value));salSync();}
-    else if(id==='ngIn'&&S.neg){S.neg.price=Math.max(.00001,rnd4(kNum(t.value)/1000));ngSync();}
   });
   $('salBody').addEventListener('click',function(e){var rc=e.target.closest('[data-rec]');if(rc){recoverLoan(+rc.getAttribute('data-rec'));return;}var r=e.target.closest('[data-oi]');if(r)openAccept(+r.getAttribute('data-oi'));else{var q=e.target.closest('[data-pn]');if(q)openQuick(q.getAttribute('data-pn'));}});
 
@@ -21140,7 +21272,7 @@ var GRACIA_BANDS = [
   });
   /* ===== Hub: pestanas inferiores (Partidos / Equipo / Club / Competiciones) =====
      renderHub sigue generando todas las tarjetas; hubLayout reparte solo las de la pestana activa. */
-  var HUB_TABS=['PARTIDOS','EQUIPO','CLUB','COMPETICIONES'];
+  var HUB_TABS=['PARTIDOS','EQUIPO','MERCADO','CLUB','COMPETICIONES'];
   var HUB_ICONS=[
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7.4l3.4 2.4-1.3 4.1h-4.2L8.6 9.8z"/><path d="M12 3v4.4M4.7 8.6l3.9 1.2M19.3 8.6l-3.9 1.2M6.6 18.4l2.6-3.3M17.4 18.4l-2.6-3.3"/></svg>',
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8.5 3.5 5 5 2.5 9l3.2 2 1-2.4V21h10.6V8.6l1 2.4 3.2-2L19 5l-3.5-1.5a3.5 3.5 0 0 1-7 0z"/></svg>',
@@ -21148,16 +21280,18 @@ var GRACIA_BANDS = [
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v5a4 4 0 0 1-8 0z"/><path d="M8 5H5v1.5A3.5 3.5 0 0 0 8.5 10M16 5h3v1.5A3.5 3.5 0 0 1 15.5 10"/><path d="M12 12v5M9 21h6M10 17h4"/></svg>'
   ];
   var HUB_LAYOUT=[
-    [['Próximo partido','1 / span 2',1],['Gestión del equipo','3 / span 2',1],['Calendario','1 / span 2',2],['Estad. jugadores','3 / span 2',2]],
-    [['Entrenamiento','1 / span 2',1],['Cuerpo técnico','3 / span 2',1],['Cantera','1 / span 2',2],['Dorsales',3,2],['Contratos',4,2]],
-    [['Fichajes',1,1],['sal',2,1],['Noticias & Fichajes','3 / span 2',1],['Pista','1 / span 2',2],['Leyendas',3,2],['Estad. entrenador',4,2]],
+    [['Próximo partido',1,1],['Calendario',1,2],['Gestión del equipo',3,1],['Estad. jugadores',3,2]],
+    [['Entrenamiento','1 / span 2',1],['Cuerpo técnico','3 / span 2',1],['Cantera','1 / span 2',2],['Dorsales','3 / span 2',2]],
+    [['Fichajes',1,1],['sal',2,1],['Noticias & Fichajes','3 / span 2',1],['Contratos','1 / span 2',2]],
+    [['Estad. entrenador','3 / span 2',1],['Pista',1,2],['Leyendas','3 / span 2',2]],
     [['Liga','1 / span 2',1],['Sala de trofeos','3 / span 2',1],['Ligas del mundo',1,2],['Clubes del mundo',2,2],['Selecciones del mundo',3,2],['Coeficientes',4,2]]
   ];
   /* selección: otras tarjetas en cada pestaña (sin cantera, contratos ni fichajes) */
   var HUB_LAYOUT_NAT=[
-    HUB_LAYOUT[0],
+    [['Próximo partido','1 / span 2',1],['Gestión del equipo','3 / span 2',1],['Calendario','1 / span 2',2],['Estad. jugadores','3 / span 2',2]],
     [['Convocatoria','1 / span 2',1],['Cuerpo técnico','3 / span 2',1],['Dorsales','1 / span 2',2],['Entrenamiento','3 / span 2',2]],
-    [['Noticias & Fichajes','1 / span 2',1],['Estad. entrenador','3 / span 2',1],['Pista','1 / span 2',2],['Leyendas','3 / span 2',2]],
+    [['Noticias & Fichajes','1 / span 2',1]],
+    [['Estad. entrenador','1 / span 2',1],['Pista','1 / span 2',2],['Leyendas','3 / span 2',2]],
     [['Selecciones del mundo','1 / span 2',1],['Sala de trofeos','3 / span 2',1],['Ligas del mundo',1,2],['Clubes del mundo',2,2],['Coeficientes','3 / span 2',2]]
   ];
   /* ===== Directiva (fase 1): objetivo y confianza, calculados con los resultados oficiales de la temporada ===== */
@@ -21364,7 +21498,7 @@ var GRACIA_BANDS = [
   function miniClas(){
     var hg=$('hg'),t=S.career,liga=hg.querySelector('.cd[data-hub="Liga"]');if(!liga)return;
     /* copia exacta de la tarjeta de liga de Competiciones */
-    var c=liga.cloneNode(true);c.setAttribute('data-hub','MiniClas');c.style.display='';c.style.gridColumn='4';c.style.gridRow='2';
+    var c=liga.cloneNode(true);c.setAttribute('data-hub','MiniClas');c.style.display='';c.style.gridColumn='2';c.style.gridRow='1 / span 2';var cb=c.querySelector('.cbd');if(cb){cb.style.padding='0 0 0 0';cb.innerHTML=hubLiga(t,1);var sc=cb.querySelector('[data-liga-scroll]');if(sc){var mi=tableOf(t).findIndex(function(x){return x.t.name===t.name;});sc.scrollTop=Math.max(0,(mi-2)*25);}}
     c.onclick=function(e){e.stopPropagation();var k=S.career;S.wl=k&&k.ci!=null?{ci:k.ci,d:k.d||0,tab:'liga',view:'tabla',hub:1}:null;S.cmpB=null;go('clas');};
     hg.appendChild(c);
   }
@@ -21480,14 +21614,117 @@ var GRACIA_BANDS = [
   function dirCard(){
     var hg=$('hg'),d=dirInfo(),w=document.createElement('div');
     w.innerHTML=hcard('Directiva','<div style="font-size:15px;margin-bottom:10px">'+d.e[0]+' · '+d.v+'%</div>'+dirBar(d),{sm:1});
-    var c=w.firstChild;c.style.gridColumn='4';c.style.gridRow='1';
+    var c=w.firstChild;c.style.gridColumn='1 / span 2';c.style.gridRow='1';
     c.onclick=function(e){e.stopPropagation();dirRender();go('dirv');};
     hg.appendChild(c);
   }
+  /* ===== Pestaña Mercado del hub: tu mercado / ofertas, venta y cesiones / contratos por vencer ===== */
+  /* ===== Preselección: jugadores marcados con la estrella desde la ficha ===== */
+  function presLista(){var sv=S.slot>=0&&saves[S.slot];if(!sv)return [];sv.pres=sv.pres||[];return sv.pres;}
+  function presEsta(p){return !!(p&&presLista().some(function(x){return x.nom===p.nom;}));}
+  function presToggle(t,p){
+    var L=presLista(),i=-1;L.forEach(function(x,k){if(x.nom===p.nom)i=k;});
+    if(i>=0)L.splice(i,1);else L.push({nom:p.nom,club:t?t.name:''});
+    persist();if(S.career&&S.career.sq)try{hubLayout();}catch(e){}
+  }
+  /* confirmación de venta desde Mercado: el botón VENDER usa la misma venta rápida que la ficha */
+  function mkConfirmVenta(p){
+    S.q=p;
+    smShow('<div class="smc w2 top" style="width:430px"><div class="smx" data-sm="close">'+IC_X.replace('stroke="#fff"','stroke="#2a3a8f"')+'</div>'
+      +'<h2 style="font-size:23px;margin-bottom:6px">¿Confirmas la venta?</h2>'
+      +'<div class="smt" style="font-size:17px;margin:0 18px 14px">'+esc(p.nom)+' se venderá a la mejor oferta disponible.</div>'
+      +'<div class="smb" style="margin-top:12px"><b class="sm" data-sm="qsell">'+IC_CHK+'<span>VENDER</span></b><b class="sm" data-sm="close">'+IC_X+'<span>CANCELAR</span></b></div></div>');
+  }
+  /* tabla de jugadores de Mercado (Vender / Preselección) */
+  function mkC(w,t,al){return '<span style="flex:none;width:'+w+'px;text-align:'+(al||'center')+';white-space:nowrap">'+t+'</span>';}
+  function mkTHead(){
+    return '<div style="position:sticky;top:0;z-index:2;background:#5d5d92;display:flex;align-items:center;gap:5px;height:24px;font-size:11px;font-weight:700;padding:0 2px"><span style="flex:1">Jugador</span>'+mkC(26,'Nac.')+mkC(30,'GRL')+mkC(50,'POT')+mkC(50,'Valor','right')+mkC(54,'Sueldo','right')+'<span style="flex:none;width:54px"></span></div>';
+  }
+  function mkPotH(pot){
+    if(!pot)return '<b style="color:#9a9aa6;font-size:16px">?</b>';
+    if(pot[0]===pot[1])return '<b style="color:'+atC(pot[0])+';font-size:16px">'+pot[0]+'</b>';
+    return '<b style="font-size:14px"><span style="color:'+atC(pot[0])+'">'+pot[0]+'</span><span style="color:#9a9aa6">-</span><span style="color:'+atC(pot[1])+'">'+pot[1]+'</span></b>';
+  }
+  function mkTRow(p,sq,grl,pot,val,sue,key,btn,club){
+    return '<div style="display:flex;align-items:center;gap:5px;height:46px;border-bottom:1px solid rgba(255,255,255,.14);padding:0 2px;font-size:12px"><span style="flex:none;width:32px;height:32px">'+faceOf(p,32,sq)+'</span><span style="flex:1;min-width:0"><b style="display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(p.nom)+'</b><span style="display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span style="background:'+lineaDe(p.pos).col+';padding:0 4px;border-radius:2px;font-weight:700;margin-right:4px">'+posShort(p)+'</span>'+(p.edad!=null&&p.edad!=='-'?p.edad+' años':'')+(club?' · '+esc(club):'')+'</span></span>'
+      +mkC(26,flagSVG(p.nac,20))+mkC(30,grl==null?'<b style="color:#9a9aa6;font-size:16px">?</b>':'<b style="color:'+atC(grl)+';font-size:16px">'+grl+'</b>')+mkC(50,mkPotH(pot))+mkC(50,val,'right')+mkC(54,sue,'right')
+      +'<span data-mk="'+key+'" style="flex:none;width:54px;box-sizing:border-box;text-align:center;border:1px solid rgba(255,255,255,.55);padding:4px 0;font-size:12px;font-weight:700;cursor:pointer">'+btn+'</span></div>';
+  }
+  function mkBtn(t,k){return '<span data-mk="'+k+'" style="flex:none;border:1px solid rgba(255,255,255,.55);padding:5px 12px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap">'+t+'</span>';}
+  function mkRow(p,sq,sub,right){
+    return '<div style="display:flex;align-items:center;gap:10px;height:50px;border-bottom:1px solid rgba(255,255,255,.14);padding:0 2px"><span style="flex:none;width:36px;height:36px">'+faceOf(p,36,sq)+'</span><span style="flex:1;min-width:0"><b style="display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(p.nom)+'</b><span style="display:block;font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span style="background:'+lineaDe(p.pos).col+';padding:0 5px;border-radius:2px;font-weight:700;margin-right:6px">'+posShort(p)+'</span>'+sub+'</span></span>'+right+'</div>';
+  }
+  function mkVacio(t){return '<div style="padding:18px 4px;font-size:15px;opacity:.75">'+t+'</div>';}
+  function mkBuild(){
+    var hg=$('hg'),t=S.career;if(!hg||!t||!t.sq)return;
+    var sq=t.sq,sv=S.slot>=0&&saves[S.slot],m=S.money!=null?S.money:(sv&&sv.money)||0,tab=Math.max(0,Math.min(3,S.mkTab|0)),offs=[],h;
+    try{offs=genOffers(t)||[];}catch(e){}
+    var lan=(S.loans||[]),nPl=sq.pl.filter(function(p){return !p.ced;}).length;
+    var stat=function(l,v){return '<div style="display:flex;justify-content:space-between;align-items:center;height:30px;border-bottom:1px solid rgba(255,255,255,.14);font-size:16px"><span>'+l+'</span><b>'+v+'</b></div>';};
+    var lnk=function(l,k){return '<div data-mk="'+k+'" style="display:flex;justify-content:space-between;align-items:center;height:36px;border-bottom:1px solid rgba(255,255,255,.14);font-size:16px;cursor:pointer"><span>'+l+'</span><span style="font-size:20px;opacity:.8">&rsaquo;</span></div>';};
+    var c1=document.createElement('div');
+    c1.innerHTML=hcard('Tu mercado','<div style="font-size:19px;font-weight:700;margin:2px 0 4px">Resumen</div>'+stat('Presupuesto',(m<0?'-':'')+fmtE(Math.abs(m)))+stat('Plantilla',nPl)+stat('Cedidos',lan.length)+stat('Ofertas recibidas',offs.length)+'<div style="font-size:19px;font-weight:700;margin:14px 0 4px">Fichar</div>'+lnk('Buscar jugadores','bus')+lnk('Cuerpo técnico (ojeadores)','oj'),{key:'mk1'});
+    var tabs=['Ofertas recibidas'+(offs.length?' ('+offs.length+')':''),'Vender','Cesiones','Preselección'].map(function(n,i){return '<span data-mk="t'+i+'" style="padding:6px 14px 8px;font-size:15px;font-weight:700;cursor:pointer;color:'+(i===tab?'#fff':'rgba(255,255,255,.6)')+';box-shadow:'+(i===tab?'inset 0 -3px 0 #ffd400':'none')+'">'+n+'</span>';}).join('');
+    var tbar='<div style="flex:none;display:flex;gap:4px;border-bottom:1px solid rgba(255,255,255,.2);margin:-2px 0 4px">'+tabs+'</div>';
+    h='';
+    if(tab===0){
+      if(!offs.length)h+=mkVacio('No hay ofertas por ahora.');
+      offs.slice(0,6).forEach(function(o,oi){h+=mkRow(o.p,sq,esc(o.rol||'Interesado')+' · valor '+fmtM(o.val),'<span style="flex:none;width:26px">'+crestOf(o.club,26)+'</span><b style="flex:none;font-size:16px;min-width:64px;text-align:right">'+fmtM(o.off)+'</b>'+mkBtn('Responder','of'+oi));});
+    }else if(tab===1){
+      var RW=sqRows(sq),ALL=[].concat(RW.POR,RW.DEF,RW.MED,RW.DEL,RW.UNI).filter(function(q){return !q.ced;});
+      h+=mkTHead();
+      ALL.forEach(function(q){
+        var p=sq.pl.filter(function(x){return x.nom===q.nom;})[0]||q,pt=potOf(p);
+        h+=mkTRow(p,sq,p.ovr,[pt,pt],fmtM(valorDe(p)),sueldoDe(p),'vq'+sq.pl.indexOf(p),'Vender');
+      });
+    }else if(tab===3){
+      var PL=presLista();
+      if(!PL.length)h+=mkVacio('Sin jugadores en la preselección. Márcalos con la estrella en la ficha del jugador.');
+      else h+=mkTHead();
+      PL.forEach(function(x,k){
+        var tt=null,pp=null,kn=null;
+        try{tt=findClubByName(x.club);pp=tt&&tt.sq&&tt.sq.pl.filter(function(q){return q.nom===x.nom;})[0];}catch(e){}
+        if(!pp){h+=mkTRow({nom:x.nom,pos:'ALA',nac:'ES',edad:'-'},sq,null,null,'?','?','pv'+k,'Ver',x.club);return;}
+        try{kn=know(pp,S.team||tt);}catch(e){kn={o:0,pot:0};}
+        var pot=null;try{pot=kn.pot?potView(pp,tt):null;}catch(e){}
+        h+=mkTRow(pp,tt.sq||sq,kn.o?pp.ovr:null,pot,fmtM(valorDe(pp)),sueldoDe(pp),'pv'+k,'Ver',x.club);
+      });
+    }else{
+      if(!lan.length)h+=mkVacio('No tienes jugadores cedidos.');
+      lan.slice(0,6).forEach(function(l){var q={n:l.p[0],nom:l.p[1],pos:l.p[2],nac:l.p[3],edad:l.p[4],ovr:l.p[5]},f=null;try{f=findClub({club:l.club,ci:S.country});}catch(e){}h+=mkRow(q,sq,'Cedido a '+esc(l.club||'-'),(f?'<span style="flex:none;width:26px">'+crestOf(f.t,26)+'</span>':'')+mkBtn('Ver','sal'));});
+    }
+    var c2=document.createElement('div');c2.innerHTML=hcard('Mercado','<div style="display:flex;flex-direction:column;height:100%">'+tbar+'<div style="flex:1;min-height:0;overflow-y:auto">'+h+'</div></div>',{key:'mk2'});
+    var cb2=c2.querySelector('.cbd');if(cb2)cb2.style.padding='4px 10px';
+    var cv=ctrSv(),L=[];
+    if(cv){try{L=ctrMios().filter(function(p){var k=contratoDe(p);return k&&k[0]<=ctrAno(cv);}).sort(function(a,b){return b.ovr-a.ovr;});}catch(e){}}
+    var r='';
+    if(!L.length)r=mkVacio('Todo en regla: no hay contratos por vencer este año.');
+    S.mkRen=L.slice(0,6).map(function(p){return p.nom;});
+    L.slice(0,6).forEach(function(p,k){r+=mkRow(p,sq,p.edad+' años',mkBtn('Renovar','rn'+k));});
+    var c3=document.createElement('div');c3.innerHTML=hcard('Contratos por vencer',r,{key:'mk3'});
+    [[c1,'1'],[c2,'2'],[c3,'3']].forEach(function(x){var c=x[0].firstChild;c.style.gridColumn=x[1];c.style.gridRow='1 / span 2';c.style.cursor='default';hg.appendChild(c);});
+  }
+  $('hg').addEventListener('click',function(e){
+    var c=e.target.closest('[data-hub^="mk"]');if(!c)return;
+    e.stopPropagation();
+    var b=e.target.closest('[data-mk]');if(!b)return;
+    var k=b.getAttribute('data-mk');
+    if(/^t\d$/.test(k)){S.mkTab=+k.slice(1);hubLayout();return;}
+    if(k==='bus'){S.asgMode=0;S.repMode=0;go('bus');}
+    else if(k==='oj'){S.ojHire=0;go('oj');}
+    else if(/^vq\d+$/.test(k)){var vqP=S.career.sq.pl[+k.slice(2)];if(vqP)mkConfirmVenta(vqP);}
+    else if(/^rn\d+$/.test(k)){var rnN=(S.mkRen||[])[+k.slice(2)];if(rnN)ctrAbrir(rnN);}
+    else if(/^pv\d+$/.test(k)){var pvL=presLista()[+k.slice(2)];try{var pvT=pvL&&findClubByName(pvL.club),pvP=pvT&&pvT.sq.pl.filter(function(q){return q.nom===pvL.nom;})[0];if(pvP)openPlCard(pvT,pvP);}catch(e){}}
+    else if(/^of\d+$/.test(k)){try{genOffers(S.career);}catch(e){}openAccept(+k.slice(2));}
+    else if(k==='sal'||k==='ctr'){S.fromSal=1;go(k);}
+  });
   function hubLayout(){
     var hg=$('hg'),bar=$('hubTabs');if(!hg||!bar)return;
-    var tab=Math.max(0,Math.min(3,S.hubTab|0)),pool={};
-    bar.innerHTML=HUB_TABS.map(function(n,i){return '<div class="htab'+(i===tab?' on':'')+'" data-htab="'+i+'">'+HUB_ICONS[i]+'<span>'+n+'</span></div>';}).join('');
+    var tab=Math.max(0,Math.min(4,S.hubTab|0)),pool={};
+    bar.innerHTML=HUB_TABS.map(function(n,i){return '<div class="htab'+(i===tab?' on':'')+'" data-htab="'+i+'">'+(HUB_ICONS[i]||'')+'<span>'+n+'</span></div>';}).join('');
+    var mkOn=(tab===2&&S.career&&!S.career.nat);
+    hg.style.gridTemplateColumns=(tab===0&&S.career&&!S.career.nat)?'470px 320px 320px':mkOn?'280px 1fr 280px':'';
+    [].slice.call(hg.querySelectorAll('.cd[data-hub^="mk"]')).forEach(function(c){c.remove();});
     var all=[].slice.call(hg.querySelectorAll('.cd'));
     all.forEach(function(c){
       var k=c.getAttribute('data-hub');
@@ -21496,16 +21733,17 @@ var GRACIA_BANDS = [
       c.style.display='none';c.style.gridColumn='';c.style.gridRow='';
     });
     hg.querySelectorAll('.hw,.hc').forEach(function(w){w.style.display='none';});
-    ((S.career&&S.career.nat)?HUB_LAYOUT_NAT:HUB_LAYOUT)[tab].forEach(function(x){
+    (mkOn?[]:((S.career&&S.career.nat)?HUB_LAYOUT_NAT:HUB_LAYOUT)[tab]).forEach(function(x){
       var c=pool[x[0]];if(!c)return;
       c.style.display='';c.style.gridColumn=x[1];c.style.gridRow=x[2];
       hg.appendChild(c);
     });
+    if(mkOn)mkBuild();
     var vieja=hg.querySelector('.cd[data-hub="Directiva"]');if(vieja)vieja.remove();
     vieja=hg.querySelector('.cd[data-hub="Finanzas"]');if(vieja)vieja.remove();
     vieja=hg.querySelector('.cd[data-hub="MiniClas"]');if(vieja)vieja.remove();
-    if(tab===0&&S.career&&!S.career.nat){var ej=pool['Estad. jugadores'];if(ej)ej.style.gridColumn='3';miniClas();}
-    if(tab===2&&S.career&&!S.career.nat){var nt=pool['Noticias & Fichajes'];if(nt)nt.style.gridColumn='3';dirCard();var es=pool['Pista'];if(es)es.style.gridColumn='1';finCard();}
+    if(tab===0&&S.career&&!S.career.nat){var ej=pool['Estad. jugadores'];miniClas();}
+    if(tab===3&&S.career&&!S.career.nat){dirCard();var es=pool['Pista'];if(es)es.style.gridColumn='1';finCard();}
   }
   $('hubTabs').addEventListener('click',function(e){
     var t=e.target.closest('[data-htab]');if(!t)return;
