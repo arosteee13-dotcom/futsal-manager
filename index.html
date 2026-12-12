@@ -656,7 +656,7 @@ input,select,textarea,button{font-family:inherit}
 /* pestaña Equipo: plantilla + ficha (de Golazo) */
 #hg[data-eq="1"] .cd:not([data-hub="plant"]) .ch{font-size:16px!important}
 #hg[data-eq="1"] .cd:not([data-hub="plant"]) .cbd{zoom:.75;overflow:auto;min-height:0;padding-top:0!important}
-#hg[data-eq="1"] .cd[data-hub="plant"] .cbd{overflow:hidden;padding:2px 16px 0!important;display:block;position:relative}
+#hg[data-eq="1"] .cd[data-hub="Entrenamiento"] .cbd>b,#hg[data-eq="1"] .cd[data-hub="Cuerpo técnico"] .cbd b{display:none!important}#hg[data-eq="1"] .cd[data-hub="Entrenamiento"] .cbd [style*="margin-top"],#hg[data-eq="1"] .cd[data-hub="Cuerpo técnico"] .cbd [style*="margin-top"],#hg[data-eq="1"] .cd[data-hub="Dorsales"] .cbd [style*="margin-top"]{margin-top:3px!important}#hg[data-eq="1"] .cd[data-hub="Entrenamiento"] .cbd,#hg[data-eq="1"] .cd[data-hub="Cuerpo técnico"] .cbd,#hg[data-eq="1"] .cd[data-hub="Cantera"] .cbd{display:flex!important;align-items:center;overflow:hidden!important;padding-top:0!important;padding-bottom:0!important}#hg[data-eq="1"] .cd[data-hub="Entrenamiento"] .rt,#hg[data-eq="1"] .cd[data-hub="Cuerpo técnico"] .rt,#hg[data-eq="1"] .cd[data-hub="Cantera"] .rt{margin:0!important}#hg[data-eq="1"] .cd[data-hub="plant"] .cbd{overflow:hidden;padding:2px 16px 0!important;display:block;position:relative}
 #hg .eqw{position:absolute;left:16px;right:16px;top:2px;bottom:0;display:grid;grid-template-columns:minmax(0,1fr) 290px;grid-template-rows:minmax(0,1fr);gap:14px;font-size:14px;line-height:1.2}
 #hg .eql{display:flex;flex-direction:column;min-height:0;overflow:hidden}
 #hg .eqo{font-size:11px;opacity:.8;display:flex;gap:12px;padding-bottom:4px}
@@ -11481,6 +11481,8 @@ var GRACIA_BANDS = [
     return '<div>'+a[0]+ojStars(v[0])+'</div><div>'+a[1]+ojStars(v[1])+'</div><div>Experiencia'+ojStars(v[2])+'</div>';
   }
   var OJ_OFF={ana:[0,-1,0],oje:[1,0,-1],ent:[-1,1,1],fis:[-2,-1,1]};
+  /* media de estrellas (1-5) de todo el cuerpo técnico: media de las tres de cada miembro, redondeada */
+  function ojMedia(){var H=ojState().hired,t=0,k=0;H.forEach(function(x){var v=ojSt(x,x.role);t+=v[0]+v[1]+v[2];k+=3;});return k?Math.round(t/k):0;}
   function ojSt(x,role){
     var o=OJ_OFF[role]||[0,0,0],cl=function(v){return Math.max(1,Math.min(5,v));};
     var b=x.st||[x.q,x.q,x.q];
@@ -12715,8 +12717,8 @@ var GRACIA_BANDS = [
       +hcard('Fichajes','<b>Salidas</b> <svg width="46" height="22" viewBox="0 0 46 22" style="vertical-align:middle"><path d="M44 11 32 2v6h-8v6h8v6z" fill="#e8483c"/><path d="M12 6h2v10h-2zM16 6h2v10h-2zM20 6h2v10h-2z" fill="#e8483c"/></svg> <span class="dim">'+(offs.length||'')+'</span>',{bc:'c1',key:'sal',cls:(offs.length&&!S.seen)?'blink':''})
       +hcard('Noticias & Fichajes',natNoticiaCard()||natEspCard()||aiNewsCard()||'<span class="nm2" style="display:block;font-size:20px">'+esc(abr(o2.name))+' ficha a '+esc(((o2.sq&&o2.sq.pl[3])||{nom:'un joven talento'}).nom)+' por €'+(20+hs%40)+'M</span>',{bc:'c1',cls:'wd'})
       +'</div>';
-    h+=hcard('Entrenamiento','<b style="display:block;margin-top:14px;white-space:nowrap;font-size:16px">Nivel de Entrenamiento</b><div class="rt" style="margin-top:8px;gap:2px">'+stars(lvl/4,20)+'<span class="dim" style="margin-left:14px">'+lvl+'/20</span></div>',{st:'grid-column:5;grid-row:1'});
-    h+=hcard('Cuerpo técnico','<div style="margin-top:10px">'+ojState().hired.length+(ojState().hired.length===1?' miembro':' miembros')+'</div><b style="display:block;margin-top:16px">Red de Ojeadores</b><div style="margin-top:6px">'+stars(3,20)+'</div>',{st:'grid-column:5;grid-row:2'});
+    h+=hcard('Entrenamiento','<div class="rt">'+stars(lvl/4,19)+'<span class="dim" style="margin-left:12px">'+lvl+'/20</span></div>',{st:'grid-column:5;grid-row:1'});
+    h+=hcard('Cuerpo técnico','<div class="rt">'+stars(ojMedia(),19)+'<span class="dim" style="margin-left:12px">('+ojState().hired.length+')</span></div>',{st:'grid-column:5;grid-row:2'});
     h+=hcard('Liga',hubLiga(t),{st:'grid-column:6;grid-row:1',head:'<span style="display:inline-flex;align-items:center;gap:8px;min-width:0"><span style="width:24px;height:24px;border-radius:50%;overflow:hidden;flex:none;background:#fff">'+flag(code,t.name,true)+'</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px">'+esc(t.div||LGN[code]||'Liga')+'</span></span>'});
     h+=hcard('Estad. jugadores','<div class="ln" style="height:44px"><svg width="34" height="34" style="flex:none"><use href="#i-ball"/></svg><span style="line-height:1.1">'+esB.g+'<br>Máx. Goleador</span></div><div class="ln" style="height:44px"><svg width="34" height="34" viewBox="0 0 34 34" style="flex:none"><path d="M4 22l18-8 8 4v6H4z" fill="#e8483c"/><path d="M4 22h26v3H4z" fill="#fff"/></svg><span style="line-height:1.1">'+esB.a+'<br>Máx. Asistente</span></div><div class="ln" style="height:44px"><svg width="34" height="34" viewBox="0 0 34 34" style="flex:none"><circle cx="17" cy="19" r="10" fill="#d9822b"/><path d="M11 3h12l-4 9h-4z" fill="#d12e2e"/></svg><span style="line-height:1.1">'+esB.m+'<br>Mejor Valorado</span></div>',{st:'grid-column:6;grid-row:2',sm:1});
     h+='<div class="hc" style="grid-column:7;grid-row:1">'
@@ -21810,7 +21812,7 @@ var GRACIA_BANDS = [
     var tab=Math.max(0,Math.min(4,S.hubTab|0)),pool={};
     bar.innerHTML=HUB_TABS.map(function(n,i){return '<div class="htab'+(i===tab?' on':'')+'" data-htab="'+i+'">'+(HUB_ICONS[i]||'')+'<span>'+n+'</span></div>';}).join('');
     var mkOn=(tab===2&&S.career&&!S.career.nat),eqOn=(tab===1&&S.career&&!S.career.nat);
-    hg.setAttribute('data-eq',eqOn?'1':'');hg.style.gridTemplateRows=eqOn?'88px 88px 88px minmax(0,1fr)':'';
+    hg.setAttribute('data-eq',eqOn?'1':'');hg.style.gridTemplateRows=eqOn?'72px 72px 72px minmax(0,1fr)':'';
     hg.style.gridTemplateColumns=(tab===0&&S.career&&!S.career.nat)?'470px 320px 320px':mkOn?'280px 1fr 280px':eqOn?'minmax(0,1fr) 270px':'';
     [].slice.call(hg.querySelectorAll('.cd[data-hub^="mk"],.cd[data-hub="plant"]')).forEach(function(c){c.remove();});
     var all=[].slice.call(hg.querySelectorAll('.cd'));
