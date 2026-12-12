@@ -20566,14 +20566,15 @@ var GRACIA_BANDS = [
   function openNeg(){
     var o=S.offs[S.oi];if(!o)return;
     S.neg={price:rnd4(o.off)};
+    var ngU=Math.pow(10,Math.floor(Math.log10(Math.max(o.off,o.val,1e-5))));
     var cl=o.club,p=o.p,q=(S.career||S.team).sq;
     function k(a,b,id){return '<div class="ofk"><span>'+a+'</span><b'+(id?' id="'+id+'"':'')+'>'+b+'</b></div>';}
     smShow('<div class="smc ofm ngm"><div class="smx" data-sm="ngx">'+IC_X+'</div><header>'+crestOf(cl,52)+'<div><h2>Negociando con '+esc(cl.name)+'</h2><small>'+esc(p.nom)+' · '+[posTx(p.pos)].concat(posSec(p).map(posTx)).join(', ')+' · '+p.edad+' años</small></div></header>'
       +'<div class="ngg"><section><div class="ofp"><i>'+faceOf(p,72,{id:q.id,c1:q.c1,c2:q.c2})+'</i><div><strong>'+esc(p.nom)+'</strong></div><span><b style="color:'+atC(p.ovr)+'">'+p.ovr+'</b><small>GRL</small></span></div>'
       +k('Valor de mercado',fmtM(o.val))+k('Su oferta',fmtM(o.off))+k('Diferencia con su oferta','—','ngDif')+k('Presupuesto si aceptan','—','ngPre')+'</section>'
       +'<section><h3>Tu precio</h3><div class="ngr"><input id="ngIn" type="text" inputmode="decimal" autocomplete="off"><div id="ngEx"></div></div>'
-      +'<input id="ngSl" type="range" min="0" max="'+rnd4(Math.max(o.off,o.val)*1.4)+'" step="'+(o.off>=10?0.1:0.005)+'">'
-      +'<div class="ngs">'+[-10,-1,-0.1,0.1,1,10].map(function(d){return '<b data-sm="ngd" data-d="'+d+'">'+(d>0?'+':'−')+String(Math.abs(d)).replace('.',',')+'M</b>';}).join('')+'</div>'
+      +'<input id="ngSl" type="range" min="0" max="'+Math.max(Math.round(Math.max(o.off,o.val)*1.4*1e6)/1e6,1e-5)+'" step="'+Math.max(ngU/100,1e-6)+'">'
+      +'<div class="ngs">'+[-10,-1,-0.1,0.1,1,10].map(function(m){var d=Math.round(m*ngU*1e6)/1e6;return '<b data-sm="ngd" data-d="'+d+'">'+(d>0?'+':'−')+fmtM(Math.abs(d))+'</b>';}).join('')+'</div>'
       +'<div class="ofk"><span>Posibilidad de que acepten</span><b id="ngP"></b></div><div class="ngbar"><i id="ngB"></i></div><small>Escribe la cifra en euros, arrastra la barra o ajusta con los botones. Si rechazan tu precio, retiran la oferta.</small></section></div>'
       +'<footer><b data-sm="ngx">Volver a la oferta</b><b data-sm="ngok" class="si">Enviar contraoferta</b></footer></div>');
     ngPinta();
